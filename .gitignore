@@ -1,0 +1,11 @@
+*.egg-info
+*~
+.coverage
+.tox
+/.cache
+/.mypy_cache
+/build
+/dist
+/Makefile_local.conf
+/venv*
+__pycache__
