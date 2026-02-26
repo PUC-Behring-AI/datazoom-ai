@@ -3,10 +3,14 @@
 
 from __future__ import annotations
 
-from typing_extensions import (
-    Any,
-)
+from collections.abc import Iterator
+from typing import Final
+
+from typing_extensions import Any, Self
 
 __all__ = (
     'Any',
+    'Final',
+    'Iterator',
+    'Self',
 )
