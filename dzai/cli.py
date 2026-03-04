@@ -141,7 +141,7 @@ def tokenize(
     doc = Document(file, language=language)
     it = doc\
         .parse(flags=Document.ParseFlags.ofNames(parse_flags))\
-        .tokenize(method=Document.TokenizeMethods.ofName(tokenize_method))
+        .tokenize(method=Document.TokenizeMethod.ofName(tokenize_method))
     for i, tok in enumerate(it, 1):
         print('========== #', i, ' ==========', sep='')
         print()
