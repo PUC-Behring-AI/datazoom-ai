@@ -27,8 +27,12 @@ TTokenizeMethod: TypeAlias = Literal[
     'paragraph',
     'paragraph-nltk-blank-line',
     'paragraph-nltk-text-tiling',
+    'paragraph-phrasplit-regex',
+    'paragraph-phrasplit-spacy',
     'sentence',
     'sentence-nltk-punkt-tab',
+    'sentence-phrasplit-regex',
+    'sentence-phrasplit-spacy',
 ]
 
 
@@ -136,7 +140,7 @@ class Document:
     def parse(
             self,
             language: str | None = None,
-            flags: Document.ParseFlags = (
+            flags: Document.ParseFlags | int = (
                 ParseFlags.CLEANUP_NEWLINES
                 | ParseFlags.CLEANUP_PAGE_NUMBERS
                 | ParseFlags.CLEANUP_WHITESPACE
@@ -152,7 +156,8 @@ class Document:
         res = tika.parser.from_file(str(self.path), headers=headers)
         self.metadata = res['metadata']  # pyright: ignore
         self.content =\
-            self._parse_post_proc(res['content'], flags)  # pyright: ignore
+            self._parse_post_proc(
+                res['content'], Document.ParseFlags(flags))  # pyright: ignore
         return self
 
     _re_sub_cleanup_newlines: Final[tuple[re.Pattern[str], str]] =\
@@ -220,8 +225,38 @@ class Document:
                 return lambda text: nltk.tokenize.sent_tokenize(
                     text, language=(
                         'portuguese' if language == 'pt' else 'english'))
-
-        raise ValueError(method)
+        if '-phrasplit-' in method:
+            import phrasplit
+            language_model = (
+                'pt_core_news_sm' if language == 'pt' else 'en_core_web_sm')
+            if method == 'paragraph-phrasplit-regex':
+                return phrasplit.split_paragraphs
+            if method == 'paragraph-phrasplit-spacy':
+                def f(text):
+                    it = iter(phrasplit.split_text(
+                        text, mode='sentence',
+                        use_spacy=True, language_model=language_model))
+                    buf, i = '', 0
+                    while True:
+                        seg = next(it, None)
+                        if not seg:
+                            if buf:
+                                yield buf
+                            break
+                        if seg.paragraph == i:
+                            buf += '\n' + seg.text
+                        else:
+                            if buf:
+                                yield buf
+                            buf, i = '', seg.paragraph
+                return f
+            elif method == 'sentence-phrasplit-regex':
+                return lambda text: phrasplit.split_sentences(
+                    text, use_spacy=False)
+            elif method == 'sentence-phrasplit-spacy':
+                return lambda text: phrasplit.split_sentences(
+                    text, use_spacy=True, language_model=language_model)
+        raise ValueError('bad tokenize method: ' + method)
 
     def tokenize(
             self,

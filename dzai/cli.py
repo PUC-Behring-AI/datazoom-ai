@@ -61,6 +61,17 @@ def detect_mime_type(file: pathlib.Path) -> None:
     print(Document(file).detect_mime_type().mime_type)
 
 
+# class ParamType(click.ParamType):
+
+#     _instance: ClassVar[Self | None] = None
+
+#     @classmethod
+#     def get_instance(cls) -> Self:
+#         if cls._instance is None:
+#             cls._instance = cls()
+#         return cls._instance
+
+
 @cli.command(help='Parse document.')
 @click.argument(
     'file',
@@ -98,8 +109,12 @@ def parse(file: pathlib.Path, language: str) -> None:
         'paragraph',
         'paragraph-nltk-blank-line',
         'paragraph-nltk-text-tiling',
+        'paragraph-phrasplit-regex',
+        'paragraph-phrasplit-spacy',
         'sentence',
         'sentence-nltk-punkt-tab',
+        'sentence-phrasplit-regex',
+        'sentence-phrasplit-spacy',
     ]),
     default='default',
     envvar='TOKENIZE_METHOD',
