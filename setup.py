@@ -23,7 +23,7 @@ setuptools.setup(
     package_data={ 'dzai': ['py.typed'], },
     include_package_data=True,
     package_dir={'dzai': 'dzai'},
-    install_requires=[ 'nltk', 'numpy', 'regex', 'setuptools==81', 'tika', 'types-regex', 'typing-extensions', ],
+    install_requires=[ 'nltk', 'numpy', 'phrasplit[nlp]', 'pymilvus[milvus_lite]', 'regex', 'sentence-transformers', 'setuptools==81', 'tika', 'types-regex', 'typing-extensions', ],
     extras_require={'all': [*['flake8', 'isort', 'mypy', 'pylint', 'pyright', 'pytest', 'pytest-asyncio', 'pytest-cov', 'pytest-mypy', 'pyupgrade', 'setuptools', 'tox'], *itertools.chain(*{ 'cli': [ 'click', 'rich', ], 'docs': [ 'mkdocs', 'mkdocs-material', 'mkdocstrings-python', 'pymdown-extensions', ], 'extra': [ 'types-click', ], }.values())], 'dev': ['build', 'twine', *[*['flake8', 'isort', 'mypy', 'pylint', 'pyright', 'pytest', 'pytest-asyncio', 'pytest-cov', 'pytest-mypy', 'pyupgrade', 'setuptools', 'tox'], *itertools.chain(*{ 'cli': [ 'click', 'rich', ], 'docs': [ 'mkdocs', 'mkdocs-material', 'mkdocstrings-python', 'pymdown-extensions', ], 'extra': [ 'types-click', ], }.values())]], 'tests': ['flake8', 'isort', 'mypy', 'pylint', 'pyright', 'pytest', 'pytest-asyncio', 'pytest-cov', 'pytest-mypy', 'pyupgrade', 'setuptools', 'tox'], **{ 'cli': [ 'click', 'rich', ], 'docs': [ 'mkdocs', 'mkdocs-material', 'mkdocstrings-python', 'pymdown-extensions', ], 'extra': [ 'types-click', ], }},
     entry_points={ 'console_scripts': ['dzai = dzai.cli:cli'], },
     zip_safe=False,

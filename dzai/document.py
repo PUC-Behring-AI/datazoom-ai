@@ -143,7 +143,7 @@ class Document:
 
     def parse(
             self,
-            flags: ParseFlags | int = ParseFlags.ALL,
+            flags: ParseFlags | int | None = None,
             language: str | None = None,
             headers: dict[str, str] = {
                 'X-Tika-PDFOcrStrategy': 'auto',
@@ -156,7 +156,10 @@ class Document:
         res = tika.parser.from_file(str(self.path), headers=headers)
         self.metadata = res['metadata']  # pyright: ignore
 
-        parse_flags = self.ParseFlags(flags)
+        if flags is None:
+            parse_flags = self.ParseFlags.ALL
+        else:
+            parse_flags = self.ParseFlags(flags)
         _logger.info('post-processing %s with %s', self.path, parse_flags)
         self.content = self._parse_post_proc(
             res['content'], parse_flags)  # pyright: ignore
@@ -301,13 +304,16 @@ class Document:
 
     def tokenize(
             self,
-            language: str | None = None,
-            method: TokenizeMethod | int = TokenizeMethod.DEFAULT,
+            method: TokenizeMethod | int | None = None,
+            language: str | None = None
     ) -> Iterator[str]:
         """Tokenize document."""
         if not self.content:
             return iter([])
-        method = self.TokenizeMethod(method)
+        if method is None:
+            method = self.TokenizeMethod.DEFAULT
+        else:
+            method = self.TokenizeMethod(method)
         _logger.info('tokenizing %s using %s', self.path, method)
         tok = self._mk_tok(method, language or self.language)
         return map(str.strip, tok(self.content))
