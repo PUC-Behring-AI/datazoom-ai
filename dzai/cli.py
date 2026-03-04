@@ -13,7 +13,7 @@ except ImportError as err:
     ) from err
 
 from . import __description__, __version__
-from .document import Document, TTokenizeMethod
+from .document import Document
 
 
 @click.group(help=__description__ + '.')
@@ -61,71 +61,88 @@ def detect_mime_type(file: pathlib.Path) -> None:
     print(Document(file).detect_mime_type().mime_type)
 
 
-# class ParamType(click.ParamType):
+arg_file = click.argument(
+    'file',
+    type=pathlib.Path,
+    required=True,
+    envvar='FILE')
 
-#     _instance: ClassVar[Self | None] = None
+option_language = click.option(
+    '-l', '--language',
+    type=click.Choice(['en', 'pt']),
+    default='en',
+    envvar='LANGUAGE',
+    help='Language.')
 
-#     @classmethod
-#     def get_instance(cls) -> Self:
-#         if cls._instance is None:
-#             cls._instance = cls()
-#         return cls._instance
+option_parse_flags = click.option(
+    '-p', '--parse-flag',
+    'parse_flags',
+    type=click.Choice([
+        'ALL',
+        'CLEANUP_NEWLINES',
+        'CLEANUP_PAGE_NUMBERS',
+        'CLEANUP_WHITESPACE',
+        'DEHYPHENATE_SOFT',
+        'JOIN_PARTIAL_SENTENCES',
+        'NONE',
+    ]),
+    multiple=True,
+    default=['ALL'],
+    help='Parse flags.',
+)
+
+option_tokenize_method = click.option(
+    '-t', '--tokenize-method',
+    'tokenize_method',
+    type=click.Choice([
+        'DEFAULT',
+        'PARAGRAPH_NLTK',
+        'PARAGRAPH_NLTK_BLANK_LINE',
+        'PARAGRAPH_NLTK_TEXT_TILING',
+        'PARAGRAPH_PHRASPLIT',
+        'PARAGRAPH_PHRASPLIT_REGEX',
+        'PARAGRAPH_PHRASPLIT_SPACY',
+        'SENTENCE_NLTK_PUNKT_TAB',
+        'SENTENCE_NTLK',
+        'SENTENCE_PHRASPLIT',
+        'SENTENCE_PHRASPLIT_REGEX',
+        'SENTENCE_PHRASPLIT_SPACY',
+    ]),
+    default='DEFAULT',
+    help='Tokenize method.')
 
 
 @cli.command(help='Parse document.')
-@click.argument(
-    'file',
-    type=pathlib.Path,
-    required=True,
-    envvar='FILE')
-@click.option(
-    '--language',
-    type=str,
-    default='en',
-    required=False,
-    envvar='LANGUAGE',
-    help='Language.')
-def parse(file: pathlib.Path, language: str) -> None:
-    print(Document(file, language=language).parse().content)
+@arg_file
+@option_language
+@option_parse_flags
+def parse(
+        file: pathlib.Path,
+        language: str,
+        parse_flags: tuple[str]
+) -> None:
+    print(Document(file, language=language).parse(
+        flags=Document.ParseFlags.ofNames(parse_flags),
+        language=language,
+    ).content)
 
 
 @cli.command(help='Tokenize document.')
-@click.argument(
-    'file',
-    type=pathlib.Path,
-    required=True,
-    envvar='FILE')
-@click.option(
-    '--language',
-    type=str,
-    default='en',
-    required=False,
-    envvar='LANGUAGE',
-    help='Language.')
-@click.option(
-    '--method',
-    type=click.Choice([
-        'default',
-        'paragraph',
-        'paragraph-nltk-blank-line',
-        'paragraph-nltk-text-tiling',
-        'paragraph-phrasplit-regex',
-        'paragraph-phrasplit-spacy',
-        'sentence',
-        'sentence-nltk-punkt-tab',
-        'sentence-phrasplit-regex',
-        'sentence-phrasplit-spacy',
-    ]),
-    default='default',
-    envvar='TOKENIZE_METHOD',
-    help='Tokenize method.')
+@arg_file
+@option_language
+@option_parse_flags
+@option_tokenize_method
 def tokenize(
         file: pathlib.Path,
         language: str,
-        method: TTokenizeMethod
+        parse_flags: tuple[str],
+        tokenize_method: str
 ) -> None:
     doc = Document(file, language=language)
-    for i, tok in enumerate(doc.parse().tokenize(method), 1):
+    it = doc\
+        .parse(flags=Document.ParseFlags.ofNames(parse_flags))\
+        .tokenize(method=Document.TokenizeMethods.ofName(tokenize_method))
+    for i, tok in enumerate(it, 1):
         print('========== #', i, ' ==========', sep='')
         print()
         print(tok)
