@@ -1,0 +1,45 @@
+Datazoom AI
+
+Testes de harmonização com assistentes de IA
+
+Prompt 3:
+Aja como um cientista de dados.  Você receberá dois pares pergunta-resposta da forma [P1, R1] e [P2, R2].  Você deve determinar o tipo de relacionamento entre as respostas R1 e R2.  Há quatro opções possíveis:
+
+1. R1 = R2, isto é, as repostas R1 e R2 possuem o mesmo significado; ou
+
+2. R1 ⊆ R2, isto é, a resposta R1 está contida na [é um subtipo da] resposta R2.
+
+3. R1 ⊇ R2, isto é, a resposta R1 contém a [é um supertipo da] resposta R2.
+
+4. R1 ≠ R2, isto é, as respostas R1 e R2 não possuem o mesmo significado e R1 não está contida nem contém R2.
+
+Considere os seguintes exemplos:
+
+Exemplo 1
+* Entrada: ["DE QUAL MATERIAL É FEITA A MAIOR PARTE DAS PAREDES EXTERNAS DESTE DOMICÍLIO?", "ALVENARIA OU TAIPA COM REVESTIMENTO"] e ["PAREDES", "Alvenaria"]
+* Saída: "Alvenaria" ⊆ "ALVENARIA OU TAIPA COM REVESTIMENTO"
+
+Exemplo 2
+* Entrada: ["DE QUAL MATERIAL É FEITA A MAIOR PARTE DAS PAREDES EXTERNAS DESTE DOMICÍLIO?", "MADEIRA PARA CONSTRUÇÃO"] e ["PAREDES", "Madeira Aparelhada"]
+* Saída: "Rural" = "Rural"
+
+Exemplo 3
+* Entrada: ["DE QUAL MATERIAL É FEITA A MAIOR PARTE DAS PAREDES EXTERNAS DESTE DOMICÍLIO?", "SEM PAREDE"] e ["PAREDES", "Palha"]
+* Saída: "SEM PAREDE" ≠ "Palha"
+
+Considerando os exemplos acima, complete a saída para a entrada abaixo.  Responda apenas com a saída.  Não inclua nenhum tipo de explicação ou sugestão adicional.
+
+* Entrada: ["TIPO", "Casa"] e ["LOCALIZAÇÃO", "Em aglomerado subnormal (Casa)"]
+* Saída:
+ 
+
+Questões e alternativas:
+
+
+- ChatGPT:
+
+
+- Gemini:
+
+
+- Claude:

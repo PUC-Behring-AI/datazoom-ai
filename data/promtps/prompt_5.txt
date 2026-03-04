@@ -1,0 +1,45 @@
+Datazoom AI
+
+Testes de harmonização com assistentes de IA
+
+Prompt 5:
+Aja como um cientista de dados.  Você receberá dois pares pergunta-resposta da forma [P1, R1] e [P2, R2].  Você deve determinar o tipo de relacionamento entre as respostas R1 e R2.  Há quatro opções possíveis:
+
+1. R1 = R2, isto é, as repostas R1 e R2 possuem o mesmo significado; ou
+
+2. R1 ⊆ R2, isto é, a resposta R1 está contida na [é um subtipo da] resposta R2.
+
+3. R1 ⊇ R2, isto é, a resposta R1 contém a [é um supertipo da] resposta R2.
+
+4. R1 ≠ R2, isto é, as respostas R1 e R2 não possuem o mesmo significado e R1 não está contida nem contém R2.
+
+Considere os seguintes exemplos:
+
+Exemplo 1
+* Entrada: ["TIPO", "CÔMODO"] e ["TIPO", "HABITAÇÃO EM: CASA DE CÔMODOS, CORTIÇO OU CABEÇA DE PORCO"]
+* Saída: "CÔMODO" ⊆ "HABITAÇÃO EM: CASA DE CÔMODOS, CORTIÇO OU CABEÇA DE PORCO"
+
+Exemplo 2
+* Entrada: ["TIPO", "Casa"] e ["TIPO", "Casa"]
+* Saída: "Casa" = "Casa"
+
+Exemplo 3
+* Entrada: ["TIPO", "Casa"] e ["TIPO", "CÔMODO"]
+* Saída: "Casa" ≠ "CÔMODO"
+
+Considerando os exemplos acima, complete a saída para a entrada abaixo.  Responda apenas com a saída.  Não inclua nenhum tipo de explicação ou sugestão adicional.
+
+* Entrada: ["Condição de ocupação", "Cedido"] e ["CONDIÇÃO DE OCUPAÇÃO", "Particular (Cedido por)"]
+* Saída:
+ 
+
+Questões e alternativas:
+
+
+- ChatGPT:
+
+
+- Gemini:
+
+
+- Claude:
