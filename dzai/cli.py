@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import logging
 import pathlib
 
 try:
@@ -14,6 +15,9 @@ except ImportError as err:
 
 from . import __description__, __version__
 from .document import Document
+
+logging.basicConfig()
+logging.getLogger('dzai').setLevel(logging.INFO)
 
 
 @click.group(help=__description__ + '.')

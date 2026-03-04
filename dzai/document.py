@@ -7,12 +7,15 @@ import dataclasses
 import enum
 import functools
 import json
+import logging
 import pathlib
 import re
 
 import regex
 
 from .typing import Any, Callable, Final, Iterable, Iterator, Self
+
+_logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
 @dataclasses.dataclass
@@ -148,10 +151,16 @@ class Document:
     ) -> Self:
         """Parses document."""
         import tika.parser  # type: ignore
+
+        _logger.info('parsing %s', self.path)
         res = tika.parser.from_file(str(self.path), headers=headers)
         self.metadata = res['metadata']  # pyright: ignore
+
+        parse_flags = self.ParseFlags(flags)
+        _logger.info('post-processing %s with %s', self.path, parse_flags)
         self.content = self._parse_post_proc(
-            res['content'], self.ParseFlags(flags))  # pyright: ignore
+            res['content'], parse_flags)  # pyright: ignore
+
         return self
 
     _re_sub_cleanup_newlines: Final[tuple[re.Pattern[str], str]] =\
@@ -298,6 +307,7 @@ class Document:
         """Tokenize document."""
         if not self.content:
             return iter([])
-        tok = self._mk_tok(
-            self.TokenizeMethod(method), language or self.language)
+        method = self.TokenizeMethod(method)
+        _logger.info('tokenizing %s using %s', self.path, method)
+        tok = self._mk_tok(method, language or self.language)
         return map(str.strip, tok(self.content))
