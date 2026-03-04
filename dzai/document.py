@@ -193,7 +193,7 @@ class Document:
             content = rx.sub(s, content)
         return content
 
-    class TokenizeMethods(enum.Enum):
+    class TokenizeMethod(enum.Enum):
         PARAGRAPH_NLTK_BLANK_LINE = enum.auto()
         PARAGRAPH_NLTK_TEXT_TILING = enum.auto()
         PARAGRAPH_PHRASPLIT_REGEX = enum.auto()
@@ -210,7 +210,7 @@ class Document:
         DEFAULT = SENTENCE_NTLK
 
         @classmethod
-        def ofName(cls, name: str) -> Document.TokenizeMethods:
+        def ofName(cls, name: str) -> Document.TokenizeMethod:
             for value in iter(cls):
                 if value.name == name:
                     return value
@@ -222,17 +222,17 @@ class Document:
     @classmethod
     def _mk_tok_ntlk(
             cls,
-            method: TokenizeMethods,
+            method: TokenizeMethod,
             language: str | None = None
     ) -> Callable[[str], Iterable[str]]:
         import nltk  # type: ignore
-        if method == cls.TokenizeMethods.PARAGRAPH_NLTK_BLANK_LINE:
+        if method == cls.TokenizeMethod.PARAGRAPH_NLTK_BLANK_LINE:
             return nltk.tokenize.BlanklineTokenizer().tokenize
-        elif method == cls.TokenizeMethods.PARAGRAPH_NLTK_TEXT_TILING:
+        elif method == cls.TokenizeMethod.PARAGRAPH_NLTK_TEXT_TILING:
             return nltk.tokenize.TextTilingTokenizer(
                 stopwords=nltk.corpus.stopwords.words('portuguese')
                 if language == 'pt' else None).tokenize  # pyright: ignore
-        elif method == cls.TokenizeMethods.SENTENCE_NLTK_PUNKT_TAB:
+        elif method == cls.TokenizeMethod.SENTENCE_NLTK_PUNKT_TAB:
             nltk.download('punkt_tab')
             return lambda text: nltk.tokenize.sent_tokenize(
                 text, language=(
@@ -243,15 +243,15 @@ class Document:
     @classmethod
     def _mk_tok_phrasplit(
             cls,
-            method: TokenizeMethods,
+            method: TokenizeMethod,
             language: str | None = None
     ) -> Callable[[str], Iterable[str]]:
         import phrasplit
         language_model = (
             'pt_core_news_sm' if language == 'pt' else 'en_core_web_sm')
-        if method == cls.TokenizeMethods.PARAGRAPH_PHRASPLIT_REGEX:
+        if method == cls.TokenizeMethod.PARAGRAPH_PHRASPLIT_REGEX:
             return phrasplit.split_paragraphs
-        elif method == cls.TokenizeMethods.PARAGRAPH_PHRASPLIT_SPACY:
+        elif method == cls.TokenizeMethod.PARAGRAPH_PHRASPLIT_SPACY:
             def f(text):
                 it = iter(phrasplit.split_text(
                     text, mode='sentence',
@@ -270,10 +270,10 @@ class Document:
                             yield buf
                         buf, i = '', seg.paragraph
             return f
-        elif method == cls.TokenizeMethods.SENTENCE_PHRASPLIT_REGEX:
+        elif method == cls.TokenizeMethod.SENTENCE_PHRASPLIT_REGEX:
             return lambda text: phrasplit.split_sentences(
                 text, use_spacy=False)
-        elif method == cls.TokenizeMethods.SENTENCE_PHRASPLIT_SPACY:
+        elif method == cls.TokenizeMethod.SENTENCE_PHRASPLIT_SPACY:
             return lambda text: phrasplit.split_sentences(
                 text, use_spacy=True, language_model=language_model)
         else:
@@ -282,7 +282,7 @@ class Document:
     @classmethod
     def _mk_tok(
             cls,
-            method: TokenizeMethods,
+            method: TokenizeMethod,
             language: str | None = None
     ) -> Callable[[str], Iterable[str]]:
         if 'NLTK' in method.name:
@@ -293,11 +293,11 @@ class Document:
     def tokenize(
             self,
             language: str | None = None,
-            method: TokenizeMethods | int = TokenizeMethods.DEFAULT,
+            method: TokenizeMethod | int = TokenizeMethod.DEFAULT,
     ) -> Iterator[str]:
         """Tokenize document."""
         if not self.content:
             return iter([])
         tok = self._mk_tok(
-            self.TokenizeMethods(method), language or self.language)
+            self.TokenizeMethod(method), language or self.language)
         return map(str.strip, tok(self.content))
