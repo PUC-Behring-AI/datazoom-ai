@@ -5,35 +5,14 @@ from __future__ import annotations
 
 import dataclasses
 import enum
+import functools
 import json
 import pathlib
 import re
 
 import regex
 
-from .typing import (
-    Any,
-    Callable,
-    Final,
-    Iterable,
-    Iterator,
-    Literal,
-    Self,
-    TypeAlias,
-)
-
-TTokenizeMethod: TypeAlias = Literal[
-    'default',
-    'paragraph',
-    'paragraph-nltk-blank-line',
-    'paragraph-nltk-text-tiling',
-    'paragraph-phrasplit-regex',
-    'paragraph-phrasplit-spacy',
-    'sentence',
-    'sentence-nltk-punkt-tab',
-    'sentence-phrasplit-regex',
-    'sentence-phrasplit-spacy',
-]
+from .typing import Any, Callable, Final, Iterable, Iterator, Self
 
 
 @dataclasses.dataclass
@@ -136,17 +115,33 @@ class Document:
         CLEANUP_WHITESPACE = enum.auto()
         DEHYPHENATE_SOFT = enum.auto()
         JOIN_PARTIAL_SENTENCES = enum.auto()
+        ALL = (
+            CLEANUP_NEWLINES
+            | CLEANUP_PAGE_NUMBERS
+            | CLEANUP_WHITESPACE
+            | DEHYPHENATE_SOFT
+            | JOIN_PARTIAL_SENTENCES)
+
+        @classmethod
+        def ofName(cls, name: str) -> Document.ParseFlags:
+            if name == 'NONE':
+                return cls(0)
+            if name == 'ALL':
+                return cls.ALL
+            for flag in iter(cls):
+                if flag.name == name:
+                    return flag
+            raise ValueError('bad parse flag: ' + name)
+
+        @classmethod
+        def ofNames(cls, names: Iterable[str]) -> Document.ParseFlags:
+            return functools.reduce(
+                lambda a, b: a | b, map(cls.ofName, names), cls(0))
 
     def parse(
             self,
+            flags: ParseFlags | int = ParseFlags.ALL,
             language: str | None = None,
-            flags: Document.ParseFlags | int = (
-                ParseFlags.CLEANUP_NEWLINES
-                | ParseFlags.CLEANUP_PAGE_NUMBERS
-                | ParseFlags.CLEANUP_WHITESPACE
-                | ParseFlags.DEHYPHENATE_SOFT
-                | ParseFlags.JOIN_PARTIAL_SENTENCES
-            ),
             headers: dict[str, str] = {
                 'X-Tika-PDFOcrStrategy': 'auto',
             },
@@ -155,9 +150,8 @@ class Document:
         import tika.parser  # type: ignore
         res = tika.parser.from_file(str(self.path), headers=headers)
         self.metadata = res['metadata']  # pyright: ignore
-        self.content =\
-            self._parse_post_proc(
-                res['content'], Document.ParseFlags(flags))  # pyright: ignore
+        self.content = self._parse_post_proc(
+            res['content'], self.ParseFlags(flags))  # pyright: ignore
         return self
 
     _re_sub_cleanup_newlines: Final[tuple[re.Pattern[str], str]] =\
@@ -199,72 +193,111 @@ class Document:
             content = rx.sub(s, content)
         return content
 
+    class TokenizeMethods(enum.Enum):
+        PARAGRAPH_NLTK_BLANK_LINE = enum.auto()
+        PARAGRAPH_NLTK_TEXT_TILING = enum.auto()
+        PARAGRAPH_PHRASPLIT_REGEX = enum.auto()
+        PARAGRAPH_PHRASPLIT_SPACY = enum.auto()
+        SENTENCE_NLTK_PUNKT_TAB = enum.auto()
+        SENTENCE_PHRASPLIT_REGEX = enum.auto()
+        SENTENCE_PHRASPLIT_SPACY = enum.auto()
+
+        # defaults
+        PARAGRAPH_NLTK = PARAGRAPH_NLTK_BLANK_LINE
+        PARAGRAPH_PHRASPLIT = PARAGRAPH_PHRASPLIT_REGEX
+        SENTENCE_NTLK = SENTENCE_NLTK_PUNKT_TAB
+        SENTENCE_PHRASPLIT = SENTENCE_PHRASPLIT_REGEX
+        DEFAULT = SENTENCE_NTLK
+
+        @classmethod
+        def ofName(cls, name: str) -> Document.TokenizeMethods:
+            for value in iter(cls):
+                if value.name == name:
+                    return value
+            try:
+                return getattr(cls, name)
+            except AttributeError:
+                raise ValueError('bad tokenize method: ' + name)
+
     @classmethod
-    def _mk_tokenizer(
+    def _mk_tok_ntlk(
             cls,
-            method: TTokenizeMethod | None,
+            method: TokenizeMethods,
             language: str | None = None
     ) -> Callable[[str], Iterable[str]]:
-        if method is None or method == 'default':
-            method = 'paragraph'
-        assert method is not None
-        if method == 'paragraph':
-            method = 'paragraph-nltk-blank-line'
-        elif method == 'sentence':
-            method = 'sentence-nltk-punkt-tab'
-        if '-nltk-' in method:
-            import nltk  # type: ignore
-            if method == 'paragraph-nltk-blank-line':
-                return nltk.tokenize.BlanklineTokenizer().tokenize
-            elif method == 'paragraph-nltk-text-tiling':
-                return nltk.tokenize.TextTilingTokenizer(
-                    stopwords=nltk.corpus.stopwords.words('portuguese')
-                    if language == 'pt' else None).tokenize  # pyright: ignore
-            elif method == 'sentence-nltk-punkt-tab':
-                nltk.download('punkt_tab')
-                return lambda text: nltk.tokenize.sent_tokenize(
-                    text, language=(
-                        'portuguese' if language == 'pt' else 'english'))
-        if '-phrasplit-' in method:
-            import phrasplit
-            language_model = (
-                'pt_core_news_sm' if language == 'pt' else 'en_core_web_sm')
-            if method == 'paragraph-phrasplit-regex':
-                return phrasplit.split_paragraphs
-            if method == 'paragraph-phrasplit-spacy':
-                def f(text):
-                    it = iter(phrasplit.split_text(
-                        text, mode='sentence',
-                        use_spacy=True, language_model=language_model))
-                    buf, i = '', 0
-                    while True:
-                        seg = next(it, None)
-                        if not seg:
-                            if buf:
-                                yield buf
-                            break
-                        if seg.paragraph == i:
-                            buf += '\n' + seg.text
-                        else:
-                            if buf:
-                                yield buf
-                            buf, i = '', seg.paragraph
-                return f
-            elif method == 'sentence-phrasplit-regex':
-                return lambda text: phrasplit.split_sentences(
-                    text, use_spacy=False)
-            elif method == 'sentence-phrasplit-spacy':
-                return lambda text: phrasplit.split_sentences(
-                    text, use_spacy=True, language_model=language_model)
-        raise ValueError('bad tokenize method: ' + method)
+        import nltk  # type: ignore
+        if method == cls.TokenizeMethods.PARAGRAPH_NLTK_BLANK_LINE:
+            return nltk.tokenize.BlanklineTokenizer().tokenize
+        elif method == cls.TokenizeMethods.PARAGRAPH_NLTK_TEXT_TILING:
+            return nltk.tokenize.TextTilingTokenizer(
+                stopwords=nltk.corpus.stopwords.words('portuguese')
+                if language == 'pt' else None).tokenize  # pyright: ignore
+        elif method == cls.TokenizeMethods.SENTENCE_NLTK_PUNKT_TAB:
+            nltk.download('punkt_tab')
+            return lambda text: nltk.tokenize.sent_tokenize(
+                text, language=(
+                    'portuguese' if language == 'pt' else 'english'))
+        else:
+            raise ValueError('bad tokenize method: ', method)
+
+    @classmethod
+    def _mk_tok_phrasplit(
+            cls,
+            method: TokenizeMethods,
+            language: str | None = None
+    ) -> Callable[[str], Iterable[str]]:
+        import phrasplit
+        language_model = (
+            'pt_core_news_sm' if language == 'pt' else 'en_core_web_sm')
+        if method == cls.TokenizeMethods.PARAGRAPH_PHRASPLIT_REGEX:
+            return phrasplit.split_paragraphs
+        elif method == cls.TokenizeMethods.PARAGRAPH_PHRASPLIT_SPACY:
+            def f(text):
+                it = iter(phrasplit.split_text(
+                    text, mode='sentence',
+                    use_spacy=True, language_model=language_model))
+                buf, i = '', 0
+                while True:
+                    seg = next(it, None)
+                    if not seg:
+                        if buf:
+                            yield buf
+                        break
+                    if seg.paragraph == i:
+                        buf += '\n' + seg.text
+                    else:
+                        if buf:
+                            yield buf
+                        buf, i = '', seg.paragraph
+            return f
+        elif method == cls.TokenizeMethods.SENTENCE_PHRASPLIT_REGEX:
+            return lambda text: phrasplit.split_sentences(
+                text, use_spacy=False)
+        elif method == cls.TokenizeMethods.SENTENCE_PHRASPLIT_SPACY:
+            return lambda text: phrasplit.split_sentences(
+                text, use_spacy=True, language_model=language_model)
+        else:
+            raise ValueError('bad tokenize method: ', method)
+
+    @classmethod
+    def _mk_tok(
+            cls,
+            method: TokenizeMethods,
+            language: str | None = None
+    ) -> Callable[[str], Iterable[str]]:
+        if 'NLTK' in method.name:
+            return cls._mk_tok_ntlk(method, language)
+        else:
+            return cls._mk_tok_phrasplit(method, language)
 
     def tokenize(
             self,
-            method: TTokenizeMethod | None = None,
-            language: str | None = None
+            language: str | None = None,
+            method: TokenizeMethods | int = TokenizeMethods.DEFAULT,
     ) -> Iterator[str]:
         """Tokenize document."""
         if not self.content:
             return iter([])
-        tok = self._mk_tokenizer(method, language or self.language)
+        tok = self._mk_tok(
+            self.TokenizeMethods(method), language or self.language)
         return map(str.strip, tok(self.content))
