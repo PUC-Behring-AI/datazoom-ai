@@ -13,7 +13,7 @@ except ImportError as err:
     ) from err
 
 from . import __description__, __version__
-from .document import Document
+from .document import Document, TTokenizeMethod
 
 
 @click.group(help=__description__ + '.')
@@ -91,9 +91,26 @@ def parse(file: pathlib.Path, language: str) -> None:
     required=False,
     envvar='LANGUAGE',
     help='Language.')
-def tokenize(file: pathlib.Path, language: str) -> None:
+@click.option(
+    '--method',
+    type=click.Choice([
+        'default',
+        'paragraph',
+        'paragraph-nltk-blank-line',
+        'paragraph-nltk-text-tiling',
+        'sentence',
+        'sentence-nltk-punkt-tab',
+    ]),
+    default='default',
+    envvar='TOKENIZE_METHOD',
+    help='Tokenize method.')
+def tokenize(
+        file: pathlib.Path,
+        language: str,
+        method: TTokenizeMethod
+) -> None:
     doc = Document(file, language=language)
-    for i, tok in enumerate(doc.parse().tokenize(), 1):
+    for i, tok in enumerate(doc.parse().tokenize(method), 1):
         print('========== #', i, ' ==========', sep='')
         print()
         print(tok)

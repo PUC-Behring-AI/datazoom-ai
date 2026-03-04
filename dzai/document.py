@@ -11,7 +11,25 @@ import re
 
 import regex
 
-from .typing import Any, Final, Iterator, Self
+from .typing import (
+    Any,
+    Callable,
+    Final,
+    Iterable,
+    Iterator,
+    Literal,
+    Self,
+    TypeAlias,
+)
+
+TTokenizeMethod: TypeAlias = Literal[
+    'default',
+    'paragraph',
+    'paragraph-nltk-blank-line',
+    'paragraph-nltk-text-tiling',
+    'sentence',
+    'sentence-nltk-punkt-tab',
+]
 
 
 @dataclasses.dataclass
@@ -40,7 +58,7 @@ class Document:
 
     @classmethod
     def _get_config_mime_types(cls) -> dict[str, Any]:
-        import tika.config
+        import tika.config  # type: ignore
         return json.loads(tika.config.getMimeTypes())
 
     @classmethod
@@ -132,8 +150,9 @@ class Document:
         """Parses document."""
         import tika.parser  # type: ignore
         res = tika.parser.from_file(str(self.path), headers=headers)
-        self.metadata = res['metadata']
-        self.content = self._parse_post_proc(res['content'], flags)
+        self.metadata = res['metadata']  # pyright: ignore
+        self.content =\
+            self._parse_post_proc(res['content'], flags)  # pyright: ignore
         return self
 
     _re_sub_cleanup_newlines: Final[tuple[re.Pattern[str], str]] =\
@@ -175,24 +194,42 @@ class Document:
             content = rx.sub(s, content)
         return content
 
-    class TokenizeMethod(enum.Flag):
-        PARAGRAPH_BLANK = enum.auto()
-        PARAGRAPH_TEXT_TILING = enum.auto()
-        SENTENCE = enum.auto()
+    @classmethod
+    def _mk_tokenizer(
+            cls,
+            method: TTokenizeMethod | None,
+            language: str | None = None
+    ) -> Callable[[str], Iterable[str]]:
+        if method is None or method == 'default':
+            method = 'paragraph'
+        assert method is not None
+        if method == 'paragraph':
+            method = 'paragraph-nltk-blank-line'
+        elif method == 'sentence':
+            method = 'sentence-nltk-punkt-tab'
+        if '-nltk-' in method:
+            import nltk  # type: ignore
+            if method == 'paragraph-nltk-blank-line':
+                return nltk.tokenize.BlanklineTokenizer().tokenize
+            elif method == 'paragraph-nltk-text-tiling':
+                return nltk.tokenize.TextTilingTokenizer(
+                    stopwords=nltk.corpus.stopwords.words('portuguese')
+                    if language == 'pt' else None).tokenize  # pyright: ignore
+            elif method == 'sentence-nltk-punkt-tab':
+                nltk.download('punkt_tab')
+                return lambda text: nltk.tokenize.sent_tokenize(
+                    text, language=(
+                        'portuguese' if language == 'pt' else 'english'))
+
+        raise ValueError(method)
 
     def tokenize(
             self,
-            method: TokenizeMethod = TokenizeMethod.SENTENCE
+            method: TTokenizeMethod | None = None,
+            language: str | None = None
     ) -> Iterator[str]:
         """Tokenize document."""
-        import nltk  # type: ignore
-        if method == self.TokenizeMethod.PARAGRAPH_BLANK:
-            tok = nltk.tokenize.BlanklineTokenizer().tokenize
-        elif method == self.TokenizeMethod.PARAGRAPH_TEXT_TILING:
-            tok = nltk.tokenize.TextTilingTokenizer().tokenize
-        elif method == self.TokenizeMethod.SENTENCE:
-            nltk.download('punkt_tab')
-            tok = nltk.tokenize.sent_tokenize
-        else:
-            raise RuntimeError('should not get here')
+        if not self.content:
+            return iter([])
+        tok = self._mk_tokenizer(method, language or self.language)
         return map(str.strip, tok(self.content))
