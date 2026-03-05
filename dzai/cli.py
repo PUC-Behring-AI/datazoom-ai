@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import itertools
 import logging
 import pathlib
 import sys
@@ -16,7 +17,7 @@ except ImportError as err:
 
 from . import __description__, __version__
 from .document import Document
-from .typing import Any, ClassVar, override, Self
+from .typing import Any, ClassVar, Iterator, override, Self
 from .vectordb import VectorDB
 
 logging.basicConfig()
@@ -40,7 +41,7 @@ def cli() -> None:
     pass
 
 
-@cli.command(help='Show configuration.')
+@cli.command(help='Show dzai configuration.')
 @click.argument(
     'target',
     type=click.Choice(['detectors', 'mime-types', 'parsers']),
@@ -59,7 +60,13 @@ def info(target: str) -> None:
         raise RuntimeError('should not get here')
 
 
-@cli.command(help='Detect document language.')
+@cli.group(help='Process single document.')
+@click.version_option(version=__version__)
+def doc() -> None:
+    pass
+
+
+@doc.command(help='Detect document language.')
 @click.argument(
     'file',
     type=pathlib.Path,
@@ -69,7 +76,7 @@ def detect_language(file: pathlib.Path) -> None:
     print(Document(file).detect_language().language)
 
 
-@cli.command(help='Detect document mime-type.')
+@doc.command(help='Detect document mime-type.')
 @click.argument(
     'file',
     type=pathlib.Path,
@@ -85,6 +92,20 @@ arg_file = click.argument(
     required=True,
     envvar='FILE')
 
+option_type = click.option(
+    '-d', '--type',
+    'type',
+    type=click.Choice(sorted(type.name for type in Document.Type)),
+    default='UNKNOWN',
+    help='Document type.')
+
+option_year = click.option(
+    '-y', '--year',
+    'year',
+    type=int,
+    default=0,
+    help='Document year.')
+
 option_language = click.option(
     '-l', '--language',
     type=click.Choice(['en', 'pt']),
@@ -95,71 +116,71 @@ option_language = click.option(
 option_parse_flags = click.option(
     '-p', '--parse-flag',
     'parse_flags',
-    type=click.Choice([
-        'ALL',
-        'CLEANUP_NEWLINES',
-        'CLEANUP_PAGE_NUMBERS',
-        'CLEANUP_WHITESPACE',
-        'DEHYPHENATE_SOFT',
-        'JOIN_PARTIAL_SENTENCES',
-        'NONE',
-    ]),
+    type=click.Choice(sorted(itertools.chain(
+        (flag.name for flag in Document.ParseFlags),  # type: ignore
+        ['ALL', 'NONE', 'DEFAULT']))),
     multiple=True,
-    default=['ALL'],
-    help='Parse flags.',
-)
+    default=['DEFAULT'],
+    help='Parse flags.')
 
 option_tokenize_method = click.option(
     '-t', '--tokenize-method',
     'tokenize_method',
-    type=click.Choice([
-        'DEFAULT',
-        'PARAGRAPH_NLTK',
-        'PARAGRAPH_NLTK_BLANK_LINE',
-        'PARAGRAPH_NLTK_TEXT_TILING',
-        'PARAGRAPH_PHRASPLIT',
-        'PARAGRAPH_PHRASPLIT_REGEX',
-        'PARAGRAPH_PHRASPLIT_SPACY',
-        'SENTENCE_NLTK_PUNKT_TAB',
-        'SENTENCE_NTLK',
-        'SENTENCE_PHRASPLIT',
-        'SENTENCE_PHRASPLIT_REGEX',
-        'SENTENCE_PHRASPLIT_SPACY',
-    ]),
+    type=click.Choice(sorted(itertools.chain(
+        (method.name for method in Document.TokenizeMethod),
+        ['PARAGRAPH', 'SENTENCE', 'DEFAULT']))),
     default='DEFAULT',
     help='Tokenize method.')
 
 
-@cli.command(help='Parse document.')
+@doc.command(help='Parse document.')
 @arg_file
+@option_type
+@option_year
 @option_language
 @option_parse_flags
 def parse(
         file: pathlib.Path,
+        type: str,
+        year: int,
         language: str,
-        parse_flags: tuple[str]
+        parse_flags: tuple[str, ...]
 ) -> None:
-    print(Document(file, language=language).parse(
+    print(Document(
+        file,
+        type=Document.Type.ofName(type),
+        year=year,
+        language=language,
+    ).parse(
         flags=Document.ParseFlags.ofNames(parse_flags),
         language=language,
     ).content)
 
 
-@cli.command(help='Tokenize document.')
+@doc.command(help='Tokenize document.')
 @arg_file
+@option_type
+@option_year
 @option_language
 @option_parse_flags
 @option_tokenize_method
 def tokenize(
         file: pathlib.Path,
+        type: str,
+        year: int,
         language: str,
-        parse_flags: tuple[str],
+        parse_flags: tuple[str, ...],
         tokenize_method: str
 ) -> None:
-    doc = Document(file, language=language)
-    it = doc\
-        .parse(Document.ParseFlags.ofNames(parse_flags))\
-        .tokenize(Document.TokenizeMethod.ofName(tokenize_method))
+    it = Document(
+        file,
+        type=Document.Type.ofName(type),
+        year=year,
+        language=language,
+    ).parse(
+        flags=Document.ParseFlags.ofNames(parse_flags),
+    ).tokenize(
+        method=Document.TokenizeMethod.ofName(tokenize_method))
     for i, tok in enumerate(it, 1):
         print('========== #', i, ' ==========', sep='')
         print()
@@ -215,21 +236,6 @@ def delete(collection: str, vdb: VectorDB) -> None:
     print(f"collection '{collection}' deleted in {vdb.path}")
 
 
-@cli.command(help='List document collections.')
-@option_vdb
-def list(vdb: VectorDB) -> None:
-    for col in vdb.iterate_collections():
-        print(col.name)
-
-
-@cli.command(help='Dump document collection.')
-@arg_collection
-@option_vdb
-def dump(collection: str, vdb: VectorDB) -> None:
-    for row in _do_get_collection(vdb, collection):
-        print(row)
-
-
 def _do_get_collection(
         vdb: VectorDB,
         collection: str
@@ -239,6 +245,165 @@ def _do_get_collection(
     except KeyError:
         print(f"no collection '{collection}' in {vdb.path}")
         sys.exit(1)
+
+
+@cli.command(help='List document collections.')
+@option_vdb
+def list(vdb: VectorDB) -> None:
+    for col in vdb.iterate_collections():
+        print(col.name)
+
+
+option_format = click.option(
+    '-f', '--format',
+    type=click.Choice(['json', 'pretty']),
+    default='pretty',
+    help='Format.')
+
+
+@cli.command(help='Dump document collection.')
+@arg_collection
+@option_format
+@option_vdb
+def dump(collection: str, format: str, vdb: VectorDB) -> None:
+    f = _do_dump_json if format == 'json' else _do_dump_pretty
+    for t in _do_get_collection(vdb, collection):
+        print(f(t))
+
+
+def _do_dump_json(t: dict[str, Any]) -> str:
+    import json
+    return json.dumps(t)
+
+
+def _do_dump_pretty(t: dict[str, Any]) -> str:
+    def it() -> Iterator[str]:
+        if 'distance' in t:
+            distance = f" [{t['distance']:.4f}]"
+        else:
+            distance = ' '
+        yield f"========== #{t['id']}{distance}=========="
+        if 'path' in t:
+            yield f"path: {t['path']}"
+        if 'type' in t:
+            type = Document.Type(t['type'])
+            yield f"type: {type}"
+        if 'year' in t:
+            yield f"year: {t['year']}"
+        if 'language' in t:
+            yield f"language: {t['language']}"
+        if 'parse_flags' in t:
+            parse_flags = Document.ParseFlags(t['parse_flags'])
+            yield f"parse_flags: {parse_flags}"
+        if 'tokenize_method' in t:
+            tokenize_method = Document.TokenizeMethod(t['tokenize_method'])
+            yield f"tokenize_method: {tokenize_method}"
+        if 'offset' in t:
+            yield f"offset: {t['offset']}"
+        if 'embedding' in t:
+            yield f"embedding: [... {len(t['embedding'])} floats ...]"
+        if 'text' in t:
+            yield 'text:'
+            for line in t['text'].splitlines():
+                yield '> ' + line
+    return '\n'.join(it())
+
+
+arg_files = click.argument(
+    'file',
+    type=pathlib.Path,
+    required=True,
+    nargs=-1,
+    envvar='FILE')
+
+
+@cli.command(help='Process and insert documents into collection.')
+@arg_collection
+@arg_files
+@option_type
+@option_year
+@option_language
+@option_parse_flags
+@option_tokenize_method
+@option_vdb
+def insert(
+        collection: str,
+        file: tuple[pathlib.Path, ...],
+        type: str,
+        year: int,
+        language: str,
+        parse_flags: tuple[str],
+        tokenize_method: str,
+        vdb: VectorDB
+) -> None:
+    _do_get_collection(vdb, collection).insert_many(
+        map(lambda path: Document(
+            path,
+            type=Document.Type.ofName(type),
+            year=year,
+            language=language), file),
+        Document.ParseFlags.ofNames(parse_flags),
+        Document.TokenizeMethod.ofName(tokenize_method))
+
+
+option_limit = click.option(
+    '-l', '--limit',
+    type=int,
+    required=False,
+    envvar='LIMIT',
+    help='Maximum number of responses.')
+
+option_where = click.option(
+    '-w', '--where',
+    type=str,
+    required=False,
+    envvar='WHERE',
+    help='Filter.')
+
+
+@cli.command(help='Search against document collection.')
+@arg_collection
+@click.argument(
+    'text',
+    type=str,
+    required=True,
+    envvar='TEXT')
+@option_type
+@option_format
+@option_language
+@option_limit
+@option_parse_flags
+@option_tokenize_method
+@option_vdb
+@option_where
+@option_year
+def search(
+        collection: str,
+        text: str,
+        type: str,
+        year: int,
+        language: str,
+        parse_flags: tuple[str],
+        tokenize_method: str,
+        format: str,
+        where: str | None,
+        limit: int | None,
+        vdb: VectorDB
+) -> None:
+    f = _do_dump_json if format == 'json' else _do_dump_pretty
+    it = _do_get_collection(vdb, collection).search(
+        text,
+        type=Document.Type.ofName(type),
+        year=year,
+        language=language,
+        parse_flags=Document.ParseFlags.ofNames(parse_flags),
+        tokenize_method=Document.TokenizeMethod.ofName(tokenize_method),
+        filter=where,
+        limit=limit)
+    for t in it:
+        t['entity']['id'] = t['id']
+        t['entity']['distance'] = t['distance']
+        print(f(t['entity']))
 
 
 if __name__ == '__main__':

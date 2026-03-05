@@ -11,7 +11,7 @@ import pymilvus as m  # type: ignore
 import sentence_transformers
 
 from .document import Document
-from .typing import Any, cast, Final, Iterable, Iterator, Self
+from .typing import Any, Final, Iterable, Iterator, Self
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
@@ -48,6 +48,22 @@ class VectorDB:
                 dtype=m.DataType.VARCHAR,
                 max_length=_default_path_max_length),
             m.FieldSchema(
+                name='type',
+                dtype=m.DataType.INT8),
+            m.FieldSchema(
+                name='year',
+                dtype=m.DataType.INT32),
+            m.FieldSchema(
+                name='language',
+                dtype=m.DataType.VARCHAR,
+                max_length=2),
+            m.FieldSchema(
+                name='parse_flags',
+                dtype=m.DataType.INT64),
+            m.FieldSchema(
+                name='tokenize_method',
+                dtype=m.DataType.INT8),
+            m.FieldSchema(
                 name='offset',
                 dtype=m.DataType.INT64),
             m.FieldSchema(
@@ -76,12 +92,12 @@ class VectorDB:
         tokenize_method: Document.TokenizeMethod
 
         #: Model to be used to encode tokens.
-        model: sentence_transformers.SentenceTransformer | None
+        _model: sentence_transformers.SentenceTransformer | None
 
         def __init__(self, vdb: VectorDB, name: str) -> None:
             self.vdb = vdb
             self.name = name
-            self.model = None
+            self._model = None
 
         def __eq__(self, other: Any) -> bool:
             if isinstance(other, VectorDB.Collection):
@@ -93,6 +109,13 @@ class VectorDB:
 
         def __iter__(self) -> Iterator[Any]:
             return iter(self.vdb._vdb.query(self.name, limit=16384))
+
+        @property
+        def model(self) -> sentence_transformers.SentenceTransformer:
+            if self._model is None:
+                self._model = sentence_transformers.SentenceTransformer(
+                    'all-MiniLM-L12-v2')
+            return self._model
 
         def insert(
                 self,
@@ -119,11 +142,20 @@ class VectorDB:
                 tokenize_method: Document.TokenizeMethod | None = None
         ) -> Iterator[dict[str, Any]]:
             _logger.info('inserting %s into %s', doc.path, self.name)
+            if parse_flags is None:
+                parse_flags = doc.ParseFlags.DEFAULT
+            if tokenize_method is None:
+                tokenize_method = doc.TokenizeMethod.DEFAULT
             it = list(self._encode(doc, parse_flags, tokenize_method))
             for i, (text, embedding) in enumerate(it):
-                _logger.info('#%d: %s', i, text)
+                # _logger.info('#%d: %s', i, text)
                 yield {
                     'path': str(doc.path)[:self.vdb._default_path_max_length],
+                    'type': doc.type.value,
+                    'year': doc.year,
+                    'language': doc.language,
+                    'parse_flags': parse_flags.value,
+                    'tokenize_method': tokenize_method.value,
                     'offset': i,
                     'embedding': embedding,
                     'text': text,
@@ -135,19 +167,44 @@ class VectorDB:
                 parse_flags: Document.ParseFlags | None = None,
                 tokenize_method: Document.TokenizeMethod | None = None
         ) -> Iterator[tuple[str, Any]]:
-            if self.model is None:
-                self.model = sentence_transformers.SentenceTransformer(
-                    'all-MiniLM-L12-v2')
-            assert self.model is not None
             it = doc.parse(parse_flags).tokenize(tokenize_method)
             return map(lambda t: (
                 t[:self.vdb._default_text_max_length],
-                cast(sentence_transformers.SentenceTransformer,
-                     self.model).encode(
-                         t[:self.vdb._default_text_max_length])), it)
+                self.model.encode(
+                    t[:self.vdb._default_text_max_length],
+                    show_progress_bar=False)), it)
 
         def get_statistics(self) -> dict[str, Any]:
             return self.vdb._vdb.get_collection_stats(self.name)
+
+        def search(
+                self,
+                data: str,
+                path: pathlib.Path | str | None = None,
+                type: Document.Type | None = None,
+                year: int | None = None,
+                language: str | None = None,
+                parse_flags: Document.ParseFlags | None = None,
+                tokenize_method: Document.TokenizeMethod | None = None,
+                filter: str | None = None,
+                limit: int | None = None
+        ) -> Iterable[dict[str, Any]]:
+            return self.vdb._vdb.search(
+                self.name,
+                [self.model.encode(data, show_progress_bar=False)],
+                anns_field='embedding',
+                output_fields=[
+                    'path',
+                    'type',
+                    'year',
+                    'language',
+                    'text',
+                    'parse_flags',
+                    'tokenize_method',
+                    'offset',
+                ],
+                filter=filter or '',
+                limit=limit or 10)[0]
 
     def create_collection(self, name: str) -> VectorDB.Collection:
         self._vdb.create_collection(
@@ -179,6 +236,6 @@ class VectorDB:
         return bool(self._vdb.has_collection(name))
 
     def iterate_collections(self) -> Iterable[Collection]:
-        return map(  # pyright: ignore
-            lambda name: self.Collection(self, name),
-            self._vdb.list_collections())
+        return map(
+            lambda name: self.Collection(self, name),  # pyright: ignore
+            self._vdb.list_collections())  # pyright: ignore

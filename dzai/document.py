@@ -27,7 +27,7 @@ class Document:
 
         QUESTIONNAIRE = enum.auto()
         MANUAL = enum.auto()
-        OTHER = enum.auto()
+        UNKNOWN = enum.auto()
 
         @classmethod
         def ofName(cls, name: str) -> Document.Type:
@@ -98,7 +98,7 @@ class Document:
             mime_type: str | None = None
     ) -> None:
         self.path = pathlib.Path(path)
-        self.type = type if type is not None else self.Type.OTHER
+        self.type = type if type is not None else self.Type.UNKNOWN
         self.year = abs(year or 0)
         self.content = None
         self.metadata = None
@@ -131,23 +131,26 @@ class Document:
         CLEANUP_WHITESPACE = enum.auto()
         DEHYPHENATE_SOFT = enum.auto()
         JOIN_PARTIAL_SENTENCES = enum.auto()
+        NONE = 0
         ALL = (
             CLEANUP_NEWLINES
             | CLEANUP_PAGE_NUMBERS
             | CLEANUP_WHITESPACE
             | DEHYPHENATE_SOFT
             | JOIN_PARTIAL_SENTENCES)
+        DEFAULT = ALL
 
         @classmethod
         def ofName(cls, name: str) -> Document.ParseFlags:
             if name == 'NONE':
                 return cls(0)
-            if name == 'ALL':
-                return cls.ALL
             for flag in iter(cls):
                 if flag.name == name:
                     return flag
-            raise ValueError('bad parse flag: ' + name)
+            try:
+                return getattr(cls, name)
+            except AttributeError:
+                raise ValueError('bad parse flag: ' + name)
 
         @classmethod
         def ofNames(cls, names: Iterable[str]) -> Document.ParseFlags:
@@ -232,6 +235,8 @@ class Document:
         PARAGRAPH_PHRASPLIT = PARAGRAPH_PHRASPLIT_REGEX
         SENTENCE_NTLK = SENTENCE_NLTK_PUNKT_TAB
         SENTENCE_PHRASPLIT = SENTENCE_PHRASPLIT_REGEX
+        PARAGRAPH = PARAGRAPH_NLTK
+        SENTENCE = SENTENCE_NTLK
         DEFAULT = SENTENCE_NTLK
 
         @classmethod
