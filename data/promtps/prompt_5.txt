@@ -36,10 +36,11 @@ Considerando os exemplos acima, complete a saída para a entrada abaixo.  Respon
 Questões e alternativas:
 
 
-- ChatGPT:
+- ChatGPT (GPT-4o mini):
+"Cedido" ⊇ "Particular (Cedido por)"
 
+- Gemini (Gemini 3):
+"Cedido" ⊆ "Particular (Cedido por)"
 
-- Gemini:
-
-
-- Claude:
+- Claude (Sonnet 4.6):
+"Cedido" ⊆ "Particular (Cedido por)"

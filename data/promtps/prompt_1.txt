@@ -36,10 +36,11 @@ Considerando os exemplos acima, complete a saída para a entrada abaixo.  Respon
 Questões e alternativas:
 
 
-- ChatGPT:
+- ChatGPT (GPT-4o mini):
+"ALVENARIA OU TAIPA COM REVESTIMENTO" ⊇ "Alvenaria"
 
+- Gemini (Gemini 3):
+"ALVENARIA OU TAIPA COM REVESTIMENTO" ⊇ "Alvenaria"
 
-- Gemini:
-
-
-- Claude:
+- Claude (Sonnet 4.6):
+"ALVENARIA OU TAIPA COM REVESTIMENTO" ⊇ "Alvenaria"

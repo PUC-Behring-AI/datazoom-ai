@@ -36,10 +36,11 @@ Considerando os exemplos acima, complete a saída para a entrada abaixo.  Respon
 Questões e alternativas:
 
 
-- ChatGPT:
+- ChatGPT (GPT-4o mini):
+"Casa" ⊇ "Em aglomerado subnormal (Casa)"
 
+- Gemini (Gemini 3):
+"Casa" ⊆ "Em aglomerado subnormal (Casa)"
 
-- Gemini:
-
-
-- Claude:
+- Claude (Sonnet 4.6):
+"Casa" ⊆ "Em aglomerado subnormal (Casa)"

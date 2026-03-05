@@ -36,10 +36,11 @@ Considerando os exemplos acima, complete a saída para a entrada abaixo.  Respon
 Questões e alternativas:
 
 
-- ChatGPT:
+- ChatGPT (GPT-4o mini):
+"CÔMODO" ≠ "HABITAÇÃO EM: CASA DE CÔMODOS, CORTIÇO OU CABEÇA DE PORCO"
 
+- Gemini (Gemini 3):
+"CÔMODO" ⊆ "HABITAÇÃO EM: CASA DE CÔMODOS, CORTIÇO OU CABEÇA DE PORCO"
 
-- Gemini:
-
-
-- Claude:
+- Claude (Sonnet 4.6):
+"CÔMODO" ⊆ "HABITAÇÃO EM: CASA DE CÔMODOS, CORTIÇO OU CABEÇA DE PORCO"
