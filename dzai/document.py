@@ -22,8 +22,28 @@ _logger: Final[logging.Logger] = logging.getLogger(__name__)
 class Document:
     """Text document."""
 
-    #: Path to the document.
+    class Type(enum.Enum):
+        """Document type."""
+
+        QUESTIONNAIRE = enum.auto()
+        MANUAL = enum.auto()
+        OTHER = enum.auto()
+
+        @classmethod
+        def ofName(cls, name: str) -> Document.Type:
+            for value in iter(cls):
+                if value.name == name:
+                    return value
+            raise ValueError('bad document type: ' + name)
+
+    #: Document path.
     path: pathlib.Path
+
+    #: Document type.
+    type: Type
+
+    #: Document year.
+    year: int
 
     #: Document content.
     content: str | None
@@ -69,24 +89,17 @@ class Document:
         for t in Document._get_config_parsers().get('children', []):
             yield t['name']
 
-    @classmethod
-    def _lang2_to_lang3(
-            cls,
-            language: str,
-            _tr: dict[str, str] = {
-                'en': 'eng',
-                'pt': 'por',
-            }
-    ) -> str:
-        return _tr.get(language, language)
-
     def __init__(
             self,
             path: pathlib.Path | str,
+            type: Document.Type | None = None,
+            year: int | None = None,
             language: str | None = None,
-            mime_type: str | None = None,
+            mime_type: str | None = None
     ) -> None:
         self.path = pathlib.Path(path)
+        self.type = type if type is not None else self.Type.OTHER
+        self.year = abs(year or 0)
         self.content = None
         self.metadata = None
         self.language = language
@@ -241,6 +254,7 @@ class Document:
         if method == cls.TokenizeMethod.PARAGRAPH_NLTK_BLANK_LINE:
             return nltk.tokenize.BlanklineTokenizer().tokenize
         elif method == cls.TokenizeMethod.PARAGRAPH_NLTK_TEXT_TILING:
+            nltk.download('stopwords')
             return nltk.tokenize.TextTilingTokenizer(
                 stopwords=nltk.corpus.stopwords.words('portuguese')
                 if language == 'pt' else None).tokenize  # pyright: ignore

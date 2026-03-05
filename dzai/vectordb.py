@@ -3,20 +3,15 @@
 
 from __future__ import annotations
 
-import dataclasses
-import enum
-import functools
 import itertools
-import json
 import logging
 import pathlib
-import re
 
-import pymilvus as m
+import pymilvus as m  # type: ignore
 import sentence_transformers
 
 from .document import Document
-from .typing import Any, Callable, Final, Iterable, Iterator, Self
+from .typing import Any, cast, Final, Iterable, Iterator, Self
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
@@ -24,16 +19,23 @@ _logger: Final[logging.Logger] = logging.getLogger(__name__)
 class VectorDB:
     """Vector database."""
 
-    #: Handle to the underlying VDB engine.
+    #: Database file path.
+    path: pathlib.Path
+
+    #: The underlying database engine.
     _vdb: m.MilvusClient
 
     def __init__(self, path: pathlib.Path | str) -> None:
-        self._vdb = m.MilvusClient(str(path))
+        self.path = pathlib.Path(path)
+        self._vdb = m.MilvusClient(str(self.path))
 
+    #: Maximum length for the path field.
     _default_path_max_length: Final[int] = 4096
 
+    #: Maximum length for the text field.
     _default_text_max_length: Final[int] = 40960
 
+    #: The database schema.
     _default_schema: Final[m.CollectionSchema] = m.CollectionSchema(
         fields=[
             m.FieldSchema(
@@ -89,6 +91,9 @@ class VectorDB:
             else:
                 return NotImplemented
 
+        def __iter__(self) -> Iterator[Any]:
+            return iter(self.vdb._vdb.query(self.name, limit=16384))
+
         def insert(
                 self,
                 doc: Document,
@@ -130,16 +135,16 @@ class VectorDB:
                 parse_flags: Document.ParseFlags | None = None,
                 tokenize_method: Document.TokenizeMethod | None = None
         ) -> Iterator[tuple[str, Any]]:
-            if not self.model:
+            if self.model is None:
                 self.model = sentence_transformers.SentenceTransformer(
                     'all-MiniLM-L12-v2')
+            assert self.model is not None
             it = doc.parse(parse_flags).tokenize(tokenize_method)
             return map(lambda t: (
                 t[:self.vdb._default_text_max_length],
-                self.model.encode(t[:self.vdb._default_text_max_length])), it)
-
-        def delete(self) -> None:
-            self.vdb.delete_collection(self.name)
+                cast(sentence_transformers.SentenceTransformer,
+                     self.model).encode(
+                         t[:self.vdb._default_text_max_length])), it)
 
         def get_statistics(self) -> dict[str, Any]:
             return self.vdb._vdb.get_collection_stats(self.name)
@@ -155,7 +160,7 @@ class VectorDB:
         return self.Collection(self, name)
 
     def delete_collection(self, name: str) -> Self:
-        self._vdb.release_collection(collection_name=name)
+        self._vdb.drop_collection(collection_name=name)
         return self
 
     def get_collection(
@@ -171,9 +176,9 @@ class VectorDB:
             raise KeyError('no such collection: ' + name)
 
     def has_collection(self, name: str) -> bool:
-        self._vdb.has_collection(name)
+        return bool(self._vdb.has_collection(name))
 
-    def iterate_collections(self) -> Iterable[str]:
-        return map(
+    def iterate_collections(self) -> Iterable[Collection]:
+        return map(  # pyright: ignore
             lambda name: self.Collection(self, name),
             self._vdb.list_collections())

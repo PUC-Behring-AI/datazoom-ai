@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import logging
 import pathlib
+import sys
 
 try:
     import click
@@ -15,9 +16,22 @@ except ImportError as err:
 
 from . import __description__, __version__
 from .document import Document
+from .typing import Any, ClassVar, override, Self
+from .vectordb import VectorDB
 
 logging.basicConfig()
 logging.getLogger('dzai').setLevel(logging.INFO)
+
+
+class ParamType(click.ParamType):
+
+    _instance: ClassVar[Self | None] = None
+
+    @classmethod
+    def get_instance(cls) -> Self:
+        if cls._instance is None:
+            cls._instance = cls()
+        return cls._instance
 
 
 @click.group(help=__description__ + '.')
@@ -151,6 +165,80 @@ def tokenize(
         print()
         print(tok)
         print()
+
+
+arg_collection = click.argument(
+    'collection',
+    type=str,
+    required=True,
+    envvar='COLLECTION')
+
+
+class VectorDB_ParamType(ParamType):
+
+    name: str = 'vdb'
+
+    @override
+    def convert(
+            self,
+            value: Any,
+            param: click.Parameter | None,
+            ctx: click.Context | None
+    ) -> VectorDB:
+        try:
+            return VectorDB(value)
+        except (ValueError, TypeError) as err:
+            return self.fail(str(err), param, ctx)
+
+
+option_vdb = click.option(
+    '-v', '--vdb',
+    type=VectorDB_ParamType.get_instance(),
+    default='v.db',
+    envvar='VDB')
+
+
+@cli.command(help='Create document collection.')
+@arg_collection
+@option_vdb
+def create(collection: str, vdb: VectorDB) -> None:
+    assert vdb.create_collection(collection)
+    print(f"collection '{collection}' created in {vdb.path}")
+
+
+@cli.command(help='Delete document collection.')
+@arg_collection
+@option_vdb
+def delete(collection: str, vdb: VectorDB) -> None:
+    _do_get_collection(vdb, collection)
+    assert vdb.delete_collection(collection)
+    print(f"collection '{collection}' deleted in {vdb.path}")
+
+
+@cli.command(help='List document collections.')
+@option_vdb
+def list(vdb: VectorDB) -> None:
+    for col in vdb.iterate_collections():
+        print(col.name)
+
+
+@cli.command(help='Dump document collection.')
+@arg_collection
+@option_vdb
+def dump(collection: str, vdb: VectorDB) -> None:
+    for row in _do_get_collection(vdb, collection):
+        print(row)
+
+
+def _do_get_collection(
+        vdb: VectorDB,
+        collection: str
+) -> VectorDB.Collection:
+    try:
+        return vdb.get_collection(collection, create=False)
+    except KeyError:
+        print(f"no collection '{collection}' in {vdb.path}")
+        sys.exit(1)
 
 
 if __name__ == '__main__':
