@@ -107,8 +107,8 @@ class VectorDB:
             else:
                 return NotImplemented
 
-        def __iter__(self) -> Iterator[Any]:
-            return iter(self.vdb._vdb.query(self.name, limit=16384))
+        def __iter__(self) -> Iterator[dict[str, Any]]:
+            return self.query()
 
         @property
         def model(self) -> sentence_transformers.SentenceTransformer:
@@ -132,7 +132,8 @@ class VectorDB:
                 tokenize_method: Document.TokenizeMethod | None = None
         ) -> Self:
             self.vdb._vdb.insert(self.name, list(itertools.chain(*map(
-                self._insert_data_of_document, docs))))
+                lambda doc: self._insert_data_of_document(
+                    doc, parse_flags, tokenize_method), docs))))
             return self
 
         def _insert_data_of_document(
@@ -176,6 +177,13 @@ class VectorDB:
 
         def get_statistics(self) -> dict[str, Any]:
             return self.vdb._vdb.get_collection_stats(self.name)
+
+        def query(
+                self,
+                limit: int | None = None
+        ) -> Iterator[dict[str, Any]]:
+            return iter(self.vdb._vdb.query(
+                self.name, limit=limit or 16384))
 
         def search(
                 self,
