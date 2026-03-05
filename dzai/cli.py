@@ -223,8 +223,11 @@ option_vdb = click.option(
 @arg_collection
 @option_vdb
 def create(collection: str, vdb: VectorDB) -> None:
-    assert vdb.create_collection(collection)
-    print(f"collection '{collection}' created in {vdb.path}")
+    if vdb.has_collection(collection):
+        print(f"collection '{collection}' already exists in {vdb.path}")
+    else:
+        assert vdb.create_collection(collection)
+        print(f"collection '{collection}' created in {vdb.path}")
 
 
 @cli.command(help='Delete document collection.')
@@ -261,13 +264,27 @@ option_format = click.option(
     help='Format.')
 
 
+option_limit = click.option(
+    '-l', '--limit',
+    type=int,
+    required=False,
+    envvar='LIMIT',
+    help='Maximum number of responses.')
+
+
 @cli.command(help='Dump document collection.')
 @arg_collection
 @option_format
+@option_limit
 @option_vdb
-def dump(collection: str, format: str, vdb: VectorDB) -> None:
+def dump(
+        collection: str,
+        format: str,
+        limit: int | None,
+        vdb: VectorDB
+) -> None:
     f = _do_dump_json if format == 'json' else _do_dump_pretty
-    for t in _do_get_collection(vdb, collection):
+    for t in _do_get_collection(vdb, collection).query(limit):
         print(f(t))
 
 
@@ -345,13 +362,6 @@ def insert(
         Document.ParseFlags.ofNames(parse_flags),
         Document.TokenizeMethod.ofName(tokenize_method))
 
-
-option_limit = click.option(
-    '-l', '--limit',
-    type=int,
-    required=False,
-    envvar='LIMIT',
-    help='Maximum number of responses.')
 
 option_where = click.option(
     '-w', '--where',
