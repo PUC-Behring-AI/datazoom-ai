@@ -1,0 +1,2284 @@
+{
+  "source": "https://github.com/datazoompuc/datazoom_social_Stata",
+  "survey": "Censo Demográfico",
+  "years": [
+    "1970",
+    "1980",
+    "1991",
+    "2000",
+    "2010"
+  ],
+  "variables": [
+    {
+      "name": "UF",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "abast_agua",
+      "description": "forma de abastecimento de água",
+      "file_type": "household",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "1": "rede geral com canalização interna",
+        "2": "rede geral sem canalização interna",
+        "3": "poço ou nascente com canalização interna",
+        "4": "poço ou nascente sem canalização interna",
+        "5": "outra forma"
+      }
+    },
+    {
+      "name": "abast_agua_B",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "2010"
+      ]
+    },
+    {
+      "name": "agua_canal",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "aluguel",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "1980",
+        "1991",
+        "2010"
+      ]
+    },
+    {
+      "name": "aluguel_70",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "1970"
+      ],
+      "values": {
+        "1": "até 15 salários mínimos",
+        "2": "de 16 a 30 salários mínimos",
+        "3": "de 31 a 60 salários mínimos",
+        "4": "de 61 a 120 salários mínimos",
+        "5": "de 121 a 240 salários mínimos",
+        "6": "de 241 a 480 salários mínimos",
+        "7": "de 481 a 960 salários mínimos",
+        "8": "de 961 e mais salários mínimos"
+      }
+    },
+    {
+      "name": "aluguel_def",
+      "description": "aluguel deflacionada",
+      "file_type": "household",
+      "years": [
+        "1980",
+        "1991",
+        "2010"
+      ]
+    },
+    {
+      "name": "automov_part",
+      "description": "automóvel particular",
+      "file_type": "household",
+      "years": [
+        "1970",
+        "1980",
+        "1991"
+      ],
+      "values": {
+        "0": "não tem",
+        "1": "tem"
+      }
+    },
+    {
+      "name": "automovel",
+      "description": "automóvel",
+      "file_type": "household",
+      "years": [
+        "1980",
+        "1991",
+        "2000"
+      ],
+      "values": {
+        "0": "não tem",
+        "1": "tem"
+      }
+    },
+    {
+      "name": "automovel_part",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "2010"
+      ]
+    },
+    {
+      "name": "banheiros",
+      "description": "número de banheiros",
+      "file_type": "household",
+      "years": [
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "não tem",
+        "5": "cinco ou mais banheiros"
+      }
+    },
+    {
+      "name": "banheiros_B",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "2010"
+      ],
+      "values": {
+        "0": "não tem",
+        "1": "1 banheiro",
+        "2": "2 banheiros",
+        "3": "3 banheiros",
+        "4": "4 banheiros",
+        "5": "5 banheiros",
+        "6": "6 banheiros",
+        "7": "7 banheiros",
+        "8": "8 banheiros",
+        "9": "9 ou mais banheiros"
+      }
+    },
+    {
+      "name": "cobertura",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "1980",
+        "1991"
+      ]
+    },
+    {
+      "name": "comb_fogao",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "1970",
+        "1980",
+        "1991"
+      ],
+      "values": {
+        "1": "gás",
+        "2": "lenha",
+        "3": "carvão",
+        "4": "outro",
+        "0": "não tem fogão"
+      }
+    },
+    {
+      "name": "cond_ocup",
+      "description": "condição de ocupação do domicílio",
+      "file_type": "household",
+      "years": [
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "1": "próprio",
+        "2": "alugado",
+        "3": "cedido por empregador",
+        "4": "cedido de outra forma",
+        "5": "outra condição"
+      }
+    },
+    {
+      "name": "cond_ocup_B",
+      "description": "condição de ocupação do domicílio B",
+      "file_type": "household",
+      "years": [
+        "1970",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "1": "próprio",
+        "2": "alugado",
+        "3": "cedido",
+        "4": "outra condição"
+      }
+    },
+    {
+      "name": "cond_ocup_C",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "1": "Próprio, já pago",
+        "2": "Próprio, ainda pagando",
+        "3": "Alugado",
+        "4": "Cedido por empregador",
+        "5": "Cedido de outra forma",
+        "6": "Outra Condição"
+      }
+    },
+    {
+      "name": "conversor",
+      "description": "conversor de moedas",
+      "file_type": "household",
+      "years": [
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "dest_lixo",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "1": "Coletado por serviço de limpeza",
+        "2": "Colocado em caçamba de serviço de limpeza",
+        "3": "Queimado(na propriedade)",
+        "4": "Enterrado(na propriedade)",
+        "5": "Jogado em terreno baldio ou logradouro",
+        "6": "Jogado em rio, lago ou mar",
+        "7": "Tem outro destino"
+      }
+    },
+    {
+      "name": "dom_pago",
+      "description": "dummy para domicílio próprio já pago",
+      "file_type": "household",
+      "years": [
+        "1970",
+        "1980",
+        "2000"
+      ],
+      "values": {
+        "0": "Domicílio próprio em aquisição",
+        "1": "Domicílio próprio já pago"
+      }
+    },
+    {
+      "name": "especie",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "particular permanente",
+        "1": "particular improvisado",
+        "2": "coletivo"
+      }
+    },
+    {
+      "name": "fogao",
+      "description": "fogão",
+      "file_type": "household",
+      "years": [
+        "1970",
+        "1980"
+      ],
+      "values": {
+        "0": "não tem",
+        "1": "tem"
+      }
+    },
+    {
+      "name": "fogao_ou_fog",
+      "description": "fogão ou fogareiro",
+      "file_type": "household",
+      "years": [
+        "1980",
+        "1991"
+      ],
+      "values": {
+        "0": "não tem",
+        "1": "tem"
+      }
+    },
+    {
+      "name": "gelad_ou_fre",
+      "description": "geladeira ou freezer",
+      "file_type": "household",
+      "years": [
+        "1991",
+        "2000"
+      ],
+      "values": {
+        "0": "não tem",
+        "1": "tem"
+      }
+    },
+    {
+      "name": "geladeira",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2010"
+      ],
+      "values": {
+        "0": "não tem",
+        "1": "tem"
+      }
+    },
+    {
+      "name": "id_dom",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "ilum_eletr",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "não tem",
+        "1": "tem"
+      }
+    },
+    {
+      "name": "lavaroupa",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "não tem",
+        "1": "tem"
+      }
+    },
+    {
+      "name": "medidor_el",
+      "description": "presença de medidor de consumo de eletricidade",
+      "file_type": "household",
+      "years": [
+        "1980",
+        "1991",
+        "2010"
+      ],
+      "values": {
+        "0": "não tem",
+        "1": "tem"
+      }
+    },
+    {
+      "name": "microcomp",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "não tem",
+        "1": "tem"
+      }
+    },
+    {
+      "name": "n_homem_dom",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "1991",
+        "2000"
+      ]
+    },
+    {
+      "name": "n_mulher_dom",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "1991",
+        "2000"
+      ]
+    },
+    {
+      "name": "n_pes_dom",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "paredes",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "1980",
+        "1991",
+        "2010"
+      ]
+    },
+    {
+      "name": "peso_dom",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "radio",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "não tem",
+        "1": "tem"
+      }
+    },
+    {
+      "name": "regiao",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "renda_dom",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "renda_dom_def",
+      "description": "renda_dom deflacionada",
+      "file_type": "household",
+      "years": [
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "sanitario",
+      "description": "dummy para acesso a sanitário",
+      "file_type": "household",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "não tem acesso",
+        "1": "tem acesso"
+      }
+    },
+    {
+      "name": "sanitario_ex",
+      "description": "acesso exclusivo a instalação sanitária",
+      "file_type": "household",
+      "years": [
+        "1980",
+        "1991"
+      ],
+      "values": {
+        "0": "não tem acesso a instalação san exclusiva",
+        "1": "tem acesso a instalação sanitária exclusiva"
+      }
+    },
+    {
+      "name": "sit_setor",
+      "description": "situação do domicílio - desagregado",
+      "file_type": "household",
+      "years": [
+        "1991",
+        "2000"
+      ],
+      "values": {
+        "1": "Área urbanizada de vila ou cidade",
+        "2": "Área não urbanizada de vila ou cidade",
+        "3": "Área urbanizada isolada",
+        "4": "Rural - extensão urbana",
+        "5": "Rural - povoado",
+        "6": "Rural - núcleo",
+        "7": "Rural - outros aglomerados",
+        "8": "Rural - exclusive os aglomerados rurais"
+      }
+    },
+    {
+      "name": "sit_setor_B",
+      "description": "situação do domicílio - agregado",
+      "file_type": "household",
+      "years": [
+        "1980",
+        "1991",
+        "2000"
+      ],
+      "values": {
+        "1": "Vila ou cidade",
+        "2": "Urbana isolada",
+        "3": "Aglomerado rural",
+        "4": "Rural exclusive os aglomerados"
+      }
+    },
+    {
+      "name": "sit_setor_C",
+      "description": "situação do domicílio - urbano/rural",
+      "file_type": "household",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "1": "Urbana",
+        "0": "Rural"
+      }
+    },
+    {
+      "name": "subnormal",
+      "description": "dummy para setor subnormal",
+      "file_type": "household",
+      "years": [
+        "1991",
+        "2000"
+      ],
+      "values": {
+        "0": "não",
+        "1": "sim"
+      }
+    },
+    {
+      "name": "telefone",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "não tem",
+        "1": "tem"
+      }
+    },
+    {
+      "name": "televisao",
+      "description": "televisão",
+      "file_type": "household",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "não tem",
+        "1": "tem"
+      }
+    },
+    {
+      "name": "terreno_prop",
+      "description": "dummy para terreno próprio",
+      "file_type": "household",
+      "years": [
+        "1991",
+        "2000"
+      ],
+      "values": {
+        "0": "não",
+        "1": "sim"
+      }
+    },
+    {
+      "name": "tipo_dom",
+      "description": "tipo de domicílio",
+      "file_type": "household",
+      "years": [
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "1": "casa",
+        "2": "apartamento",
+        "3": "cômodo"
+      }
+    },
+    {
+      "name": "tipo_dom_B",
+      "description": "tipo de domicílio B",
+      "file_type": "household",
+      "years": [
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "1": "casa",
+        "2": "apartamento (ou cômodo)"
+      }
+    },
+    {
+      "name": "tipo_esc_san",
+      "description": "tipo de escoadouro",
+      "file_type": "household",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "1": "Rede geral",
+        "2": "Fossa séptica",
+        "3": "Fossa rudimentar",
+        "4": "Outro escoadouro"
+      }
+    },
+    {
+      "name": "tipo_esc_san_B",
+      "description": "tipo de escoadouro - desagregado",
+      "file_type": "household",
+      "years": [
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "tot_comodos",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "tot_dorm",
+      "description": "",
+      "file_type": "household",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "tv_cores",
+      "description": "televisao em cores",
+      "file_type": "household",
+      "years": [
+        "1980",
+        "1991"
+      ]
+    },
+    {
+      "name": "tv_pb",
+      "description": "televisao em preto e branco",
+      "file_type": "household",
+      "years": [
+        "1980",
+        "1991"
+      ]
+    },
+    {
+      "name": "UF",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "UF_mor5anos",
+      "description": "UF onde morava há 5 anos",
+      "file_type": "person",
+      "years": [
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "11": "53 código da UF em que morava"
+      }
+    },
+    {
+      "name": "UF_mor_ant",
+      "description": "UF onde morava anteriormente (se migrou nos últ 10 anos)",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "11": "53 código da UF em que morava"
+      }
+    },
+    {
+      "name": "UF_nascim",
+      "description": "UF de nascimento",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "11": "53 UF de nascimento especificada"
+      }
+    },
+    {
+      "name": "afast_trab_sem",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "não",
+        "1": "sim"
+      }
+    },
+    {
+      "name": "alfabetizado",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "não",
+        "1": "sim (sabe ler e escrever)"
+      }
+    },
+    {
+      "name": "ano_fix_res",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "anos_estudo",
+      "description": "anos de escolaridade",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1991"
+      ],
+      "values": {
+        "0": "Sem instrução ou menos de 1 ano",
+        "16": "16 anos ou mais"
+      }
+    },
+    {
+      "name": "anos_estudoB",
+      "description": "anos de estudo B (associado à série atualmente cursada)",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "1991",
+        "2000"
+      ],
+      "values": {
+        "0": "Sem instrução ou menos de 1 ano",
+        "16": "16 anos ou mais"
+      }
+    },
+    {
+      "name": "anos_estudoC",
+      "description": "grupos de anos de escolaridade",
+      "file_type": "person",
+      "years": [
+        "2010"
+      ],
+      "values": {
+        "0": "sem instrução ou menos de 4 anos de estudo (primário incompleto)",
+        "1": "de 4 a 7 (fundamental/ ginásio/ 1º. Grau/ médio primeiro ciclo incompleto)",
+        "2": "de 8 a 10 (médio/ 2º. Grau/ médio segundo ciclo incompleto)",
+        "3": "de 11 a 14 (médio/ 2º. Grau/ médio segundo ciclo completo ou superior incompleto)",
+        "4": "15 ou mais (superior completo, mestrado, doutorado)"
+      }
+    },
+    {
+      "name": "anos_mor_UF",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "anos_mor_mun",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "ativ1991",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000"
+      ]
+    },
+    {
+      "name": "ativ2000",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "ativ2010",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2010"
+      ]
+    },
+    {
+      "name": "ativ_hab",
+      "description": "atividade habitual",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1980",
+        "1991"
+      ]
+    },
+    {
+      "name": "aux",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000"
+      ]
+    },
+    {
+      "name": "cond_ativ",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "1991"
+      ]
+    },
+    {
+      "name": "cond_ativB",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1970"
+      ]
+    },
+    {
+      "name": "cond_dom",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "1": "Pessoa responsável",
+        "2": "Cônjuge, companheiro(a)",
+        "3": "Filho(a), enteado(a)",
+        "4": "Pai, mãe, sogro(a)",
+        "5": "Neto(a), bisneto(a)",
+        "6": "Irmão, irmã",
+        "7": "Outro parente",
+        "8": "Agregado(a)",
+        "9": "Pensionista",
+        "10": "Empregado(a) doméstico(a)",
+        "11": "Parente do(a) empregado(a) doméstico(a)",
+        "12": "Individual em domicílio coletivo"
+      }
+    },
+    {
+      "name": "cond_dom_B",
+      "description": "relação com o responsável do domicílio B",
+      "file_type": "person",
+      "years": [
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "cond_fam",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1991",
+        "2000"
+      ],
+      "values": {
+        "1": "Pessoa responsável",
+        "2": "Cônjuge, companheiro(a)",
+        "3": "Filho(a), enteado(a)",
+        "4": "Pai, mãe, sogro(a)",
+        "5": "Neto(a), bisneto(a)",
+        "6": "Irmão, irmã",
+        "7": "Outro parente",
+        "8": "Agregado(a)",
+        "9": "Pensionista",
+        "10": "Empregado(a) doméstico(a)",
+        "11": "Parente do(a) empregado(a) doméstico(a)",
+        "12": "Individual em domicílio coletivo"
+      }
+    },
+    {
+      "name": "cond_fam_B",
+      "description": "relação com o responsável da família B",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1991",
+        "2000"
+      ],
+      "values": {
+        "1": "Pessoa responsável",
+        "2": "Cônjuge, companheiro(a)",
+        "3": "Filho(a), enteado(a)",
+        "4": "Pai, mãe, sogro(a)",
+        "5": "Outro parente",
+        "6": "Agregado",
+        "7": "Hóspede, pensionista",
+        "8": "Empregado(a) doméstico(a)",
+        "9": "Parente do(a) empregado(a) doméstico(a)",
+        "10": "Individual em domicílio coletivo"
+      }
+    },
+    {
+      "name": "conversor",
+      "description": "conversor de moedas",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "curso_concl",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "curso_freq",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2010"
+      ],
+      "values": {
+        "1": "Creche",
+        "2": "Pré-escolar",
+        "3": "Classe de alfabetização",
+        "4": "Alfabetização de adultos",
+        "5": "Ensino fundamental ou 1º grau - regular seriado",
+        "6": "Ensino fundamental ou 1º grau - regular não-seriado",
+        "7": "Supletivo - Ensino fundamental ou 1º grau",
+        "8": "Ensino médio ou 2º grau - regular seriado",
+        "9": "Ensino médio ou 2º grau - regular não-seriado",
+        "10": "Supletivo - Ensino médio ou 2º grau",
+        "11": "Pré-vestibular",
+        "12": "Superior - graduação",
+        "13": "Superior - mestrado ou doutorado"
+      }
+    },
+    {
+      "name": "def_mental",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "dif_caminhar",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "dif_enxergar",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "dif_ouvir",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "distrito",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1980"
+      ]
+    },
+    {
+      "name": "estado_conj",
+      "description": "estado conjugal",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "f_nasc_m_hom",
+      "description": "filhos nascidos mortos (homens)",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "f_nasc_m_mul",
+      "description": "filhos nascidos mortos (mulheres)",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "f_nasc_v_hom",
+      "description": "filhos nascidos vivos (homens)",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "f_nasc_v_mul",
+      "description": "filhos nascidos vivos (mulheres)",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "f_vivos_hom",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "f_vivos_mul",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "filhos_hom",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1991"
+      ]
+    },
+    {
+      "name": "filhos_mul",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1991"
+      ]
+    },
+    {
+      "name": "filhos_nasc_mortos",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "filhos_nasc_vivos",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "filhos_tot",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "filhos_vivos",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "freq_escola",
+      "description": "frequenta escola",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1980",
+        "1991"
+      ],
+      "values": {
+        "0": "não",
+        "1": "sim"
+      }
+    },
+    {
+      "name": "freq_escolaB",
+      "description": "frequenta escola - inclui pre-escola",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "não",
+        "1": "sim"
+      }
+    },
+    {
+      "name": "grp_ocup_hab",
+      "description": "Grupo da ocupação habitual",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1980",
+        "1991"
+      ]
+    },
+    {
+      "name": "horas_outros_sem",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000"
+      ]
+    },
+    {
+      "name": "horas_trabprin",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "hrs_oc_hab",
+      "description": "horas trabalhadas p/semana - ocup hab",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "1991"
+      ],
+      "values": {
+        "1": "menos de 15 horas",
+        "2": "de 15 a 29 horas",
+        "3": "de 30 a 39 horas",
+        "4": "de 40 a 48 horas",
+        "5": "49 horas ou mais"
+      }
+    },
+    {
+      "name": "hrs_oc_habB",
+      "description": "horas trabalhadas p/semana B - ocup hab - exclusive agropec",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1991"
+      ],
+      "values": {
+        "1": "menos de 15 horas",
+        "2": "de 15 a 39",
+        "3": "de 40 a 49",
+        "4": "50 ou mais"
+      }
+    },
+    {
+      "name": "hrs_oc_habC",
+      "description": "horas trabalhadas p/semana C - ocup hab - exclusive agropec",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1980",
+        "1991"
+      ],
+      "values": {
+        "1": "menos de 15 horas",
+        "2": "de 15 a 39 horas",
+        "3": "40 horas ou mais"
+      }
+    },
+    {
+      "name": "hrs_todas_oc",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1980"
+      ],
+      "values": {
+        "1": "menos de 15 horas",
+        "2": "de 15 a 29 horas",
+        "3": "de 30 a 39 horas",
+        "4": "de 40 a 48 horas",
+        "5": "49 horas ou mais"
+      }
+    },
+    {
+      "name": "id_dom",
+      "description": "identificação do domicílio",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "id_muni",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000"
+      ]
+    },
+    {
+      "name": "idade",
+      "description": "idade em anos",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "idade_meses",
+      "description": "idade em meses p/ < 1 ano",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "idade_presumida",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "não",
+        "1": "sim"
+      }
+    },
+    {
+      "name": "idade_ult_nasc_v",
+      "description": "idade calculada do ultimo filho nascido vivo",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "mais_de_um_trab",
+      "description": "tinha mais de um trabalho",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "não",
+        "1": "sim"
+      }
+    },
+    {
+      "name": "mun_escola",
+      "description": "estuda no município em que reside?",
+      "file_type": "person",
+      "years": [
+        "2010"
+      ],
+      "values": {
+        "1": "sim"
+      }
+    },
+    {
+      "name": "mun_mor5anos",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "mun_mor_ant",
+      "description": "Município onde morava ant (se migrou nos últ 10 anos)",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "2010"
+      ]
+    },
+    {
+      "name": "mun_trab",
+      "description": "trabalha no município em que reside",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1980",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "1": "sim"
+      }
+    },
+    {
+      "name": "n_homem_fam",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1991"
+      ]
+    },
+    {
+      "name": "n_mulher_fam",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1991"
+      ]
+    },
+    {
+      "name": "n_pes_fam",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2010"
+      ]
+    },
+    {
+      "name": "nacionalidade",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "brasileiro nato",
+        "1": "brasileiro naturalizado",
+        "2": "estrangeiro"
+      }
+    },
+    {
+      "name": "nao_remun",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "não",
+        "1": "sim"
+      }
+    },
+    {
+      "name": "nasceu_UF",
+      "description": "Nasceu nesta UF",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "não",
+        "1": "sim"
+      }
+    },
+    {
+      "name": "nasceu_mun",
+      "description": "Nasceu neste município",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "não",
+        "1": "sim"
+      }
+    },
+    {
+      "name": "num_fam",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "membro individual em dom coletivo"
+      }
+    },
+    {
+      "name": "ocup1991",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000"
+      ]
+    },
+    {
+      "name": "ocup2000",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "ocup2010",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2010"
+      ]
+    },
+    {
+      "name": "ocup_hab",
+      "description": "ocupação habitual",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1980",
+        "1991"
+      ]
+    },
+    {
+      "name": "onde_morou",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "1991"
+      ]
+    },
+    {
+      "name": "ordem",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "pais_mor5anos",
+      "description": "País onde morava há 5 anos",
+      "file_type": "person",
+      "years": [
+        "1991",
+        "2000"
+      ],
+      "values": {
+        "30": "98 país estrangeiro especificado"
+      }
+    },
+    {
+      "name": "pais_mor_ant",
+      "description": "País onde morava anteriormente (se migrou nos últ 10 anos)",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1991",
+        "2000"
+      ],
+      "values": {
+        "30": "98 país estrangeiro especificado"
+      }
+    },
+    {
+      "name": "pais_nascim",
+      "description": "País de nascimento",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1980"
+      ],
+      "values": {
+        "30": "98 país estrangeiro especificado"
+      }
+    },
+    {
+      "name": "peso_pess",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "pos_ocup_hab",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "1991"
+      ]
+    },
+    {
+      "name": "pos_ocup_sem",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "1": "Empregado com carteira",
+        "2": "Militar e Funcionário Públicos",
+        "3": "Empregado sem carteira",
+        "4": "Trabalhador doméstico com carteira",
+        "5": "Trabalhador doméstico sem carteira",
+        "6": "Conta-própria",
+        "7": "Empregador",
+        "8": "Não remunerado",
+        "9": "Trabalhador na produção para o próprio consumo"
+      }
+    },
+    {
+      "name": "previd_A",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "1991"
+      ]
+    },
+    {
+      "name": "previd_B",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "não",
+        "1": "sim"
+      }
+    },
+    {
+      "name": "qtos_empregados",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "1": "Um a cinco empregados",
+        "2": "Seis ou mais"
+      }
+    },
+    {
+      "name": "raca",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "1": "branca",
+        "2": "preta",
+        "3": "amarela",
+        "4": "parda",
+        "5": "indígena"
+      }
+    },
+    {
+      "name": "racaB",
+      "description": "cor ou raça (indígena=pardo)",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "1": "branca",
+        "2": "preta",
+        "3": "amarela",
+        "4": "parda"
+      }
+    },
+    {
+      "name": "rede_freq",
+      "description": "rede de ensino da escola",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "particular",
+        "1": "pública"
+      }
+    },
+    {
+      "name": "regiao",
+      "description": "região geográfica",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "religiao",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "sem religião",
+        "1": "católica",
+        "2": "evangélica tradicional",
+        "3": "evangélica pentecostal",
+        "4": "espírita kardecista",
+        "5": "espírita afro-brasileira",
+        "6": "religiões orientais",
+        "7": "judaica/israelita",
+        "8": "outras religiões"
+      }
+    },
+    {
+      "name": "religiao_B",
+      "description": "religião - mais agregada",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "sem religião",
+        "1": "católica",
+        "2": "evangélica",
+        "3": "espírita",
+        "4": "outra"
+      }
+    },
+    {
+      "name": "rend_aluguel",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1980"
+      ]
+    },
+    {
+      "name": "rend_aposent",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1980"
+      ]
+    },
+    {
+      "name": "rend_doa_pen",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1980"
+      ]
+    },
+    {
+      "name": "rend_fam",
+      "description": "renda familiar",
+      "file_type": "person",
+      "years": [
+        "1991",
+        "2010"
+      ]
+    },
+    {
+      "name": "rend_ocup_hab",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "1991"
+      ]
+    },
+    {
+      "name": "rend_ocup_prin",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "rend_outras_fontes",
+      "description": "rendimento de outras fontes",
+      "file_type": "person",
+      "years": [
+        "2010"
+      ]
+    },
+    {
+      "name": "rend_outras_ocup",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "rend_outras_sm",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "rend_prin_sm",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "rend_total",
+      "description": "total de rendimentos",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1991",
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "rend_total_sm",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "sempre_morou",
+      "description": "Sempre morou neste município",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "1991",
+        "2000"
+      ],
+      "values": {
+        "0": "não",
+        "1": "sim"
+      }
+    },
+    {
+      "name": "serie_freq",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2010"
+      ]
+    },
+    {
+      "name": "set_ativ_hab",
+      "description": "Setor de atividade na ocupação habitual",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1980",
+        "1991"
+      ]
+    },
+    {
+      "name": "sexo",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1980",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "feminino",
+        "1": "masculino"
+      }
+    },
+    {
+      "name": "sexo_ult_nasc_v",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "1": "masculino",
+        "0": "feminino"
+      }
+    },
+    {
+      "name": "sit_dom5anos",
+      "description": "Situação do domicílio onde morava há 5 anos",
+      "file_type": "person",
+      "years": [
+        "1991",
+        "2000"
+      ],
+      "values": {
+        "1": "zona urbana",
+        "0": "zona rural"
+      }
+    },
+    {
+      "name": "sit_mun_ant",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1980",
+        "1991"
+      ]
+    },
+    {
+      "name": "sit_setor_C",
+      "description": "situação do domicílio - urbano/rural",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "1": "Urbana",
+        "0": "Rural"
+      }
+    },
+    {
+      "name": "t_mor_UF_70",
+      "description": "tempo de moradia na UF - grupos de 1970",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "menos de 1 ano",
+        "1": "1 ano",
+        "2": "2 anos",
+        "3": "3 anos",
+        "4": "4 anos",
+        "5": "5 anos",
+        "6": "de 6 a 10 anos",
+        "7": "de 11 anos e mais"
+      }
+    },
+    {
+      "name": "t_mor_UF_80",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1980"
+      ],
+      "values": {
+        "0": "menos de 1 ano",
+        "1": "1 ano",
+        "2": "2 anos",
+        "3": "3 anos",
+        "4": "4 anos",
+        "5": "5 anos",
+        "6": "6 a 9 anos",
+        "7": "10 anos e mais"
+      }
+    },
+    {
+      "name": "t_mor_mun_70",
+      "description": "tempo de moradia no municipio - grupos de 1970",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "menos de 1 ano",
+        "1": "1 ano",
+        "2": "2 anos",
+        "3": "3 anos",
+        "4": "4 anos",
+        "5": "5 anos",
+        "6": "de 6 a 10 anos",
+        "7": "de 11 anos e mais"
+      }
+    },
+    {
+      "name": "t_mor_mun_80",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1980"
+      ],
+      "values": {
+        "0": "menos de 1 ano",
+        "1": "1 ano",
+        "2": "2 anos",
+        "3": "3 anos",
+        "4": "4 anos",
+        "5": "5 anos",
+        "6": "6 a 9 anos",
+        "7": "10 anos e mais"
+      }
+    },
+    {
+      "name": "teve_conjuge",
+      "description": "vive ou já viveu com cônjuge",
+      "file_type": "person",
+      "years": [
+        "1991",
+        "2000"
+      ],
+      "values": {
+        "0": "não",
+        "1": "sim"
+      }
+    },
+    {
+      "name": "tomou_prov",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ]
+    },
+    {
+      "name": "trab_proprio_cons",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "não",
+        "1": "sim"
+      }
+    },
+    {
+      "name": "trab_rem_sem",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "não",
+        "1": "sim"
+      }
+    },
+    {
+      "name": "trab_semana",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1970",
+        "1980"
+      ],
+      "values": {
+        "1": "só ocupação habitual",
+        "2": "habitual e outra",
+        "3": "só outra",
+        "4": "outros"
+      }
+    },
+    {
+      "name": "trab_ult_12m",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1980",
+        "1991"
+      ]
+    },
+    {
+      "name": "v044b",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1970"
+      ]
+    },
+    {
+      "name": "v045b",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1970"
+      ]
+    },
+    {
+      "name": "v530b",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1980"
+      ]
+    },
+    {
+      "name": "v532b",
+      "description": "",
+      "file_type": "person",
+      "years": [
+        "1980"
+      ]
+    },
+    {
+      "name": "vive_conjuge",
+      "description": "vive com cônjuge",
+      "file_type": "person",
+      "years": [
+        "1991",
+        "2000",
+        "2010"
+      ],
+      "values": {
+        "0": "não",
+        "1": "sim"
+      }
+    }
+  ]
+}
