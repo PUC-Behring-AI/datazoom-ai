@@ -4,17 +4,20 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable, Iterator
-from typing import Final
+from typing import cast, ClassVar, Final
 
-from typing_extensions import Any, Literal, Self, TypeAlias
+from typing_extensions import Any, Literal, override, Self, TypeAlias
 
 __all__ = (
     'Any',
     'Callable',
+    'cast',
+    'ClassVar',
     'Final',
     'Iterable',
     'Iterator',
     'Literal',
+    'override',
     'Self',
     'TypeAlias',
 )
