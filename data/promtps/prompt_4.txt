@@ -44,3 +44,12 @@ Questões e alternativas:
 
 - Claude (Sonnet 4.6):
 "CÔMODO" ⊆ "HABITAÇÃO EM: CASA DE CÔMODOS, CORTIÇO OU CABEÇA DE PORCO"
+
+- Deepseek R1 (14b):
+"CÔMODO" ⊇ "HABITAÇÃO EM: CASA DE CÔMODOS, CORTIÇO OU CABEÇA DE PORCO"
+
+- GPT-OSS (20b High Thinking):
+"CÔMODO" ⊆ "HABITAÇÃO EM: CASA DE CÔMODOS, CORTIÇO OU CABEÇA DE PORCO"
+
+- Ministral 3 (8b No Thinking):
+"CÔMODO" ⊆ "HABITAÇÃO EM: CASA DE CÔMODOS, CORTIÇO OU CABEÇA DE PORCO"

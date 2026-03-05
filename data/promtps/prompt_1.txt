@@ -44,3 +44,12 @@ Questões e alternativas:
 
 - Claude (Sonnet 4.6):
 "ALVENARIA OU TAIPA COM REVESTIMENTO" ⊇ "Alvenaria"
+
+- Deepseek R1 (14b):
+"ALVENARIA OU TAIPA COM REVESTIMENTO" ⊇ "Alvenaria"
+
+- GPT-OSS (20b High Thinking):
+"ALVENARIA OU TAIPA COM REVESTIMENTO" ⊇ "Alvenaria"
+
+- Ministral 3 (8b No Thinking):
+"ALVENARIA OU TAIPA COM REVESTIMENTO" ⊇ "Alvenaria"

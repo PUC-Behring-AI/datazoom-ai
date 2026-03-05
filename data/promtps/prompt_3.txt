@@ -44,3 +44,12 @@ Questões e alternativas:
 
 - Claude (Sonnet 4.6):
 "Casa" ⊆ "Em aglomerado subnormal (Casa)"
+
+- Deepseek R1 (14b):
+"Casa" ⊇ "Em aglomerado subnormal (Casa)"
+
+- GPT-OSS (20b High Thinking):
+"Casa" ⊆ "Em aglomerado subnormal (Casa)"
+
+- Ministral 3 (8b No Thinking):
+"Casa" ⊆ "Em aglomerado subnormal (Casa)"

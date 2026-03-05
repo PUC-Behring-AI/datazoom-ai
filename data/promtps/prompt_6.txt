@@ -44,3 +44,12 @@ Questões e alternativas:
 
 - Claude (Sonnet 4.6):
 "ALUGADO" ≠ "OUTRA CONDIÇÃO"
+
+- Deepseek R1 (14b):
+"ALUGADO" ⊆ "OUTRA CONDIÇÃO"
+
+- GPT-OSS (20b High Thinking):
+"ALUGADO" ≠ "OUTRA CONDIÇÃO"
+
+- Ministral 3 (8b No Thinking):
+"ALUGADO" ≠ "OUTRA CONDIÇÃO"

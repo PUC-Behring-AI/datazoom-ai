@@ -44,3 +44,12 @@ Questões e alternativas:
 
 - Claude (Sonnet 4.6):
 "SEM PAREDE" ≠ "Palha"
+
+- Deepseek R1 (14b):
+"SEM PAREDE" ≠ "Palha"
+
+- GPT-OSS (20b High Thinking):
+"SEM PAREDE" ≠ "Palha"
+
+- Ministral 3 (8b No Thinking):
+"SEM PAREDE" ≠ "Palha"

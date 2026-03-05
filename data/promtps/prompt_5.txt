@@ -44,3 +44,12 @@ Questões e alternativas:
 
 - Claude (Sonnet 4.6):
 "Cedido" ⊆ "Particular (Cedido por)"
+
+- Deepseek R1 (14b):
+"Cedido" ⊇ "Particular (Cedido por)"
+
+- GPT-OSS (20b High Thinking):
+"Cedido" ⊇ "Particular (Cedido por)"
+
+- Ministral 3 (8b No Thinking):
+"Cedido" ⊆ "Particular (Cedido por)"
