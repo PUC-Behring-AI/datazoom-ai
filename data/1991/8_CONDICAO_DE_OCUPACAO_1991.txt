@@ -1,0 +1,7 @@
+8 CONDIÇÃO DE OCUPAÇÃO:
+* A construção e o terreno (Próprio)
+* Só a construção (Próprio)
+* Alugado
+* Por empregador (Cedido)
+* Por particular (Cedido)
+* Outra

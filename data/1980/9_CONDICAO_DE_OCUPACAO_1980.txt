@@ -1,0 +1,7 @@
+9 CONDIÇÃO DE OCUPAÇÃO:
+* Já acabou de pagar (Próprio)
+* Não acabou de pagar (Próprio)
+* Alugado
+* Empregador (Cedido por)
+* Particular (Cedido por)
+* Outra

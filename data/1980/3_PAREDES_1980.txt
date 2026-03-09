@@ -1,0 +1,6 @@
+3. PAREDES:
+* Alvenaria
+* Madeira Preparada
+* Taipa não revestida
+* Madeira aproveitada
+* Outro

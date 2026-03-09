@@ -9,3 +9,4 @@
 /Makefile_local.conf
 /venv*
 __pycache__
+.DS_Store
