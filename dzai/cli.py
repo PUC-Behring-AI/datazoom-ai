@@ -322,7 +322,7 @@ def _do_dump_pretty(t: dict[str, Any]) -> str:
         if 'text' in t:
             yield 'text:'
             for line in t['text'].splitlines():
-                yield '> ' + line
+                yield '> ' + line.rstrip()
     return '\n'.join(it())
 
 
