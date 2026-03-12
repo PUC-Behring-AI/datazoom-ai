@@ -18,9 +18,9 @@ For example, the question:
 ```
 Should be transcribed as:
 ```
-# 3. Condição de presença
-* (0) Presente [morador]
-* (1) Ausente [morador]
+# 3. Condição de presença.
+* (0) Presente [Morador]
+* (1) Ausente [Morador]
 * (2) Não morador presente
 ```
 
