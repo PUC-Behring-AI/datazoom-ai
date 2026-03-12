@@ -7,7 +7,7 @@ Try to be as faithful as possible to the original questionnaire document.
 * Each question should start with a section char (`#`) followed by the question id followed by a dot (`.`).
 * Each response should start with a bullet `*`.
   - Use parentheses `()` immediately after the response bullet to register the id of the response in the question (if any).
-  - Use square brackets `[]` to register additional information of the responses, such as response id, comments, etc., in parentheses whenever possible.
+  - Use square brackets `[]` to register additional information of the responses, such as response class, comments, etc., in parentheses whenever possible.
 
 For example, the question:
 ```
