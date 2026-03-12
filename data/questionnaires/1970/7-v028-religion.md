@@ -1,4 +1,4 @@
-# Religião
+# 7. Religião
 * (1) Católica romana
 * (2) Evangélica
 * (3) Espírita
