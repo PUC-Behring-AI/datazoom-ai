@@ -1,6 +1,6 @@
 # Religião
-* Católica romana
-* Evangélica
-* Espírita
-* Outra
-* Sem religião
+* (1) Católica romana
+* (2) Evangélica
+* (3) Espírita
+* (4) Outra
+* (5) Sem religião

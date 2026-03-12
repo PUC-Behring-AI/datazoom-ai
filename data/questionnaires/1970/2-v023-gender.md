@@ -1,3 +1,3 @@
 # Sexo
-* Homem
-* Mulher
+* (0) Homem
+* (1) Mulher
