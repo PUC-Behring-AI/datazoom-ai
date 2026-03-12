@@ -1,0 +1,2173 @@
+
+
+FUNDAÇÃO IBGE - INSTITUTO BRASILEIRO DE ESTATÍSTICA 
+
+DEPARTAMENTO DE CENSOS ~ DECEN 
+
+CENSO DEMOGRAFICO 
+
+PROJETO DE INSTRUÇÕES DE COLETA 
+
+CD 1.09 
+
+VIII RECENSEAMENTO GERAL - 1970 
+
+FUNDAÇÃO IBGE - INSTITUTO BRASILEIRO DE ESTATÍSTICA 
+DEPARTAMENTO DE CENSOS - DECEN 
+CENSO DEMOGRÁFICO 
+
+lNS TRU ÇO(S ~E CUl t TA 
+CU l . U9 ÍNDICE 
+
+INSTRUÇÕES GERAIS 
+
+Pág. 
+I - FINALIDADES E IMFORT.1rnCIA DO CENSO DEMOGRÁFICO 
+
+1 . Censos anteriores • • . • . • • . • • • • • • . • • • • • • • • • • • 1 
+
+2 . lUnbito da investigação . . .. . . .. . . .... ....... 1 
+
+3. Cc:no são usados os dados ....... . .... .. .... . 1 
+
+4. Obrigatoriedade da prestação de informações . 2 
+
+II - DEVERES DO RECPUSBADOR 
+
+5. Obediência fiel às instruções recebidas .. . . 2 
+
+6. Cartão de identidade pessoal . ••• •• • • •.•• .• • 2 
+
+7. Sigilo uas informações ... . .. . .. . ... . .. . .. . . 2 
+
+8 . Conhecimento do Setor . • • . • • . • • • • • • • . . . . • • • • 3 
+
+9. Conhecimento do serviço .. . . . .. ... ....... . .. 3 
+
+III - ÁREA A COBRIR 
+
+10. Designação do território a cobrir . . .. . . . . .. 3 
+11. Limites do setor censitário •..•• • •••• •••• •• 3 
+
+12 . Método de cobertura do setor censi tário • • • • 3 
+
+13. Cobertura dos setores em quarteirões . ... . .. 4 
+14 . Edifícios de apartamentos . .. .. .... . .. . ... . . 4 
+15 . Setores em Cidades ou Vilas sem quarteirões. 4 
+16. Cobertura das áreas rurais . •••• • ••••••••• •• 4 
+17. Setores rurais que compreendem Povoados .. . . 5 
+
+IV - FORMULARIOS 
+
+18. Formulários utillza'lo.s . . • • • . • • • • • • • • • • • • • • • 5 
+
+19. Uso dos formulários . . .... .. . . ... ... ... .... . 6 
+20. Como deve ser processada a coleta de inform~ 
+
+ções . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6 
+
+I 
+
+INSTRUQOES ESPECIAIS 
+
+V - CONCEITOS BÂSI COS 
+
+21. 'Prédios . • ••• • . . • .• .. . • •• •• •. • • • •. .. . . ..•• •. 
+• 22. Domicílios • •• • ••• • ••• • •••••••• •• •• .•• • • • .•• 
+
+23. Domicílios particulares •••• • •••••••••• •• ••• 
+
+• 24. Domicílios coletivos • •• • • •••• •• •••••••••••• 
+
+25. Famílias • • • • • • . • • ••••• • •• •• ••• • • • • ••• •• • •• • 
+
+26. Familias conviventes •• • ••• • •• • • • ••••• • • • • • • 
+
+27. Grupos conviventes •• • ••• • • • ••••••••• •••• • • • 
+
+28. Método de amostragem • • • ••••• •• ••• • ••• • • •••• 
+
+29. Domicílios fechados •• ••• •••• •• • • ••• • ••• •••• 
+
+30. Familias residentes em dois danicÍlios • •• • • 
+
+VI - EMP~GO OOS FORMULÃRI OS 
+
+31. Boletim da .'\mostra - CD 1 . 01 •• •• • • •••••• • •• 
+
+32. Boletim da Uão Amostra - CD 1.02 • • •••• • •• • • 
+
+33. Lista de Domicílio Coletivo - CD 1 . 03 • •••• • 
+• 34. Caderneta do Recenseador - CD 1.06 •• ••• • • • • 
+
+35. FÔlhas de Coleta - CD 1 . 07 e CD 1.08 • • •• ••• 
+
+PREENCHIMENTO DOS FORMUIÁRIOS 
+
+VII - FôLHA DE COLETA 
+
+36. Localidade . • . • • • .•••••••• • •. • .•.. •• .••.. • .. 
+
+37. Logradouro •••••• • • •••• •• • ••• • • • ••• •••• • •••• 
+
+• 38. Número do quarteirão • • • ••• -• ••••• •• •• •• •• •• • 
+
+39. Número de páginas ........ ............. .. ... 
+, 40. Coluna l - Número do prédio ••• •• •• • • • • • • •• • 
+
+41. Coluna 2 - Número de ordem •••• • ••• • • • • • • ••• 
+
+II 
+
+·" 
+
+Pág. 
+
+7 
+8 8 9 
+10 11 12 13 
+14 15 
+16 16 17 
+
+• 
+
+• 
+
+• 
+
+• 
+
+• 
+
+• 
+
+Pág. 
+42. Coluna 3 - NÚmero de pavimentos. .......... 17 
+
+43. Coluna 4 - Paredes ........................ 18 
+
+44. Coluna 5 - Cobertura•••••••••••••••••••••• 18 
+45 . Coluna 6 - Piso ••••••••••••••••••••••••••• 19 
+
+46. Coluna 7 - FÔrro ••••••••••••••••••••• • •••• 19 
+47. Coluna 8 - Iluminação elétrica •••••••••••• 
+
+48. Coluna 9 - Agua encanada •••• • ••••••••••••• 
+
+19 
+19 
+
+49. Coluna 10 - Instalação sanitária .......... 20 
+
+50. Colunas 11 a 14 - Para uso do órgão Central 20 
+
+51 . Colunas 15 a 17 - Unidades Registradas •••• 20 
+
+52. Coluna 15 - NÚmero de ordem. ........... . .. 21 
+
+53. Coluna 16 - Número da depend~nci~ ••• • ••••• 21 
+
+54. Coluna 17 - Espécie ••••• • •••••••• • ••••• • •• 21 
+
+55. Coluna 18 a 25 - DcmicÍlios ·•••••••••••••• 21 
+56. Coluna lP - Número do questionário • • •••e• • 22 
+
+57. Coluna 15 Name do responsável ••••••• • ••• 22 
+
+58. Coluna 20 - CD 1.01 - Boletim da Amostra •• 22 
+
+59. Coluna 21 - CD 1.02 - Boletim da Não Amostm 22 
+
+60. Coluna 22 - CD 1 . 03 - Lista de DcmicÍlio C,2. 
+letivo •••••• • •• • •••• •• •••••••• oo • •• ••• • • 22 
+
+61. Coluna 23 - Total de pessoas recenseadas • • 23 
+
+62. Coluna 24 - Homens moradores.. .... .. .... . . 23 
+
+63. Coluna 25 - Mulheres moradoras ... . ..... ... 23 
+64. Coluna 26 - Não moradores presentes ••••••• 23 
+
+VIII - LISTA DE OOMICÍLIO COLETIVO 
+
+65. Lista n9 · · ~ ~~u•- • O •••···················· 23 
+66. Pessoas recenseadas - Total •••••• •• •••••• • 24 
+
+67. Boletins coletados ••• • •••••••••••• • •••• • •• 24 
+
+68. Nome do estabelecimento ·· · ······ · · ···· ~· ·· 24 
+
+III 
+
+• 
+
+.. 
+
+• 
+
+• 
+
+• 
+
+69. N-ilmero de ordem. ••••••••••••••••••••••••••. 
+Pág. 
+24 
+
+70. Nome do responsável pelo Boletim.. ....... . 24 
+
+71. Pessoas recenseadas •••••••• • ••• • ••••••• ••• 24 
+
+QUESITOS 
+
+IX - POPULAÇÃO 
+72. Normas gerais .•••••.•.••••••••••••.•.•.••• 
+
+73. Familia convivente (campos de identificai#>) 
+
+74. Fôlha suplementar ••••••••••••••••••••••••• 
+
+75 . NCl!le do Chefe de família .............. ... . 
+76. Assinatura do informante ............. ... .. 
+77. Quesito 1 - Nome .. ........................ 
+78. Quesito 2 - Sexo ... ................... .... 
+
+25 
+25 
+26 
+26 
+26 27 
+
+79. Quesito 3 - Condição de presença •••• • ••••• 27 
+
+80. Quesito 4 - Parentesco ou relação com o Ch~ 
+fe da família ...... .. ...... ..... . ..... . 
+
+81. Quesito 5 - Da.ta do nascimento• •••••• ••• •• 29 
+
+82. Que si to 6 - Se não souber a data do nasci -
+cimento quantos anos supõe ter .......... . 30 
+
+83. Quesito 7 - Se fÔr menor de l .0 indicar se foi registrado • • •. • • • • • • • • • • • • • • • • • • • • 30 
+
+84. Quesito 8 - Religião • • •••••••• •••••••••••• 31 
+85. Quesito 9 - Nacionalidade ••••••••••••••••• 32 
+86. Quesito 10 - Unidade da Federação ou Pais 
+
+estrangeiro de nascimento •••••••• • • •• • •• 32 
+87. Quesito 11 - Nasceu neste Município? •••••• 33 
+
+88. Quesito 12 - Há quanto tempo mora nesta Uni dade da Federação •••••• • • ••• ••• • •• • •••• :- 33 
+
+89. 
+
+90. 
+
+Quesito 13 - Há quanto tempo mora neste Mu-
+nicípio? ... .. ......... ..... ...... ... ... . 
+
+Quesito 14 - :Em· que Unidade da Federação ou 
+Pais estrangeiro residia antes de mudarse para êste Municipio? •• ••••••••••••••• 
+
+'IV 
+
+• 
+
+• 
+
+• 
+
+• 
+
+• 
+
+• 
+
+91. 
+
+92 • 
+
+93. 
+94. 
+
+95. 
+
+Quesito 15 - Situação da residência no Município onde morava anteriormente • • •••• 
+
+Que si to 16 - CÔr . .. . . . .. . .. . . . .•..•. ••••• 
+
+Quesito 17 - Sabe ler e escrever? • ••• • • •• 
+
+Quesito 18 - Freqüenta escola? ••• • • • ••• •• 
+
+Quesito 19 - Se freqUenta ou freqüentou es cola, indicar a Última série e o grau dÕ 
+curso concluído com aprovação •••••• •• •• 
+
+Quesito 2~ - Espécie do curso concluído com o.provaçao •. .. ........ .•. •.•.•.•. •. •.• •. 
+
+Pág. 34 
+
+35 
+35 37 
+97. Quesito 21 - la. Parte - Se vive em compa­
+
+nh!a de cônjuge, indicar a natureza da u nino . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37 
+
+98. Quesito 21 - 2a. Parte - Se não vive em can 
+A 1 -panhia de conjuge, indicar se e: •• • • • • • • 
+
+99. Quesito 22 - Quanto ganha em média por mês 
+
+100. QueF"..to 23 - MimicÍpio onde trabalha ou e_!! 
+t t. "J. • • ••• • •• • •• • •• • •• • •••••• • • •• ••••• •• 
+
+101. Quesito 24 - Se· não trabalhou durante o ano anterior a data do Censo, qual. a ocupação ou a situação que tem e considera como principal.? . . . . . . . . . . . . . . . . • • . . . • • . 4o 
+102. Quesito 25 - Ocupação, profissão, cargo, 
+
+função, etc., que exerceu durante mais tempo • • • • . • • • . . • • • • . • • • • • • • • • • • • • • • • • • • 41 
+
+103. Quesito 26- No. Ú1:t1ma sema.nn esta. va erercendo: 
+
+104. Que si to 27 - Classe de atividade em que exerceu a ocupação decl arada no quesito 25 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . • . . . . . . 43 
+105. Quesito 28 - Posição na ocupação declarada 
+
+no quesito 25 . ... . ... . . .... . . ... . . .•... 47 
+
+V 
+
+• 
+
+• 
+
+• 
+
+• 
+
+Pág. 
+lo6. Quesito 29 - Se vive em companhia de cÔnjug~ 
+
+indicar o número de anos que vivem juntos 48 
+107. Quesito 30 - Quantos filhos teve, inclusive 
+
+os nascidos mortos ••••••••••••••.•••••••• 48 
+
+108. Quesito 31 - Dos filhos que teve, qumtos nas ceram no ano de 1969, inclusive os nasci-
+dos mortos? . . . . . . . . . . . . . . . . . . . . . . . . . . • . . . 49 
+
+109. Que si to 32 - De todos os filhos que teve q'lal tos se acham vi vos? ••••••••..•••••••••••• ~ 49 
+
+X - DOMICÍLIOS 
+
+l.10. Quesito 1 - FamÍlia 
+, 
+
+111. Quesito 2 - Especie ........................ 
+112. Quesito 3 - Tipo ••••••••••••••••••••••••••• 50 
+
+113. Quesito 4 - Condição de ocupação ••••••••••• 51 
+
+114. Quesito 5 - Aluguel mensal ••••••••••••••••• 51 
+
+115. Quesito 6 - Abastecimento d'água •••••• . . • • 52 
+
+116. Quesito 7 - Instalações sanitárias ••••••••• 52 
+
+117. Quesito 8 - Inz elétrica •••••.•••••••••••• 53 
+
+118. Quesito 9 - Fogao . . . . .. . . . . . . . . . . . . . . . . . . . . . 53 
+
+119. Quesito 10 - Rádio •.••••••••••••••••••••••• 53 
+
+120. Quesito li - Geladeira 
+
+121. Quesito 12 - Televisão 
+
+..................... 
+
+..................... 
+53 
+
+53 
+122. Quesito 13 - Automóvel ••••••••••••••••••••• 53 
+
+123. Quesito 14 - la. Parte - Total de cômodos • • 53 
+
+124. Que si to 14 - 2a. Parte - Cômodos servindo de doI1Ili. tório . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54 
+
+VI 
+
+INSTRUÇOES GERl\.IS 
+
+I. FINALIDADES E IMPO~CIA ro CENSO DEmGRÂFICO 
+
+1. Censos anteriores - O Censo de 1970 é o VIII Recenseamento Geral do Brasil. O primeiro realizou-se em 18721 
+
+seguindo-se os de 1890, 1900, 1920, 1940, 1950 e 196o. 
+2 • .fünbito da investigação - O Censo Demográfico pe! 
+
+mite conhecer as principais características individuais da po pula.Ção presente no País e a moradora dêle ausente temporã.ri~ 
+mente, em referência a uma ocasião determinada: a noite de 31 
+de ag6sto para lg de setembro de 1970. 
+
+Além das pesquisas sÔbre as características dos habitantes do País, faz o Censo Demográfico indagações com o in tuito de obter elementos que permitam o estudo da constitui~ 
+ção das famílias, as instalações existentes nos dcmicílios, e as co.ro.cteri.st · "i.s dos prédios. 
+
+~· Utilização dos dados - O Censo Demográfico forn~ 
+cerá registros numiricos amplos e oficiais sÔbre a população e seus domicílios . Os dados obtidos possibilitarão realizar estudos que, identificando a realidade brasileira sob diversos aspectos, permitirão medidas e iniciativa.s que facilitem o desenvolvimento do País. 
+
+COl?l base nos dados censitários é que: 
+
+n) São determinados o número de representantes do 
+Congresso Nacional, das Assembléias Legislativas Estaduais e dus CÉlmaras Municipais; 
+
+b) são distribuídas as cotas dos Impostos Federais, às Unidades da Federação e aos Municípios; 
+
+c) Os órgãos governamentais pr ojetarão a expansão dos serviços públicos to.is cCl!lo: instalações de escolas, hospitais, rêde de abastecimento d'água e de esg6to, meios de transportes, etc.; 
+
+d) As entidades governamentais e part iculares anal!, 
+
+l 
+
+• 
+
+... 
+
+.. 
+
+.. 
+
+sao as características e a localização da tôrça de de inversões de capitais criando novos mercados de etc. 
+
+trabalho, trabalho, 
+
+e) As emprêsas industriais e ccanerciais conhecem as caracter{sticas e ccmposição dn população de modo a permitir seu desenvolv.imento e colocação de seus produtos. 
+
+4. Obrigatoriedade ~ prestas,ão ~ informações - T.2, dos õs indivíduos civill'hente cnpnzes sno o~rigados_por lei a prestar as informações solicitadas nos questionários. Aquêles que a isso se recusarem, bem como os que :fnlseo.rem as informações ou, ainda, usarem de têrmos evasivos ou irreverentes, es to.rãa sujeitos a multas e, conforme as circunstâncias, à penã de prisão. O Recenseador deve ter sempre em vista, entretanto, que o interêsse do Censo é obter respostas aos quesitos e não cobrar nulta de informantes. 
+
+II. DEVERES 00 RECENSEAOOR 
+
+5. Obediência fiel às instruções recebidas - A col~ 
+ta dos dados e a operação fundamento.! . Se elo. f8r 'Clol feita, serão prejudicadns tôdas o.s outras fases do serviçc As defi ciências dn coleta não poderão ser supridas. Por isso, o Re censeador deve ter o maior cuidado em seu trabalho, solicitan do esclarecil!lentos ao Agente Municipal de Estatístico. sÔbre as dúvidas ou dificuldades que encontrar no desempenho de sua tarefa. TÔda assistência será dada no Recenseador para que execute com perfeição a coleta de dados, sendo, entretanto, exercida severa fiscalização, sÔbre o seu trabalho pelas auto ridades censitárias. Quem tôr responsabilizado por omissões7 
+lacunas, desidins, erros ou informações r econhecidamente inve rídicas, será punido de acôrdo can a gravidade da falta. -
+
+6. Cartão de identidade pessoal - O Recenseador só estará em condições de agir como funcionfu.io do Recenseomento depois de receber o cartão de identidade pessoal. ~sse cartão d~verá ser exibido pelo Recenseador ao procurar o informente e t6das as vêzes em que sua autoridade f'Ôr posto. eo dúvida. 
+
+7. Sigilo ~ informações - O Recenseador manterá sigilo absoluto sSbre as informações coletadas. Não deixnrá os modelos preenchidos à visto. de pessoas estranhas ao serviço • 
+
+.. 
+
+censitário, nem dêles se valerá para orientar outros informan tes. Em hipótese alglll!la. poderá violar o sigilo das infoma:­
+ções que lhe forem confiadas (Transcrição do item respectivo do Regulamento). · 
+
+8. Conhecimento 22. Setor - O Recenseador deverá fazer un reconhecimento do terreno onde vai trabalhar, procuran do inteirar-se dos limites e d.as condições peculiares do se:­
+tor que lhe f'6r destinado. Deverá arrolar todos os Dal?licílios coletivos existentes no Setor, a fim de poder iniciar por êles seu trabalho, de modo que fiquem recenseados no pril!leiro dia de trabalho. 
+
+9. Conhecimento 22. servi90 - O Recenseador ~ ter conhecimento completo dos questionarios adotados, pois so assim poderá satisfatoriamente preenchê- los. Para tanto, deve ler atentamente estas "Instruções" e as constantes dos fomU-° 
+lários, pois deve lembrar-se que mais de 90 mil servidores em todo territóriõii'acional devem segui-las sem interpretações particulares. 
+
+os instrllI!lentos de coleta devem ser preenchidos com clareza, devendo as respostas ocupar apenas o espaço para êsse f'iJ:J. reservado. 
+
+III. ÁREA A COBRIR 
+
+10. yesignação do Território ~ cobrir - Nol"I!la.ll!lente o Recenseador e designado para cobrir UI:la parte do território. 
+Essa área é designada. "Setor censitário" . 
+
+11 • Limites do setor censitário - Na parte da f'ren te da Caderneta do. Recenseador encontra- se a descrição dos ll m.ites do setor, que devera ser fiel.l!lente qbedecida. . Na parte anterior interna. da. capa se encontr a o mapa do setor, para me lhor orientação dos trabalhos de coleta. Fora do seu setor 
+
+~ censitário o Recenseador não teci qualquer autoridade, a não ser se receber do Agente Municipal de Estatística algum.a l!lis­
+~ão específica. 
+
+12. Método de cobertura do setor censitário - Os mé todos adiante descritõS destinaJ!l-se-a :manter un registro uni:­
+foroe das unidades que visitar em seu setor, e obter um Recen seamento cmpleto. O Recen~eador deve seguir o nétodo (ou os 
+
+.. 
+
+métodos) que mais se ajusta às condições existentes em seu s~ 
+tor. 
+
+13. Cobertura dos setores em quarteirões - Se o setor em que o Recenseador estiver trabalhando f'6r dividido em quadras ou quarteirões, deverá fazer a cobertura de um quarteirão, de cada vez. Não deve andar para cima e para baixo pela rua. Caneçará cada quadra por um fuigulo ou esquina, seguindo na direção dos ponteiros de um relógio, em tôrno do mesmo, até voltar ao ponto de partida. Não deverá esquecer de percorrer um só pátio, um só corredor, uma só passagem na quadra. Em outras palavras, deverá percorrer a quadra por to ra e por dentro, antes de passar à outra. Não deverá julgar se há ou não UI!l8 unidade a recensear, irá ver e indagar antes de passar à seguinte. 
+
+;4. Edifícios ~ apartamentos - Ao fazer a cobertura de edifl.cios de apartamentos ou outros ed.ifÍcios c0t1 muitas unidades, é preciso muito cuidado para não passar por alguDa sem recensear. Para maior facilidade subirá ao Último pavimento e virá indagando, porta por porta, mesmo que lhe ~ 
+reça pertencer a uma unidade já recenseada. Não esquecerá os terraços e subsolos . 
+
+15. Setores ~ Cido.des ~Vilas ~ quarteirões -
+Se o setor f'6r seci. quadro.s ou quarteirões, fará a cobertura dos prédios rua por rua, estrada por estrada, um lado de cada vez. Em certos casos, será talvez melhor, interromper a cobertura de uma rua principal, para. recensear unidades de ruas laterais, ao invés de fazer a cobertura seguida da artéria principal. Sempre que puder, ~ste roteiro, deverá ser evitado. 
+
+16. Cobertura das áreas rurais - Se tiver sido de-
+-~ , signo.do para um setor censita.rio rural, devera e~aminar aten-
+
+tamente seu mapa, escolhendo a estrada principal mais próxima de sua resid~ncia. Sugerimos localizar o ponto eI:l que essa estrada toca. a linha limítrofe de seu setor de recenseamento, 
+
+i 'xim ' e ' r b rt ria s pro o a sua casa. omeçara por azer a co e ura nes-
+se ponto e continuará até o fim da estrada ou até onde a mesI:l.a encontrar outra linha limítrofe. Fará a cobertura de t6-
+das as estradas paralelas a essa estr ada principal ou que a cruzEll!l e, da mesma forma, fará a cobertura de t6das as demais estradas eI!l seu setor censitário. 
+
+Como nas áreas rurais existem muitas casas que não podem ser avistadas de qualquer estro.da, deverá indagar a respeito das meSl!las no final de cada entrevista. Perguntará queo. são os seus vizinhos e onde noran. Se possível, pedirá que lhe indiquem, no mapa., n localização dêsses lugares. somente por indagação ser- lhe-ó possível garantir a cobertura 
+
+• ccnpleta do seu setor censitário. 
+
+.... 
+
+17. Setores rurais que coopreendem Povoados - ~ fr!:. 
+qU.ente nas zonas rurais existirem agl.cnerações de residênc:ias, que possueo. UI:l naoe pelo qual é conhecido, geralmente eri tôrno de igrej a, pôsto de gasolina, estabeleci.I:J.ento comercial., etc. , e cu ios ~oradores exerçoo suas atividades econômicas, não eo. tunção do interêsse de uo proprietário único do solo, porén do próprio agrupaoento. 
+
+Essas l ocalidades, que não t&i a categoria de sede da circunscrição, são conhecidas, conforme a região, por uaa designação antes do nome propriamente dito. Na sua maioria elas são classificadas cario Povoados ou Arraiais. El!l alguns casos são designadas, impropriamente, como Vilas ou Bairros. 
+Às vêzes são designadas pelo acidente geográfico, perto de on de estão localizadas, tais como: Três Córregos, Riacho Azul -; 
+Capão do Gato, Capoeira Rosada, etc. Grande maioria, porém, não sofre neDhuma elas i fica.ção e são conhecidas semente por 
+UI!l nome, tais ccno: Areial, Barro Vennelho, Pau Grande, Cruzeiro, Grotão, Santa Maria, Barreira, Pontal, Capoeira, Enc~ 
+zilhada, etc. 
+
+Seja qual fÔr a designação e nome que tiverem são localidades que, na região, identificam, perfeitamente, a localização das residências de seus moradores. 
+
+O Censo tem necessidade de conhecer essas localidades, bem cooo os domicílios nelas existentes e as caracteristicas de seus moradores. 
+
+Os Recenseadores de setores da zona rural, deverão ter o máximo cuidado em destacar nas fÔlhas de coleta, os l~ 
+çamentos referentes aos aglcnerados residenciais, can uma designação conhecida, de acôrdo com as instruções ministradas no item referente ao prcenchi~ento 2!:! fÔlhas ~ coleta • 
+
+IV. FORMULÃRIOS 
+
+18. Formulários utilizados - Os formulários usados no Censo Demográfico são os seguintes: 
+
+CD 1.01 - Boleti.I!l da Amostra 
+CD 1.02 - Boletim da Não-Amostra 
+CD 1 . 03 - Lista de Dal!licilios Coletivos 
+CD 1.06 - Caderneta do Recenseador 
+CD 1.07 - F6lha. de Coleta 
+CD l.o8 - F6lba. de Coleta 
+
+19. Uso dos fomuló.rios - Os fornulários do Censo 
+Demográfico, cujas~rmas de preenchimento serão discutidas no capítulo próprio são: 
+
+CD 1 . 01 - Boletim da Amostra - destinado n investigação das características da'S'"pessoas recenseadas em dantcílios selecionados para as investigações da al!lostrn, e para o levantomento das características dos domicílios; 
+
+CD 1.02 - Boletim da Não-AI:lostra - destinado à investigação das caracterlsticãS ãnS" pessoas recenseadas em domicílios não selecionados para as indagações da amostre.; 
+
+CD 1.03 - Lista de Domicílios Coletivos - tem por fil!l controlar a distribuição e o movimento dos boletins preen chidos nos domicílios coletivos, e, determinar, nesses damic! 
+lio3, as pessoas a serem recenseadas nos boletins CD 1.01 e 
+CD 1.02; 
+
+CD 1 . 06 - Caderneta do Recenseador - destina-se a reunir as F6lbas de Cõleta e a'S"'Listas de D:lmicÍlios Coleti­
+~ e a reSUI!lir o'""trabalho do setor; --
+
+CD 1.07 e CD l.o8 - F6lhas de Coleta - destinem- se à investigação das características do'S"'prédios, a controlar o trabalho do Recenseador e determinar os dCJ!licÍlios particulares em que serão utilizados os boletins CD 1.01 e CD 1.02. 
+
+20. ~ ~ ~ processada ~ colete ~ informa; ções - O Recenseador, a partir de 19 de setembro, preenchera os boletins à medida que visitar os domicílios. Convém lembrar que as respostas, mesmo quando obtidas em época posterior, deveo referir-se à situação verificada na noite de 31 
+de agôsto para 19 de seter:lbro. 
+
+A coleta deve processar- se de maneira sistemática e os lançanentos serão feitos nas F6lhas ~ Coleta, ,na ordem em que o Recenseador percorrer o setor. Quando, porem,existirem no setor D0t1icílios Coletivos, o Recenseador deverá iniciar por êsses domicÍlios, de sorte a conseguir recolher, no dia 
+19, todos os boletins a êles referentes, eobora o lançaoento na F6lha de coleta deva ser na ordem em que percorrer o setor. 
+
+INSTRUQOES ESPECIAIS 
+
+V. CONCEI'roS MSICOS 
+
+21. Prédios - Para fins censitários, entende-se por prédio tÔda edificação ocupada. ou não, qualquer que seja o ln!! 
+terinl eripregado na sua construção e o fim a que se destina , inclusive os prédios !!.1_ construção, desde que estejm:l levant!! 
+da.s as paredes externas e ültinadn a cobertura. 
+
+No recenseamento dos prédios deveri ser os critérios seguintes: 
+
+observados 
+
+a) O edifício isolado ou não, que tiver entrada co­
+~um para todos os moradores ou entrada especial para cada. pavimento, será considerado ~ prédio; 
+
+b) O edifício de telhado ~orrido, poréD repartido internaoente por uoo. parede divisória, tendo cada parte sua entrada independente, será contado CCl!lO dois prédios; 
+
+c) O grupo de casas de telhado corrido, CCl!l portas de entrada independente, embora constituindo uma só avenida, será considerado CCl!lO diversos prédios (convéD assinalar que o conjunto de tais habitações tBl:lbénr é conhecido ccmio Vila); 
+
+d) Nos conjuntos residenciais, serão considerados tantos prédios quantas forem as entrad.as principais independentes de cada bloco de apartamentos; 
+
+é ) Serão considerados cCl!lo prédios isolados os edifÍcios que ccmpõern u:ci grupo destinado ao neSiilo fim (hospitais, quartéis, colégios, sanatórios, etc.), embora possuaD u:cia ún! 
+ca entrada no logradouro; 
+
+f) Não serão considerados prédios isolados as pequ!:_ 
+nas construções que constituam dependências anexas a um prédio, destinadas, geralmente à guarda de animais, veículos, utens!lios, etc., ou a alojamento de empregados dcmésticos e bem o.ssm as construções que não possuam paredes externas. • 
+
+22. Domicílios - Endende-se, para fins censitários, como Domicílios os locais estrutural.Dente independentes, que servem de coradia, formados por um ou mais c6modos, cem entra da privativa.. Por extensão, são considerados também cano Do:­
+mid.lios prédios em construção, embarcações, veículos, barracas, tendas, grutas e outros locais que estiverem sendo utili zados para moradia na d.ata do Censo. -
+
+Segundo a caracterização dos grupos de pessoas que o habitam, os dca:nicílios podem ser particulares ou coletivos • 
+
+23. Domicílios particulares - são habitações que serven de nora.d.ia a uma,duas ou td~s famílias (item 25). 
+
+Quando os domicílios particulares forem habitados por quatro ou mais familias serão considerados, para fins de coleta, donicÍlios coletivos. 
+
+Para efeito censitário, o estabelecimento camerc:ial, industrial, etc., que serve de moradia a uma, duas ou tr~s farnílias, será considerado domicílio particular. 
+
+A exemplo dos edifícios de cpartaaentos, as casas de c6rnodos (cabeQaS de porço, cortiços, etc.) serão consider~ 
+d.as cano um conju:_ ':o de dOI!lic!lios particulares. 
+
+24. Dotrl.cÍlios coletivos - são hnbitnq3es que se~ 
+~ de moradia a um grupo convivente ou a famílias, na qual a dependência dos moradores, em relação ao Chefe do dcmicÍlio, se restringe ao que interessa à disciplina da coletividade 
+(recolhimentos, conventos, manicômios, penitenciárias, postos militares, quartéis, navios de guerra, etc.), ou à realização 
+
+' de fins não dcmésticos (hotéis, pensões, asilos, orfanatos, colégios, barcos nercantes, etc.), ainda que funcionem ec mais de um edi:fÍcio, caso em que, geralmente, há um prédio principal e outros dependentes, construídos em área de t erreno comum. 
+
+As fazendas, estâncias, engenhos centrais e sítios, conquanto, sob certos aspectos, se confundam ca:i ns habitações acima referidas, não são considerados dcx:iicÍlios coletivos. 
+
+O que distingue o primeiro grupo de habitações col~ 
+tivas do segundo, é a natureza do regime disciplinar; enquanto nos recolhimentos, manicômios, penitenciárias, quartéis, colégios, etc., o que especialmente se considera como base da vida em cor.nlI!l é a convivência entre moradores, nas fazendas, estâncias, engenhos centrais , sítios, etc. , o que particularmente se disciplina é o trabalho do pessoal residente. 
+
+Convém lembrar que, para a realização de trabalhos agrícolas extraordinários, que reclaman grande nÚl!lero de braços, são coo.unente contratados indivíduos estranhos à propri~ 
+d.ade, que r eceben, além de paga em dinheiro ou produtos, dornida e comida. À vista d.as condições especiais de que se reveste a situação dêsses trabalhadores, são êles excepcional­
+~ente considerados oorad.or es de domicílio coletivo, porque, dormindo ou não eo alojamento comum, recebem todos nlinentação fornecida pelo eopregador. 
+
+Os prédios !:!!! construção, onde residam os empr egados do. obra, serão considerados, para efeito de preenchimento de questionório: 
+
+DOl!liCÍlios particulares, quando o número de recenseados fôr inferior a 6 operàrios; 
+
+DOl!licÍlios coletivos, quando o número de dos fÔr de 6 ou mais operarios . 
+
+recensca-
+
+25 . Famílias - ~ ca fins censitários ccm:i.o família o conjunto de ~essoas ligadas por tesco ou de dependência doméstica que noraz:l no lio. 
+
+considero.-se laços de pare!!_ 
+I:J.esmo damicí-
+
+O indivíduo que vive só, nun domicílio particular, será considerado cano Ul:la família. Se ocupar UI!1 d01?1icílio on de vive uoa far.iÍlia, eará considerado como cooponente dessa f anÍlia, COI:l.O empregado, hóspede, pensionista ou agregado. 
+
+Considera-se tambéo como família todo o conjunto de, no aáximo, cinco pessoas que :moram nUI!l dCD.icÍlio particular, sem estarCIJ ligadas por laços de parentesco ou de depen-
+~ , . Qu , d f"" dencia domestica. ando o nUI:lero essas pessoas or supe-
+rior a 5, será considerado, para fins consitários, COl!lO domi-
+cilio coletivo. ----
+
+26. Familias convi v~nt·::?S - Quando duas ou três f'el!lÍ 
+lias, de no mínimo duas pessoas;-;·cuparet;1. UI!l mesoo da:iiciliÕ 
+particular, serão consideradas cceo famílias conviventes . 
+
+As famílias convive~tes podem ser: P<}I'entes ou não 
+}'~~' dependendo do. ex:Lstencia ou não do vinculo de pare!!_ • 
+
+.. 
+
+tesco. 
+
+são exemplos de famílias conviventes: 
+
+a) Pai e filhos, ccn as respectivas familias, residindo num mesmo domicílio; 
+
+b) Irl!lãos, com as respectivas famílias, residindo num I:tesmo domicílio; 
+
+c ) Parentes do ce.seJ. chefe da fariília responsável pelo domici11 ~ , desde que vivendo eo companhia de cônjuge ou de pelo menos um descendente; 
+
+d) Patrões e eI:tpregados, ccn as respectivas famílias, residindo nUill mesmo domicílio; 
+
+e ) .AI:ligos ou colegas, com as respectivas famílias, residindo nun mesno danicÍlio. 
+
+27. Grupos conviventes - t o conjunto de pessoas 
+SeI?J. laços de parentesco ou subordinação doméstica que viveo no mesmo domicílio, ligadas por vincules de disciplina ou de interêsse comuo (religiosos em conventos; hóspedes em hotéis e similares; I:tilitares em quartéis; estudantes e??i internatos; asila< '3 em instituições de assistência, etc.). 
+
+28 . Método de amostragem - A adoção do método de amostragem na coleta visa permitir a obtenção de dados referen tes a um conjunto através de indagações formuladl:i.s apenas ã uma parte dêsse conjunto, com economia de tempo e conseqfiente mente r edução de custo. -
+
+A aplicação da amostragem é fato comum na Vida de todos nós e , muitas vêzes, se impõe como único processo admi~ 
+sivel. 
+
+Quando queremos cc:mprar uma mercadoria examinamos 
+1.ll:la pequena amostra e por ela concluímos das qualidades do conjunto - um punhado de grãos de arroz nos indica a queJ.idade de un saco que pretendemos comprar, ou nUill palmo de fazenda nos baseomos para comprar um "corte". Ninguém pensará em ex.ominar grão por grão um saco de arroz que pretende ccmprar, a homogeneidade do materieJ. nos permite conhecer a qual.ido.de do tod0, baseado no exame de uma amostra tão pequena. 
+
+Essas aplicações da amostra não diferem em essência das que são feitas em levantamentos estatísticos. Apenas, ne~ .. 
+
+tes levantSI!lentos, torna-se necessário o emprêgo de técnica adequada a t'im de garantir uma perfeita seleção e o conhecimento do êrro provável. 
+
+Atualmente o método de Ol?lostragem vem sendo amplamente empregado nos levantamentos estatísticos. No Recenseamento de 1960 essa técnica já foi empregada, com absoluto êxi to, embora circunscrito a um pequeno número de indagações. -
+
+Para o Censo Demográfico de 1970, as indagações a serem formuladas pelo método de amostragem foram bem aopliadas, tanto que sàmente serão feitas 10 indagações a tôdas as pessoas, as demais só serão feitas, aproxitnademente, a un quarto da população, denominando-se essas perguntas Quesitos de AI:lostra. 
+
+A amostra será formada por 25~ dos Domicílios Particulares e pessoas neles recenseadas, e 25~ das FronÍlias---mi caoponentes dos Grupos Conviventes recenseados em Domicílios 
+Coletivos, e será deteroinada do seguinte modo: 
+
+a) nos DaoicÍlios Particulares serão empregados os 
+Boletins CD 1.01 nos damidlios cujos lançamentos na Fôlha ~ 
+Coleta, coincidirem eco as linhas de 8Ilostra; 
+
+b) nos IXxiicílios Coletivos serão empregados os Boletins CD 1.01, para as fanÍlias ou pessoas avulsas registradas nas linhas de amostra constantes da Lista ~ Dol!l.icÍlios 
+Coletivos. 
+
+Num e noutro caso essas linhas são dispostas em intervalos iguais (de 4 em 4 linhas, UI!la será. de anostra), fàcilmente reconhecível pelos traços grossos e por una indicação "Linha de .Anostra". 
+
+29. DacicÍlios fechados - Sempre que o Recenseador encontrar uma casa (ou apartamento, etc.) fechada procurará saber se está desabitada ou se a fenilia está ausente. 
+
+Quando a casa (ou apartenento) estiver desabitada., o Recenseador limitar-se-á. aos lançamentos relativos ao prédio, nas FÔlhas de Coleta, de acôrdo com as instruções próprias. 
+
+No caso dos dCl!licÍlios ocupados, porém fechados na data do Censo, o Recenseador verificará se o danicílio serve ocasionalmente de residência (dO.t:J.icÍlio de veraneio, casa de • 
+
+.. 
+
+campo, etc.) ou se a família está tei:iporàri8I!l.ente ausente (em viagem de passeio ou negócio, etc.). Na primeira hipótese sõ 
+~ente serão feitos os lançamentos relativos ao prédio, na F'Ô= 
+lha de Coleta, indicando na coluna "Espécie", que o oesmo se encontra "Fechado" . Na segunda hipótese, isto é, se a família estiver temporàriamente ausente, o Recenseador fará o registro do dCl:licÍlio na F'Ôlha de Coleta e voltará posteriormen te a fim de coletar os dados referentes à familia e ao dcmicf lio. Na hipótese de peI'l!lanecer a família ausente até o térmi no da coleta, o Recenseador recorrendo à vizinhança, registr;: 
+rá, pelo menos, as informações dos quesitos 1 a 4 referente; às pessoas ~ os quesitos referentes ao Domicílio. 
+
+30. Familias residentes em dois domicílios - As famílias que, possuindo duas moradia'S;' residem parte do ano em 
+UI!la e parte cm outra (cano é freqüente entre fazendeiros que têm filhos menores estudando - o cônjuge residindo, durante o ano letivo, na residência da cidade con os filhos que freqUen tao escola, e o fazendeiro, can os filhos maiores na fazenda} 
+serão recenseados de ncôrdo com os critérios seguintes: 
+
+a} No dcmicÍlio onde estiver presente na data do 
+Censo, a maior parte da família, serão recenseados todos os menbros dessa fBI:lÍlia, registrando-se cada um dêl.es no quesito 3, conforme o caso, cano morador presente ou morador ausente. 
+
+b } No damicÍlio onde estiver a menor parte da frunília, sàmente serão recenseadas as pessoas presentes na data do Censo, registrando- se cada uma delas no quesito 3 CC!:lO não morador presente. Neste caso o Recenseador deverá fazer a s~ 
+guinte a.notação no roda.pé do boletim "A familia completa foi recenseada na • •• ••• •• ••• • " (Enderêço, Distrito e Município} . 
+
+VI. EMPRtoo ros :roRMULARios 
+
+31. Boletim d.a. .AI!lostra - CD 1. 01 - Será usado para as faoÍlias recenseadaS-em danicÍlios particulares indicados para responder às perguntas de amostra, e para as fao{lias ou pessoas componentes dos gru;pos conviventes indicados para, no danicÍlio coletivo, responder às perguntas de aI:lostra • 
+
+Os dC11?1icÍlios particulares de aI?J.ostra serão indicados através das FÔlhas de Coleta, e nos dcmicÍlios coletivos • 
+
+• 
+
+a indicação será feita pela Lista de Domicílios Coletivos para as famílias e pessoas componentes do grupo convivente que responderão às perguntas de anostra. 
+
+32. Boletim da. Não Ar::lostra - CD 1. 02 - Será usado para as famílias (inclüSiYe"'""aS-recenseada.s em da:iicílios coletivos) e as pessoas componentes de grupo convivente, não in dicada.s para responder às perguntas de amostra. -
+
+Cada família (ver conceito no item 25) será recenseada el!l um boletim - conforme o caso CD 1.01 ou CD 1.02 , podendo haver onis de um boletim para um meSI:lo domicilio. Nos domicílios particulares quando houver mais de uma família - fa mílins conviventes - todos os boletins serão da. mesma espécie dependendo de ser ou não domicílio de amostra. 
+
+Cadn camponente de uo gru.po convivente sendo em um bolet:i.J:l, CD 1 . 01 ou CD 1 .02, conforme do para responder ou não nos quesitos de amostra. 
+
+; 
+
+sera recen-
+seja indic!:, 
+
+33. Lista de Da:licÍlio Coletivo - CD 1.03 - Eb cada. 
+dcxnicÍlio coletivo serão usada.s tantas Listas quantas forem necessárias, de acôrdo cOt:J. o núoero de feJ!1Ílias e pessoas avulsas a r ecensear. Quando se utilizar, no mesmo dOl:!licÍ:iÕ, 
+~ais de uma Lista, todos os coopos de localização e iden~- ficnção deverão ser preenchidos de i:m.neira idêntica, nos diversos exeoplareo • 
+
+Sendo enprega.da mais de uma Lista, no meSI!l.o dwicílio, tôdas as linhas da. 2a.. Lista serão renumerada.s , seguindo na ordem da seqüência impressa, a. caoeçar da linha n<? 1 que passará a ser a 133· 
+
+Eb cada linha da Lista de Darn.icÍlio Coletivo, seré registrado o nome do chefe da famí--i:-ia, quando se tratar de famílias, e o nOl!le de cada recenseado, quando se tratar de 
+COI!lponente de grupo convivente (pessoas avulsas). Deverão ser registrados, primciraJ!lente, os naoes dos chefes de fru:iília . 
+
+_ A primeira linha da Lista a preencher variará de a-
+côrdo can o número do setor. Sera correspondente ao alga.risºº d.as unidades do número do setor. Assim, por exe!!lplo, se o setor tiver o número 35, os lançamentos nas Listas de D<Dicílio Coletivo serão iniciados na linha 5, eo qualquer dCl'.!licilio coletivo dêsse setor. • 
+
+• 
+
+As perguntas de ru:iostra serão foniuladas pare. os componentes de fanÍlias e de tçt:upos conviventes registrados nas Linhas de .Amostra. 
+
+As Listas, depois da conclusão do setor, deverão ser guardadas dentro da Caderneta 92_ Recenseador, em ordem nu mérica crescente após a Última FÔlha de Coleta. 
+
+34. Caderneta do Recenseador - CD 1 . 06 - Destina-se a delil!litar e identificar a urea de coleta, e a controlar e reSUI!lir o trabalho do Recenseador . 
+
+A parte da :frente, que será preenchida pelo Agente 
+Municipal de Estatística, apresenta a descrição do Setor ~­
+si tário, campos de identificação e campos destinados ao resumo dos trabalhos; no vêrso será apôsto o mapa do Setor censitário. 
+
+A parte posterior a ser preenchida pelo dor, conté:ci o quadro dos resumos de cada págl.na da coleta. 
+
+Recensea.­
+f6lha de 
+
+As FÔlha.s de coleta e as Listas de Domicílios Coletivos, depois de preenchidas serão colocadas dentro da Cader­
+~' em ordem crescente. 
+
+35 . FÔlhns de coleta - CD 1 . 07 e CD 1 . 08 - DestinDD.-se a controlar o trabalho do Recenseador, obter informações sÔbr~ as características dos Prédios e a indicar os dom!. 
+cílios particulares de amostra. 
+
+Nas Cidades, em cada FÔlha de coleta, apenas serão registradas infoniações relativas a ui!iã' face do quarteirão. 
+
+Nas Vilas, em cada página da FÔlha de coleta,apenas serão registradas infonnações relativas a um logradouro (rua, avenida, estrada, p~voado, arraial, etc.). Concluindo oregistro dos pré~ de um 18gradouro, as linhas em branco que restarem serã~lizadas can um traço oblíquo. Os prédios do logradol.iro a seguir serão registrados na página imediata e, dêsse modo, sucessivamente, até o tér.cino do setor. No caso dos lançamentos referentes ao logradouro ultrapassarem o núm~ 
+ro de linhas da página, o Recenseador fará o registro na página seguinte e repetirá o nome do logradouro nas páginas ut!, lizadas. Assim, cada página da fÔlha de coleta sàmente cont~ 
+rá lançamentos referentes ao logradouro cujo nome figurar na parte superior . 
+
+Nas propriedcdes rurais (fazendas, sítios, etc . ) cm que houver 5 ou ~ais domicílios, o Recenseador procederá cc:mo se estivesse recenseando un logradouro diferente e registrará em pri.neiro lugar a residência do proprietário ou administrador da fazenda, sítio, etc. , eco seguidn os deoais domicílios. 
+
+As páginas da F'Ôlha de coleta serão nuneradas eI:l e.e: 
+d.a setor a começar de 1, na ordeo eL1 que forem preenchidas. 
+
+As linhas da F'Ôlha de coleta se destinan ao registro de todos os prédios ou domicilies existentes no setor . 
+
+É indispensável que os registros sejn.m feitos, rigo rosomentc, na orden eri que o Recenseador fÔr percorrendo o se tor, paro que não haja influência na seleção dos dor:iicÍlios de anostro. . 
+
+As linhas eo negrito assinaladas cono "DooiCÍlio de 
+IU!lostra" indicarão os DmiCÍlios particulares en que deverá ser usndo o Boletim CD 1 . 01 . Para os dcr:licflios coletivos, a indicação do Boletio (CD 1 . 01 ou CD 1 . 02) a ser usado sera de terminada pela Li ta de Donicílio Coletivo, independentenente das linhas de lanç::üJentos na F'Ôlha de coleta. 
+
+Por~ melhor aplicação do nétodo de anostragcn,utili zo.r-se-ão · dois nodelos de FÔlha de coleta (CD 1. 07 e CD 1. 08h° 
+os quais serão usados altcrnadanentc. Nos setores ímpares, a prineira F'Ôlha de coleta a ser usada será o modêlo CD 1 . 07 e, nos setores po.res, o oodêlo CD 1 . 08, cone por exemplo : 
+
+No setor n~ 35 a prioeira FÔlha de coleta será o mo dêlo CD 1 .07, n segunda o nodêlo CD 1.08, n-terceirn o CDl.07 
+e assin succssivar.iente . 
+
+PP.EENCHIMENTO OOS roRMULARIOS 
+
+VII - FÔLHAS DE COLETA 
+
+36. Localidade - Deverá ser registrado qual é conhecido o local ou região em que estão os prédios registrados na FÔlha de colctr . o nonc pelo localizados 
+
+ExEmiplo: 
+
+Povoado de Barra Grande 
+Bairro Jardim América 
+Arraial do Cabo 
+
+37. Logradouro - Devem ser registrados 8 categoria e o nome do logradouro, como por exel'!lplo: 
+
+Avenida das Bandeiras 
+Rua Visconde de Niterói 
+Praço. Quinze 
+
+Na hipótese de não cxistiren êsses elementos, o Recenseador procurará registrar indicações que permitan localizar os prédios registrados na FÔlha de coleta, cooo por exenplo : 
+
+Morro dos Cabritos 
+Estrada do Contôrno 
+Fazenda Santo Antônio 
+Igarapé Po.cará 
+
+38. N9 do quarteirão - Neste cru::i.po serão lanço.dos o núnero e a face do quarteirão onde estão local zndos os prédios registrados na fÔlha de coleta, de acôrdo com a numeração constante do map~ do Setor censitário . 
+
+No caso de não haver nuoeração de quarteirão, regi~ 
+trar 000 (três zeros) . 
+
+39 . N~ da página - Neste catipo serão nuoeradas seguidaoentc as Folhas de coleta, a c0I:1eçar de 1 em cada setor, na ordem em que foreo]?reenchidas . 
+
+4o. Coluna 1 - Número do Prédio - Todos os prédios têm, eo geral, uo número no logro.douro. l!:sse é o número que deve ser registrado nesta coluna. Quando o edifício possuir mais de uo número no oeSt!lo logradouro, o Recenseador rcgistr~ 
+rá os núneros extremos, separados por traço obliquo(Ex: 26/ 32 
+ou 121/153) . 
+
+Quando o prédio tiver rn.ll!leração cn oais de un logr~ 
+douro, por ser de esquina, ter fundos para outro logradouro ou ocupar una quadra inteira, será registrado apenas no logr~ 
+douro onde se encontrar sua entrada principal . 
+
+Tratant:1o- s•- de "avenidas" ou "vilas particulares", o • 
+
+.. 
+
+., 
+
+Recenseador registrará o número da entrada e, adiante, separa dos por un traço obliquo, os números romanos ou arábicos, ou as letrns que designnretl as cnsas dentro da "avenida" ou "viln" . Assin, os lançoo.entos de 4 casas existentes na "vila" 
+n9 37, do. ruo. Joõ.o Alfredo, serial!l os seguintes: 
+
+37/I, 37/II, 37/III, 37/IV ou 
+37/l, 37/2, 37/3, 37/4 ou 
+37/A, 37/B, 37/C, 37/D 
+Quando o prédio não tiver um número no Logradouro, 
+
+deverá ser registrado S/N. 
+
+Nos casos de edif"Í.cios de apartamentos ou c&:iodos será registrado, apenas UCla vez, o número do no logradouro. 
+
+casas de prédio 
+
+As construções rústicas, frequentes na zona rural, tais como paiói s, barracões, cOchcleiras, palhoças, abrigos contra a chuva, desde que não tenÍial!l moradores, não devem ser registro.das como prédios. 
+
+41. Coluna 2 - NÚmero de ordem - Cada prédio será registrado en uma linha distinta-.- O primeiro prédio registra do en cada setor t e: ~.: o núncro l. O número do Úl ti.mo lança:' 
+mento corresponderá ussi.m, à SOI:l8. dos prédios registrados. 
+
+Constituirão lançamentos eI:l linhas distintas, recebendo número de ordem próprio na Coluna 2: 
+
+a ) As casas de "avenida" ou "vila"; 
+
+b) Prédios anexos, subordinados a um principal, cono sejao pavilhões de Casa de Saúde, alojamento de quartéis, dependências de umn fábrica, etc.; 
+
+c ) Edifícios separados, embora constituindo uo só bloco. 
+
+Para os dOCliCÍlios improvisados não localizados en prédios não serão feitos lançamentos nas colunas 1 a 10, devendo ser registrada a natureza dêsse da:?dcilio, camo por exempl o: Embarcação, Carroça , Tenda, Gruta, Galeria, etc. Nes 
+
+,... d , 4 tes casos o pr eenchinento da folha ~ coleta, tera inicio na coluna 15. 
+
+42. Coluna 2 - Número ~ pavimentos - Deverá ser r~ 
+gistrado nesta coluna o numero de pavimentos ou andares que • 
+
+possuir o prédio. 
+
+Entende-se por pnvimento tôda a parte habitável de um edifício, situada no mesmo plano. Assim, um prédio térreo te~á un pavimento; um prédio assobro.dado, sem porão habitável, dois pavi..nentos ; um prédio assobradado coo porão habitável, três pavimentos, e assil!l por diante. Do número de pavimentos de uri pr~dio construído sôbre "pilotis" deverá constar o térreo ca:i.o um pavi.J!lento. 
+
+O prédio cujo número de pavimentos não fÔr o mesmo en tôdas as faces, figurorá com o núnero de po.vimentos da face que os ti ver em I!laior quantidade. 
+
+43. Coluna 4 - Paredes - Conforme o material predominante empr egado nas-paredes externas do prédio será registrado o cÓdigo (número ) correspondente. Assim será registrado: 
+
+i - Se as paredes forec de alvenaria (tijolo, pedra, cimento-armado, adobe ou taipa revestida); 
+
+2 - Se as paredes foren de madeir a aparelhada; 
+
+3 - Se as paredes forem de taipa não revestida (so­
+~apo ou pau- a-pique ); • 
+
+4 - Se as paredes foretn de outro material não discrim.inndo anteriormente, como: 1?1D.deira não aparelha.da, oaterial de vasilhame usado, lona, etc. 
+
+44. Coluna 2. - Cobertura - Conforme o .material predCll!linante empregado rui. Cobertura (telhado), será registrado o código correspondente. Assim será registrado: 
+
+l - Se a cobertura f'6r de telha de barro; 
+
+2 - Se a cobertura fÔr de palha ou se.pê; 
+
+3 - Se a cobertura. fÔr de zinco ou fÔlha de zinco; 
+
+4 - Se a cobertura fôr de chapa ou fÔlha de Cimento 
+-anianto; 
+
+5 - Se a cobertura fÔr uma laje de concreto; 
+
+6 - Se a cobertura fÔr de oaterial não discriminado anteriormente, como: madeira , material de vasilhame usado, pano, lona, etc. • 
+
+• 
+
+45. Coluna 6 - Piso - Conforme o material predaninante empregado no Piso (assoalho), será registrado o código correspondente. Nos domicílios onde o piso fÔr de mais de um material, deve ser considerado o piso dos dormitórios. Assim será registrado: 
+
+1 - Se fÔr pavimentado de madeira ( tábua, taco, etc.); 
+
+2 - Se fÔr de terra; 
+
+3 - Se fÔr de cimento; 
+
+4 - Se fÔr de cerâmica ou ~saico; 
+
+5 - Se a pavimentação fÔr de material não discriminado anterioI'I!lente, cano: tijolo, plástico, ladrilho, pedra, etc. 
+
+46. ColUI;la 7 - FÔrro - Conforme o material preqaminante empregado no F'Ôrro, sera registrado o código correspon-
+
+' " dente, meSl!lo que neo todos os compartimentos possuam forro. 
+Assim será registrado: 
+
+digo: 
+
+1 - Se o fÔrro f"or de La,ie de concreto (massa, estuque ou cimento); - · -
+
+2 - Se o fÔrro fÔr de Madeira (tábua ou placa prensada); 
+
+3 - Se o fôrro fÔr de Esteira ou Palha trançada; 
+
+4 - Se o fÔrro fÔr de material não discriminado anterio~ente c<no: (plástico, pano, etc.); 
+
+5 - Se não houver fÔrro em nenhUI!l canpartimento do prédio. 
+
+47. Colunaª ~Iluminação elétrica - Registrar o có 
+
+l - Se o prédio f6r servido por iluninação elétri-
+ca, ligada ou não a uma rêde geral; 
+
+2 - Quando não houver ilUI:linação elétrica. 
+
+48. Coluna 2 -~ encanada - Registrar o cÓdigo: 
+
+l - Quando houver água encanada no interior do pré-
+dio, ligada ou não a uma rêde geral; código: 
+
+2 - ~ qualquer outro caso 
+
+49. Coluna 10 - Instalação sanitária - Registrar o 
+
+1 - Rêde geral - Quando o o.parêlho sanitário esti-- ,... ver ligado a uma rede coletora geral; 
+
+2 - Fossa séptica - Quando o aparêlho sanitário estiver ligado a êsse ti~o de fossa, mesmo que es 
+
+, sa sirva a mais de um prédio; -
+
+• 
+
+• 
+
+3 - Fossa rudimentar - Quando não houver aparêlhosa nitário e o prédio f"'or servido por fossa rústi:­
+ca (fossa negra, poço, buraco, etc.); 
+
+4 - Outro escoadouro - Quando a instalação sanitária (havendo ou não aparª1ho) estiver ligada o. 
+um escoadouro qualquer, que não rêde de esgôto ou fossa, tais como: rio, lago, etc. 
+
+5 - Não teo - Quando o prédio não possuir instala-
+-::s-- -- , , çoes sanitarias de qualquer especie, ou quando os seus ocupantes utilizarem instalações canuns a nais de um pré~o. 
+
+50. Colunas 11 ~ 14 - Para ~ do órgão Central -
+Nestas colunas nada devera ser registrado pelo Agente Recenseador. 
+
+51. Colunas !2. a !1 - Unidades Registradas - Para cada unidade independente de um mesmo prédio, deverá haver uc. 
+lançamento na linha compreendida entre as colunas 15 a 17. 
+
+Assim, por exemplo, um prédio assobradado cuja loja é um estabelecimento, haverá dois lançamentos . Se poréo no S.Q. 
+brado existir além de uma residência um consultório médico, serão feitos três lançamentos ou sejam serão preenchidas três linhas nas colunas 15 a 17. 
+
+Paro. um edifício de vários andares, can 20 dCl!liCÍlios ~e 35 escritórios ou consultórios, serão preenchidas 55 
+linhas, nos espaços conpreendidos entre as colunas 15 a l 7. 
+
+Note-se que, oeSI!lo para um prédio cem :cais de uma unidade independente, só serão feitos lançamentos referentes o.o prédio (colunas l a 10) et:i uma linha, ficando as demais, correspondentes às unidades, ern branco. Os registros refere~ • 
+
+.. 
+
+,. 
+
+tes à primeira unidade (ou· quando se tratar de unidade única), serão feitos na oesrna linho. eo. que forao registrados os dados do prédio. 
+
+52. Coluna 15 - Número de orden - A priileira unidade registrada em cada setor tera onUl:lero l. o número do Últi mo lançru::tento corresponderá à soma das unidades registradas. -
+
+53. Coluna 16 - Número da dependgncia - Quando no prédio existir mais de una unidade; serã. indicada, nesta colu na, quoJ. a dependência que está sendo recenseada, mediante o registro do nÚtlero do apartamento, grupo ou sala, ou de outras referências, ecoo por exenplo: térreo, sobrado, frente, fundos, etc. 
+
+54. Coluna 17 - Espécie - Nesta coluna indicar-se-é, de maneira clara e precisa, a utilizagão correspondente a cada uoa das unidades registradas. 
+
+Quando se tratar de domicílio particular o lança.e.e!! 
+to será Dol::l . Part. -- ---
+
+Para os docicllios plo: Hotel, Pensão, Quartel, to. 
+
+coletivos indicar- se-á, por exem 
+Hospital, Asilo, Prisão, Interni 
+
+~ 
+
+Para as unidades cm aplic~ não damiciliári'4me~ 
+mo que nela resida alguén), será indicada a sua utilização, tais cooo: Cinema, Trapiche, Escola, Igreja, Consultório médi , , , , -
+co, Consultoria dentário, Escritorio de advocacia, Escritorio de contabilidade, Fábrica de sorvete, Fábrica de calçados, L.2, ja de tecidos, Papelaria, A.n:iarinho, Bar, Mercearia, Oficina de automóveis, Posto de gasolina, etc. 
+
+Para os prédios ou unidades não dar:rl.ci liári as vagos, será registrado conforme o caso: Loja vaga, ~ vago., !J:ldaI' 
+vago, Grupo de salas vago. 
+
+Paro. os prédios ou unidades domiciliárias vagos, o registro será de Domicílio- Vago. No caso de dOI!lic'flio fecha­
+~ (ver item 29) o registro será Fechado em lugar de Dom. Part. 
+
+55. Colunas 18 a 26 - Domicí lios - Estas colunas só serão preenchidas para-;;:s lirihas referentes às Unidades dCl!liciliárias ocupadas. 
+
+Quando vários prédios constituirei:i uma nesma unida-de domiciliária os dados referentes ao dcmicÍlio (colunas 18 
+a 26) serão lançados na linha correspondente ao primeiro prédio, ficando as demais em branco, como é o caso de quartéis com mais de um alojamento, hospitais com mais de um pavilhão, etc. 
+
+56. Coluna ~ - Número ~ questionário ; Nesta col~ 
+na será registrado o numero de ordem dos questionarios preenchidos, a começar de 1. Serão numerados, numa mesma série de números consecutivos, os Boletins da. .Amostra CD 1.01 ou Boletins ~Não .Amostra - CD l.02, preenchidos em domicílios particulares e as Listas - CD 1.03 preenchidos em domicílios coletivos. Como a numeração será contínua em cada setor, o núme ro do Últillo Boletim ou Lista indicará o total de domicílios 
+(particulares ou coletivos) recenseados no setor. 
+
+Nos domicílios particulares onde residem famílias conviventes, será feito um único lançamento, ec vista dos boletins receberem o oesmo número. 
+
+57; Coluna 1:.2. -~ ~ responsável - Quando se tr~ 
+tar de domicilio particular, o registro serà o do nome do Che fe do damid.lio, em domlCÍlio coletivo, o do responsável pelã 
+Lista. 
+
+58. Coluna 20 - CD 1.01 - Boletim da .Amostra - Nesta coluna será regist~do o numero de Boletins CD 1.01 usados tanto para o recenseaI!lento das faI!lÍlias cano dos componentes dos grupos conviventes . Note-se que em aI?l.bos os casos o registro deve referir-se às famílias e pessoas avulsas indicadas para responder aos quesitos de anostra.. Na maioria dos casos, @sse registro, nos domicílios particulares, será de l boletim, exceto no caso de famílias conviventes ~ue poderà ser~ conforme o caso g_ ou .2,, ou, ainda., de famílias com mais de 10 pessoas, quando serão registrados tantos boletins quantos forem usados. 
+
+59 . Coluna 21 - CD 1.02 - Boletins da. Não AI!lostraPera o preenchimento d;$'ta coluna, o RecenseadõrPi='õcedera da. 
+mesma forma que na anterior, observando que o registro deverá referir-se às faJ:1.Ílias e pessoas avulsas não indicadas para responder às perguntas de amostra. 
+
+6o. Coluna gg_,- OJ 1.03 - Lista~ Domicílio õ~letivo - Nesta coluna sera registrada, quando se tratar de domi • 
+
+cílio coletivo, a quantidade de Listas preenchidas . Note-se que só neste caso é que poderá haver, na mesme. linha, lançamentos nas colunas 20 e 21. 
+
+Nos domicílios particulares o lançamento só poderá ser ou na coluna 20 ou na coluna 21, e nunca simultâneo na mesma linha. 
+
+61. Coluna ª2. - Total deApessoas recenseadas - Esta coluna destina-se ao registro de todas ns pessoas recenseado.s no domicílio. O Recenseador deverá observar que o registro referir-se-á tanto aos moradores (presentes ou ausentes) cCl!lo aos não moradores presentes, daí resultando que o número registrado deve ser o total dos registrados nas colunas 24, 25 
+e 26. 
+
+62. Coluna 24 - Homens moradores - Nesta coluna será registrado o numero de pessoas do sexo masculino, moradoras no dCl!licílio, ou seja, as pessoas para as quais foram assinalados, nos Boletins CD 1 . 01 e CD 1.02, os seguintes retân gulos: 
+
+Quesito 2 - Retângulo 1 
+
+Quesito 3 - Retângulo 1 ou 2 
+
+63. Coluna ~ - Mulheres moradoras Nesta coluna será registrado o numero de pessoas do sexo feminino, moradoras no domicílio, ou seja, as pessoas para as qunis foram assinalados, nos Boletins CD 1.01 e CD 1 . 02, os seguintes retân gulos: -
+
+Quesito 2 - Retângulo 2 
+
+Quesito 3 - Retângulos 1 ou 2 
+
+, 64. Coluna 26 ; Não moradores presentes - Nesta coluna sera registro.do o numero de pessoas nã.o moradoras no domicílio, de ambos os sexos, ou seja, as pessoas para as quais foi assinalado, hos Boletins CD 1.01 e CD 1.02, o retângulo 3 
+
+~ do Quesito 3. 
+
+VIII - Lis.rA DE DOMI:C!LIO COLE.'l'IVO 
+
+65 . Lista n~ - As Listas serão nUJ:!lerado.s dentro do setor como se fossem~letins, isto é, tCll!lnndo o núnero se-• 
+
+guinte ao do Últil:Jo BoletiI:J. registrado na FÔlha de coleta (co luna 18). No caso de serem usadas vária s Listas~em UZ!l mesmÕ 
+domicílio coletivo, cada exemplar receberá, alem do número, que lhes seró. cmum, umn letra, a partir de A, sendo que a Ú!_ 
+tima além da letra, receberá a palavra. Fino.1-:-
+
+66 - Pessoas recenseadas ~ Total - Neste campo será registrado o total de pessoas recenseadas no domicílio, de ac6rdo com a condição de presença. 
+
+67 - Boletins coletados - !stes campos destin(l]Il-se ao registro do numero de Boletins preenchidos no domicílio co letivo. 
+
+68 - Nme do estabelecimento - Será registrado o no oe do estabelecimento ou instituição a que a Lista se refere-:­
+Exemplos: Hotel Cruzeiro, 69 Batalhão da Polícia Militar, Mos 
+
+- , ~ A , -teiro São Bento, Colegio Independencia, M:ulicomio Judiciario, 
+Asilo So.nta Isabel, Hospital são Sebastião, Grande Hotel, Pen são Coelho, etc. -
+
+69 - NÚI!l.ero de ordem - O preenchimento das Listas de Domicílio Coletivo sera iniciado na linha correspondente oo algarismo das unidades do número de setor. Assim, porexeo plo, se o setor tiver o número 92, o lançonento será iniciadÕ 
+no. linha. n9 2. 
+
+70 -~ 92_ responsável :eelo Boletin - Esta coluna. 
+destina-se ao registro dos nooes dos responsaveis pelos boletins distribuídos. De preferência deverão ser registrados, em primeiro lugar, os nCl!les dos chefes das fOlllÍlias e, depois, o nome de cadaUI!l dos ccmponentes do ~o convivente. 
+
+As pessoas avulsas ~ ~ famílias registrndas nas l!. 
+nhas em negrito deverão ser recenseadas em Boletilll da .Amostra 
+(CD 1.01), independentemente do lançBl!lento na FÔlha de coleta. 
+
+71 - Pessoas recenseadas - Estas colunas destinrunse ao registro do numero de pessoas recenseadas CI!l cada Boletio. O Recenseador deve observar que, sànentc , quando se tra tar de famílias, o lançamento será diferente de l. Na distri buição das pessoas pelas colunas deverão ser observadas as instruções dadas nos itens 61 a 64. • 
+
+QUESITOS 
+
+IX - POPULAÇÃO 
+
+72 - Normas Gero.is - T6das as instruções do.das neste capítulo aplicam- se aos Boletins d.a Amostra e aos Boletins d.a Não Anostra. 
+
+Para cadn familia será usado um Boletim, podendo, assim., haver nais de uri para um mesmo dooiCÍlio (particular ai 
+
+coletivo). Cada conponente de grupo convivente será recense~ 
+do en un boletirl separado. 
+
+NuI!1 domicílio particular, cao faoUias conviventes, só poderão ser preenchidos um tipo de boletim, CD 1.01 ou CD 
+1.02. 
+
+Quando se tratar de fru:lÍ.lias cada pessoa será r ecen senda eo ur:io. coluna., nediante o registro de suas característi cas, a cooeçar pelo Nane . A pri:ceira coluna n preencher serli a. que tem o título "la. pessoa" e nela obrigatoriamente serão registrad.ns us informações referentes ao Chefe da fanílio. Nas colunas segui~~es sorão consigno.dos, sucessivamente, os dados referentes ao~ le.mbros da. facílin, a começar pelo cônjuge,,JB.~ 
+sando nos descendentes (filhos, netos, enteados, etc.) , ascen dentes (pais, sogros e avós, etc.), outros parentes, aos agre 
+
+' -~ gudos, pensionistas, hospedes e empregados. 
+
+-O registro das declaro.ções será feito, na maiorià dos quesitos, em respos~pré-codificndo.s . Neste caso o Recenseador deve limitar,- assinalar coo UD x a resposta no re-
+tângulo correspondente à. inforoação. -
+
+73 - Família convivente - Neste campo deverá ser in f Qrtllldo se no d<D!cílio formn ou não recenseadas frunÍlias con viventes, assinalando: 
+
+Não teo - quando no d001iCÍlio só f'Ôr recenseada uria 
+~--unica fon.Ília; 
+
+Ten - quando no domicílio houverem familias conviventes e o boletim f'Ôr referente à familia principal ou seja do Chefe do dccicÍlio; 
+
+t - -qua.ndo se tratar de boletill referente às faz:iilias secundárias (parentes ou não parentes), de do-• 
+
+micÍlios onde residirCI:l. fBl!lÍlias conviventes . 
+
+74 - FUlha suplenentar - Quando ma. faI!lÍlia. se cons tituir de mais de 10 pessoas, um Boletim (CD 1 . 01 ou CD l . 02T 
+não será suficiente po.ra o registro de tôdas. Neste caso deve ser usado, como F6lha suplementar, outro Boletim, no quo.l. 
+serão registradas as pessoas restantes. 
+
+Todos os campos de identificação e localização dos boletins usados COI!lO F6lha suplenentar deverão ser preenchidos COI!l os mesmos registros constantes do primeiro boletim, 
+COI!l exceção dêste campo, em que deverá ser assino.lado: 
+
+Não Tem - quando se trator de boletim referente a üDã familia de rienos de 11 pessoas, isto é, quando não houver necessid.o.de de preencher una F6lha. suplenentar; 
+
+TeI:l - quando se tratar do primeiro boletitl de uma f~Ília can 11 pessoas ou mais; 
+
+t - quando se tratar do 29 ou do 39 boletim usado como F61ha suplementar. 
+
+Nos boletins utiliza.dos como F6lha suplement~, deverá ser inutilizada com dois traços cruzados a la. coluno., sendo recenseada a 11.a. pessoa da família na 2a. coluna. TÔdas as colunas preenchid.o.s da F6lha suplementar devem ser remuneradas, o. c<Deçar de 11. 
+
+75 - Nome do Chefe de família - Deverá ser registra do o nome compl~dõ9'Chefe a.ã""fãíllllia, de modo n pernitir sua identificação em caso de sua loca~ização em pesquisas~c~ 
+plementores. Na zona rural, muitas vezes o Chefe da familia é mais conhecido por uma alcunha ou apelido, nestes casos deverá ser registrado, após o nome, essa alcunha. . 
+
+76 - Assinatura do informD.nte - O Recenseador deverá diligenciar sempre pa.ra(iue ~ pessoa que prestou as informações assine neste campo, como responsável pelas informo.çõe~ 
+Nc coso do informante não saber assinar, o Recenseador registrará o nome do informante, antepondo a expressão "A rôgo". 
+
+Quando o informante fÔr uma das pessoas recenseo.dns no boletim, deverá ser assinalado de quem se trnta, registr~ 
+do um x na la. linha dn coluna, em campo para isto reservado, ao ladÕ do n9 da pessoa f' que o. coluna se refere, COI:lO é exe.m 
+
+• 
+
+.. 
+
+, 
+
+plificado no desenho a seguir ( No caso 2a. pessoa) 
+
+_1_a_. __ P_E_sS> __ A_, ___ l~2_n_._P_E_s_SOA ___ ,_x_...l_3n_. __ P_E_soo __ A_, ___ l~~~~~ 
+77 - Quesito 1 - Nooe - Bastará registrar o primei­
+
+r o none ou nCl?l.e de batismo, -cãiiio por exemplo: João, Terezn, 
+Maria Dulce, Cláudio Roberto, etc. 
+
+78 - Quesito g - Sexo - Registrar can um .!_, conforme o caso. Observar que o nane nem seI!lprc indica o sexo da pessoa. Exei:iplo: Jurnci, Nair , Edir , Da.rei, etc. 
+
+79 - Quesito 2. - Condição de presença - Deverá ser ma.reado C<Xl um .! o compo correspondente aos seguintes casos: 
+
+Morador Eresente - para as pessoas que são moradoras do domicíli o e que nêle se achavail presentes nn dato. do 
+Censo: 
+
+Morador ausente - paro. as pessoas que são morador as do danicÍlio e d@le se achavam ausentes tC'.Clporàriamente no. ~ 
+to. do Censo, tais CCll!l.O: 
+
+a) As pessoas em viagem, de passeio ou a i: ~Ócio; 
+
+b) Os alunos internados em colégios ou hospedados eri pensiono.tos, casas de parentes, etc.; 
+
+e ) Os internados temporàriamente em sanatóri o, hospital ou qualquer outro estabelecimento similar; 
+
+d ) Os detidos que se acharem sob processo, Setl sentença definitivo.; 
+
+e ) Os marítimos embarcados. 
+
+As pessons acima enumernda.s serão incluídas COl!l.O 
+
+Nao Moradores ~resente~ nos loco.is onde se encontrarem, na d.a ta do Censo . 
+
+Nno devem ser considero.dos como Moradores ausentes, ncn recenseados nos boletins de suas respectivo.s--rãi:il1~:M:as 
+~essoas que se encontr arec nos seguintes lugares, onde ~ero.Q 
+
+recenseadas COl!lo Mor adores presentes: 
+
+a ) Os internados permnnenternente Cl!l sanatórios, asi los ou qualquer outro estabelecimento s:i.nilar; -
+
+.. 
+
+b) Os detidos em cumprimento de pena; 
+
+c) Aquelas que, pela sua ocupação, emprêgo ou qualquer outro motivo, são obrigados a dormir fora de casa, como se dá com soldados residentes ~ 
+quartel, enfermeiros residentes em h ' ~ ~ital, empregados domésticos residentes em ca .... M do patrão, etc.; 
+
+d) Os trabalhadores, geralmente nordestinos, que1m1 
+grom para o Sul em busca. de trabalho na agricul :" 
+turo. ou construção civil. 
+
+Não morador presente - para. as pessoe.s que niio são moradoras do dcmidlio mas que nêle se achavam presentes temporà.rio.mente na data do Censo. 
+
+Observe-se que as pessoas ausentes do seu domicílio, na data do Censo, serão recenseadas duas vêzes: uma CCJD.o Mo-
+ra.dor ausente em seu domicílio habitual e, outra, como Não 
+
+~ -morador presente, no domicilio onde passaram a noite de 31 de agosto para 19 de setembro. A duplo. contagem será elimino.da quando do processamento das apurações. As informações são iE, dispensáveis, não só como elemen~o de crítico. e contrôle, como para estudos especiais. 
+
+Como exceção ao critério a.dotado apresentam-se duas situações: famílias que possuem dois domicílios e um dêles serve ocasional:l!lente de residência (veraneio, casa de campo, etc.), caso em que a família será r ecenseada em apenas um dos domicílios, e, os que possuem duas residências habitando parte da fomília em um domicílio e parte em outro (como é freqüente entre os fazendeiros que têm filhos menores em estudos no. cido.de), os quais serão recenseados de acôrdo com os crité rios seguintes: 
+
+a) No domicílio onde estiver presente, na data do 
+Censo, n maior parte da familio., serão recenseados todos os CCl!lponentes dessa fW'.!lÍlia, registrando-se cada um dêles no quesito 3, conforme o cuso, como morador presente ou morador ausente. 
+
+b) No domicílio onde estive~ a menor parte da fm:iílio., somente serão recenseadas us pessoas prese_!! 
+tes na da.ta do Censo, regist~ando- se cada uma de lns no quesito 3 COi:lO ~ morador presente. • 
+
+" 
+
+80 - Quesito ~ - Parentesco ~ relação .s.s!!!_ ~ Chefe da família - Devera ser assinalada. a relação existente, no do micÍlio, entre o. pessoa recenseada. e o Chefe ~ facÍlia. 
+
+Para resposta a êste quesito considera-se: 
+
+Chefe - a pessoa. responsável pelo dCl!licÍlio • 
+
+c6njuge - a pessoa que vive conjugal.mente can o Che fe da Familia, exista ou não o vínculo matrimonial; 
+
+Filho ou enteado - inclusive os filhos adotivos, e~ 
+clusi ve os filho;-de criação; 
+
+Genro ou nora - pesson que vive conjugallll.ente can filha ou filho dõ"°co.sal chefe da fal!lÍlia, exista ou não vín­
+~ oatrimonial; 
+
+~ ~ sogros - inclusive madrasta, po.drasto e pai e mãe o.dativos; 
+
+~ - inclusive bisneto e tetro.neto; 
+
+Outros parentes - av6, bisnv6, concunhado, cunho.do, irmão, primo, sobrinho, tio, etc. 
+
+Ag:;tiado - a :i=- ssoa que tem residência fixn no dan!_ 
+cílio, sem ser parente, ~~nsionista ou emprego.do, cano por ex.: afilhado, comadre, filho de criação, protegido, etc.; 
+
+Pensionista. - pessoa que, Sel!l ser parente, tem resi ,.. -dencia fixa no danicilio, po.gondo hospedagem; 
+
+Hóspede - a pessoa, parente ou não, que não tendo residência fixa no dcmicÍlio, acha-se presente transitoriamen te1 SQm p~gar àQ81'6àe@es Q o pessoa que• sem ser parente , +~ 
+rcuiã@seia fixa se élatiseilie, ~aE§aftà.G Qospedagem; 
+
+~godo - a pesson que presta serviços dacésticos remunero.dos nos 3orndores do dCl:licÍlio, aí doroindo habitualoente, COI:lO por exemplo: cozinheira, ru:ia-sêca, arrumadeira, jn.rdineiro, copeiro, chofer, etc. 
+
+Nos donicÍlios col~ti vos para os c<nponentes dos gry.pos conviventes, independeui:;~ da. condição no domicílio, s~ 
+rá sei:ipre assinnlado o r etângulo O {zero) . 
+
+81 - Quesito 2. - Do.ta do nnscimento - A r esposta a ,.. -- ~ este quesito deve indicn.:r dia, oes e ano cm que o r ecenseo.do no.sceu. Para as pessoas que declarareo ter nascido antes de 
+19 de setembro de 1870, isto é, aquel as que tenhao ccmpletado 
+100 anos ou mais, não poderá haver informação neste quesito, devendo ser registrado no quesito 6, retângulo "lil'!.ior de 1 
+ano", o númer o 99. 
+
+só depois de esgotados, sem êxito, todos os recursos para obter a data do nascimento, será registrado como res posto. um traço horizontal( -) e suprida a deficiência no que= 
+si to seguinte. 
+
+Convém frisar que as declarações só poderão ser registradas em números arábicos, inclusive a referente ao mês. 
+
+Assim por exempl o, deve ser registrado l l /d+/1940 e não ll/ r:v/ 1<)4o. 
+
+82 - Quesito 6 - Se não souber o. data de nascimento quantos rn supõe ter :- pai=ã ~pessoas ~ehouverem rcspon-- "' , dido ao quesito anterior, a resposta a este quesito sera um traço horizontal {-) . 
+
+No caso de não ser conhecida, a data ( dia, mês e ano) do nascimento, deverá ser informada. o. idade presumida. 
+
+Para as pessoas de l ano ou mais, registrar o. idade em o.nos completos, no espaço do retângulo "Maior de 1 ano".Pa ro. as pessoas de 1 a 9 anos, registrar a idade antecipada por um zero (O). Exemplos: 02, 05, 07, etc. 
+
+Para as pessoas que decle.rarem ter 100 anos ou ao.is, será registrado 99. 
+
+Para as cri anças menores de l ano, registrar o nÚl!le ro de neses caopletos, no espaço do retângulo "Menor de l ano" . Para as crianças de 1 a. 9 r:ieses, registror o número de meses antecipa.do de un zero {O). No caso de crinnça que não tenha canpletndo l mês registrar 00. 
+
+Ccmvéo friso.r que a idade preSUJ!lid.a poderá ser sel!lprc obtido. coo oa.ior ou nenor exatidão. Assim, apenas em caso excepcional poderá ser admitido o registro da resposta. !6_­
+norado. . 
+
+83 - Quesito 7 - Se f6r nenor de 1 ano indicar se 
+- - -- -,- --r- -.f2!. registrado - O que se deseja conhecer e o nUI!lero de crisa 
+
+ças menor es de 1 ano que fOrnI!l registradas no Registro Civil 
+(Cartório ••••••••• • • ). Eb caso de dúvida do informante deve rá ser indagado se possui Registro de nasc:i:oento, Certidão de nasci:mento ou simplesmente Registro ou Certidão. 
+
+Cabe esclarecer que devem ser considerados como Não 
+(ret6.ngulo 2 ) , aquelas que só possuem registro na igreja. (Registro ou Certidão de Batismo) . 
+
+Para os maiores de l ano deverá ser assinalado o re tângulo 3. 
+
+84 - Quesito 8 - Religião - Deverá ser assinalado 
+COI!!. UO _! O retângulo correspondente à religião professada. pelo inforrno.nte . 
+
+O Recenseador, em certos casos, deverá observar a seguinte orientação: 
+
+Católico. ranana - os que se declararen Católica Apostólica Romana, Catolica Cristn, Católica Romana, ou sÕt!lente Cutólica; 
+
+Protestante - os que se declarareo pertencer as igre jo.s evangélicas ou protesto.ntes (Anglicana, Batista, BÍblia7 
+Calvinista, Católica Luterana, Católica Protestante , Congrego. 
+
+• çô'.o Cristã do Br·• sil, Congregacional, Convenção Batista Brn.s! 
+l eira, Crente E\ tgélica, Cristã Congregacional, Cristã Evangélica, Cristã Presbiteriana, Cristã Reformada, Episcopal, E! 
+cola Dooinical, Igreja de Deus, Luterana, Metodista., Presbite 
+
+• riana, etc.); -
+
+Espírita - os que além desta declaração informarem: 
+Cristã Espiritualista, Espiritualista, Kardecista, Umbandista Espirita Racionnl e Científica, etc . ; 
+
+Outra religião - os que declararem: Adventista, Bra ma.nista, Budista, Católica Brasileira, Crença de Jeová, Esote rica, Israelita, Mb.Ol!letana, Mom.on Nova Jerusalém, Ortodoxa~ 
+Positivista, Rosa Cruz Se.batista, etc. 
+
+,~ reli5ião - os que além desta declaração inform~ 
+rern. Agnostico, Ateu, Ba.icn, Livre Pensador, Racionalista, etc . 
+
+Convém notar que, também para os menores, ~ste quesito deve ser respondido. fu caso de d<ivida, por parte do in fom.a.nte, eri definir a religião dos nenores de idade, será re gistrada a religião da mãe. .. 
+
+• 
+
+• 
+
+.. 
+
+• 
+
+85 - Quesito 2. - Nacionalidade - O campo correspondente à resposta deverá ser marcado com um ~' nos seguintes casos: 
+
+Brasileiro nato - para as pessoas que te ' .ao nascido no Brasil ou para aquelas que, nascendo em país estrangeiro, forom registradas CCl!lO brasileiras, segundo leis do Brasil; 
+
+Naturalizado brasileiro - para as pessoas que, havendo nascido eri pais estrangeiro, obtiverao a nacionalidade brasileira por meio de título de naturalização ou vn.lendo-se de disposição da legislação brasileira. 
+
+Estrangeiro - para as pessoas que, nascidas fora do 
+Brasil, não se naturalizaram brasileiras . 
+
+86 - Quesito 10 - Unidade da Federação 2!!_ ~nís estrangeiro ~ nascimento - Deverá ser registrado o nome do Estado ou Territorio de nascimento para os Brasileiros natos e, para as pessoas nascidas no estrangeiro (Estrangeiros ou Natu ralizados brasileiros), o nom.e do País de nascimento. -
+
+Quando a indicação fÔr Distrito Federal, o Recensea dor indagará se se refere ao atual Distrito Federal \ ~rasília) 
+ou ao antigo (atual Estado da Guanabara) a fim de proceder o lançamento correto. Também o. declaração de Rio de Janeiro n~ 
+cessita de maior esclarecimento a fim de verificar referir- se ao Estado do Rio de Janeiro ou à Cid.o.de do Rio de Janeiro (Es ta.do de Guanabara) . -
+
+Para as pessoas naturo.is de. Unidade da Federação O!!, de estão sendo recenseadas, recomenda- se, eo vêz do registro do nane do Estado ou Território, o do código a êl.e correspondente, no espaço a isto destinado jcódigoj, de ac8rdo can a relação e. seguir: 
+
+01 - Rond8nin 10 - Rio Grande do Norte ·19 - Rio de Janeiro 
+
+02 - Acre 11 - Paraíba 20 - Guanabara 
+
+03 - Amazonas 12 - Pernambuco 21 - São Paulo 
+
+o4 - Ror aima 13 - Alagoas 22 - Paraná 
+
+05 - Pará 14 - Fernando de Noro- 23 - s. Catarina nha .. 
+
+" 
+
+06 - Amapá 15 - Sergipe 24 - R. G. do SUl 
+
+07 - Maranhão 16 - Bahia 25 - M9.to Grosso 
+
+o8 - Piauí 17 - Minas Gerais 26 - Goiás 
+
+09 - Ceará 18 - Esp1ri to Santo 27 - D. Federal(Br~ 
+sília) 
+
+OS QUESITOS SEGUINTES CONSTAM SbMENTE DO :OOLEI'IM 
+
+DA AM>STRA - CD 1. 01 
+
+87 - Quesito 11 - Nasceu neste Município? - A indagação deverá ser feita Sbtiente para as pessoas moradoras (pr~ 
+sentes ou ausentes} . Para as pessoas não moradoras presentes 
+(retângulo 3 do quesito 3), deverá ser assinalado o retfulgulo 
+Si.t:i . 
+
+Convém observar que são consideradas como nascidas no Município (assinalar retângulo Sim) as pessoas nas seguintes situações: 
+
+a) residentes na. mesma área territorial em que nasceram, embora nessa área tenha sido criado novo 
+Município ou tenha mudado de nome; 
+
+b) as nascidas eo maternidade, casas de parente, etc. 
+localize.das t'ora da residência materna, mas que para lá voltaram e ninda residam no mesmo Munic!. 
+pio; 
+
+c} as que tendo eW.gr-ado e voltaram n residir no Mu nicÍpio de nascimento. 
+
+Os quesitos seguintes, de nÚI!Jero 12 a 15, só serão indagados para ns pessoas que responderam Não a ~ste quesito. 
+Para a.s que responder8I!l Sil:n, ficarão em brãiiC'o. 
+
+88 - Quesito 12 - Há quanto tempo ~nesta Unidade da Federação? - Para as pessoas que nasceram em outra Unidade da Feder~ção ou País estrangeiro, deve ser assinalado o retângulo corre spondente ao tempo em que nora na Uni dade da 
+Federação. 
+
+Para os nascidos na própria Unidade da ll'ederação, oas em outro Município, será assinalado o retângulo correspon dente à idade do recenseado. -89 - Quesito !2, - Há quanto teIJpo mora neste Muni-
+' · ~ - > - -c1p10~ - Devera ser assinalado o numero de anos ccmpletos que 
+
+o r~censeado,tem de residência no ~icÍpio. ~sse tempo de~ 
+sidencia sera contado a partir da ultima data em qua o informante fixou residência no Mclft~0Ípio. 
+
+• 90 - Quesito 14 - ~que Unidade da Federação ou 
+País estre.n~eiro residia antes de mudar-se para. gste Municr-
+1?!2.1- Devera ser registrado o nane da Unidade da Federação ou 
+Pais estrangeiro de residência anterior n mudançn porn o Muni cÍpio. -
+
+" 
+
+• 
+
+Co.be lembr:::ir que o nooie o. registrnr pode ser o dn. 
+Unidnde da Federo,çõ.o da ntur..l residência, desde que o. Últillla tenhn sido em outro Município. Nesse cnso recomenda-se que em vez do registro do nane sejn registrndo o código da Unidnde da Federação, de ricôrdo cem o estabeleci do pnra o Quesito 
+10 (item 83), no espaço com a palavra "Código". 
+
+91 - Quesito !í, - Situação ~ residência ~ Município onde moro.va anteri ol'J:lente - A indngo.qno visa conhecer se a resid~ncia anterior se localizava nn Zonn urbana ou na Zona rural . -- -
+
+Como Zona urbana. entendem-se as áreas urb~nas e su- • 
+burbo.nas dns Ciããde's ( sedes I!lunicipais) ou dns Vilns ( sedes· 
+distritais) . A Zona rural nbra.nge tôda a é.rea situada fora dos limites das Cidad~Vilas (Povoados, Fazendas, Sítios, 
+Estradas, Cocinhos, etc.). 
+
+92 - Quesito 16 - Côr - Será mo.reado com x o r etnngul.o relativo à cor do recenseado. A côr Amarela sboente se aplica a pesso!:'.S da ro.qa amarele. ( japoiiª8es, chineses, etc. e seus descendentes) . Não deven como tal ser consideradD.s as pessoas que têm a pele m::iareladn, como ns que so:t'rem de mnlei tn ( impaludi ano, ma.ló.ria), oaarelão, etc. -
+
+só deverão ser nssinalndos como "índia" os nborígene s que vivorn eo a.lderunentos ou postos ind.Ígenas. Para oºs a.bo rigenes que vivem fora. de aldeamento ou postos indígenas, de:­
+verá ser assina.ludo o retângulo de número 4 (Parda) assil!! co no para os que se declaro.reo.: l!lulato, caboclo, cafuzo, etc. 
+
+os QUEsrros SEGUINTES SERA:o INDAGAOOS SbMENTE PARA 
+
+AS PESSOAS DE 5 ANOS E MAIS 
+
+93 - Quesito 17 - Sabe ler e escrever? - Devem ser consideradas cooo Sabendo ler (Sim), Õ:s pessoas capazes de ler e escr ever pelo nenos UI:l bilhete simples, meSI!lo eJ!l. idiOl!l.a estrangeiro. As pessoas co.po.zes de escrever sà:iente o próprio nome serão assinaladas c0t:10 Não sabendo ler (Não). 
+
+As pessoas que aprenderam a ler e escrever e que per qualq_uer motivo esqueceroo, serão registradas como Não saben-
+do~ (Não). - ---
+
+94 - Quesito 18 - Freqüenta ~a? - sàmente deverão ser consideraeas cano frequentando ~~' as pessoas que 
+~o ano do Censo f'reqUentem escolas regulores. Entendem-se por escolas regu1ax es, aquelas que obedeçam a Ul!la seriação nos respectivos currículos ou cursos - la. série ou ~o, 2a. séria ou ano, 3a· série ou ano, etc. - e cujo tipo de ensino cs tejo. regulado em lei; incluem-se como tais os cursos eclesiás ticos regulares. 
+
+As pessoas ~ue estejam de férias ou que, por qualquer inpedimento tem'f., .írio, não estejru!l assistindo às aulas no. dn.ta do Censo deveráo ser consideradas como :f'reollc:~tando __,_,__ 
+escola. I@lalne!lte, as pessoas que estiveren freqüentando 
+
+• c"UrSõS de c.J.fabetização de adultos, cursos de: admissão, cursos de vestibular ou cursos priná=ios I!lin::.st1·ados em dC!!licílios serão registro.das como ~q\lentando escola. 
+
+As pcs soo.s que recebem aulas individuo.is ou f'reqüen 
+·i;D.t:l cursos r ápidos de especializc~ão profis sional 'J"c'l e:x-tcnsãÕ 
+cultm.o.l ( corrtu:i.Aa , danço., linguo.s estrar..geiras, do.t:i.l og.:-3.fia.:­
+::!lecânica, nrte culinário., etc .) serão registradas ccno !E.2. 
+freqilen~~, escoln. Os alunos de Jardim de. Infância ou 11~­
+terno.l tombcrn serão registrados cmo não frequentando escola .• 
+
+95 - Q;1es~.to !,9- - Se freqüenta ~ f're~entou escola indicar Q_ -últ_ino.. ~ér~ e_ 9 f!~l.!. concluído ~ aprovação .• 
+
+la. Po.rte - série As pessoas que estão f'reqUentan do ou que fréqUento.ran-unã·e~cola regular deverão infernar Õ 
+
+• Último ano ou série em que obtiveram a.pr ova.çiio. 
+
+Assin, para uma pessoa que está f'reqllentondo o 29 
+~o primário, deverá ser assino.lado la. séria; po.ra una pes-soa que interrompeu Q curso no 39 ano ginasial, sem terminálo ou sem obter aprovação, a resposto. deverá ser 2a. série; e para a pessoa que tenha terminado um curso deverá ser assinalada a Última série d@sse curso (Exemplo: para os que : 11clui ram o curso de o.dvocacia - 5 séries - o Recenseador as&.nala~ 
+rá 5a. série). 
+
+Para as pessoas que estão freqüentando, sõmente, a la. série elementar, curso de adm:l.ssão e curso vestibular serií" registrado o curso freq~entado e não a Última série concluída com aprovação. Nesses tr@s casos será assinalado na 
+2a. parte do quesito, elementar para as pessoas que cursam a la. série elementar e ããi.iifssiío e médio 29 ciclo para os que inforl'!lara.m cursar o vestibular. - ---
+
+r 
+
+Para as pessoas que estiverem freqilentando, sinultâ n~amente, o. Última série do curso primário e o curso à.e aÕI:lis são, ou a Última série do curso médio do 29 ciclo e o curso vestitular, deverá ser registrada a série e o grau do curso de currículo regular. 
+
+Para as pessoas que não estão f'req{ientando e nunca fre~tlentarru:i escola, deverá ser a::isinalado o retângulo 8 (Ne-
+11 !a). 
+
+2a .~e - g.;:_~'!_ - O Recenseador I:10Xcará COI!l UI:l x o retângulo correspondente a uma das seguintes respostas: 
+
+F:lcmentar - para as pessoas que tenha.I!l concluído uon. série ã.o cursoPr:Li'.6.-.io ou a @ste equivnlente, CotlO os 
+
+--··-r-
+cu~sos profissionais de nivel elementar; 
+
+Médio l<? Ciclo - para as pessoas do uz::ta série do c;;.so G~nasiul ou oualquer vel eqili valente; ---~- -
+
+Médio 29 Ciclo - para as pessoas do uma série do curso Clássico, Científico nível eqilivalente; -
+
+que tenhnm concluí 
+#-
+
+outro curso de ni-
+
+que tenhfl!ll. concluí ou outro curso de 
+
+Superior - para as pessoas que tenhan concluído UI!lll. 
+
+série d.o curso Superior como: Direito, Medicina, Odontologia, 
+Farmácia, Engenharia, Economia, Arquitetura, AgronOl!lia, Escola V.dlitar, Sacerdotnl, Filosofia, etc. 
+
+Nenhum - para as pessoar.. que responderam Nenhuma no quesito anterior. 
+
+• 
+
+~STES QUESITOS SERÃO INDAGAOOS OOMENTE PARA 
+
+AS PESSOAS DE 10 ANOS E MAIS 
+
+96 - Quesito 20 - Espécie do curso concluído ~ ~­
+provação - A r esposta deve indicar a especie do curso mais avançado, efetivamente concluído pelo recenseado, de acôrdo com o titulo ou diplann obti do. 
+
+Exeoplos : Primá.ri o, Gi nasial, Clássi co, Cientif'ico, 
+Contador , Guarda-Livros, Técnico em cont abilidade, Noma.l , Di reito, Medicina, Agronania, Veterinária, Farmácia, Odontolo:' 
+gia, Engenharia, Escola Militar, Pré-sacer dot al, Sacerdotal, 
+Enferoagem, Educação f'Ísica, Instrutor de •• • ••• • •• • • Técnico de • •• • •••••••• ,Curso de sargento, etc. 
+
+Os cursos rápidos, de especialização pr of'issional ou extensão cultural, não devem ser mencionados porque não in dicam o verdadeiro nível de instrução, pois, geralmente, po:' 
+dem ser feitos qualquer que seja o nível de instrução do cnndido.to . 
+
+Para as pessoa~ que não possuem curso canpleto concluído com aprovação, dever á ser regist.rndo dois zeros ( oo) , no espaço à direita destinado ao códig0 
+
+97 - Quesi to ª1. - (la . Porte} - Se vi ve ~ campa­
+~~ côn,juge , indi que ~natureza ~ união =--!ste quesi to esta divi di do em duas partes distintas; cada pessoa responderá o.penas a. uno. das partes. 
+
+A pril'!leiro. parte será respondida sà::i.ente pel as pessoa.s que vivao ~ cam~o.nhia ~ cônjuge e referir-se-á à natureza da união cm o conjuge can quei:l vive atual.mente (data. do 
+Censo}. 
+
+Deverá ser assinalado confon:ie o caso: 
+
+Casamento civil !:. reli gioso - para as pessoas que são co.sndas no civil e no religi oso. Note- se que assim também são consideradD.s as pessoas que casaran sàmente em cerimônia religiosa mas, que de acôr do CCl!l a lei, regularizo.raz:i o ato civil; 
+
+só casamento civil - po.ra as pessoas que são casadas no civil, sem ter havido cer i.I!l.Ôni a religiosa; 
+
+§~ casomento reljgio~o - para as pessoas que são ca .. 
+
+• 
+
+sadas semente no religioso; 
+
+Outra - para as pessoas que não sejam casadas nem no civil nem no religioso. 
+
+Convém notar que deverá ser considerada como casamento religioso a cerimônia realizado. em qual.quer religião ou seita. 
+
+98 - Quesito 21 - (2a. Parte) - Se não vive em can-
+panhia de cônjuge, indi~e se~: - - - - -
+
+Nesta. parte (que será respondida sàmente pelas pessoas que não vivam~ companhia~ cônjuge ), o Recenseador de verá assine.lar conforme o ce.so: 
+
+Solteiro - pnra as pessoas que não contrairmn. matri mônio civil ou religioso e não vivam em companhia de cônjuge; 
+
+Separado - para as pessoas casadas (civil, civil e religioso ou sbmente religioso) que se tenha.I:l separado sem desquite ou divórcio homologado e não vivam em campnnhia de outro cônjuge; 
+
+Desquitado - para as pessoo.s que tenham êste estado 
+Civil hcnologado e não vivam em companhia de outro cC:: .~iuge ; 
+
+Divorciado - para o.s pessoas que, havendo casado se gundo leis estrangeiras, obtiveram divórcio e não vivam em ccmpanhia. de outro cônjuge; 
+
+Viúvo - pnra as pessoas a quem morreu o cônjuge, no quo.l estavam ligadas por casamento civil, civil e religioso, sàmente religioso ou união concensual, e não vivam em coopnnhia de outro conjuge. 
+
+99 - Qµcsito gg - Quanto 6nnhn ~média ;eor I!lês'l 
+O quesito será respondido por t6do.s as pessoas de 10 anos e mais que estejaI:l ou não exercendo ULla ocupaQÕ:o. Para as pessoas que não auferem rendimentos o Recenseador registrará (4 
+zeros), no retângulo reservado ao código. 
+
+Paro. as pessoas que nuferem sàmente rendimentos fixos (salários, ordeno.dos e vencimentos contratuais, "soldc.s" 
+de militares, etc.), será considerado o rend.:inento do Últil!lo 
+
+"" mes. 
+
+Pnra nquelas que percebem rendimentos variáveis (ho norários de prof'issionnis ~ibero.is, canissões de venda e cor~ > 
+
+.. 
+
+rctagem, pagrunento pela prestação de serviços, etc.), dever á ser considerada a rendo. média dos Últimos doze meses. 
+
+Pe..rn. os informantes que tenhrun, além de vencimentos fixos, outros rcndi~entos v~..riáveis, deverá ser considerada o importância de seu salário f'ixo acrescida da médio mensal de sua renda variável. 
+
+Considera-se COI!lO rendimento tôda importância recebida em dinheiro proveniente de saló.rios, ordenados e vencinentos contratuais, "soldos" de militares, honorários de profissionais liberais, retiradas de empresários de negócios, gratificações, comissões, pagamento por prestação de serviço, gor 1etas, pensões, donativos regularmente recebidos, rendas vitalícias decorrentes de seguros totais ou similares, quantias recebidas por usufruto de bens, rendas de aluguéis, etc. 
+
+Não serão conputados cerno renda: 
+
+a ) r ecebinerrtoo decorrentes da venda de propriedodes 
+(imóveis, semoventes ou móveis), computando-se entretanto a diferença entre o preço da aquisição e o de venda-lucro operacional - no caso de pessoas que vivem de t~.is negócios (vendedores de imÓvei.s, autanóveis, objetos usados, etc.); 
+
+b) empréstimos obtidos de instituições bancárias ou previdenciárias ou de particulares; 
+
+c) heranças recebidas (exclusive as quantias auferi das pelo usufruto de bens); -
+
+d ) recebimentos decorrentes do resgate de apólice 
+(de vida, de acidente, etc.) e de capitalização, computando-se entretanto as quantias periodicamente r ecebidas por seguros de renda vitalícia; 
+
+e ) ganhos de loteria e outros jogos de azar (salvo no caso de joga.dor profissional). 
+
+A informação deverá ser registrada em cruzeiros novos, dispensada a parte referente a centavos. 
+
+100 - Quesito g2, - Município onde trabalha ~ ~­
+da - Para as pessoas que não trabalham ou não estudam deve ser registrado Não ou de preferência o (zero) no retfülgulo ,--destinado ao codigo. • 
+
+... 
+
+Para as pessoas que trabalham ou estudam deve ser registrado o nome do ~icÍpio onde fica situado o local de trabalho ou a escola que freqüenta. 
+
+No caso do trabalho ou dos estudos serem exercidos no Município de residência, deverá ser registrado Da residên­
+~ ou de preferência o algarismo .!,, no campo destinado ao có digo. 
+
+101 - Quesito 24 - Se não trabalhou durante o ano anterior~ data~ Censo:l":l9-9=°19b§' ~ 31-8-1970), qual-~ oeü=" 
+pação ~ ~ situação que ~~considera ~principal? -~­
+te quesito destina-se às pessoas que não exerceram nenhuma ocupaião econômica, durante o a.no anterior à data do Censo, isto e, no per1odo compreendido entre 19 de setembro de 1969 
+e 31 de agôsto de 1970. 
+
+Considera- se ocupação econômica qualquer trabalho que se exerça visando uma remuneração em dinheiro {ordenado, salário, vencimento, subsídio, sôldo, lucro, ganho proveniente de profissão artesanal, gratificação, comissão, gorjeta, etc.) ou~ espécie {parte de produtos obtidos em explorações agropecuárias, extrativas ou industriais). Mesmo sem remuner!!_­
+ção, devem ser ~· -nsideradas ocu a ões econ6micas as exercidas por membros da féllll.Ília (Quesito 28 e religiosos {padres, pa~ 
+tôres, frades, í'reiras, etc. ) • 
+
+Para as pessoas que não exerceram nenhuma ocupação econômica durante o ano anterior à data do Censo, deverà ser marcado com um x um dos retângulos dêste quesito, de ac6rdo - , can os seguintes criterios: 
+
+Afazeres domésticos - pessoa que exerce a sua ocu~ 
+ção no próprio lar, sem remuneração. 
+
+Estudante - pessoa que está freqüentando escola. 
+
+Aposentado - pessoa que tem rendimentos provenientes de aposentadoria em trabalho que exerceu anteriormente 
+(aposentado, reformado, jubilado, etc.) ou que recebe Pensão de "Caixa ou Institutos de Assistência social" deixa.das por morte de pessoa de quem eram dependentes: 
+
+Vive de rendas - pessoa que tem rendimentos preveni 
+~- -emprego de capital próprio; entes de 
+
+Doença ou invalidez - pessoa que não trabo..lhou du-
+
+4o 
+
+,. 
+
+• 
+
+rante o ano anterior à d.a.ta do Cc~f'>o, eru virtude de doença. ou invalidez permanente, sem ser aposentada ou viver de rendas. 
+Devem ser incluídas neste caso as pessoas de 70 anos e mais que não exerçam uma ocupação; 
+
+Det ento - presidiário cm cump:rimento de pena, mesmo que exerça urna ocupação no presídio; 
+
+~ ocupuc~ - pnra a pessoa qu~ não exerce uma ocu 
+.Pação, embora tenha capacidade para exerce-la. Devem ser incluídas neste caso as pessoas que, em condições de trabalhar, vivem de donativos, ajudas etc. 
+
+Para as pessoas que exerceram, durante o ano anterior à data do Censo, uma ocupa1ão econômica deverá ser assinalado o r etângulo 8 (Trabal.hou • 
+
+OS QUESITOS SEGUINTES (QUESI'roS 25 a 28} 00 SERÃO 
+
+INDAGAlX>S PARA AS PESOOAS QUE TRAl3ALHARAM 
+
+DURANTE O ANO ANTERIOR .h. DATA DO CENOO 
+
+102 - Quesito g.2., - Ocupação, profissão, cargo, :função, etc. que exerceu dw-ante ~tempo - O quesito tem "Põr objetivo investigar a ocupação que o informante exerce habitu almente, entendendo- se ccri.o ocupação habitual aquela em que Õ 
+recenseado se ocupa durante a maior parte do ano. 
+
+Na maioria dos casos, a ocupação habitual coincide 
+COI!l a exercida na data do Censo. 
+
+Pode ocorrer, contudo, que na data do Censo a pessoa esteja exercendo urna ocupação diferente da habitual; neste caso, registrará: 
+
+a} a ocupação habitual., quando estiver executnndo um trabalho temporário, cano é o caso, por exem plo, dos trabalhadores agrícolas que, na data dÕ 
+Censo, se encontrem trabal.hando temporà.riamente em usinas de açúcar, "má.quinas" de beneficiamento, olarias, etc. , nas que, t erminado êste traba lho industrial, deverão voltar às suas ocupações agrícolas habituais, às quais se dedicam a maior parte do ano; 
+
+b) a ocupação exercida~ data 9-..2. ~' qunndo a • 
+
+,. 
+
+., 
+
+nova ocupação tiver caráter definitivo, a exeI!lplo dos trabalhadores agrícolas que se deslocam para centros urbanos, onde passam a exercer, em caráter permanente, ocupações industriais, COI!ler ciais, etc. -
+
+Não se deve confundir ocupação habitual com especi~ 
+lização profissional; assim, um gerente ~ bane~ ou professor 
+~ giná~io que seja médico ou advogado declãr'ãi=à sua ocupaçko habitual, e não a profissão a que está habilitado (.m~dico ou advogado) . Devem ser evitadas expressões vagas e genéricas 
+(Agricultor, Auxiliar, Canerciário, Professor, Bancário, Funcionário PÚblico, Industriário, Operário, Trabalhador, Doméstica, Profissão Liberal, Militar) usando-se designações específicas, tais como: Ca~taz, Trabalhador ~ enxada, Retirei­
+!:.2,1 Auxiliar ~ cscritorio, Estatístico-Auxiliar, Balconista, 
+Caixeiro, Caixeiro-viajante, Professor primario, Professor secundih-io, Professor superior, Continuo, Oficial Administrativo, Amanuense, Contador, QuÍmico, Economista, Engenheiro, 
+Cardador, Soldador, Caldeireiro, Contramestre, Carpinteiro, 
+Servente ~ pedreiro, Cozinheiro , Ama-seca, Médico, Advogado, 
+Sacerdote, Capitão, etc. 
+
+Se a pessoa exerce habitualmente ~atividade r emunerada e, na data do Censo, Eeta desempregada, em gozo de licença ou de férias, ou ainda, pr êsa aguardando julgamento, deverá declarar sua ocupação habitual . A pessoa que exerce, simultâneamente, duas ou nais ocupações econêmicas deverá registrar aquela em que se ocupa maior parte do tempo. 
+
+103 - Quesito 26 - Na Última semana estava exercen--, -2:.2,: - Conforme o caso devera ser assinalado: 
+
+Ocupação declarada BQ quesito anterior - se na s~ 
+na anterior à data do Censo o r ecenseado estava exercendo a ocupação declarada no quesito 25 (ainda que em gôzo de férias ou licença); 
+
+Outr a ocupação - se na semana anterior à data do 
+Censo o recenseado estava exercendo uma ocupação econômica di ferente da ocupação declarada no quesito 25; 
+
+Desempregado - se o r ecenseado, tendo trabalhado du rente o ano anterior à data do Censo, estava desempr egado na semana anterior à data do Censo. "' 
+
+104 - Quesito 27 - Classe ~ atividade ~ que ~­
+~ ~ ocupação declarada !!2. quesito g2_ - A classe ~ ~~; de não se con:f'unde com a profissão, cargo, ofício, etc. A 
+profissão de guarda-livros, por exemplo, pode ser exercida en 
+UI!J.a fazendo. de criação de gn.do, serraria, fábrica de tecidos, loja de camisas, hospital, cinema, arquivo municipal, etc. A 
+classe de atividade, nos casos cito.dos, seria, respectivrunente, pectifu.i.a, indústria da l!lB.deirn, indústria têxtil, comérs.!2, de artigos do vestuáriq_, assistência hos;pitalar, diversõe~ ~ serviços administrativos. 
+
+Devem ser evito.das respostas vagas, como Agricultura, Camércio, Indústria, Serviço PÚblico, pcis o que se deseja. conhecer é o setor dn Agricultura, do Cmércio, da Indústria, do Serviço PÚblico em que o r ecenseado trabalhe. Assim, en l ugar de Agricultura ou Indústria, a resposta será Cultura de café ou CUltu.rn de cereais, Industria de bebidas ou Ind~s-- - - .... -- -tria de chapeus, conforme o informante trabalhe eo fazenda que põSsua, como cultura principal, café ou cereais, ou em estabelecimento que se dedique O. fabricação de bebidas ou de chapéus. 
+
+É preciso ainda ter em vista que não se cogita de so.be1· se o recenseado trabalha em Ul!la grande emprêsa, em pequeno estabelecimento ou na própria casa, ou se êle exerce 
+:f'unção técnica ou o.dr.únistrativa, subalterna ou de direção. 
+Assim, o garção de um pequeno café e o gerente de un grande restaurante trabalhom na nesma classe de atividade: serviço 
+~alimentação. Por outro lado, o cardador, o contador e o gerente de UI!la fábrica de tecidos t@m :f'unções diferentes, mas trabalhOI!l no oesoo setor da indústria: a indústria têxtil. Es tn é, portanto, a classe de atividade exercida pelo cardador-;­
+pelo contador e pelo gerente de uma fnbricn de tecidos. 
+
+Apresenta-se, abaixo, a titulo de exemplo, uma listo. de classes de atividade mo.is ccmuns, organizada de maneira a facilitar a CõnsuJ.ta pelo Recenseador. Observando-a, ficará 
+
+1 êle en co~d~.ções de classificar casos mais f'reqilentes. Sempre que n ocupD~ão do recenseado se desenvolver em mais de uma clnsse de atividade , será declarada a classe que predaninar. 
+
+.. 
+
+AGRTCULTURA E PEcuABIA 
+
+Cultura de algodão 
+Cultura de arroz 
+Cultura de cacau 
+Cultura de café 
+Cultura de cana 
+Cultura de riilho 
+Horticultura 
+Fruticultura 
+
+Floricultura 
+Silvicultura 
+Avicultura 
+Criação de gado 
+Criação de porcos 
+Criação de ovelhas 
+Sericicultura 
+Etc. 
+
+PRODUÇÃO EXTRATIVA 
+
+Mineração 
+Garil!lpagem 
+Extração de pedras 
+Extração de barro 
+Extro.ção de cal 
+Extração de areia 
+Extração de sal 
+
+Indústria siderúrgica 
+Indústria metalúrgica 
+Indústria necânica 
+Produção de cimento 
+Indústria cerômica 
+Indústria do vidro 
+P.rfj nação de petróleo 
+Produção de Óleos vege-
+
+tais (não alimentícios) 
+Indústria de brinquedos 
+
+(de qunlquer material) 
+Indústria de móveis (de 
+
+qualquer material) 
+Indústria de madeira (ex­
+
+ceto móveis e brinquedos) 
+
+Indústria fa.rmacgutica 
+Indústria de per:f\n?laria 
+
+Extração de madeira. (não cultivA.da) 
+Extração de fibras 
+Extração da borracha 
+Extração de resinas 
+Extração de petróleo 
+Pesca 
+Caça 
+Etc. 
+
+INDÚSrn!A 
+
+Indústria de fósforos 
+Indústria de explosivos 
+Indústria de tintas e vernizes 
+Indústria do vestuário 
+Indústria de calçados 
+Indústria do couro (exceto calçado 
+
+e vestuário) 
+Indústria t@xtil 
+Indústria da borracho. ( exceto arti­
+
+gos do vestuário e brinquedos) 
+Indústria alimentar (inclusive ó-
+
+leos alimentícios) 
+Indústria. de bebidas 
+Indústria do fumo 
+Indústria gráfica 
+Indústria do papel 
+Construção civil 
+Produção e distribuição de gás • 
+
+> 
+
+' Indústria do. eletri cida- Etc. 
+de (produção e distribuição de energia elétrica ) 
+
+COMmCIO DE MERCAOORIAS 
+
+Comércio de rmntioentos 
+( exceto bares, cafés e restaurantes) 
+
+Ca::iércio de f\mJ.o 
+Comércio de tecidos 
+Comércio de roupas 
+Comércio de co.lçados 
+COI:Iércio de o.rrnarinho 
+Comércio de rnedi caoentos 
+Comércio de o.óveis 
+Comércio de ferragens 
+Comércio de veículos 
+Comércio de máquinas (in 
+
+clusive rádios, gcla-­
+deiras, motores, etc. ) 
+
+Cooércio de combustíveis (gasolina, carvão, lenha, etc. ) 
+
+Comér cio de ninérios 
+Ccaércio de mat eri al de construção 
+Comércio de animais 
+Comércio de papel comércio de artigos de escritório 
+CCEércio de jóias 
+COC1ércio de fl.Ôrcs 
+Ca:iércio ambulante 
+Corr etagem de mercadorias 
+Armazenagem 
+Etc. 
+
+COMmCIO DE OOVEIS E DE VALORES IDBILIÂRIOS 
+
+Bancos 
+Casas bancárias 
+Caixas econôoicns 
+Seguros capitalização 
+
+Correto.gec. de imóveis 
+Corretagem de títulos 
+Corretnger:i. de cfu:ibio 
+Cnsas lotéricas 
+Etc. 
+
+PRESTAÇÃO DE SERVIÇOS 
+
+Higiene pessoal (barbearias, cabel eireir os, etc.) 
+
+ServiQo de alimentnção 
+(bares, cafés, r estaurantes e sir:lilo.res ) 
+
+Serviço de hospcdngen{ho téis, pensões etc .} -
+
+Serviço do vestuário (alfai atarias, of'icinas de consêrto de sapatos, lavanderias, tinturarias, etc.) 
+
+Serviço de r eparação { oficino.s de f erreiro, carpinteiro, consGrto de veículos, etc.} 
+
+Serviço dooésti co ( empregadas dCl!lé,! 
+tico.s} 
+
+, 
+
+; 
+
+Diversões (teatros, cin~ Etc. 
+mas, clubes desporti-
+vos e recreativos, radiodifusão, televisão, etc.) 
+
+TRANSPORrES E OOMUNICA<t'JES 
+
+Transporte rodoviário 
+(ônibus, táxis, caminhões, etc.) 
+
+Ferro- carril (bondes) 
+Ferroviário (inclusive 
+
+estradas de ferro per tcncentes ao Govêrnoou por @).e administra das) 
+
+Transporte aéreo (comercial) 
+Marinha mercante 
+Serviços portuários 
+Correios e Telégrafos 
+Telef onin 
+CorretageJJ de transporte {passa­
+
+gens, despachos, etc.) 
+Etc. 
+
+SERVIÇOS PÔ'BLIOOS, OOCIA.IS E DE UTILIDADE PÚBLICA 
+
+Previdência social 
+Assistência social 
+Justiça 
+Ensino particular 
+Ensino público 
+Assistência médica pÚ-
+
+blica (hospitais, a.tl­
+
+bulatórios, etc. da a&:linistrnção pÚblica) 
+
+Assistência médica particular {hospitais, ~ 
+bulntórios, etc. pa.r-­
+ticulares) 
+
+Saúde pÚblico. 
+Legislativo 
+Culto 
+Associação de • •• •• ••• •• 
+
+{classe, beneficente, etc. ) 
+
+Bombeiros 
+
+Polícia civil 
+Policia militar 
+Exército 
+Marinha de Guerra 
+Avio.ção militar 
+Abastecimento d'água. 
+Limpeza pÚblicn 
+Serviço de esgôto 
+Serviço de ••• ••• •• •• •••• (pesquisa, 
+
+fomento, diplomático, divulgação, imigração, obras pÚblicas, arrecadação, estatística, etc.) 
+
+Administração pÚblica (quando não f'6r possível classificar c0t1 precisão o setor de atividade) 
+
+Etc. , 
+
+J 
+
+No caso do Recensendor sentir dificuldade em caracterizar o. classe de atividade do informante, deverá registrar o loco.l de trabo.lho onde o recenseado exerce a ocupação principo.l. 
+
+EXEMPLOS: Fazenda de café, Fazenda de criação, Chá cara de flores, cruícara de frutas, sítio de crum, Mino. de cnr vão, Mina. de ouro, Caieiro., Pedreiro., Carvoeira, Seringai; 
+Bo.rco de pesco., F\lndiçno, Olaria, Curtume, Serraria, Tnnoario., 
+Fábrica de móveis, Fábrica de ~alas, FÓ.brica de pólvora, FÓ.­
+brica de fósforos, Laboratório fan:iacgutico, Fábrica de tecidos, Fábrica de roupas, Fábrica. de co.lçados, Fábrica. de biscoitos, Fábrica de nanteiga, Usina. de açúcar, Fábrica de cerveja., Usina de álcool, Fábrica de cigarros, F.difÍcio en construção, Fábrica. de papelão, Fábrica de lÓ.pis, Fábrica <E :{reUS, 
+
+Fábrica de bonecas, Go.sôoetro, Tipografia, Redação de jornal, 
+Boobo. de gasolina, Ar:oo.zém de secos e molhndos, Açougue, Po.da ria, Tabaco.ria, Loja de tecidos, Casa de calça.dos, Loja de ar 
+.marinho, Caso. de oóveis, Caso de tapetes, Loja de ferragens-; 
+Casa de louças, Faroácia, Caso. de tintas, Papelaria, Loja de rádios, Feira, Bnnca de jornais, Escritório de representações, Banco, Caso. bancária, Ccapanhia de seguros, Agência lotérica, &iprêsa de Ônibus, Tó.xi, Garage, Bonde, Estrada de ferro, Navio mercante, Docas, Cotlpa.nhia de aviação, Correios, 
+Telégrafos, Companhia telef'6nica, Rodiodifusorn, Trapiche, Ho tel, Restaurante, Barbearia., Alf'o.iatario., "Atelier" de costu:' 
+ro., Relojoaria, carpintaria, Oficina. de ferreiro, Convento, 
+Consultório médico, Consultório dentário, Hospito.l público, 
+Hospital particular, Orfunato, Ginásio particular, Escola pública, Cartório, Senado, Inspetoria de veículos, Limpeza público., Cemitério, M:i.to.douro, Divisão de Águas, Divisão do InpÔsto de Renda, Coletoria Estadual, &lbaixnda, Residência do po.triio, etc. 
+
+105 - Quesito 28 - Posição ~ ocupação declaro.da !!2 
+quesito g2_ - Devera ser na.rendo COl!l uo .!. o campo corresponde!! 
+te à resposta, observando-se as seguintes definições: 
+
+Emprega.do público - para as pessoas que recebem renuncração de brgão da administração público. - federal, estadual, :municipal., autárquica. 
+
+Empregado particular - po.rn as pessoas que recebem renuneraçno em dinheiro ou eo espécie (parte da produção), pe lo trabalho que prestari a indivíduo, firmo. ou instituição. 
+
+Trabalho. p':'>r conta própria-para as pessoas que exer cem.a atividade individualmente ou qam a ajuda de pessoas dã fEll!ll.lio. (desde que estas nno sejam reouneradas em dinheiro). 
+
+Parceiro ou meeiro - aquêle que~ estabel ecimento agropecuario, entregando urna quota-parte da produção ao proprietário das terras como pagamento pelo seu uso, traba lho.ndo individuo.lnente ou o.penas com njudn de mec.bros da fa:: 
+
+) mÍlia.. 
+
+, 
+
+• 
+
+' 
+
+Emprego.dor - para as pessoas que exploram, C<l!l seus próprios recursos, UJ:t ramo de atividade econônica, ocupando 
+UI!l ou mais empregados. Não serão incluídos neste grupo o.s pessoas que só tenhao eoprego.dos domésticos; 
+
+Não remunerado - po.ra as pessoa.s que ajudrun o tra.ba lho do Chere-ou de outras pessoas da f8l!1Íl1o., sem remunera.çãÕ 
+eo dinheiro, e po.ra. as que fazen parte de UI!la instituição religiosa, escolo.r, beneficente, de co.ridade, etc., e não receboo remunernçffo direta. 
+
+OS QUE~ITOS SEGUINTES (QUESITOS 29 E 32) 00 SERA'.O 
+
+INDAGADOS PARA AS MULHERES DE 15 ANúS E MAIS 
+
+106 - Quesito~ - ~ ~ 2!a. cagpanhia ~cônjuge, indicar 2. número ~ ™ qu~ vivem junto~ - Pnro. as culheres que vivam en CCl!lpanhia do conjuge, _ipto e, ~quelo.s que respo!!_ 
+deram à pr:lneiro. parte do Quesito~, devera. ser registrado o núnero de anos e:o que vive em C<DUI!l c<n o cônjuge o.tual. 
+
+,Pa.ra o.s mulheres que responderam à segundn porte do quesito""'' ' isto é, que não vivam em caópo..nhio. do c6njuge, d~ 
+verá ser assina.lo.do um .! no retângulo Nõo ~· 
+
+107 - Quesito .iQ - Quantos filhos ~' , inclusive 
+.QE. nascidos mortos - A resposta da recenseada devera. ccmpree~ 
+der todos os filhos nascidos vivos e os nascidos cortas, do c6njuge atual e dos anteriores; os filhos ilegÍtimos devec. 
+ser incluídos na. resposta. . 
+
+Não deve ser considerado nascido morto o feto de me nos de 7 meses. J 
+
+J 
+
+, 
+
+.1 
+
+Para ns l?lulheres que não tiveran filhos deverá ser assinalado tlI:1 _?E no retângulo Nã.Q ~· 
+
+108 - Quesito 2!, - Dos filhos que ~' quantos no.s ceram !!2. ~ ~ 1969, inclusive .QE. na.scidos ~os? - A resposta devera indicar, dos filhos registrados no quesito anterior, aqueles que no.sceron no período cCDpreendido entre 19 
+de janeiro e 31 de dezel?lbro do o.no de 1969. 
+
+Pnrn as nulheres que não tiver3Il filhos no o.no de 
+1969, devern ser assino.lado um .! no retângulo NenhUl?l. 
+
+109 - Quesito~ - De todos 2§_ filhos que ~ 9a8.!!. 
+tos ~ achm:t vivos? - A resposta deve abranger todos os filhos vivos d.a recenseada, el?lbora de I:lll.is de una união. Assim dcveo ser contados todos os filhos vivos, legÍti.mos e ilegÍti l?los, e não s6 os residentes no dani cÍlio, mas também os que-; na data do Censo, não cais residirez:i nele. 
+
+Para os trulheres que niío tiverru:i filhos ou que não tenhan nenhur.i vivo, deverá ser assinnlado can un x o retângulo NenhUD. 
+
+X - OOMICÍLIOS 
+
+~stes car:ipos não ser ão preenchidos para os boletins utilizados ca:i.o F6l ha suplenentar 
+
+110 - Quesito 1 - Fnz:dlia - Será assinala.do Ul?l x nos seguintes casos: 
+
+Única - nos boletins referentes aos dooicÍlios cujas pessóo.s r esidentes constituirem UDo. única família, e para os boletins referentes as fooílias residentes en danicll io coletivo; 
+
+Indivi dual. - nos boletins referentes às pessoas ~­
+vulsns recensendo.s nUl?l danicÍlio coletivo. Neste caso o Recenseador nada registrará nos decais quesitos; 
+
+Convivente pri~?J!!. - , nos boletins referentes nllin cujo Chefe e o dono, locntario ou responsável pelo d l io particular en que viv-en no.is de uno. familio. • 
+
+Convivente parente - nos boleti ns cujo fO!!lÍlia secundária tem relação de parentesco coo un dos ccnponentes d.a 
+
+família considero.da c0t:10 principal. Neste co.so nada será registrado nos denais quesitos; 
+
+Convivente não Enrente - nos boletins cuja faoÍlia secundá.ria não teu relação de parentesco COI!!. nenhUI:J. dos oeobros da flll!lÍlia. considerado. principal. Neste caso o Recensea 
+
+... dor nada registrará nos demais quesitos. -
+
+lll - Quesito g - Espécie - tste quesito só será preenchido para os boletins que tiveran assinalado no Quesito 
+
+1 ! - Fw:lÍlia, c:s r etMgulos !. - Única ~ g - Principal. Confor ne o caso sera assinalado um ~ no retangulo correspondente,i!_ 
+to é, faoília recenseada em doo.icÍlio particula.r ou eo dCl!licÍ 
+lio coletivo. -
+
+No caso de família recenseada em dotlicílio coletivo, nada será registrado nos decais quesitos. 
+
+112 - Quesito 2 - Tipo - ~ste quesito só será pree~ 
+chido para os boletins eo que foi assinalado, no quesito ante rior, o retângulo 1 (pa.rticulo.r). -
+
+As respostas serão do.d.as de acôrdo con a estrutura 
+(paredes, cobertura e piso) ou natureza. do locnl em que se eu. 
+~ontra o da:iicilio. --
+
+ções: 
+0 Recenseador assinalo.rá um .!. nas seguintes condi-
+
+Durável - para os dCl!licÍlios localizados CI:l prédios eI:l cuja construção predOl:!linen: paredes de tijolo, pedra, adobe ou madeira. prepo.rada.; cobertura. de telha (barro, 01'.?lianto, zinco, etc.) ou laje de concreto; piso de cadeira, cimento, ladrilho ou nosa.ico. 
+
+RÚstico - para os loco.lizados en prédios em cuja construção predooinem: paredes e cobertura. de taipa., sapé, p~ 
+lha., tmdeira nô'.o aparelhada, oaterial de vasilhame usado e E!_ 
+so de terra batido.. 
+
+Quando o materia.l empregado nos três canponentes do. 
+estrutura do prédio (parede, cobertura e piso} não estiveren discrinino.dos eo um mesmo grupo (Durável ou RÚstico) dever1.·, ser assina.lado o grupo que contiver dois dos componentes . ExeE_ 
+
+> plo: Prédio com paredes e cobertura de vasilhal?les usados e piso de na.deira, será classificado CO!!lo RÚstico. Quando em UI!l dos ca:iponentes do prédio fÔr 
+:cais de utJ material, será considerado o empregado em quantidade. 
+
+usado oaior 
+
+Improvisado - para os domicílios localizados em pr! 
+dios não residenciais (lojas, fábricas, etc.), desde que não tenhaz:I. dependências destinadas exclusivamente para fins de mo 
+
+... radia (quarto e cozinha). -
+
+T8.I!lbém serão registrados cano I;cprovisado os segui!!_ 
+tes locais que estejDI!l servindo de moradia a pessoas, ainda 
+
+) que em caráter transitório: embarcação, carroça, vagão de estrada de ferro, tenda, barraca, gruta, ponte, pátio de .estação de €strada de ferro, marquise de edifÍcio, etc. 
+
+J 
+
+• 
+
+j 
+
+' 
+
+Os domicílios localizados em prédios não residenciais, mas que tenham dependências destinadas exclusivamente para fins de uorudia, serão considerados, conforme o caso, 
+Duráveis ou RÚsticos. 
+
+Eh relação aos daoicílios registrados ccno Jl!lprovisado os deoais quesitos não serão investigados. 
+
+~ 113 - Quesito ~ - Condição de ocupação - A resposta a este quesitc ~~vera ser: 
+
+PrÓpr-_o - Já ~ - no caso de residir a faI:Ú.lia eI:l danicÍlio de sua propriedade quer tenha sido adquirido ou her dado, nas já tota.J.Jnente pago. -
+
+Próprio - ~ aquisição - no caso da faI:lÍlia residir era dot1.icílio cuja ca:ipra ainda não foi tota.ll:lente realizada, por depender de parte a ser paga. 
+
+Considera-se c<Eo domicílio Próprio (Já ~ ou ~ 
+aquisição) os prédios próprios construidosJer:i terreno perteii=' 
+cente a terceiros. ~~ 
+
+Alugo.do - no caso da faoÍlia pagar aluguel. 
+
+Cedido - no caso de residir a far.iÍlia em da::i.icilio que não seja proprio ou alugado. 
+
+Outra - no caso de da:iicilios de trabalhadores agrí colas residentes nas fazendas onde exercem sun ocupação, nes7 
+no que tenham sido construídos pelos moradores. 
+
+114 - Quesito 2. - Aluguel nenso.l ~A investigação é restrita aos da::iicÍlios Alugados. • 
+
+' 
+
+Para os d01?1icÍlios Próprios, Cedidos ou de Outra condição, deverá ser assinalado o retângulo Não ~ aluguel. 
+
+Para os dOl!licÍlios Alugados deve ser assinalado o valor do aluguel. Dever~ ser considerada a importância tota.:J, paga mensalmente pelo locatário ao proprietário do imóvel • 
+
+No caso de prédios cujo locatário paga um só aluguel pelo da:iicÍlio e pela parte não residencial (of'icina, ca sa comercial, etc. } , bem como os situados em e stabelecmentos agropecuários arrendados, apesur da condição de Alugado (resposta no quesito e), será assinalado o retângulo Não pa~a !_l.~ 
+gL'..el . 
+
+115 - Quesito ~ - Abastecimento d'água - O quesito investiga a foma de abastecmento d'agua dos docicílios, com base na seguinte classificação: 
+
+Rêde Geral 
+
+QS!!. ~izaçã~ interna - quando houver canalização d'água dentro do domicilio ligada a uma rêde gernl; 
+
+Cem canalização externa - quando o dOI!licÍlio possuir canalização d'~gua. ligada a '\Ela rêde geral, sem possuir distribuição interna. 
+
+Poço _Q!! Nascente 
+
+COl!l canalização interna - quando houver canalização d'água dentro do dotrlcÍlio, ligada a poço ou nascente; 
+
+SeI!l canalização interna - quando o dc.micÍlio possuir poço ounascente, seo canalização d'água para seu interior; 
+
+Outra foroa - quando o docicÍlio f6r abastecido por fonte pÚblica, poço ou bica, localizada fora do da:iicílio. 
+
+116 - Quesito 1 - Instalações sanitárias - ó quesito investiga se o dOt:1.icÍlio possui ou não instalações sanitárias, indagando- se, para os que possuem, o tipo de escoadouro a que estão ligadas, classificando-se, cCl!1o: 
+
+Rêde de esgôto - quando o aparêlho sanitário estiver ligado~;-r@de coletora geral; 
+
+Fossa séptica - quando o aparêlho sanitário estiver ligado a êsse tipo de fossa , neS1:10 que essa sirva a mais de u:. doDicl:u o; 
+
+~o~:--n rt'r:.::r:1c1 :t.""~ - O"~t.!.ri,.:o n5.o 1 ')Llvr1-- 'l~ 11 .. ~2._:o : ""l :· -" . ·-------::--.<- -··;-:- ... - " .... ,vcr_o e o c'or::.:..cJ.J_::> f,r ~-.:.-r .... drJ :po:.. f03:::-. :;. ..... .::~ ·ie: (.1.'os:-..:i. nc-
+1;:..:::.; p0·,;o, br~~acn, c:..c. ); 
+
+9~t:·q_ E~-'=-~~cl§l':'2 - q_uc_ndo a in.:::ti:1la7~:0 &'.lni-./ .r.i:..'.. 
+(hu:v ... nlo ou il!i_ ur~1:li.!0) est::Jc~· l"i~;:i.cla a t.:D esc:o.'.l.dvt._·u q'..1-i._l_ 
+c_11e1', que t ":o rêcte c1c c::2,ôi:;0 oi.t fos::::..., tt..i.s cc 10: 1·ü); l··so, c~c.; 
+
+~lâo tm - c;.u--.1rlo o cor.iCÍlio n~o pos...>.!ir ins·:.;, 1-;C.o 
+S3.r:.HÚ.rir.. a:~ qualquer c::1<.c::c, ou Y,ü'1.nclo os seus ocu1nutcs 
+,,til·i zaren ins,,,nlaçco c1..-'l::.1 a no.is de urJ donicÍlio. 
+
+117 - Q11ef;ito ~ - r,uz clé .... ricu - J\ss.i.no.li:;.r s~ o cor:ücílio possui ounÜO J:'"uz el°bt1.:.cu, -indÔpendcntenente <1C estar ligada u uma rêde ge~nl . 
+
+118 - Que si t o 9 - For;no - Para os doniCÍlion que pJS 
+
+suen fogão, assine.lar~ ~spé~ic do conbustível ou energia pr~ 
+dClI?linantenente utilizndn na cozinha . 
+
+Quando o conbustível utilizado fÔr de orip0r. vegetal , exclusive carvão vegctnl, 
+Exeop~ . serragen (pó de nadeirn) , po.lhu de 
+
+casca de côco, etc. 
+
+qualquer produto assino.lar Lenha.. 
+orroz ou ca.fé, 
+
+Serão a.ssinalo.clos cono Não ten, alér.i dos donicÍlios que não possuom fogõ.0, '">~ servidos por f ogões port:í.teis con o.penas uma bÔca, mais freqüentemente denominados "fogareiros~ 
+
+119 - Quesito 10 - Rádio - Assinviar se o donicílio possui ou não aparelho de-r~dio-reccptor, seja de corrente ou de pilha. 
+
+120 - Quesito 11 - Geladeira - J\ssino.la.r o. existência, ou não, de geladeira. 
+
+121 - Quesito l2 - Tel evisão - Assinoinr se o dOI!licÍlio possui ou não aparêlho de televisão. 
+
+12~ ·· Quesito 12_ - Autonóvel - J\ssinalo.r se un dos 
+:ncnbros cor·pr1n...:ntcs da fru:rl.lin. r esidente no donicílio possui ou não a.ut<r,óvel. 
+
+123 - Quesito 14 (ln . Parte) - Total de c0nodos 
+O núnero a registrar serU-o totnl de conpartincntos separados 
+9vr pnrcdes, con exclusão dos corredores, c.lpcndres e varan-elas, e inclur::.o r._..,s .. }'.10U.os ~:::L~.,.::_,...,: cn d.c-en~3nc_i_ri:: c::tc:·.r.:i.s elo précli o, dc;;..._c qu'? co:,si;i ti on ·1::~0 ini..e1,;rantc c.:o d01.'tld ·· 
+li.o. Ifüo scy.:;.,), poY .. '..-~, cor:ipt·t~-:.c1 _,;; o.:; cê:~nc1 1""Js r>cu·rL~1 "IS para f... •1s não do"lic.il).6.r:'. os, l.!or-o or'i · ·1a.'3 , consultórios nédicns , 
+G .)ine:~es C:.cnt:.i.rj 0s, l. ~bor"l.térios; a.tcliers, g'lio.gcns, paióis, depósitos , 0tc., r-'DlJc::".'o.· lig::i.dns U.-:.i·._. t.c.uentc e. d':uicllio . 
+
+124 - Q.ucf it0 11~ ( '2~. i·., · e; ) - C~:-i0G.os ~ .... rvindo de 
+~º~.1·':..!:§r_i.o - Cc-.1opcças que êc-:C,;~ , -;-~;- dorni~Ório -:f..11cluer - se aão só os q11o.rto.J cono ta;1bér1 0\:1,:.is clependencio.s que cstiverc:1, CT.l ce,.ri te::· pert.J.'"1Cn-';c, se:rv·:. .. lo rlc doroi t(irio .• ainda. que só tenhrn ersa c.plicnç::;o por fnlc'l. de nconode.çõcs adequadas 
+Ü.Ç'..1clc íim . C<'nVén ll'!lbro.r (luc os Çit''l!'tos que não sirvru.1 de dornttóri o ( escrité:. io, saln. <10 cc.sturo. etc .) não deverão ser cons.~derados . Serão incluicos, porén, os qunrtos situados cm dependências externas do prédio, de&de que nêlcs norco pessoas (inclusive G1prcgados ) que fnç::u:i. part e do danicÍlio e , co:oo tal, sejori r egistro.das no r'-'spcctivo Buleti.m . 
+
+
