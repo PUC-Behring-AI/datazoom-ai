@@ -26,8 +26,36 @@ from __future__ import annotations
 
 import dataclasses
 
-from ..typing import Any
+from ..typing import Any, Final
 from ._base import Message, Provider, ProviderError, Response
+
+# Top-level API parameters accepted directly by ollama.Client.generate().
+# Everything NOT in this set is treated as a model option and routed into
+# options={}.  This set is intentionally small and stable — model options
+# (temperature, top_k, …) grow with Ollama releases; direct API params rarely
+# change.
+_OLLAMA_GENERATE_DIRECT_KEYS: Final[frozenset[str]] = frozenset(
+    {
+        "context",
+        "format",
+        "images",
+        "keep_alive",
+        "raw",
+        "stream",
+        "suffix",
+        "system",
+        "template",
+    }
+)
+
+# Same principle for ollama.Client.chat() — fewer direct params than generate.
+_OLLAMA_CHAT_DIRECT_KEYS: Final[frozenset[str]] = frozenset(
+    {
+        "format",
+        "keep_alive",
+        "stream",
+    }
+)
 
 
 @dataclasses.dataclass
@@ -107,8 +135,10 @@ class OllamaProvider(Provider):
 
         Parameters:
             messages: List of messages forming the conversation history.
-            **kwargs: Additional options passed to ollama.Client.chat()
-                (e.g., temperature, top_p, num_ctx).
+            **kwargs: Model option parameters (e.g., temperature, top_k,
+                num_ctx) are automatically routed into options={}.  Direct
+                API parameters (stream, keep_alive, format) are forwarded
+                as-is to ollama.Client.chat().
 
         Returns:
             Response containing the generated content and metadata.
@@ -123,18 +153,31 @@ class OllamaProvider(Provider):
             ...     Message(role='user', content='What is 2+2?'),
             ... ]
             >>> response = provider.chat(messages)
+            >>> response = provider.chat(messages, temperature=0.7)
         """
         try:
             client = self._get_client()
             ollama_messages = [self._message_to_dict(m) for m in messages]
 
+            model_options = {
+                k: v
+                for k, v in kwargs.items()
+                if k not in _OLLAMA_CHAT_DIRECT_KEYS
+            }
+            api_kwargs = {
+                k: v
+                for k, v in kwargs.items()
+                if k in _OLLAMA_CHAT_DIRECT_KEYS
+            }
+
             result = client.chat(
                 model=self.model,
                 messages=ollama_messages,
-                **kwargs,
+                options=model_options or None,
+                **api_kwargs,
             )
 
-            content = result.get("message", {}).get("content", "")
+            content = result.message.content
             if not content:
                 raise ProviderError(
                     "Empty response content from Ollama",
@@ -166,8 +209,11 @@ class OllamaProvider(Provider):
 
         Parameters:
             prompt: The prompt string to complete.
-            **kwargs: Additional options passed to ollama.Client.generate()
-                (e.g., temperature, top_p, num_ctx).
+            **kwargs: Model option parameters (e.g., temperature, top_k,
+                num_ctx) are automatically routed into options={}.  Direct
+                API parameters (stream, keep_alive, format, suffix, system,
+                template, images, context, raw) are forwarded as-is to
+                ollama.Client.generate().
 
         Returns:
             Response containing the generated content and metadata.
@@ -178,17 +224,30 @@ class OllamaProvider(Provider):
         Example:
             >>> provider = OllamaProvider(model='llama3.2')
             >>> response = provider.generate('Why is the sky blue?')
+            >>> response = provider.generate('Name a dog.', temperature=0.9)
         """
         try:
             client = self._get_client()
 
+            model_options = {
+                k: v
+                for k, v in kwargs.items()
+                if k not in _OLLAMA_GENERATE_DIRECT_KEYS
+            }
+            api_kwargs = {
+                k: v
+                for k, v in kwargs.items()
+                if k in _OLLAMA_GENERATE_DIRECT_KEYS
+            }
+
             result = client.generate(
                 model=self.model,
                 prompt=prompt,
-                **kwargs,
+                options=model_options or None,
+                **api_kwargs,
             )
 
-            content = result.get("response", "")
+            content = result.response
             if not content:
                 raise ProviderError(
                     "Empty response content from Ollama",
