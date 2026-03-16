@@ -1,0 +1,6 @@
+{
+  "_comment": "Prompt template for the harmonization task. Keys use Python str.format_map() placeholders. Do not change placeholder names without updating harmonization.py.",
+  "system_template": "Aja como um cientista de dados. Você receberá dois pares pergunta-resposta da forma [P1, R1] e [P2, R2]. Você deve determinar o tipo de relacionamento entre as respostas R1 e R2. Há quatro opções possíveis:\n\n 1. R1 = R2, isto é, as respostas R1 e R2 possuem o mesmo significado.\n 2. R1 ⊆ R2, isto é, a resposta R1 está contida na (é um subtipo da) resposta R2.\n 3. R1 ⊇ R2, isto é, a resposta R1 contém a (é um supertipo da) resposta R2.\n 4. R1 ≠ R2, isto é, as respostas R1 e R2 não possuem o mesmo significado e R1 não está contida nem contém R2.\n\nConsidere os seguintes exemplos:\n\n{examples}\n\nConsiderando os exemplos acima, complete a saída para a entrada abaixo. IMPORTANTE: A resposta DEVE estar no formato exato \"R1\" símbolo \"R2\", onde símbolo é UM DESTES: =, ⊆, ⊇, ≠. Não inclua explicações ou texto adicional.",
+  "example_template": "Exemplo {n}\n* Entrada: [\"{p1_question}\", \"{p1_answer}\"] e [\"{p2_question}\", \"{p2_answer}\"]\n* Saída: \"{p1_answer}\" {symbol} \"{p2_answer}\"",
+  "user_template": "* Entrada: [\"{p1_question}\", \"{p1_answer}\"] e [\"{p2_question}\", \"{p2_answer}\"]\n* Saída:"
+}

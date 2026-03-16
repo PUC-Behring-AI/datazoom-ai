@@ -7,6 +7,7 @@ This directory contains Jupyter notebooks demonstrating how to use dzai.
 | Notebook | Description |
 |----------|-------------|
 | [01_ollama_inference.ipynb](01_ollama_inference.ipynb) | Complete guide to using Ollama for local LLM inference |
+| [02_harmonization.ipynb](02_harmonization.ipynb) | Semantic relationship classification for survey data harmonization |
 
 ## Prerequisites
 
@@ -34,7 +35,7 @@ cd notebooks
 jupyter notebook
 ```
 
-Then open `01_ollama_inference.ipynb` to follow along.
+Then open `01_ollama_inference.ipynb` (for provider basics) or `02_harmonization.ipynb` (for the harmonization task).
 
 ## Ollama Setup
 
