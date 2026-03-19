@@ -8,3 +8,5 @@
 * (7) Desquitado
 * (8) Divorciado
 * (9) Viúvo
+
+[^1]: SOMENTE PARA PESSOAS DE 10 ANOS E MAIS
