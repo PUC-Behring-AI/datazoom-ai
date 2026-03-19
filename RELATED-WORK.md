@@ -13,9 +13,9 @@
 * [BDI-Kit: An AI-powered toolkit for biomedical data harmonization (2026)](https://www.cell.com/patterns/fulltext/S2666-3899(25)00318-6)
 
 ## Dataset harmonization: Not AI
-* [Proposed Standards for Variable Harmonization Documentation and Referencing: A Case Study Using QuickCharmStats 1.1 (2016)](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0147795)
 * [Data Harmonization for Heterogeneous Datasets: A Systematic Literature Review (2021)](https://www.mdpi.com/2076-3417/11/17/8275)
 * [Harmonization and Standardization: Where Are We Now? (2020)](https://academic.oup.com/jalm/article/6/2/510/6006393)
+* [Proposed Standards for Variable Harmonization Documentation and Referencing: A Case Study Using QuickCharmStats 1.1 (2016)](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0147795)
 
 ## AI + Economics:
 * [AI at the Frontier of Economic Research (2024)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4736003)
