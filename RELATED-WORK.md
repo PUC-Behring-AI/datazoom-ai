@@ -8,9 +8,9 @@
 * [Harmonizing Survey Questions Between Cultures and Over Time (2016)](https://www.ssoar.info/ssoar/bitstream/handle/document/83703/ssoar-2016-wolf_et_al-Harmonizing_Survey_Questions_Between_Cultures.pdf)
 
 ## Dataset harmonization: LLM / AI-based
+* [BDI-Kit: An AI-powered toolkit for biomedical data harmonization (2026)](https://www.cell.com/patterns/fulltext/S2666-3899(25)00318-6)
 * [A natural language processing approach to support biomedical data harmonization: Leveraging large language models (2025)](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0328262)
 * [Can LLMs Credibly Transform the Creation of Panel Data from Diverse Historical Tables? (2025)](https://arxiv.org/abs/2505.11599)
-* [BDI-Kit: An AI-powered toolkit for biomedical data harmonization (2026)](https://www.cell.com/patterns/fulltext/S2666-3899(25)00318-6)
 
 ## Dataset harmonization: Not AI
 * [Data Harmonization for Heterogeneous Datasets: A Systematic Literature Review (2021)](https://www.mdpi.com/2076-3417/11/17/8275)
