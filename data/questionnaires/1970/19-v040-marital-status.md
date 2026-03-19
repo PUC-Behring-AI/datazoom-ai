@@ -1,4 +1,4 @@
-# 19. Se vive em companhia de cônjuge — espôsa(o), compnaheira(o), etc. — indicar a naturzeda da união. Se não vivem em companhia de cônjuge — espôsa(o), companheira(o), etc. — indicar se é:
+# 19. Se vive em companhia de cônjuge — espôsa(o), compnaheira(o), etc. — indicar a naturzeda da união. Se não vivem em companhia de cônjuge — espôsa(o), companheira(o), etc. — indicar se é:[^1]
 * (1) Casamento civil e religioso
 * (2) Só casamente civil
 * (3) Só casamento religioso

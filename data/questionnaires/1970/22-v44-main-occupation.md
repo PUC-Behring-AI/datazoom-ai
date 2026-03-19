@@ -1,4 +1,4 @@
-# 22. Se não trabalha, nem procura trabalho, qual a ocupação ou situação que tem e considera principal?
+# 22. Se não trabalha, nem procura trabalho, qual a ocupação ou situação que tem e considera principal?[^1]
 * (0x) Afazeres domésticos
 * (1x) Estudante
 * (2x) Aposentado
@@ -7,3 +7,5 @@
 * (5x) Detento
 * (6x) Sem ocupação
 * (7) Trabalha ou Procura trabalho
+
+[^1]: SOMENTE PARA PESSOAS DE 10 ANOS E MAIS
