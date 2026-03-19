@@ -17,5 +17,5 @@
 * [Data Harmonization for Heterogeneous Datasets: A Systematic Literature Review (2021)](https://www.mdpi.com/2076-3417/11/17/8275)
 * [Harmonization and Standardization: Where Are We Now? (2020)](https://academic.oup.com/jalm/article/6/2/510/6006393)
 
-## AI + economics:
+## AI + Economics:
 * [AI at the Frontier of Economic Research (2024)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4736003)
