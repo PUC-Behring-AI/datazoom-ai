@@ -1,10 +1,10 @@
---
+---
 
 # Datazoom AI
 
 AI extensions for [Datazoom](https://github.com/datazoompuc).
 
---
+---
 
 ## Installation
 
