@@ -1,0 +1,108 @@
+{
+  "year": 2010,
+  "label": "5.02.",
+  "text": "QUAL É A RELAÇÃO DE PARENTESCO OU DE CONVIVÊNCIA COM A PESSOA RESPONSÁVEL PELO DOMICÍLIO?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "PESSOA RESPONSÁVEL PELO DOMICÍLIO",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "CÔNJUGE OU COMPANHEIRO(A) DE SEXO DIFERENTE",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "CÔNJUGE OU COMPANHEIRO(A) DO MESMO SEXO",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "FILHO(A) DO RESPONSÁVEL E DO CÔNJUGE",
+      "comment": null
+    },
+    {
+      "label": 5,
+      "text": "FILHO(A) SOMENTE DO RESPONSÁVEL",
+      "comment": null
+    },
+    {
+      "label": 6,
+      "text": "ENTEADO(A)",
+      "comment": null
+    },
+    {
+      "label": 7,
+      "text": "GENRO OU NORA",
+      "comment": null
+    },
+    {
+      "label": 8,
+      "text": "PAI, MÃE, PADRASTO OU MADRASTA",
+      "comment": null
+    },
+    {
+      "label": 9,
+      "text": "SOGRO(A)",
+      "comment": null
+    },
+    {
+      "label": 10,
+      "text": "NETO(A)",
+      "comment": null
+    },
+    {
+      "label": 11,
+      "text": "BISNETO(A)",
+      "comment": null
+    },
+    {
+      "label": 12,
+      "text": "IRMÃO OU IRMÃ",
+      "comment": null
+    },
+    {
+      "label": 13,
+      "text": "AVÔ OU AVÓ",
+      "comment": null
+    },
+    {
+      "label": 14,
+      "text": "OUTRO PARENTE",
+      "comment": null
+    },
+    {
+      "label": 15,
+      "text": "AGREGADO(A)",
+      "comment": null
+    },
+    {
+      "label": 16,
+      "text": "CONVIVENTE",
+      "comment": null
+    },
+    {
+      "label": 17,
+      "text": "PENSIONISTA",
+      "comment": null
+    },
+    {
+      "label": 18,
+      "text": "EMPREGADO(A) DOMÉSTICO(A)",
+      "comment": null
+    },
+    {
+      "label": 19,
+      "text": "PARENTE DO(A) EMPREGADO(A) DOMÉSTICO(A)",
+      "comment": null
+    },
+    {
+      "label": 20,
+      "text": "INDIVIDUAL EM DOMICÍLIO COLETIVO",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

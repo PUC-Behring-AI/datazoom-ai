@@ -1,0 +1,46 @@
+{
+  "year": 1991,
+  "label": "3.26.",
+  "text": "Para a pessoa que frequenta curso não seriado",
+  "answers": [
+    {
+      "label": 0,
+      "text": "Nenhum",
+      "comment": null
+    },
+    {
+      "label": 1,
+      "text": "Pré-escolar",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "Curso de alfabetização de adultos",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "1º grau",
+      "comment": "Supletivo não seriado"
+    },
+    {
+      "label": 4,
+      "text": "2º grau",
+      "comment": "Supletivo não seriado"
+    },
+    {
+      "label": 5,
+      "text": "Pré-vestibular",
+      "comment": null
+    },
+    {
+      "label": 6,
+      "text": "Mestrado ou Doutorado",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "PARA A PESSOA QUE FREQÜENTA ESCOLA (Se não freqüenta escola assinale os retângulos 0)",
+    "(se frequenta curso seriado, assinale o retângulo 0 - Nenhum)"
+  ]
+}

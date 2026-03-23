@@ -1,0 +1,22 @@
+{
+  "year": 2022,
+  "label": 14.13,
+  "text": "RECEBEU RENDIMENTO BRUTO MENSAL DE APOSENTADORIA, PENSÃO, AUXÍLIO BRASIL (ANTIGO BOLSA FAMÍLIA), BPC, ALUGUEL OU OUTRA ORIGEM?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "SIM",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "NÃO",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "Se SIM, siga para 14.13.1",
+    "Se NÃO e (SIM em algum quesito entre 14.01.1 e 14.01.5), encerre o bloco e siga para 15.01",
+    "Caso contrário, encerre o bloco e passe para 16.01"
+  ]
+}

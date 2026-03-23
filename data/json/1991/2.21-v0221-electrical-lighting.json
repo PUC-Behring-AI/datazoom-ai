@@ -1,0 +1,30 @@
+{
+  "year": 1991,
+  "label": "2.21.",
+  "text": "ILUMINAÇÃO",
+  "answers": [
+    {
+      "label": 1,
+      "text": "Com medidor",
+      "comment": "Elétrica"
+    },
+    {
+      "label": 2,
+      "text": "Sem medidor",
+      "comment": "Elétrica"
+    },
+    {
+      "label": 3,
+      "text": "Óleo ou querosene",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "Outra",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "(Os quesitos seguintes só serão preenchidosquando houver iluminação elétrica)"
+  ]
+}

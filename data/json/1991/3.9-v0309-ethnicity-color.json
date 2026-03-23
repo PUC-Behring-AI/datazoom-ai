@@ -1,0 +1,35 @@
+{
+  "year": 1991,
+  "label": "3.9.",
+  "text": "Raça ou cor",
+  "answers": [
+    {
+      "label": 1,
+      "text": "Branca",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "Preta",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "Amarela",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "Parda",
+      "comment": null
+    },
+    {
+      "label": 5,
+      "text": "Indígena",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "(amarela só para pessoas de origem oriental)"
+  ]
+}

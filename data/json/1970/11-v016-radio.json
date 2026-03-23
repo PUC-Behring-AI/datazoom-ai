@@ -1,0 +1,20 @@
+{
+  "year": 1970,
+  "label": 11.0,
+  "text": "Rádio",
+  "answers": [
+    {
+      "label": 1,
+      "text": "Tem",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "Não tem",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "CARACTERÍSTICAS DO DOMICÍLIO"
+  ]
+}

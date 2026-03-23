@@ -1,0 +1,40 @@
+{
+  "year": 2022,
+  "label": 3.13,
+  "text": "- O LIXO DESTE DOMICÍLIO É:",
+  "answers": [
+    {
+      "label": 1,
+      "text": "COLETADO NO DOMICÍLIO POR SERVIÇO DE LIMPEZA",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "DEPOSITADO EM CAÇAMBA DE SERVIÇO DE LIMPEZA",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "QUEIMADO NA PROPRIEDADE",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "ENTERRADO NA PROPRIEDADE",
+      "comment": null
+    },
+    {
+      "label": 5,
+      "text": "JOGADO EM TERRENO BALDIO, ENCOSTA OU ÁREA PÚBLICA",
+      "comment": null
+    },
+    {
+      "label": 6,
+      "text": "OUTRO DESTINO",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "Siga para 3.14"
+  ]
+}

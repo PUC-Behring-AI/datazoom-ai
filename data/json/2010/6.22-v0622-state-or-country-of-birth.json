@@ -1,0 +1,18 @@
+{
+  "year": 2010,
+  "label": "6.22.",
+  "text": "QUAL É A UNIDADE DA FEDERAÇÃO (ESTADO) OU PAÍS ESTRANGEIRO DE NASCIMENTO?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "UNIDADE DA FEDERAÇÃO",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "PAÍS ESTRANGEIRO",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

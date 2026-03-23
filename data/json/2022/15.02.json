@@ -1,0 +1,20 @@
+{
+  "year": 2022,
+  "label": 15.02,
+  "text": "RETORNA DO TRABALHO PARA CASA 3 DIAS OU MAIS NA SEMANA? (Considerar a semana de 7 dias)",
+  "answers": [
+    {
+      "label": 1,
+      "text": "SIM",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "NÃO",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "Siga para 15.03"
+  ]
+}

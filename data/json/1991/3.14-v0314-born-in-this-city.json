@@ -1,0 +1,25 @@
+{
+  "year": 1991,
+  "label": "3.14.",
+  "text": "Nasceu neste Município",
+  "answers": [
+    {
+      "label": 1,
+      "text": "Sim e sempre morou neste",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "Sim, mas já morou em outro",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "Não nasceu",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "(se assinalou o retângulo 1, passe para o Quesito 23. Se assinalou o 2, passe para o Quesito 17. Se assinalou o 3, responda aos quesitos seguintes)"
+  ]
+}

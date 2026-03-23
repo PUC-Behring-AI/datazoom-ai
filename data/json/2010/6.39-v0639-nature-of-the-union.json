@@ -1,0 +1,28 @@
+{
+  "year": 2010,
+  "label": "6.39.",
+  "text": "QUAL É A NATUREZA DA UNIÃO?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "CASAMENTO CIVIL E RELIGIOSO",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "SÓ CASAMENTO CIVIL",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "SÓ CASAMENTO RELIGIOSO",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "UNIÃO CONSENSUAL",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

@@ -1,0 +1,18 @@
+{
+  "year": 2010,
+  "label": "6.25.",
+  "text": "EM QUE UNIDADE DA FEDERAÇÃO (ESTADO) E MUNICÍPIO OU PAÍS ESTRANGEIRO MORAVA ANTES DE MUDAR-SE PARA ESTE MUNICÍPIO?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "UNIDADE DA FEDERAÇÃO/MUNICÍPIO",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "PAÍS ESTRANGEIRO",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

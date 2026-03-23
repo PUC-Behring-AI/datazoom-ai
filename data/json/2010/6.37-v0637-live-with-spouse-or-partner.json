@@ -1,0 +1,23 @@
+{
+  "year": 2010,
+  "label": "6.37.",
+  "text": "VIVE EM COMPANHIA DE CÔNJUGE OU COMPANHEIRO(A)?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "SIM",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "NÃO, MAS JÁ VIVEU ANTES",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "NUNCA VIVEU",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

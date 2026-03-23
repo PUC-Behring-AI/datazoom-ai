@@ -1,0 +1,65 @@
+{
+  "year": 2022,
+  "label": 12.1,
+  "text": "QUAL FOI A ÚLTIMA SÉRIE QUE CONCLUIU COM APROVAÇÃO?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "NENHUMA",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "PRIMEIRA",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "SEGUNDA",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "TERCEIRA",
+      "comment": null
+    },
+    {
+      "label": 5,
+      "text": "QUARTA",
+      "comment": null
+    },
+    {
+      "label": 6,
+      "text": "QUINTA",
+      "comment": null
+    },
+    {
+      "label": 7,
+      "text": "SEXTA",
+      "comment": null
+    },
+    {
+      "label": 8,
+      "text": "SÉTIMA",
+      "comment": null
+    },
+    {
+      "label": 9,
+      "text": "OITAVA",
+      "comment": null
+    },
+    {
+      "label": 10,
+      "text": "NONA",
+      "comment": null
+    },
+    {
+      "label": 11,
+      "text": "CURSO NÃO CLASSIFICADO EM SÉRIES",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "Siga para 12.11"
+  ]
+}

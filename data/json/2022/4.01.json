@@ -1,0 +1,40 @@
+{
+  "year": 2022,
+  "label": 4.01,
+  "text": "A SUA COR OU RAÇA É:",
+  "answers": [
+    {
+      "label": 1,
+      "text": "BRANCA",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "PRETA",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "AMARELA",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "PARDA",
+      "comment": null
+    },
+    {
+      "label": 5,
+      "text": "INDÍGENA",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "Se (quesito 4.01 igual a 5), passe para 4.03",
+    "Se (área indígena) e (quesito 4.01 diferente de 5), siga para 4.02",
+    "Se (área quilombola) e (quesito 4.01 diferente de 5), passe para 4.06",
+    "Se (área não indígena e não quilombola) e (quesito 4.01 diferente de 5) e (idade menor ou igual a 5 anos), encerre o bloco e siga para 5.01",
+    "Se (área não indígena e não quilombola) e (quesito 4.01 diferente de 5) e (idade maior que 5 anos e menor que 10 anos), encerre o bloco e passe para 7.01",
+    "Se (área não indígena e não quilombola) e (quesito 4.01 diferente de 5) e (idade maior ou igual a 10 anos), encerre o bloco e passe para 6.01"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "year": 1970,
+  "label": 15.0,
+  "text": "Sabe ler e escrever?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "Sim",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "Não",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "SOMENTE PARA PESSOAS DE 5 ANOS E MAIS"
+  ]
+}

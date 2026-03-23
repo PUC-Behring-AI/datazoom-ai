@@ -1,0 +1,60 @@
+{
+  "year": 1970,
+  "label": 17.0,
+  "text": "Se freqüenta ou freqüentou escola, indicar a última série e o grau da mesma, que concluiu com aprovação.",
+  "answers": [
+    {
+      "label": 1,
+      "text": "Cursa 1º elementar",
+      "comment": "Série"
+    },
+    {
+      "label": 2,
+      "text": "1ª série",
+      "comment": "Série"
+    },
+    {
+      "label": 3,
+      "text": "2ª série",
+      "comment": "Série"
+    },
+    {
+      "label": 4,
+      "text": "3ª série",
+      "comment": "Série"
+    },
+    {
+      "label": 5,
+      "text": "4ª série",
+      "comment": "Série"
+    },
+    {
+      "label": 6,
+      "text": "5ª série ou 6ª série",
+      "comment": "Série"
+    },
+    {
+      "label": 7,
+      "text": "Admissão ou Vestibular",
+      "comment": "Série"
+    },
+    {
+      "label": 8,
+      "text": "Artigo 99",
+      "comment": "Série"
+    },
+    {
+      "label": 9,
+      "text": "Curso de alfabetização de adultos",
+      "comment": "Série"
+    },
+    {
+      "label": 0,
+      "text": "Nenhuma",
+      "comment": "Série"
+    }
+  ],
+  "comments": [
+    "SOMENTE PARA PESSOAS DE 5 ANOS E MAIS"
+  ]
+}

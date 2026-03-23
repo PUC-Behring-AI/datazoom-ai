@@ -1,0 +1,58 @@
+{
+  "year": 2010,
+  "label": "6.30.",
+  "text": "QUAL É A SÉRIE/ANO QUE FREQUENTA?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "PRIMEIRO ANO",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "PRIMEIRA SÉRIE/SEGUNDO ANO",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "SEGUNDA SÉRIE/TERCEIRO ANO",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "TERCEIRA SÉRIE/QUARTO ANO",
+      "comment": null
+    },
+    {
+      "label": 5,
+      "text": "QUARTA SÉRIE/QUINTO ANO",
+      "comment": null
+    },
+    {
+      "label": 6,
+      "text": "QUINTA SÉRIE/SEXTO ANO",
+      "comment": null
+    },
+    {
+      "label": 7,
+      "text": "SEXTA SÉRIE/SETIMO ANO",
+      "comment": null
+    },
+    {
+      "label": 8,
+      "text": "SÉTIMA SÉRIE/OITAVO ANO",
+      "comment": null
+    },
+    {
+      "label": 9,
+      "text": "OITAVA SÉRIE/NONO ANO",
+      "comment": null
+    },
+    {
+      "label": 10,
+      "text": "CURSO NÃO SERIADO",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

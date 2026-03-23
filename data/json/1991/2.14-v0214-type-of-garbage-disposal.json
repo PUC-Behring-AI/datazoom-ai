@@ -1,0 +1,43 @@
+{
+  "year": 1991,
+  "label": "2.14.",
+  "text": "DESTINO DO LIXO",
+  "answers": [
+    {
+      "label": 1,
+      "text": "Diretamente",
+      "comment": "Coletado"
+    },
+    {
+      "label": 2,
+      "text": "Indiretamente",
+      "comment": "Coletado"
+    },
+    {
+      "label": 3,
+      "text": "Queimado",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "Enterrado",
+      "comment": null
+    },
+    {
+      "label": 5,
+      "text": "Terreno baldio",
+      "comment": "Jogado"
+    },
+    {
+      "label": 6,
+      "text": "Rio, lago ou mar",
+      "comment": "Jogado"
+    },
+    {
+      "label": 7,
+      "text": "Outro",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

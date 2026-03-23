@@ -1,0 +1,53 @@
+{
+  "year": 2022,
+  "label": "14.13.2",
+  "text": "FAIXA DE RENDIMENTO:",
+  "answers": [
+    {
+      "label": 1,
+      "text": "1,00 a 500,00",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "501,00 a 1.000,00",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "1.001,00 a 2.000,00",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "2.001,00 a 3.000,00",
+      "comment": null
+    },
+    {
+      "label": 5,
+      "text": "3.001,00 a 5.000,00",
+      "comment": null
+    },
+    {
+      "label": 6,
+      "text": "5.001,00 a 10.000,00",
+      "comment": null
+    },
+    {
+      "label": 7,
+      "text": "10.001,00 a 20.000,00",
+      "comment": null
+    },
+    {
+      "label": 8,
+      "text": "20.001,00 a 100.000",
+      "comment": null
+    },
+    {
+      "label": 9,
+      "text": "100.001 ou mais",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

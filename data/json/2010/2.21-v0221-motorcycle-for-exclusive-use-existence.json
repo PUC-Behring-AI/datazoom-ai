@@ -1,0 +1,18 @@
+{
+  "year": 2010,
+  "label": "2.21.",
+  "text": "MOTOCICLETA PARA USO PARTICULAR",
+  "answers": [
+    {
+      "label": 1,
+      "text": "SIM",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "NÃO",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

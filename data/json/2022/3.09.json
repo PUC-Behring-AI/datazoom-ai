@@ -1,0 +1,21 @@
+{
+  "year": 2022,
+  "label": 3.09,
+  "text": "UTILIZA BANHEIRO DE USO COMUM A MAIS DE UM DOMICÍLIO, COM CHUVEIRO E VASO SANITÁRIO, INCLUSIVE OS LOCALIZADOS NO TERRENO?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "SIM",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "NÃO",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "Se SIM, passe para 3.11",
+    "Se NÃO, siga para 3.10"
+  ]
+}

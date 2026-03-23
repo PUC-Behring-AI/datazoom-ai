@@ -1,0 +1,45 @@
+{
+  "year": 2022,
+  "label": 3.11,
+  "text": "- PARA ONDE VAI O ESGOTO DO BANHEIRO?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "REDE GERAL OU PLUVIAL",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "LIGADA À REDE",
+      "comment": "FOSSA SÉPTICA OU FOSSA FILTRO"
+    },
+    {
+      "label": 3,
+      "text": "NÃO LIGADA À REDE",
+      "comment": "FOSSA SÉPTICA OU FOSSA FILTRO"
+    },
+    {
+      "label": 4,
+      "text": "FOSSA RUDIMENTAR OU BURACO",
+      "comment": null
+    },
+    {
+      "label": 5,
+      "text": "VALA",
+      "comment": null
+    },
+    {
+      "label": 6,
+      "text": "RIO, LAGO, CÓRREGO OU MAR",
+      "comment": null
+    },
+    {
+      "label": 7,
+      "text": "OUTRA FORMA",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "Siga para 3.13"
+  ]
+}

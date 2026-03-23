@@ -1,0 +1,63 @@
+{
+  "year": 1991,
+  "label": "3.49.",
+  "text": "Relação de trabalho ou a posição de ocupação no estabelecimento, negócio, instituição, etc., declarado no Quesito 48",
+  "answers": [
+    {
+      "label": 1,
+      "text": "Trabalhador agrícola volante",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "Empregado",
+      "comment": "Parceiro ou meeiro"
+    },
+    {
+      "label": 3,
+      "text": "Conta própria",
+      "comment": "Parceiro ou meeiro"
+    },
+    {
+      "label": 4,
+      "text": "Empregado",
+      "comment": "Trabalhador doméstico"
+    },
+    {
+      "label": 5,
+      "text": "Conta própria",
+      "comment": "Trabalhador doméstico"
+    },
+    {
+      "label": 6,
+      "text": "Empregado do setor privado",
+      "comment": null
+    },
+    {
+      "label": 7,
+      "text": "Servidor público",
+      "comment": "Empregado do setor público"
+    },
+    {
+      "label": 8,
+      "text": "De empresa estatal",
+      "comment": "Empregado do setor público"
+    },
+    {
+      "label": 9,
+      "text": "Conta própria",
+      "comment": null
+    },
+    {
+      "label": 10,
+      "text": "Empregador",
+      "comment": null
+    },
+    {
+      "label": 11,
+      "text": "Sem remuneração",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

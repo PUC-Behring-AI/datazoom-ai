@@ -1,0 +1,21 @@
+{
+  "year": 2022,
+  "label": 12.08,
+  "text": "A DURAÇÃO DESTE CURSO QUE FREQUENTOU ERA DE:",
+  "answers": [
+    {
+      "label": 1,
+      "text": "8 séries",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "9 anos",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "Se (quesito 12.08 igual a 1), passe para 12.10",
+    "Se (quesito 12.08 igual a 2), siga para 12.09"
+  ]
+}

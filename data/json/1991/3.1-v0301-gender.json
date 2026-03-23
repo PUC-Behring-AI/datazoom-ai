@@ -1,0 +1,18 @@
+{
+  "year": 1991,
+  "label": "3.1.",
+  "text": "Sexo",
+  "answers": [
+    {
+      "label": 1,
+      "text": "Masculino",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "Feminino",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

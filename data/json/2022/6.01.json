@@ -1,0 +1,27 @@
+{
+  "year": 2022,
+  "label": 6.01,
+  "text": "VIVE EM COMPANHIA DE CÔNJUGE OU COMPANHEIRO(A)?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "SIM",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "JÁ VIVEU ANTES",
+      "comment": "NÃO"
+    },
+    {
+      "label": 3,
+      "text": "NUNCA VIVEU",
+      "comment": "NÃO"
+    }
+  ],
+  "comments": [
+    "Se (existe mulher com quesito 6.01 igual a 1), siga para 6.02",
+    "Se (não existe mulher com quesito 6.01 igual a 1) e (existe homem com quesito 6.01 igual a 1), passe para 6.04",
+    "Caso contrário, encerre o bloco e siga para 7.01"
+  ]
+}

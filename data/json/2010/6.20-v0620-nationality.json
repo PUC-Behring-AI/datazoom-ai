@@ -1,0 +1,23 @@
+{
+  "year": 2010,
+  "label": "6.20.",
+  "text": "QUAL É A SUA NACIONALIDADE?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "BRASILEIRO NATO",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "NATURALIZADO BRASILEIRO",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "ESTRANGEIRO",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

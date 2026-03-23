@@ -1,0 +1,29 @@
+{
+  "year": 2022,
+  "label": 13.01,
+  "text": "EM QUE MUNICÍPIO OU PAÍS ESTRANGEIRO ESTUDA?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "NESTE MUNICÍPIO",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "EM OUTRO MUNICÍPIO DO BRASIL",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "EM OUTRO PAÍS",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "Local de estudo: colégio, escola, creche, universidade, instituto técnico etc. (Atenção: para ensino a distância (EAD) considerar o polo do EAD)",
+    "Se (quesito 13.01 igual a 2), siga para 13.01.1",
+    "Se (quesito 13.01 igual a 3), passe para 13.01.3",
+    "Se (quesito 13.01 igual a 1) e (idade maior ou igual a 10 anos), encerre o bloco e siga para 14.01:",
+    "Se (quesito 13.01 igual a 1) e (idade menor que 10 anos), encerre o bloco e passe para 16.01"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "year": 2010,
+  "label": "6.04.",
+  "text": "TEM MÃE VIVA",
+  "answers": [
+    {
+      "label": 1,
+      "text": "SIM E MORA NESTE DOMICÍLIO",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "SIM E MORA EM OUTRO DOMICÍLIO",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "NÃO",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "NÃO SABE",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "considere apenas mãe biológica"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "year": 2022,
+  "label": 5.01,
+  "text": "TEM REGISTRO DE NASCIMENTO:",
+  "answers": [
+    {
+      "label": 1,
+      "text": "DO CARTÓRIO",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "REGISTRO ADMINISTRATIVO DE NASCIMENTO INDÍGENA (RANI)",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "NÃO TEM",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "NÃO SABE",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "(Assinalar a primeira opção em que a pessoa se enquadrar, na ordem enumerada)",
+    "Encerre o bloco e passe para 7.01"
+  ]
+}

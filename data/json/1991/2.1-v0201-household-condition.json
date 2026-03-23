@@ -1,0 +1,25 @@
+{
+  "year": 1991,
+  "label": "2.1.",
+  "text": "ESPÉCIE",
+  "answers": [
+    {
+      "label": 1,
+      "text": "Permanente",
+      "comment": "Particular"
+    },
+    {
+      "label": 2,
+      "text": "Improvisado",
+      "comment": "Particular"
+    },
+    {
+      "label": 3,
+      "text": "Coletivo",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "(Os quesitos seguintes só serão preenchidos para o domicílio particular permanente)"
+  ]
+}

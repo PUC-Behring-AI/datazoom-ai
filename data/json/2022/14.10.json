@@ -1,0 +1,20 @@
+{
+  "year": 2022,
+  "label": 14.1,
+  "text": "SE TIVESSE CONSEGUIDO UM TRABALHO, PODERIA TER COMEÇADO A TRABALHAR NA ÚLTIMA SEMANA DE JULHO?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "SIM",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "NÃO",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "Passe para 14.13"
+  ]
+}

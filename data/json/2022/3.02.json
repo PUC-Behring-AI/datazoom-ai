@@ -1,0 +1,45 @@
+{
+  "year": 2022,
+  "label": 3.02,
+  "text": "DE QUAL MATERIAL É FEITA A MAIOR PARTE DAS PAREDES EXTERNAS DESTE DOMICÍLIO?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "ALVENARIA OU TAIPA COM REVESTIMENTO",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "ALVENARIA SEM REVESTIMENTO",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "TAIPA SEM REVESTIMENTO",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "MADEIRA PARA CONSTRUÇÃO",
+      "comment": null
+    },
+    {
+      "label": 5,
+      "text": "MADEIRA APROVEITADA DE TAPUME, EMBALAGENS, ANDAIMES",
+      "comment": null
+    },
+    {
+      "label": 6,
+      "text": "OUTRO MATERIAL",
+      "comment": null
+    },
+    {
+      "label": 7,
+      "text": "SEM PAREDE",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "Siga para 3.03."
+  ]
+}

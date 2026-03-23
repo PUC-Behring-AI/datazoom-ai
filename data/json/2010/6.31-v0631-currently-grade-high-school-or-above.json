@@ -1,0 +1,33 @@
+{
+  "year": 2010,
+  "label": "6.31.",
+  "text": "QUAL É A SÉRIE QUE FREQUENTA?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "PRIMEIRA SÉRIE",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "SEGUNDA SÉRIE",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "TERCEIRA SÉRIE",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "QUARTA SÉRIE",
+      "comment": null
+    },
+    {
+      "label": 5,
+      "text": "CURSO NÃO SERIADO",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

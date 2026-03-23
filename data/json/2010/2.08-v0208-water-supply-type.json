@@ -1,0 +1,58 @@
+{
+  "year": 2010,
+  "label": "2.08.",
+  "text": "A FORMA DE ABASTECIMENTO DE ÁGUA UTILIZADA NESTE DOMICÍLIO É:",
+  "answers": [
+    {
+      "label": 1,
+      "text": "REDE GERAL DE DISTRIBUIÇÃO",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "POÇO OU NASCENTE NA PROPRIEDADE",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "POÇO OU NASCENTE FORA DA PROPRIEDADE",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "CARRO-PIPA",
+      "comment": null
+    },
+    {
+      "label": 5,
+      "text": "ÁGUA DA CHUVA ARMAZENADA EM CISTERNA",
+      "comment": null
+    },
+    {
+      "label": 6,
+      "text": "ÁGUA DA CHUVA ARMAZENADA DE OUTRA FORMA",
+      "comment": null
+    },
+    {
+      "label": 7,
+      "text": "RIOS, AÇUDES, LAGOS E IGARAPÉS",
+      "comment": null
+    },
+    {
+      "label": 8,
+      "text": "OUTRA",
+      "comment": null
+    },
+    {
+      "label": 9,
+      "text": "POÇO OU NASCENTE NA ALDEIA",
+      "comment": null
+    },
+    {
+      "label": 10,
+      "text": "POÇO OU NASCENTE FORA DA ALDEIA",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

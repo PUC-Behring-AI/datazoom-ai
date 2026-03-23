@@ -1,0 +1,23 @@
+{
+  "year": 2010,
+  "label": "6.35.",
+  "text": "QUAL É A ESPÉCIE DO CURSO MAIS ELEVADO QUE CONCLUIU?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "SUPERIOR DE GRADUAÇÃO",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "MESTRADO",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "DOUTORADO",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

@@ -1,0 +1,25 @@
+{
+  "year": 1970,
+  "label": 28.0,
+  "text": "Há quanto tempo procura trabalho?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "Menos de 3 meses",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "3 meses e mais",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "Trabalha",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "SOMENTE PARA AS PESSOAS QUE TRABALHARAM NOS DOZE MESES ANTERIORES À DATA DO CENSO (1-9-1969 a 31-8-1970) OU ESTÃO PROCURANDO TRABALHO (Retângulo 7 do Quesito 22)"
+  ]
+}

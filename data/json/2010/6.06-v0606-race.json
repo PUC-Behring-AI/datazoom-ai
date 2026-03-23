@@ -1,0 +1,33 @@
+{
+  "year": 2010,
+  "label": "6.06.",
+  "text": "A SUA COR OU RAÇA É:",
+  "answers": [
+    {
+      "label": 1,
+      "text": "BRANCA",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "PRETA",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "AMARELA",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "PARDA",
+      "comment": null
+    },
+    {
+      "label": 5,
+      "text": "INDÍGENA",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

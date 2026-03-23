@@ -1,0 +1,23 @@
+{
+  "year": 2010,
+  "label": "6.36.",
+  "text": "EM QUE MUNICÍPIO E UNIDADE DA FEDERAÇÃO OU PAÍS ESTRANGEIRO FREQUENTA ESCOLA (OU CRECHE)?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "NESTE MUNICÍPIO",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "EM OUTRO MUNICÍPIO",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "EM PAÍS ESTRANGEIRO",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

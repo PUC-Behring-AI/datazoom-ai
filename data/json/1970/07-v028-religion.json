@@ -1,0 +1,33 @@
+{
+  "year": 1970,
+  "label": 7.0,
+  "text": "Religião",
+  "answers": [
+    {
+      "label": 1,
+      "text": "Católica romana",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "Evangélica",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "Espírita",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "Outra",
+      "comment": null
+    },
+    {
+      "label": 5,
+      "text": "Sem religião",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

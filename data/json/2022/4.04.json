@@ -1,0 +1,22 @@
+{
+  "year": 2022,
+  "label": 4.04,
+  "text": "FALA LÍNGUA INDÍGENA NO DOMICÍLIO?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "SIM",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "NÃO",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "(Considere também o uso de língua de sinais)",
+    "Se SIM, siga para 4.04.1",
+    "Se NÃO, passe para 4.05"
+  ]
+}

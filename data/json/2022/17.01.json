@@ -1,0 +1,20 @@
+{
+  "year": 2022,
+  "label": 17.01,
+  "text": "JÁ FOI DIAGNOSTICADO(A) COM AUTISMO POR ALGUM PROFISSIONAL DE SAÚDE?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "SIM",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "NÃO",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "Encerre o bloco e siga para 18.01"
+  ]
+}

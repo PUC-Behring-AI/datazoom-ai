@@ -1,0 +1,33 @@
+{
+  "year": 2010,
+  "label": "6.40.",
+  "text": "QUAL É O ESTADO CIVIL?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "CASADO(A)",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "DESQUITADO(A) OU SEPARADO(A) JUDICIALMENTE",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "DIVORCIADO(A)",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "VIÚVO(A)",
+      "comment": null
+    },
+    {
+      "label": 5,
+      "text": "SOLTEIRO(A)",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

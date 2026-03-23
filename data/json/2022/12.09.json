@@ -1,0 +1,66 @@
+{
+  "year": 2022,
+  "label": 12.09,
+  "text": "QUAL FOI O ÚLTIMO ANO QUE CONCLUIU COM APROVAÇÃO?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "NENHUM",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "PRIMEIRO",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "SEGUNDO",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "TERCEIRO",
+      "comment": null
+    },
+    {
+      "label": 5,
+      "text": "QUARTO",
+      "comment": null
+    },
+    {
+      "label": 6,
+      "text": "QUINTO",
+      "comment": null
+    },
+    {
+      "label": 7,
+      "text": "SEXTO",
+      "comment": null
+    },
+    {
+      "label": 8,
+      "text": "SÉTIMO",
+      "comment": null
+    },
+    {
+      "label": 9,
+      "text": "OITAVO",
+      "comment": null
+    },
+    {
+      "label": 10,
+      "text": "NONO",
+      "comment": null
+    },
+    {
+      "label": 11,
+      "text": "CURSO NÃO CLASSIFICADO EM ANOS",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "Se (quesito 12.03 igual a 8), passe para 12.12",
+    "Caso contrário, passe para 12.11"
+  ]
+}

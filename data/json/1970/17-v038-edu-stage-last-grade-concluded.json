@@ -1,0 +1,35 @@
+{
+  "year": 1970,
+  "label": 17.0,
+  "text": "Se freqüenta ou freqüentou escola, indicar a última série e o grau da mesma, que concluiu com aprovação.",
+  "answers": [
+    {
+      "label": 1,
+      "text": "Elementar",
+      "comment": "Grau"
+    },
+    {
+      "label": 2,
+      "text": "Médio 1º ciclo",
+      "comment": "Grau"
+    },
+    {
+      "label": 3,
+      "text": "Médio 2º ciclo",
+      "comment": "Grau"
+    },
+    {
+      "label": 4,
+      "text": "Superior",
+      "comment": "Grau"
+    },
+    {
+      "label": 5,
+      "text": "Nenhum",
+      "comment": "Grau"
+    }
+  ],
+  "comments": [
+    "SOMENTE PARA PESSOAS DE 5 ANOS E MAIS"
+  ]
+}

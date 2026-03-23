@@ -1,0 +1,38 @@
+{
+  "year": 2010,
+  "label": "2.07.",
+  "text": "O ESGOTO DO BANHEIRO OU SANITÁRIO É LANÇADO (JOGADO) EM:",
+  "answers": [
+    {
+      "label": 1,
+      "text": "REDE GERAL DE ESGOTO OU PLUVIAL",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "FOSSA SÉPTICA",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "FOSSA RUDIMENTAR",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "VALA",
+      "comment": null
+    },
+    {
+      "label": 5,
+      "text": "RIO, LAGO OU MAR",
+      "comment": null
+    },
+    {
+      "label": 6,
+      "text": "OUTRO",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

@@ -1,0 +1,38 @@
+{
+  "year": 2022,
+  "label": 15.01,
+  "text": "EM QUE MUNICÍPIO OU PAÍS ESTRANGEIRO TRABALHA?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "APENAS EM CASA OU NA PROPRIEDADE",
+      "comment": "NESTE MUNICÍPIO"
+    },
+    {
+      "label": 2,
+      "text": "FORA DE CASA E DA PROPRIEDADE",
+      "comment": "NESTE MUNICÍPIO"
+    },
+    {
+      "label": 3,
+      "text": "EM OUTRO MUNICÍPIO DO BRASIL",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "EM OUTRO PAÍS",
+      "comment": null
+    },
+    {
+      "label": 5,
+      "text": "EM MAIS DE UM MUNICÍPIO OU PAÍS",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "Se (quesito 15.01 igual a 1 ou 5), encerre o bloco e siga para 16.01",
+    "Se (quesito 15.01 igual a 2), passe para 15.02",
+    "Se (quesito 15.01 igual a 3), siga para 15.01.1",
+    "Se (quesito 15.01 igual a 4), passe para 15.01.3"
+  ]
+}

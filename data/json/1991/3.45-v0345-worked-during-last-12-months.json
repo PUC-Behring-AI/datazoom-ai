@@ -1,0 +1,23 @@
+{
+  "year": 1991,
+  "label": "3.45.",
+  "text": "Trabalhou em todos ou em parte dos últimos 12 meses (01/09/1990 a 31/08/1991). Se assinalou o retângulo 3 - Não trabalhou, passe para o Quesito 58",
+  "answers": [
+    {
+      "label": 1,
+      "text": "Habitualmente",
+      "comment": "Trabalhou"
+    },
+    {
+      "label": 2,
+      "text": "Eventualmente",
+      "comment": "Trabalhou"
+    },
+    {
+      "label": 3,
+      "text": "Não trabalhou",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

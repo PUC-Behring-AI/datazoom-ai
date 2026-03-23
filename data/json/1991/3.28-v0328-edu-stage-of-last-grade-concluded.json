@@ -1,0 +1,55 @@
+{
+  "year": 1991,
+  "label": "3.28.",
+  "text": "Grau da última série que concluiu com aprovação",
+  "answers": [
+    {
+      "label": 0,
+      "text": "Nenhuma",
+      "comment": null
+    },
+    {
+      "label": 1,
+      "text": "Curso de alfabetização",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "Primário ou elementar",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "Ginasial ou médio 1º ciclo",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "1º grau",
+      "comment": null
+    },
+    {
+      "label": 5,
+      "text": "2º grau",
+      "comment": null
+    },
+    {
+      "label": 6,
+      "text": "Colegial ou médio 2º ciclo",
+      "comment": null
+    },
+    {
+      "label": 7,
+      "text": "Superior",
+      "comment": null
+    },
+    {
+      "label": 8,
+      "text": "Mestrado ou Doutorado",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "PARA A PESSOA QUE NÃO FREQÜENTA ESCOLA (Se freqüenta escola assinale os retângulos 0)"
+  ]
+}

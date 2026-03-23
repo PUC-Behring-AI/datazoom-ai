@@ -1,0 +1,18 @@
+{
+  "year": 2010,
+  "label": "6.07.",
+  "text": "VOCÊ SE CONSIDERA INDIGENA?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "SIM",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "NÃO",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

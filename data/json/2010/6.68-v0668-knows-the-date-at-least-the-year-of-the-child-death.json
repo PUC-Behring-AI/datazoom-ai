@@ -1,0 +1,18 @@
+{
+  "year": 2010,
+  "label": "6.68.",
+  "text": "QUAL FOI O MÊS E O ANO QUE ESTE (A) FILHO(A) FALECEU?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "SABE O MÊS E ANO OU SOMENTE O ANO",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "NÃO SABE",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

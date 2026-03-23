@@ -1,0 +1,23 @@
+{
+  "year": 2010,
+  "label": "6.67.",
+  "text": "ESTE (A) FILHO (A) ESTAVA VIVO(A) EM 31 DE JULHO DE 2010?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "SIM",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "NÃO",
+      "comment": null
+    },
+    {
+      "label": 9,
+      "text": "NÃO SABE",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

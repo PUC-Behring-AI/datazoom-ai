@@ -1,0 +1,30 @@
+{
+  "year": 2022,
+  "label": 10.04,
+  "text": "TEM DIFICULDADE PERMANENTE PARA PEGAR PEQUENOS OBJETOS, COMO BOTÃO OU LÁPIS, OU ABRIR E FECHAR TAMPAS DE GARRAFAS, MESMO USANDO APARELHO DE AUXÍLIO?",
+  "answers": [
+    {
+      "label": 1,
+      "text": "TEM, NÃO CONSEGUE DE MODO ALGUM",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "TEM MUITA DIFICULDADE",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "TEM ALGUMA DIFICULDADE",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "NÃO TEM DIFICULDADE",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "Siga para 10.05"
+  ]
+}

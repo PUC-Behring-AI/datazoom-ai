@@ -1,0 +1,55 @@
+{
+  "year": 1970,
+  "label": 19.0,
+  "text": "Se vive em companhia de cônjuge — espôsa(o), compnaheira(o), etc. — indicar a naturzeda da união. Se não vivem em companhia de cônjuge — espôsa(o), companheira(o), etc. — indicar se é:",
+  "answers": [
+    {
+      "label": 1,
+      "text": "Casamento civil e religioso",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "Só casamente civil",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "Só casamento religioso",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "Outra",
+      "comment": null
+    },
+    {
+      "label": 5,
+      "text": "Solteiro",
+      "comment": null
+    },
+    {
+      "label": 6,
+      "text": "Separado",
+      "comment": null
+    },
+    {
+      "label": 7,
+      "text": "Desquitado",
+      "comment": null
+    },
+    {
+      "label": 8,
+      "text": "Divorciado",
+      "comment": null
+    },
+    {
+      "label": 9,
+      "text": "Viúvo",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "SOMENTE PARA PESSOAS DE 10 ANOS E MAIS"
+  ]
+}

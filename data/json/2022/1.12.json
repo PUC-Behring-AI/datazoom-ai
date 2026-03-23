@@ -1,0 +1,123 @@
+{
+  "year": 2022,
+  "label": 1.12,
+  "text": "TIPO",
+  "answers": [
+    {
+      "label": 11,
+      "text": "CASA",
+      "comment": null
+    },
+    {
+      "label": 12,
+      "text": "CASA DE VILA OU EM CONDOMÍNIO",
+      "comment": null
+    },
+    {
+      "label": 13,
+      "text": "APARTAMENTO",
+      "comment": null
+    },
+    {
+      "label": 14,
+      "text": "HABITAÇÃO EM CASA DE CÔMODOS OU CORTIÇO",
+      "comment": null
+    },
+    {
+      "label": 15,
+      "text": "HABITAÇÃO INDÍGENA SEM PAREDES OU MALOCA",
+      "comment": null
+    },
+    {
+      "label": 106,
+      "text": "ESTRUTURA RESIDENCIAL PERMANENTE DEGRADADA OU INACABADA",
+      "comment": null
+    },
+    {
+      "label": 51,
+      "text": "TENDA OU BARRACA DE LONA, PLÁSTICO OU TECIDO",
+      "comment": null
+    },
+    {
+      "label": 52,
+      "text": "DENTRO DO ESTABELECIMENTO EM FUNCIONAMENTO",
+      "comment": null
+    },
+    {
+      "label": 53,
+      "text": "OUTROS (ABRIGOS NATURAIS E OUTRAS ESTRUTURAS IMPROVISADAS)",
+      "comment": null
+    },
+    {
+      "label": 504,
+      "text": "ESTRUTURA IMPROVISADA EM LOGRADOURO PÚBLICO, EXCETO TENDA OU BARRACA",
+      "comment": null
+    },
+    {
+      "label": 505,
+      "text": "ESTRUTURA NÃO RESIDENCIAL PERMANENTE DEGRADADA OU INACABADA",
+      "comment": null
+    },
+    {
+      "label": 506,
+      "text": "VEÍCULOS (CARROS, CAMINHÕES, TRAILERS, BARCOS ETC.)",
+      "comment": null
+    },
+    {
+      "label": 61,
+      "text": "ASILO OU OUTRA INSTITUIÇÃO DE LONGA PERMANÊNCIA PARA IDOSOS",
+      "comment": null
+    },
+    {
+      "label": 62,
+      "text": "HOTEL OU PENSÃO",
+      "comment": null
+    },
+    {
+      "label": 63,
+      "text": "ALOJAMENTO",
+      "comment": null
+    },
+    {
+      "label": 64,
+      "text": "PENITENCIÁRIA, CENTRO DE DETENÇÃO E SIMILAR",
+      "comment": null
+    },
+    {
+      "label": 65,
+      "text": "OUTRO",
+      "comment": null
+    },
+    {
+      "label": 606,
+      "text": "ABRIGO, ALBERGUE OU CASA DE PASSAGEM PARA POPULAÇÃO EM SITUAÇÃO DE RUA",
+      "comment": null
+    },
+    {
+      "label": 607,
+      "text": "ABRIGO, CASAS DE PASSAGEM OU REPÚBLICA ASSISTENCIAL PARA OUTROS GRUPOS VULNERÁVEIS",
+      "comment": null
+    },
+    {
+      "label": 608,
+      "text": "CLÍNICA PSIQUIÁTRICA, COMUNIDADE TERAPÊUTICA E SIMILAR",
+      "comment": null
+    },
+    {
+      "label": 609,
+      "text": "ORFANATO E SIMILAR",
+      "comment": null
+    },
+    {
+      "label": 610,
+      "text": "UNIDADE DE INTERNAÇÃO DE MENORES",
+      "comment": null
+    },
+    {
+      "label": 611,
+      "text": "QUARTEL OU OUTRA ORGANIZAÇÃO MILITAR",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

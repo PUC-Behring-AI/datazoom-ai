@@ -1,0 +1,23 @@
+{
+  "year": 2022,
+  "label": 1.11,
+  "text": "ESPÉCIE DE DOMICÍLIO OCUPADO",
+  "answers": [
+    {
+      "label": 1,
+      "text": "DOMICÍLIO PARTICULAR PERMANENTE OCUPADO",
+      "comment": null
+    },
+    {
+      "label": 5,
+      "text": "DOMICÍLIO PARTICULAR IMPROVISADO OCUPADO",
+      "comment": null
+    },
+    {
+      "label": 6,
+      "text": "DOMICÍLIO COLETIVO COM MORADOR",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

@@ -1,0 +1,38 @@
+{
+  "year": 2010,
+  "label": "2.01.",
+  "text": "ESTE DOMICÍLIO É:",
+  "answers": [
+    {
+      "label": 1,
+      "text": "PRÓPRIO DE ALGUM MORADOR - JÁ PAGO",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "PRÓPRIO DE ALGUM MORADOR - AINDA PAGANDO",
+      "comment": null
+    },
+    {
+      "label": 3,
+      "text": "ALUGADO",
+      "comment": null
+    },
+    {
+      "label": 4,
+      "text": "CEDIDO POR EMPREGADOR",
+      "comment": null
+    },
+    {
+      "label": 5,
+      "text": "CEDIDO DE OUTRA FORMA",
+      "comment": null
+    },
+    {
+      "label": 6,
+      "text": "OUTRA CONDIÇÃO",
+      "comment": null
+    }
+  ],
+  "comments": []
+}

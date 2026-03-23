@@ -1,0 +1,20 @@
+{
+  "year": 1991,
+  "label": "3.22.",
+  "text": "Na localidade indicada no Quesito 21, antes de mudar, residia",
+  "answers": [
+    {
+      "label": 1,
+      "text": "Na zona urbana",
+      "comment": null
+    },
+    {
+      "label": 2,
+      "text": "Na zoma rural",
+      "comment": null
+    }
+  ],
+  "comments": [
+    "OS QUESITOS SEGUINTES SÓ SERÃO PREENCHIDOS PARA A PESSOA DE 5 ANOS OU MAIS (nascida antes de 01/09/1986)"
+  ]
+}

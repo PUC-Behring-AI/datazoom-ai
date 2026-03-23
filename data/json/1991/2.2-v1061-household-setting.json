@@ -1,0 +1,43 @@
+{
+  "year": 1991,
+  "label": "2.2.",
+  "text": "LOCALIZAÇÃO",
+  "answers": [
+    {
+      "label": 1,
+      "text": "Isolada ou de condomínio",
+      "comment": "Casa"
+    },
+    {
+      "label": 2,
+      "text": "Em conjunto residencial popular",
+      "comment": "Casa"
+    },
+    {
+      "label": 3,
+      "text": "Em aglomerado subnormal",
+      "comment": "Casa"
+    },
+    {
+      "label": 4,
+      "text": "Isolado ou de condomínio",
+      "comment": "Apartamento"
+    },
+    {
+      "label": 5,
+      "text": "Em conjunto residencial popular",
+      "comment": "Apartamento"
+    },
+    {
+      "label": 6,
+      "text": "Em aglomerado subnormal",
+      "comment": "Apartamento"
+    },
+    {
+      "label": 7,
+      "text": "Cômodo(s)",
+      "comment": null
+    }
+  ],
+  "comments": []
+}
