@@ -17,7 +17,7 @@ SRP Compliance:
 
 Usage example::
 
-    from dzai.providers import OllamaProvider
+    from dzai.providers import LMStudioProvider
     from dzai.tasks.harmonization import (
         HarmonizationExample,
         HarmonizationRelation,
@@ -25,7 +25,7 @@ Usage example::
         QuestionAnswerPair,
     )
 
-    provider = OllamaProvider(model='llama3.2')
+    provider = LMStudioProvider(model='lmstudio-community/qwen3-4b-mlx')
     task = HarmonizationTask(provider=provider)
 
     examples = [
@@ -327,6 +327,49 @@ def _build_user_message(
         ) from err
 
 
+def _parse_batch_response(
+    raw: str,
+    n: int,
+) -> list[HarmonizationRelation | None]:
+    """Parses a batch LLM response containing *n* numbered relations.
+
+    For each index ``i`` (1-based), finds the **last** line that starts with
+    ``"{i}."`` and extracts the relation symbol from it.  The "last occurrence
+    wins" strategy mirrors :func:`_parse_relation`'s bottom-up scan so that
+    reasoning-model think-block preamble is ignored in favour of the final
+    answer lines.
+
+    Parameters:
+        raw: Full batch LLM response (may contain think blocks and numbered
+            output lines).
+        n: Number of pairs that were submitted in the batch.
+
+    Returns:
+        List of length *n*.  Each entry is the parsed
+        :class:`HarmonizationRelation` for that pair, or ``None`` if the line
+        was absent or could not be parsed.
+    """
+    # Record the last candidate line seen for each 1-based index.
+    candidate: list[str | None] = [None] * n
+    for line in raw.splitlines():
+        stripped = line.strip()
+        for i in range(1, n + 1):
+            if stripped.startswith(f"{i}."):
+                candidate[i - 1] = stripped
+                break
+
+    results: list[HarmonizationRelation | None] = []
+    for line in candidate:
+        if line is None:
+            results.append(None)
+        else:
+            try:
+                results.append(_parse_relation(line))
+            except ValueError:
+                results.append(None)
+    return results
+
+
 def _parse_relation(raw: str) -> HarmonizationRelation:
     """Parses the LLM response string to a :class:`HarmonizationRelation`.
 
@@ -410,6 +453,18 @@ class HarmonizationTask:
     #: Maximum correction retries on unparseable responses (0 = no retries).
     max_retries: int = 1
 
+    #: Qwen3 thinking toggle passed per-call. None means the parameter is not
+    #: sent (non-thinking models ignore extra_body params they don't know).
+    think: bool | None = None
+
+    #: Max tokens budget per pair in a batch. Controls output verbosity.
+    #: A batch of 54 pairs gets max_tokens=16200 (well above the ~270 needed).
+    max_tokens_per_pair: int = 300
+
+    #: When True, stream tokens to stdout as they are generated. Useful for
+    #: debugging thinking-mode loops or watching labels appear in real-time.
+    stream: bool = False
+
     def harmonize(
         self,
         pair1: QuestionAnswerPair,
@@ -465,12 +520,17 @@ class HarmonizationTask:
             Message(role="system", content=system_content),
             Message(role="user", content=user_content),
         ]
+        call_kwargs: dict[str, Any] = {
+            "temperature": self.temperature,
+            "max_tokens": self.max_tokens_per_pair,
+            "stream": self.stream,
+        }
+        if self.think is not None:
+            call_kwargs["think"] = self.think
+
         last_raw = ""
         for attempt in range(1 + self.max_retries):
-            response: Response = self.provider.chat(
-                messages=messages,
-                temperature=self.temperature,
-            )
+            response: Response = self.provider.chat(messages=messages, **call_kwargs)
             last_raw = response.content
             try:
                 relation = _parse_relation(last_raw)
@@ -494,3 +554,105 @@ class HarmonizationTask:
             f"Last LLM response: {last_raw!r}. "
             f"Expected one of: {[s for s, _ in _PARSE_ORDER]}"
         )
+
+    def harmonize_batch(
+        self,
+        pairs: list[tuple[QuestionAnswerPair, QuestionAnswerPair]],
+        examples: list[HarmonizationExample],
+    ) -> list[HarmonizationResult]:
+        """Classifies semantic relations for multiple pairs in a single LLM call.
+
+        Sends all pairs in one numbered prompt instead of making one call per
+        pair, reducing LLM round-trips from O(N×M) to O(1) per question match.
+
+        Any pair whose output cannot be parsed after all retries falls back
+        transparently to an individual :meth:`harmonize` call.
+
+        Parameters:
+            pairs: Sequence of ``(pair1, pair2)`` tuples to classify.
+            examples: Labeled few-shot examples injected into the system prompt.
+
+        Returns:
+            List of :class:`HarmonizationResult` in the same order as *pairs*.
+
+        Raises:
+            ValueError: If any individual fallback call fails after all retries.
+            ~dzai.providers.ProviderError: If the provider call fails.
+        """
+        if not pairs:
+            return []
+        if len(pairs) == 1:
+            p1, p2 = pairs[0]
+            return [self.harmonize(p1, p2, examples)]
+
+        if not examples:
+            warnings.warn(
+                "harmonize_batch() called with no examples (zero-shot mode). "
+                "Classification accuracy may be reduced.",
+                stacklevel=2,
+            )
+
+        prompt = _load_prompt_template()
+        system_content = _build_system_message(examples, prompt)
+
+        numbered_lines = [
+            f'{i}. * Entrada: ["{p1.question}", "{p1.answer}"] '
+            f'e ["{p2.question}", "{p2.answer}"]'
+            for i, (p1, p2) in enumerate(pairs, 1)
+        ]
+        user_content = (
+            f"Classifique os {len(pairs)} pares abaixo. "
+            "Para cada número, forneça APENAS a linha no formato "
+            '"R1" símbolo "R2":\n\n'
+            + "\n".join(numbered_lines)
+        )
+
+        messages: list[Message] = [
+            Message(role="system", content=system_content),
+            Message(role="user", content=user_content),
+        ]
+
+        batch_call_kwargs: dict[str, Any] = {
+            "temperature": self.temperature,
+            "max_tokens": len(pairs) * self.max_tokens_per_pair,
+            "stream": self.stream,
+        }
+        if self.think is not None:
+            batch_call_kwargs["think"] = self.think
+
+        relations: list[HarmonizationRelation | None] = [None] * len(pairs)
+        last_raw = ""
+
+        for attempt in range(1 + self.max_retries):
+            response: Response = self.provider.chat(messages=messages, **batch_call_kwargs)
+            last_raw = response.content
+            relations = _parse_batch_response(last_raw, len(pairs))
+            unparsed = [i for i, r in enumerate(relations) if r is None]
+            if not unparsed:
+                break
+            if attempt < self.max_retries:
+                missing_nums = [i + 1 for i in unparsed]
+                messages = [
+                    *messages,
+                    Message(role="assistant", content=last_raw),
+                    Message(
+                        role="user",
+                        content=(
+                            f"As saídas para os pares {missing_nums} não foram "
+                            "reconhecidas. Forneça APENAS as linhas no formato "
+                            '"R1" símbolo "R2" para esses pares.'
+                        ),
+                    ),
+                ]
+
+        # Fall back to individual calls for any pair still unparsed.
+        results: list[HarmonizationResult] = []
+        for idx, (p1, p2) in enumerate(pairs):
+            rel = relations[idx]
+            if rel is not None:
+                results.append(
+                    HarmonizationResult(relation=rel, raw_response=last_raw)
+                )
+            else:
+                results.append(self.harmonize(p1, p2, examples))
+        return results

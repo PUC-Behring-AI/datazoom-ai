@@ -4,11 +4,14 @@
 """LLM provider integrations for dzai.
 
 This package provides a unified interface for interacting with various
-LLM providers (Ollama, OpenAI, Anthropic, etc.) through a common abstraction.
+LLM providers through a common abstraction.  Local inference is supported
+via :class:`LMStudioProvider` (recommended on macOS with Apple MLX) and
+:class:`OpenAICompatibleProvider` (generic OpenAI-compatible servers such
+as Ollama, vLLM, llama.cpp, etc.).
 
 Example:
-    >>> from dzai.providers import OllamaProvider, Message
-    >>> provider = OllamaProvider(model='llama3.2')
+    >>> from dzai.providers import LMStudioProvider, Message
+    >>> provider = LMStudioProvider(model='lmstudio-community/qwen3-4b-mlx')
     >>> response = provider.generate('Hello, world!')
     >>> print(response.content)
 """
@@ -16,11 +19,12 @@ Example:
 from __future__ import annotations
 
 from ._base import Message, Provider, ProviderError, Response
-from ._ollama import OllamaProvider
+from ._openai_compatible import LMStudioProvider, OpenAICompatibleProvider
 
 __all__ = (
+    "LMStudioProvider",
     "Message",
-    "OllamaProvider",
+    "OpenAICompatibleProvider",
     "Provider",
     "ProviderError",
     "Response",

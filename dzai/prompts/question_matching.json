@@ -1,0 +1,6 @@
+{
+  "_comment": "Prompt template for question-level matching. Keys use Python str.format_map() placeholders. Do not change placeholder names without updating pipeline.py.",
+  "system_template": "Aja como um cientista de dados especializado em harmonização de pesquisas. Você receberá duas perguntas de pesquisas distintas, cada uma com suas opções de resposta. Você deve determinar se as duas perguntas medem o mesmo conceito e poderiam ser harmonizadas.\n\nResponda APENAS com \"SIM\" se as perguntas medem o mesmo conceito, ou \"NÃO\" caso contrário.\n\nConsidere os seguintes exemplos:\n\n{examples}\n\nIMPORTANTE: Responda APENAS com \"SIM\" ou \"NÃO\", sem explicações ou texto adicional.",
+  "example_template": "Exemplo {n}\n* Pergunta 1: \"{q1_question}\"\n  Respostas: {q1_answers}\n* Pergunta 2: \"{q2_question}\"\n  Respostas: {q2_answers}\n* Resultado: {match}",
+  "user_template": "* Pergunta 1: \"{q1_question}\"\n  Respostas: {q1_answers}\n* Pergunta 2: \"{q2_question}\"\n  Respostas: {q2_answers}\n* Resultado:"
+}

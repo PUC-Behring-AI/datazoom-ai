@@ -29,29 +29,49 @@ from .tasks.harmonization import _RELATION_SYMBOLS, HarmonizationTask
 # ---------------------------------------------------------------------------
 
 
-def _make_ollama_provider(model: str, host: str | None) -> Provider:
-    """Instantiates an OllamaProvider with the given model and optional host.
+def _make_lmstudio_provider(model: str, host: str | None) -> Provider:
+    """Instantiates an LMStudioProvider with the given model and optional host.
 
     Parameters:
-        model: Ollama model name (e.g., 'deepseek-r1:14b').
-        host: Ollama server URL, or None to use the default localhost URL.
+        model: Model identifier as shown in LM Studio.
+        host: LM Studio server URL (without /v1), or None to use the default
+            ``http://localhost:1234``.
 
     Returns:
-        Configured :class:`~dzai.providers.OllamaProvider`.
+        Configured :class:`~dzai.providers.LMStudioProvider`.
     """
-    from .providers._ollama import OllamaProvider
+    from .providers._openai_compatible import LMStudioProvider
 
-    return OllamaProvider(model=model, host=host)
+    return LMStudioProvider(model=model, host=host or "http://localhost:1234")
+
+
+def _make_openai_compatible_provider(model: str, host: str | None) -> Provider:
+    """Instantiates an OpenAICompatibleProvider with the given model and base URL.
+
+    Parameters:
+        model: Model identifier recognised by the server.
+        host: Full base URL including ``/v1`` (e.g.
+            ``http://localhost:11434/v1`` for Ollama), or None to fall back to
+            ``http://localhost:1234/v1``.
+
+    Returns:
+        Configured :class:`~dzai.providers.OpenAICompatibleProvider`.
+    """
+    from .providers._openai_compatible import OpenAICompatibleProvider
+
+    base_url = host if host else "http://localhost:1234/v1"
+    return OpenAICompatibleProvider(model=model, base_url=base_url)
 
 
 #: Registry of supported provider names to their factory functions.
 #: Each factory accepts (model: str, host: str | None) -> Provider.
 _PROVIDER_REGISTRY: dict[str, object] = {
-    "ollama": _make_ollama_provider,
+    "lmstudio": _make_lmstudio_provider,
+    "openai-compatible": _make_openai_compatible_provider,
 }
 
 #: Default provider used when --provider is not specified.
-_DEFAULT_PROVIDER: str = "ollama"
+_DEFAULT_PROVIDER: str = "lmstudio"
 
 
 def _build_provider(name: str, model: str, host: str | None) -> Provider:
@@ -245,7 +265,11 @@ def tokenize(
     type=str,
     default=None,
     envvar="DZAI_HOST",
-    help="Provider host URL (e.g., http://localhost:11434 for Ollama).",
+    help=(
+        "Provider host URL. For lmstudio: http://localhost:1234 (default). "
+        "For openai-compatible: full base_url including /v1 "
+        "(e.g., http://localhost:11434/v1 for Ollama)."
+    ),
 )
 @click.option(
     "--temperature",

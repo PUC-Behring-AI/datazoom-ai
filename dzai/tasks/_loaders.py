@@ -39,6 +39,7 @@ from .harmonization import (
     HarmonizationRelation,
     QuestionAnswerPair,
 )
+from .pipeline import SurveyQuestion
 
 # ---------------------------------------------------------------------------
 # Internal helpers
@@ -236,6 +237,84 @@ def load_examples(path: pathlib.Path) -> list[HarmonizationExample]:
                 pair1=pair1,
                 pair2=pair2,
                 relation=relation,
+            )
+        )
+
+    return results
+
+
+def load_collection(path: pathlib.Path) -> list[SurveyQuestion]:
+    """Loads a list of survey questions from a JSON file.
+
+    The file must contain a JSON array of objects, each with keys:
+    ``question`` (string) and ``answers`` (array of strings).
+
+    Parameters:
+        path: Path to the collection file.
+
+    Returns:
+        List of validated :class:`~dzai.tasks.pipeline.SurveyQuestion`
+        objects.
+
+    Raises:
+        FileNotFoundError: If ``path`` does not exist.
+        PermissionError: If the file cannot be read.
+        ValueError: If the file is not valid JSON or any entry fails
+            schema validation.
+
+    Example::
+
+        collection = load_collection(pathlib.Path('census_2010.json'))
+        # [{"question": "TIPO", "answers": ["CASA", "APARTAMENTO"]}]
+    """
+    data = _load_json(path)
+
+    if not isinstance(data, list):
+        raise ValueError(
+            f"{path}: expected a JSON array at the top level, "
+            f"got {type(data).__name__}."
+        )
+
+    results: list[SurveyQuestion] = []
+    for idx, entry in enumerate(data):
+        item_source = f"{path}[{idx}]"
+
+        if not isinstance(entry, dict):
+            raise ValueError(
+                f"{item_source}: expected a JSON object, "
+                f"got {type(entry).__name__}."
+            )
+
+        for key in ("question", "answers"):
+            if key not in entry:
+                raise ValueError(
+                    f"{item_source}: missing required key '{key}'. "
+                    'Expected schema: {"question": "...", "answers": [...]}.'
+                )
+
+        if not isinstance(entry["question"], str):
+            raise ValueError(
+                f"{item_source}: 'question' must be a string, "
+                f"got {type(entry['question']).__name__}."
+            )
+
+        if not isinstance(entry["answers"], list):
+            raise ValueError(
+                f"{item_source}: 'answers' must be an array, "
+                f"got {type(entry['answers']).__name__}."
+            )
+
+        for aidx, answer in enumerate(entry["answers"]):
+            if not isinstance(answer, str):
+                raise ValueError(
+                    f"{item_source}.answers[{aidx}]: expected a string, "
+                    f"got {type(answer).__name__}."
+                )
+
+        results.append(
+            SurveyQuestion(
+                question=entry["question"],
+                answers=tuple(entry["answers"]),
             )
         )
 

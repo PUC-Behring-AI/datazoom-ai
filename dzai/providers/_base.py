@@ -92,8 +92,8 @@ class Provider(abc.ABC):
         - generate(): Single prompt completion
 
     Example:
-        >>> from dzai.providers import OllamaProvider, Message
-        >>> provider = OllamaProvider(model='llama3.2')
+        >>> from dzai.providers import LMStudioProvider, Message
+        >>> provider = LMStudioProvider(model='lmstudio-community/qwen3-4b-mlx')
         >>> response = provider.chat([
         ...     Message(role='system', content='You are helpful.'),
         ...     Message(role='user', content='Hello!'),

@@ -6,7 +6,7 @@ This directory contains Jupyter notebooks demonstrating how to use dzai.
 
 | Notebook | Description |
 |----------|-------------|
-| [01_ollama_inference.ipynb](01_ollama_inference.ipynb) | Complete guide to using Ollama for local LLM inference |
+| [01_local_inference.ipynb](01_local_inference.ipynb) | Local LLM inference via LM Studio or Ollama using `dzai.providers` |
 | [02_harmonization.ipynb](02_harmonization.ipynb) | Semantic relationship classification for survey data harmonization |
 
 ## Prerequisites
@@ -16,7 +16,7 @@ This directory contains Jupyter notebooks demonstrating how to use dzai.
    pip install jupyter
    ```
 
-2. **Install dzai with providers**:
+2. **Install dzai with providers** (installs `openai>=1.0`):
    ```bash
    pip install -e ".[providers]"
    ```
@@ -35,20 +35,20 @@ cd notebooks
 jupyter notebook
 ```
 
-Then open `01_ollama_inference.ipynb` (for provider basics) or `02_harmonization.ipynb` (for the harmonization task).
+Then open `01_local_inference.ipynb` (for provider basics) or `02_harmonization.ipynb` (for the harmonization task).
 
-## Ollama Setup
+## Local Server Setup
 
-Before running the Ollama notebook, ensure:
+The notebooks support both **LM Studio** (recommended on macOS) and **Ollama**.
 
-1. **Ollama installed**: [Download from ollama.com](https://ollama.com/download)
-2. **Server running**: `ollama serve`
-3. **Model pulled**: `ollama pull llama3.2:3b`
+### LM Studio (recommended on macOS — Apple MLX support)
 
-```bash
-# Check available models
-ollama list
+1. **Install**: [Download from lmstudio.ai](https://lmstudio.ai/)
+2. **Download a model** via the LM Studio UI (e.g., `lmstudio-community/qwen3-4b-mlx`)
+3. **Start the server**: `lms server start`
 
-# Pull a model
-ollama pull llama3.2:3b
-```
+### Ollama (alternative)
+
+1. **Install**: [Download from ollama.com](https://ollama.com/download)
+2. **Start the server**: `ollama serve`
+3. **Pull a model**: `ollama pull qwen3:4b`
