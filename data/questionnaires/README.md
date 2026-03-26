@@ -29,7 +29,7 @@ Should be transcribed as:
 Questions that can be linked to a variable should have a corresponding "Variable" subsection:
 * The variable subsection should start with `##` followed by the word `Variable`, the variable id, and a descrption (if any).
 * Each possible value for the variable should start with a bullet `*`.
-  - Use the notation `(V:=Q)` immediately after the value bullet to register the mapping between the variable value `V` and the question answer `Q`.  For example, `(1:=1)` means that the value `1` of the variable corresponds to the answer with label `1` in the question.
+  - Use the notation `(V:=Q)` immediately after the bullet to register the mapping between the variable value `V` and the question answer `Q`.  For example, `(1:=1)` means that the value `1` of the variable corresponds to the answer with label `1` in the question.
   - Leave `Q` empty if there is no question alternative corresponding to value `V`.
   - The mapping notation should be followed by a description of the meaning of the variable value.
 
