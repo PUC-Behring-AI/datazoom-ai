@@ -24,6 +24,36 @@ Should be transcribed as:
 * (2) Não morador presente
 ```
 
+## The "Variable" subsection
+
+Questions that can be linked to a variable should have a corresponding "Variable" subsection:
+* The variable subsection should start with `##` follows by the work `Variable`, the variable id and its descrption (if any).
+* Each possible value for the variable should start with a bullet `*`.
+  - Use the notation `(V:=Q)` immediately after the value bullet to register the mapping between the variable value `V` and the question answer `Q`.  For example, `(1:=1)` means that the value `1` of the variable corresponds to the answer with label `1` in the question.
+  - Leave `Q` empty if there is no question alternative corresponding to value `V`.
+  - The mapping notation should be followed by a description of the meaning of the variable value.
+
+For example:
+
+```markdown
+# 2.5. ABASTECIMENTO DE ÁGUA
+* (1) Rede geral [Com canalização interna]
+* (2) Poço ou nascente [Com canalização interna]
+* (3) Outra forma [Com canalização interna]
+* (4) Rede geral [Sem canalização interna]
+* (5) Poço ou nascente [Sem canalização interna]
+* (6) Outra forma [Sem canalização interna]
+
+## Variable v205. Abastecimento de Água
+* (1:=1) Rede geral com canalização interna 
+* (2:=2) Poço ou nascente com canalização interna
+* (3:=3) Outra forma com canalização interna
+* (4:=4) Rede geral sem canalização interna
+* (5:=5) Poço ou nascente sem canalização interna
+* (6:=6) Outra forma sem canalização interna
+* (branco:=) Domicílios improvisados ou Domicílios coletivos
+```
+
 ## File-name convention
 
 Use the following name convention for question files:
@@ -37,7 +67,7 @@ where
 
 For example, consider this question of the 1970's questionnaire:
 
-```
+```markdown
 # 7. Religião
 * (1) Católica romana
 * (2) Evangélica
