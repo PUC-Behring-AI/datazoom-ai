@@ -56,7 +56,7 @@ import importlib.resources
 import json
 import warnings
 
-from ..providers._base import Message, Provider, Response
+from ..providers._base import Message, Provider, ProviderError, Response
 from ..typing import Any, Final
 
 # ---------------------------------------------------------------------------
@@ -262,8 +262,7 @@ def _render_examples(
         ``examples`` is empty (zero-shot mode).
     """
     return "\n\n".join(
-        _render_example(ex, i, template)
-        for i, ex in enumerate(examples, start=1)
+        _render_example(ex, i, template) for i, ex in enumerate(examples, start=1)
     )
 
 
@@ -530,15 +529,22 @@ class HarmonizationTask:
 
         last_raw = ""
         for attempt in range(1 + self.max_retries):
-            response: Response = self.provider.chat(messages=messages, **call_kwargs)
-            last_raw = response.content
             try:
+                response: Response = self.provider.chat(
+                    messages=messages, **call_kwargs
+                )
+                last_raw = response.content
                 relation = _parse_relation(last_raw)
                 return HarmonizationResult(
                     relation=relation,
                     raw_response=last_raw,
                 )
-            except ValueError:
+            except ProviderError:
+                # Provider errors (empty response, connection failure) should not
+                # be retried with correction — re-raise immediately
+                raise
+            except ValueError as exc:
+                last_raw = getattr(exc, "message", "") or last_raw
                 if attempt < self.max_retries:
                     # Append the bad response as assistant turn, then ask
                     # for correction.  The model retains full context.
@@ -551,7 +557,7 @@ class HarmonizationTask:
         raise ValueError(
             f"Could not parse a relation symbol after "
             f"{1 + self.max_retries} attempt(s). "
-            f"Last LLM response: {last_raw!r}. "
+            f"Last response: {last_raw!r}. "
             f"Expected one of: {[s for s, _ in _PARSE_ORDER]}"
         )
 
@@ -603,8 +609,7 @@ class HarmonizationTask:
         user_content = (
             f"Classifique os {len(pairs)} pares abaixo. "
             "Para cada número, forneça APENAS a linha no formato "
-            '"R1" símbolo "R2":\n\n'
-            + "\n".join(numbered_lines)
+            '"R1" símbolo "R2":\n\n' + "\n".join(numbered_lines)
         )
 
         messages: list[Message] = [
@@ -624,9 +629,15 @@ class HarmonizationTask:
         last_raw = ""
 
         for attempt in range(1 + self.max_retries):
-            response: Response = self.provider.chat(messages=messages, **batch_call_kwargs)
-            last_raw = response.content
-            relations = _parse_batch_response(last_raw, len(pairs))
+            try:
+                response: Response = self.provider.chat(
+                    messages=messages, **batch_call_kwargs
+                )
+                last_raw = response.content
+                relations = _parse_batch_response(last_raw, len(pairs))
+            except ProviderError as exc:
+                last_raw = getattr(exc, "message", "") or last_raw
+                relations = [None] * len(pairs)
             unparsed = [i for i, r in enumerate(relations) if r is None]
             if not unparsed:
                 break
@@ -650,9 +661,7 @@ class HarmonizationTask:
         for idx, (p1, p2) in enumerate(pairs):
             rel = relations[idx]
             if rel is not None:
-                results.append(
-                    HarmonizationResult(relation=rel, raw_response=last_raw)
-                )
+                results.append(HarmonizationResult(relation=rel, raw_response=last_raw))
             else:
                 results.append(self.harmonize(p1, p2, examples))
         return results

@@ -51,4 +51,4 @@ The notebooks support both **LM Studio** (recommended on macOS) and **Ollama**.
 
 1. **Install**: [Download from ollama.com](https://ollama.com/download)
 2. **Start the server**: `ollama serve`
-3. **Pull a model**: `ollama pull qwen3:4b`
+3. **Pull a model**: `ollama pull llama3:8b`

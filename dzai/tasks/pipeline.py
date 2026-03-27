@@ -54,7 +54,7 @@ import functools
 import importlib.resources
 import json
 
-from ..providers._base import Message, Provider, Response
+from ..providers._base import Message, Provider, ProviderError, Response
 from ..typing import Any, Final
 from .harmonization import (
     HarmonizationExample,
@@ -411,8 +411,7 @@ def _parse_question_match(raw: str) -> bool:
 
 #: Correction message sent when a question matching response cannot be parsed.
 _QM_CORRECTION_MESSAGE: Final[str] = (
-    "Sua resposta não estava no formato esperado. "
-    'Responda APENAS com "SIM" ou "NÃO".'
+    'Sua resposta não estava no formato esperado. Responda APENAS com "SIM" ou "NÃO".'
 )
 
 #: Priority order for one-to-one matching: lower = better.
@@ -469,6 +468,7 @@ class HarmonizationPipeline:
         temperature: Sampling temperature forwarded to the provider.
         max_retries: Maximum number of correction retries when the LLM
             response cannot be parsed.
+        think: Qwen3 thinking toggle. Set to False to disable thinking mode.
 
     SRP Compliance:
         This class orchestrates the pipeline stages. Prompt template loading
@@ -490,6 +490,11 @@ class HarmonizationPipeline:
 
     #: When True, stream answer tokens to stdout (opt-in debugging feature).
     stream: bool = False
+
+    #: Qwen3 thinking toggle. None means the parameter is not sent (non-thinking
+    #: models like llama3 ignore extra_body params they don't know). Set to False
+    #: to disable thinking mode in Qwen3 models.
+    think: bool | None = None
 
     def match_questions(
         self,
@@ -526,9 +531,7 @@ class HarmonizationPipeline:
         matches: list[QuestionMatch] = []
         for q1 in c1:
             for q2 in c2:
-                is_match = self._query_question_match(
-                    q1, q2, system_content, prompt
-                )
+                is_match = self._query_question_match(q1, q2, system_content, prompt)
                 if is_match:
                     matches.append(QuestionMatch(q1=q1, q2=q2))
         return matches
@@ -561,6 +564,7 @@ class HarmonizationPipeline:
             max_retries=self.max_retries,
             max_tokens_per_pair=self.max_tokens_per_pair,
             stream=self.stream,
+            think=self.think,
         )
         pairs = [
             (
@@ -650,16 +654,24 @@ class HarmonizationPipeline:
             Message(role="user", content=user_content),
         ]
         last_raw = ""
+        last_error: Exception | None = None
         for attempt in range(1 + self.max_retries):
-            response: Response = self.provider.chat(
-                messages=messages,
-                temperature=self.temperature,
-                max_tokens=50,
-            )
-            last_raw = response.content
             try:
+                response: Response = self.provider.chat(
+                    messages=messages,
+                    temperature=self.temperature,
+                    max_tokens=50,
+                    think=self.think,
+                )
+                last_raw = response.content
                 return _parse_question_match(last_raw)
-            except ValueError:
+            except ProviderError:
+                # Provider errors (empty response, connection failure) should not
+                # be retried with correction — re-raise immediately
+                raise
+            except ValueError as exc:
+                last_raw = getattr(exc, "message", "") or last_raw
+                last_error = exc
                 if attempt < self.max_retries:
                     messages = [
                         *messages,
@@ -669,6 +681,6 @@ class HarmonizationPipeline:
 
         raise ValueError(
             f"Could not parse SIM/NÃO after {1 + self.max_retries} "
-            f"attempt(s). Last LLM response: {last_raw!r}. "
+            f"attempt(s). Last response: {last_raw!r}. "
             "Expected a line containing 'SIM' or 'NÃO'."
         )
