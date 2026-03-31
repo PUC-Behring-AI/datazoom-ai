@@ -1,4 +1,5 @@
 from __future__ import annotations
+from .answer import Answer
 
 import dataclasses
 import enum
@@ -14,7 +15,7 @@ class Question:
         MULTIPLE_CHOICE = enum.auto()
         TEXT = enum.auto()
         UNKNOWN = enum.auto()
-
+ 
         @classmethod
         def ofName(cls, name: str) -> Question.Type:
             for value in iter(cls):
@@ -32,7 +33,7 @@ class Question:
     text: str
 
     #: Question answers.
-    answers: list[str] | None
+    answers: list[Answer] | None
 
     #: Question comments.
     comments: list[str] | None
