@@ -6,6 +6,7 @@
 * [On the logical structure of census and survey questionnaires (2019)](https://link.springer.com/article/10.1186/s41118-019-0065-y)
 * [Harmonizing Survey Questions Between Cultures and Over Time (2016)](https://www.ssoar.info/ssoar/bitstream/handle/document/83703/ssoar-2016-wolf_et_al-Harmonizing_Survey_Questions_Between_Cultures.pdf)
 * [Challenges and Methods of International Census Harmonization (2010)](https://www.tandfonline.com/doi/abs/10.1080/01615440309601216)
+* [Building Research Infrastructure for Harmonized International Census Microdata (2020)](https://doi.org/10.18128/IPUMS2020-01)
 
 ## Dataset harmonization: LLM / AI-based
 * [BDI-Kit: An AI-powered toolkit for biomedical data harmonization (2026)](https://www.cell.com/patterns/fulltext/S2666-3899(25)00318-6)
