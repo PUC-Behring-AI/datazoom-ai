@@ -9,3 +9,15 @@
 * (8) 11 anos e mais
 
 [^1]: SOMENTE PARA AS PESSOAS QUE RESPONDERAM “NÃO” AO QUESITO 10
+
+## Variable v031. TEMPO DE RESIDÊNCIA NESTA UF
+* (0:=1) MENOS DE 1 ANO
+* (1:=2) 1 ANO
+* (2:=3) 2 ANOS
+* (3:=4) 3 ANOS
+* (4:=5) 4 ANOS
+* (5:=6) 5 ANOS
+* (6:=7) DE 6 A 10 ANOS
+* (7:=8) DE 11 ANOS E MAIS
+* (8:=) FRENTE DE SECA
+* (9:=) NÃO APLICÁVEL

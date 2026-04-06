@@ -6,3 +6,10 @@
 * (4E) Não parente [Convivente]
 
 [^1]: CARACTERÍSTICAS DO DOMICÍLIO
+
+## Variable v006. CONDIÇÃO DA FAMÍLIA
+* (0:=0E) PESSOA SÓ
+* (1:=1) ÚNICA
+* (2:=2) PRINCIPAL
+* (3:=3E) SECUNDÁRIO PARENTE
+* (4:=4E) SECUNDÁRIO NÃO PARENTE

@@ -7,3 +7,12 @@
 * (6) Não tem
 
 [^1]: CARACTERÍSTICAS DO DOMICÍLIO
+
+## Variable v015. FOGÃO
+* (1:=1) LENHA
+* (2:=2) GÁS
+* (3:=3) CARVÃO
+* (4:=4) ÓLEO OU QUEROSENE
+* (5:=5) ELÉTRICO
+* (6:=6) NÃO TEM
+* (branco:=) SEM DECLARAÇÃO
