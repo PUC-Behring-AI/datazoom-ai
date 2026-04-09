@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator, Sequence
 from typing import cast, ClassVar, Final
 
 from typing_extensions import Any, Literal, override, Self, TypeAlias
@@ -19,5 +19,6 @@ __all__ = (
     'Literal',
     'override',
     'Self',
+    'Sequence',
     'TypeAlias',
 )

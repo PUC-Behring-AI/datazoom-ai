@@ -1,30 +1,24 @@
+# Copyright (C) 2026 PUC-Rio/PUC-Behring Institute for AI
+# SPDX-License-Identifier: Apache-2.0
+
 from __future__ import annotations
-from .answer import Answer
 
 import dataclasses
-import enum
+from typing import TYPE_CHECKING
+
+from ..typing import Sequence
+from .answer import Answer
+
+if TYPE_CHECKING:  # pragma: no cover
+    from .questionnaire import Questionnaire
 
 
 @dataclasses.dataclass
 class Question:
     """Text question."""
 
-    class Type(enum.Enum):
-        """Question type."""
-
-        MULTIPLE_CHOICE = enum.auto()
-        TEXT = enum.auto()
-        UNKNOWN = enum.auto()
- 
-        @classmethod
-        def ofName(cls, name: str) -> Question.Type:
-            for value in iter(cls):
-                if value.name == name:
-                    return value
-            raise ValueError('bad question type: ' + name)
-
-    #: Document type.
-    type: Type
+    #: Parent questionnaire.
+    questionnaire: Questionnaire
 
     #: Question label.
     label: str
@@ -33,7 +27,7 @@ class Question:
     text: str
 
     #: Question answers.
-    answers: list[Answer] | None
+    answers: Sequence[Answer]
 
     #: Question comments.
-    comments: list[str] | None
+    comments: Sequence[str]
