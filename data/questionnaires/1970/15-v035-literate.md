@@ -3,3 +3,8 @@
 * (2) Não
 
 [^1]: SOMENTE PARA PESSOAS DE 5 ANOS E MAIS
+
+## Variable v035. ALFABETIZAÇÃO
+* (0:=1) SIM
+* (1:=2) NÃO
+* (2:=) SEM DECLARAÇÃO

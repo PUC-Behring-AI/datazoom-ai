@@ -7,3 +7,12 @@
 * (6) 11 anos e mais
 
 [^1]: CARACTERÍSTICAS DO DOMICÍLIO
+
+## Variable v011. TEMPO DE RESIDÊNCIA EM MESES OU ANOS
+* (0:=) SEM DECLARAÇÃO
+* (1:=1) MENOS DE 1 ANO
+* (2:=2) 1 ANO
+* (3:=3) 2 ANOS
+* (4:=4) DE 3 A 6 ANOS
+* (5:=5) DE 7 A 10 ANOS
+* (6:=6) DE 11 ANOS E MAIS

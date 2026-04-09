@@ -6,3 +6,11 @@
 * (5) Outra
 
 [^1]: CARACTERÍSTICAS DO DOMICÍLIO
+
+## Variable v009. CONDIÇÃO DE OCUPAÇÃO
+* (0:=0) SEM DECLARAÇÃO
+* (1:=1) PRÓPRIO JÁ PAGO
+* (2:=2) PRÓPRIO EM AQUISIÇÃO
+* (3:=3) ALUGADO
+* (4:=4) CEDIDO
+* (5:=5) OUTRA CONDIÇÃO
