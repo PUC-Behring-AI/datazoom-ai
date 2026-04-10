@@ -17,12 +17,6 @@ Tree: TypeAlias = str | dict[str, Any] | list[dict[str, Any]]
 class Object:
     """Base class for model objects."""
 
-    _mk_empty_dict =\
-        (lambda: dataclasses.field(default_factory=dict))  # type: ignore
-
-    _mk_empty_list =\
-        (lambda: dataclasses.field(default_factory=list))  # type: ignore
-
     @dataclasses.dataclass
     class Markdown:
 
