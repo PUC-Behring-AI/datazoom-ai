@@ -35,10 +35,10 @@ class Variable(Object):
         text: str
 
         #: Value comments.
-        comments: Sequence[str] = Object._mk_empty_list()  # pyright: ignore
+        comments: Sequence[str] = dataclasses.field(default_factory=list)
 
         #: Value metadata.
-        metadata: dict[str, Any] = Object._mk_empty_dict()  # pyright: ignore
+        metadata: dict[str, Any] = dataclasses.field(default_factory=dict)
 
         def __str__(self) -> str:
             def it() -> Iterator[str]:
@@ -50,13 +50,13 @@ class Variable(Object):
             return ' '.join(it())
 
     #: Variable values.
-    values: Sequence[Value] = Object._mk_empty_list()  # pyright: ignore
+    values: Sequence[Value] = dataclasses.field(default_factory=list)
 
     #: Variable comments.
-    comments: Sequence[str] = Object._mk_empty_list()  # pyright: ignore
+    comments: Sequence[str] = dataclasses.field(default_factory=list)
 
     #: Variable metadata.
-    metadata: dict[str, Any] = Object._mk_empty_dict()  # pyright: ignore
+    metadata: dict[str, Any] = dataclasses.field(default_factory=dict)
 
     def __str__(self) -> str:
         def it() -> Iterator[str]:
