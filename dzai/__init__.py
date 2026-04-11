@@ -5,10 +5,11 @@ from __future__ import annotations
 
 from .__version__ import __description__, __title__, __version__  # noqa: F401
 from .document import Document
-from .model import Answer, Variable
+from .model import Itemization, Question, Variable
 
 __all__ = (
-    'Answer',
     'Document',
+    'Itemization',
+    'Question',
     'Variable',
 )
