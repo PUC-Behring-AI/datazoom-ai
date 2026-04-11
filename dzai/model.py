@@ -12,11 +12,6 @@ from .typing import Any, cast, ClassVar, Iterator, override, Self, TypeAlias
 
 _Markdown: TypeAlias = str | dict[str, Any] | list[dict[str, Any]]
 
-__all__ = (
-    'Question',
-    'Variable',
-)
-
 
 @dataclasses.dataclass
 class Object:
@@ -59,15 +54,15 @@ class Object:
             'metadata': self.metadata}
 
     @classmethod
-    def of_json(cls, s: str) -> Self:
+    def of_json(cls, s: str, /, **kwargs: Any) -> Self:
         """Converts JSON string to model object."""
         import json
         return cls.of_dict(json.loads(s))
 
-    def to_json(self) -> str:
+    def to_json(self, /, **kwargs: Any) -> str:
         """Converts model object to JSON string."""
         import json
-        return json.dumps(self.to_dict())
+        return json.dumps(self.to_dict(), **kwargs)
 
     @dataclasses.dataclass
     class Markdown:
@@ -171,13 +166,10 @@ class Itemization(Object):
         parent: Itemization | None = dataclasses.field(
             default_factory=type(None), compare=False)
 
-    #: Itemization children.
-    children: list[Item] = dataclasses.field(default_factory=list)
-
     #: Concrete subclasses.
     _itemization_classes: ClassVar[list[type[Itemization]]] = []
 
-    #: Concrete class to be used for items.
+    #: Concrete class used for items.
     _item_class: ClassVar[type[Item]]
 
     @classmethod
@@ -192,15 +184,14 @@ class Itemization(Object):
             if other_cls != cls:
                 yield other_cls
 
-    def add_child(self, child: Item) -> None:
-        """Adds child item to itemization."""
-        assert isinstance(child, self._item_class)
-        child.parent = self
-        self.children.append(child)  # type: ignore
+    #: Itemization items.
+    items: list[Item] = dataclasses.field(default_factory=list)
 
-    def add_comment(self, comment: str) -> None:
-        """Adds comment to itemization."""
-        self.comments.append(comment)
+    def add_item(self, item: Item) -> None:
+        """Adds item item to itemization."""
+        assert isinstance(item, self._item_class)
+        item.parent = self
+        self.items.append(item)  # type: ignore
 
     @classmethod
     @override
@@ -208,17 +199,17 @@ class Itemization(Object):
         obj = super().of_dict(t)
 
         def it() -> Iterator[Itemization.Item]:
-            for x in t.get('children', []):
-                child = cls._item_class.of_dict(x)
-                child.parent = obj
-                yield child
-        obj.children = list(it())
+            for x in t.get('items', []):
+                item = cls._item_class.of_dict(x)
+                item.parent = obj
+                yield item
+        obj.items = list(it())
         return obj
 
     @override
     def to_dict(self) -> dict[str, Any]:
         t = super().to_dict()
-        t['children'] = [x.to_dict() for x in self.children]
+        t['items'] = [x.to_dict() for x in self.items]
         return t
 
     #: Markdown patterns.
@@ -230,11 +221,12 @@ class Itemization(Object):
         pass
 
     @classmethod
-    def _md_match_heading(cls, s: str) -> tuple[str, str]:
-        m = cls._md_re_heading.match(s)
-        if m is None:
-            raise cls._Skip
-        return tuple(map(str.strip, m.groups()))  # type: ignore
+    def _md_match_heading(cls, s: str) -> tuple[type[Itemization], str, str]:
+        for ty in cls._itemization_classes:
+            m = ty._md_re_heading.match(s)
+            if m is not None:
+                return ty, *map(str.strip, m.groups())  # type: ignore
+        raise cls._Skip
 
     @classmethod
     def _md_match_item(cls, s: str) -> tuple[str, str]:
@@ -259,34 +251,28 @@ class Itemization(Object):
                     while seen and level <= seen[-1][0]:
                         seen.pop()
                     s = t['children'][0]['raw']
-                    try:
-                        label, text = cls._md_match_heading(s)
-                    except cls._Skip as skip:
-                        for other in cls._iterate_other_itemization_classes():
-                            try:
-                                other_label, _ = other._md_match_heading(s)
-                                seen.append((level, other, other_label))
-                            except cls._Skip:
-                                pass
-                        raise skip
-                    obj = cls(label=label, text=text, comments=list(
+                    ty, label, text = cls._md_match_heading(s)
+                    seen.append((level, ty, label))
+                    if cls is not Itemization and cls != ty:
+                        raise cls._Skip
+                    obj = ty(label=label, text=text, comments=list(
                         md.resolve_footnotes_raw(t['children'])))
                     saved_it, it = itertools.tee(it, 2)
                     t = next(it)
                     try:
                         for x in t['children']:
                             metadata = {}
-                            s = ' '.join(md.raw(x))
-                            label, text = cls._md_match_item(s)
-                            m = cls._md_re_coloneq.match(label)
+                            s = ''.join(md.raw(x))
+                            label, text = ty._md_match_item(s)
+                            m = ty._md_re_coloneq.match(label)
                             if m is not None:
                                 k, v = m.groups()
                                 label = k
                                 if v:
-                                    if seen:
-                                        v = f'{seen[-1][2]}({v})'
+                                    if len(seen) > 1:
+                                        v = f'{seen[-2][2]}({v})'
                                     metadata['map'] = v
-                            obj.add_child(cls._item_class(
+                            obj.add_item(ty._item_class(
                                 label=label, text=text, comments=list(
                                     md.resolve_footnotes_raw(x)),
                                 metadata=metadata))
@@ -295,7 +281,6 @@ class Itemization(Object):
                         continue
                     else:
                         yield cast(Self, obj)
-                    seen.append((level, cls, label))
             except (KeyError, IndexError, cls._Skip):
                 continue
 

@@ -24,11 +24,11 @@ class Test(unittest.TestCase):
                  'text': 'def',
                  'comments': ['xyz', 'ijk'],
                  'metadata': {'a': 1, 'b': 2}}))
-        var.add_child(Variable.Value(
+        var.add_item(Variable.Value(
             label='1',
             text='first',
             comments=['1.1', '2.2']))
-        var.add_child(Variable.Value(
+        var.add_item(Variable.Value(
             label='2',
             text='second'))
         self.assertEqual(
@@ -38,7 +38,7 @@ class Test(unittest.TestCase):
                  'text': 'def',
                  'comments': ['xyz', 'ijk'],
                  'metadata': {'b': 2, 'a': 1},
-                 'children': [
+                 'items': [
                      {'label': '1',
                       'text': 'first',
                       'comments': ['1.1', '2.2']},
@@ -58,12 +58,12 @@ class Test(unittest.TestCase):
              'text': 'def',
              'comments': ['xyz', 'ijk'],
              'metadata': {'b': 2, 'a': 1},
-             'children': []})
-        var.add_child(Variable.Value(
+             'items': []})
+        var.add_item(Variable.Value(
             label='1',
             text='first',
             comments=['1.1', '2.2']))
-        var.add_child(Variable.Value(
+        var.add_item(Variable.Value(
             label='2',
             text='second'))
         self.assertEqual(
@@ -73,7 +73,7 @@ class Test(unittest.TestCase):
              'text': 'def',
              'comments': ['xyz', 'ijk'],
              'metadata': {'b': 2, 'a': 1},
-             'children': [
+             'items': [
                  {'type': 'Value',
                   'metadata': {},
                   'label': '1',
@@ -85,6 +85,45 @@ class Test(unittest.TestCase):
                   'comments': [],
                   'text': 'second'}]})
         self.assertEqual(var, Variable.of_dict(var.to_dict()))
+
+    def test_of_markdown(self) -> None:
+        u, v = Variable.of_markdown('''
+# Question 1.6. SITUAÇÃO DO DOMICÍLIO
+* (1) Urbana
+* (3) Suburbana
+* (5) Rural
+
+## Variable v198. Situação no domicílio
+* (1:=1) cidade ou vila
+* (3:=3) área urbana isolada
+* (5:=5) aglomerado rural
+* (7:=5) zona rural
+
+This is some unrelated text.
+
+# Variable v533. Posição no estabelecimento
+* (0) sem remuneração
+* (1) trabalhador agrícola volante – com intermediário
+* (2) trabalhador agrícola volante – sem intermediário
+* (3) parceiro ou empregado
+* (4) parceiro ou empregador
+* (5) parceiro ou conta própria
+* (6) empregado
+* (7) empregador
+* (8) conta própria
+* (9) sem declaração
+        ''')
+        self.assertIsInstance(u, Variable)
+        self.assertEqual(u.label, 'v198')
+        self.assertEqual(u.text, 'Situação no domicílio')
+        self.assertEqual(len(u.items), 4)
+        self.assertEqual(u.items[-1].label, '7')
+        self.assertEqual(u.items[-1].text, 'zona rural')
+        self.assertEqual(u.items[-1].metadata['map'], '1.6(5)')
+        self.assertIsInstance(v, Variable)
+        self.assertEqual(v.label, 'v533')
+        self.assertEqual(v.text, 'Posição no estabelecimento')
+        self.assertEqual(len(v.items), 10)
 
 
 if __name__ == '__main__':
