@@ -212,6 +212,10 @@ class Itemization(Object):
         t['items'] = [x.to_dict() for x in self.items]
         return t
 
+    def to_plain_txt(self) -> str:
+        return '\n'.join(itertools.chain(
+            (self.text,), ('* ' + item.text for item in self.items)))
+
     #: Markdown patterns.
     _md_re_heading: ClassVar[re.Pattern]
     _md_re_item: ClassVar[re.Pattern] = re.compile(r'(?:\((.*?)\))?(.*)')
@@ -289,6 +293,9 @@ class Itemization(Object):
 class Variable(Itemization, item_class='Value'):
     """Variable derived from a questionnaire."""
 
+    def __hash__(self) -> int:
+        return hash(self.label)
+
     @dataclasses.dataclass
     class Value(Itemization.Item):
         """Variable value."""
@@ -297,6 +304,9 @@ class Variable(Itemization, item_class='Value'):
 @dataclasses.dataclass
 class Question(Itemization, item_class='Answer'):
     """Question in questionnaire."""
+
+    def __hash__(self) -> int:
+        return hash(self.label)
 
     @dataclasses.dataclass
     class Answer(Itemization.Item):
