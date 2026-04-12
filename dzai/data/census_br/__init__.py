@@ -9,7 +9,7 @@ import logging
 import re
 
 from ...model import Itemization, Question, Variable
-from ...typing import ClassVar, Final, Self, Set
+from ...typing import ClassVar, Final, Iterator, Self, Set
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
@@ -138,7 +138,7 @@ class CensusBR:
     def print_statistics(self) -> None:
         import pandas
 
-        def it() -> dict[str, int]:
+        def it() -> Iterator[dict[str, int | float]]:
             for year in self.questions_by_year:
                 qs = self.questions_by_year[year]
                 vs = self.variables_by_year[year]
@@ -154,8 +154,7 @@ class CensusBR:
                     'variables': num_vs,
                     'values': num_ws,
                     'values/variable': (num_ws/num_vs
-                                        if num_vs > 0 else float('nan')),
-                }
+                                        if num_vs > 0 else float('nan'))}
         df = pandas.DataFrame(list(it()))
         print('== STATS ==')
         print(df)
