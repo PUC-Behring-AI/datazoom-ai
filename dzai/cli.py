@@ -3,10 +3,9 @@
 
 from __future__ import annotations
 
-import itertools
 import logging
 import pathlib
-import sys
+import pprint
 
 try:
     import click
@@ -16,22 +15,11 @@ except ImportError as err:
     ) from err
 
 from . import __description__, __version__
-from .model import Itemization
-from .typing import Any, ClassVar, Iterator, override, Self
+from .typing import Final
 
 logging.basicConfig()
-logging.getLogger('dzai').setLevel(logging.INFO)
-
-
-class ParamType(click.ParamType):
-
-    _instance: ClassVar[Self | None] = None
-
-    @classmethod
-    def get_instance(cls) -> Self:
-        if cls._instance is None:
-            cls._instance = cls()
-        return cls._instance
+_logger: Final[logging.Logger] = logging.getLogger('dzai')
+_logger.setLevel(logging.INFO)
 
 
 @click.group(help=__description__ + '.')
@@ -40,19 +28,38 @@ def cli() -> None:
     pass
 
 
-@cli.command(help='Parse markdown.')
+@cli.command(help='Parse itemization.')
 @click.argument(
     'path',
     type=pathlib.Path,
     nargs=-1)
-def parse(path: tuple[pathlib.Path, ...]) -> None:
+@click.option(
+    '-t', '--type',
+    'itemization_type',
+    type=click.Choice(['any', 'question', 'variable']),
+    default='all',
+    help='Itemization type.')
+def parse(path: tuple[pathlib.Path, ...], itemization_type: str) -> None:
+    from .model import Itemization, Question, Variable
+    ty: type[Itemization]
+    if itemization_type == 'any':
+        ty = Itemization
+    elif itemization_type == 'question':
+        ty = Question
+    elif itemization_type == 'variable':
+        ty = Variable
+    else:
+        raise RuntimeError('should not get here')
     for p in path:
         if p.is_dir():
-            f = Itemization.of_markdown_dir
+            f = ty.of_markdown_dir
         else:
-            f = Itemization.of_markdown_file
+            f = ty.of_markdown_file
         for entry in f(p):
-            print(entry)
+            try:
+                pprint.pprint(entry)
+            except ValueError as err:
+                _logger.error(err)
 
 
 if __name__ == '__main__':

@@ -31,10 +31,6 @@ class Object:
     metadata: dict[str, Any] = dataclasses.field(
         default_factory=dict, compare=False)
 
-    def __str__(self) -> str:
-        import pprint
-        return pprint.pformat(self)
-
     @classmethod
     def of_dict(cls, t: dict[str, Any]) -> Self:
         """Converts dictionary to model object."""
