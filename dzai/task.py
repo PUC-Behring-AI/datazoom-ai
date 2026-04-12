@@ -8,14 +8,13 @@ import dataclasses
 import functools
 import itertools
 import logging
-import pathlib
 import re
 
 from langchain_core.language_models import BaseLLM
 from langchain_core.prompts import PromptTemplate
 
 from .model import Question
-from .typing import Any, Callable, ClassVar, Final, override, Set
+from .typing import Any, Callable, ClassVar, Final, Iterable, override, Set
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
@@ -46,9 +45,21 @@ class LLM_Task(Task):
         if llm is not None:
             return llm
         else:
-            from langchain_ollama import OllamaLLM
-            model = kwargs.pop('model', 'llama3.2')
-            return OllamaLLM(model=model, **kwargs)
+            provider = kwargs.pop('provider', 'ollama')
+            if provider == 'ollama':
+                from langchain_ollama import ChatOllama
+                model = kwargs.pop('model', 'llama3.2')
+                return ChatOllama(model=model, **kwargs)
+            elif provider == 'openai':
+                import os
+                import getpass
+                from langchain_openai import ChatOpenAI
+                if 'OPENAI_API_KEY' not in os.environ:
+                    os.environ['OPENAI_API_KEY'] = getpass.getpass(
+                        'Enter your OpenAI API key: ')
+                return ChatOpenAI(**kwargs)
+            else:
+                raise ValueError(f'bad provider: {provider}')
 
     #: The underlying language model.
     _llm: BaseLLM
@@ -114,7 +125,8 @@ class ClassificationTask(LLM_Task):
         if self.result is None:
             input = self._input()
             self._pre_invoke(input)
-            output = self._llm.invoke(input)
+            message = self._llm.invoke(input)
+            output = message.content
             self._post_invoke(output)
             self.result = self._output(output)
 

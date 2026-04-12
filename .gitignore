@@ -1,12 +1,13 @@
 *.egg-info
 *~
 .coverage
+.DS_Store
 .tox
 /.cache
 /.mypy_cache
 /build
 /dist
+/env.sh
 /Makefile_local.conf
 /venv*
 __pycache__
-.DS_Store
