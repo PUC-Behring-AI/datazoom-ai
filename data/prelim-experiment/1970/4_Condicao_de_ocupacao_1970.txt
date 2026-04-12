@@ -1,6 +1,0 @@
-4 - Condição de ocupação:
-* Já pago (Próprio)
-* Em aquisição (Próprio)
-* Alugado
-* Cedido
-* Outra

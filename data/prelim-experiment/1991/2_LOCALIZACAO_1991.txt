@@ -1,8 +1,0 @@
-2 LOCALIZAÇÃO:
-* Isolada ou de condomínio (Casa)
-* Em conjunto residencial popular (Casa)
-* Em aglomerado subnormal (Casa)
-* Isolado ou de condomínio (Apartamento)
-* Em conjunto residencial popular (Apartamento)
-* Em aglomerado subnormal (Apartamento)
-* Cômodo(s)
