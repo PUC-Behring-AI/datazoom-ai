@@ -1,4 +1,4 @@
-# 10. Fogão[^1]
+# Question 1970.10. Fogão[^1]
 * (1) Lenha
 * (2) Gás
 * (3) Carvão
@@ -8,11 +8,11 @@
 
 [^1]: CARACTERÍSTICAS DO DOMICÍLIO
 
-## Variable v015. FOGÃO
+## Variable 1970.v015. FOGÃO
 * (1:=1) LENHA
 * (2:=2) GÁS
 * (3:=3) CARVÃO
 * (4:=4) ÓLEO OU QUEROSENE
 * (5:=5) ELÉTRICO
 * (6:=6) NÃO TEM
-* (branco:=) SEM DECLARAÇÃO
+* (:=) SEM DECLARAÇÃO

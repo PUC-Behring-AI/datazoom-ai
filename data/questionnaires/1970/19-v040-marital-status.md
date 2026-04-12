@@ -1,4 +1,4 @@
-# 19. Se vive em companhia de cônjuge — espôsa(o), compnaheira(o), etc. — indicar a natureza da união. Se não vivem em companhia de cônjuge — espôsa(o), companheira(o), etc. — indicar se é:[^1]
+# Question 1970.19. Se vive em companhia de cônjuge — espôsa(o), compnaheira(o), etc. — indicar a natureza da união. Se não vivem em companhia de cônjuge — espôsa(o), companheira(o), etc. — indicar se é:[^1]
 * (1) Casamento civil e religioso
 * (2) Só casamento civil
 * (3) Só casamento religioso
@@ -11,7 +11,7 @@
 
 [^1]: SOMENTE PARA PESSOAS DE 10 ANOS E MAIS
 
-## Variable v040. ESTADO CONJUGAL
+## Variable 1970.v040. ESTADO CONJUGAL
 * (1:=1) CASAMENTO NO CIVIL
 * (2:=2) CASAMENTO SÓ NO CIVIL
 * (3:=3) CASAMENTO SÓ NO RELIGIOSO

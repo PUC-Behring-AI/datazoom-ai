@@ -1,4 +1,4 @@
-# 6. Tempo de residência[^1]
+# Question 1970.6. Tempo de residência[^1]
 * (1) Menos de 1 ano
 * (2) 1 ano
 * (3) 2 anos
@@ -8,7 +8,7 @@
 
 [^1]: CARACTERÍSTICAS DO DOMICÍLIO
 
-## Variable v011. TEMPO DE RESIDÊNCIA EM MESES OU ANOS
+## Variable 1970.v011. TEMPO DE RESIDÊNCIA EM MESES OU ANOS
 * (0:=) SEM DECLARAÇÃO
 * (1:=1) MENOS DE 1 ANO
 * (2:=2) 1 ANO

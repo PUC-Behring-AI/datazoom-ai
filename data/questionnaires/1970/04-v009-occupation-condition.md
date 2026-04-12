@@ -1,4 +1,4 @@
-# 4. Condição de ocupação[^1]
+# Question 1970.4. Condição de ocupação[^1]
 * (1) Já pago [Próprio]
 * (2) Em aquisição [Próprio]
 * (3) Alugado
@@ -7,7 +7,7 @@
 
 [^1]: CARACTERÍSTICAS DO DOMICÍLIO
 
-## Variable v009. CONDIÇÃO DE OCUPAÇÃO
+## Variable 1970.v009. CONDIÇÃO DE OCUPAÇÃO
 * (0:=0) SEM DECLARAÇÃO
 * (1:=1) PRÓPRIO JÁ PAGO
 * (2:=2) PRÓPRIO EM AQUISIÇÃO

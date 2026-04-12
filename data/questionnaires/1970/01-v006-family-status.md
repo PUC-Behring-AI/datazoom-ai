@@ -1,4 +1,4 @@
-# 1. Família[^1]
+# Question 1970.1. Família[^1]
 * (1) Única
 * (0E) Individual
 * (2) Principal [Convivente]
@@ -7,7 +7,7 @@
 
 [^1]: CARACTERÍSTICAS DO DOMICÍLIO
 
-## Variable v006. CONDIÇÃO DA FAMÍLIA
+## Variable 1970.v006. CONDIÇÃO DA FAMÍLIA
 * (0:=0E) PESSOA SÓ
 * (1:=1) ÚNICA
 * (2:=2) PRINCIPAL

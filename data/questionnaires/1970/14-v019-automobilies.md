@@ -1,10 +1,10 @@
-# 14. Automóvel[^1]
+# Question 1970.14. Automóvel[^1]
 * (1) Tem
 * (2) Não tem
 
 [^1]: CARACTERÍSTICAS DO DOMICÍLIO
 
-## Variable v019. AUTOMOVEL
+## Variable 1970.v019. AUTOMOVEL
 * (1:=1) TEM
 * (2:=2) NÃO TEM
-* (branco:=) SEM DECLARAÇÃO
+* (:=) SEM DECLARAÇÃO

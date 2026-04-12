@@ -1,4 +1,4 @@
-# 12. Há quanto tempo mora neste Município[^1]
+# Question 1970.12. Há quanto tempo mora neste Município[^1]
 * (1) Menos de 1 ano
 * (2) 1 ano
 * (3) 2 anos
@@ -10,7 +10,7 @@
 
 [^1]: SOMENTE PARA AS PESSOAS QUE RESPONDERAM “NÃO” AO QUESITO 10
 
-## Variable v032. TEMPO DE RESIDENCIA NESTE MUNICIPIO
+## Variable 1970.v032. TEMPO DE RESIDENCIA NESTE MUNICIPIO
 * (0:=) NÃO APLICÁVEL
 * (1:=1) MENOS DE 1 ANO
 * (2:=2) 1 ANO

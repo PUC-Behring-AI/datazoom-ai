@@ -1,4 +1,4 @@
-# 17. Se freqüenta ou freqüentou escola, indicar a última série e o grau da mesma, que concluiu com aprovação.[^1]
+# Question 1970.17. Se freqüenta ou freqüentou escola, indicar a última série e o grau da mesma, que concluiu com aprovação.[^1]
 * (1) Elementar [Grau]
 * (2) Médio 1º ciclo [Grau]
 * (3) Médio 2º ciclo [Grau]
@@ -7,7 +7,7 @@
 
 [^1]: SOMENTE PARA PESSOAS DE 5 ANOS E MAIS
 
-## Variable v038. ULTIMO GRAU CONCLUIDO COM APROVAÇÃO
+## Variable 1970.v038. ULTIMO GRAU CONCLUIDO COM APROVAÇÃO
 * (1:=1) PRIMARIO/ELEMENTAR
 * (2:=2) GINASIAL/MEDIO 1º CICLO
 * (3:=3) GINASIAL/MEDIO 2º CICLO

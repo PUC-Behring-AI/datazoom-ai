@@ -1,4 +1,4 @@
-# 11. Há quanto tempo mora nesta Unidade da Federação?[^1]
+# Question 1970.11. Há quanto tempo mora nesta Unidade da Federação?[^1]
 * (1) Menos de 1 ano
 * (2) 1 ano
 * (3) 2 anos
@@ -10,7 +10,7 @@
 
 [^1]: SOMENTE PARA AS PESSOAS QUE RESPONDERAM “NÃO” AO QUESITO 10
 
-## Variable v031. TEMPO DE RESIDÊNCIA NESTA UF
+## Variable 1970.v031. TEMPO DE RESIDÊNCIA NESTA UF
 * (0:=1) MENOS DE 1 ANO
 * (1:=2) 1 ANO
 * (2:=3) 2 ANOS

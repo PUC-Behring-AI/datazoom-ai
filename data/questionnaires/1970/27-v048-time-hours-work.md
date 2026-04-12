@@ -1,4 +1,4 @@
-# 27. Se a declaração no quesito 23 fôr uma ocupação agropecuária ou de extração vegetal indicar o número de meses que trabalhou nos doze meses anteriores à data do Censo. Se a declaração no quesito 23 NÃO fôr uma ocupação agropecuária ou de extração vegetal, indicar o número de horas trabalhadas na última semana.[^1][^2]
+# Question 1970.27. Se a declaração no quesito 23 fôr uma ocupação agropecuária ou de extração vegetal indicar o número de meses que trabalhou nos doze meses anteriores à data do Censo. Se a declaração no quesito 23 NÃO fôr uma ocupação agropecuária ou de extração vegetal, indicar o número de horas trabalhadas na última semana.[^1][^2]
 * (1) Menos de 3 meses
 * (2) 3 a menos de 6 meses
 * (3) 6 a menos de 9 meses
@@ -13,7 +13,7 @@
 
 [^2]: SOMENTE PARA AS PESSOAS QUE TRABALHARAM NOS DOZE MESES ANTERIORES À DATA DO CENSO (1-9-1969 a 31-8-1970) OU ESTÃO PROCURANDO TRABALHO (Retângulo 7 do Quesito 22)
 
-## Variable v048. TEMPO OU HORA DE TRABALHO NA ULTIMA SEMANA
+## Variable 1970.v048. TEMPO OU HORA DE TRABALHO NA ULTIMA SEMANA
 * (1:=1) MENOS DE 3 MESES
 * (2:=2) DE 3 A 5 MESES
 * (3:=3) DE 6 A 8 MESES

@@ -1,4 +1,4 @@
-# 8. Instalações sanitárias[^1]
+# Question 1970.8. Instalações sanitárias[^1]
 * (1) Rêde geral
 * (2) Fossa séptica
 * (3) Fossa rudimentar
@@ -7,7 +7,7 @@
 
 [^1]: CARACTERÍSTICAS DO DOMICÍLIO
 
-## Variable v013. TIPO DE INSTALAÇÃO SANITARIA
+## Variable 1970.v013. TIPO DE INSTALAÇÃO SANITARIA
 * (0:=) SEM DECLARAÇÃO
 * (1:=1) REDE GERAL DE ESGOSTO
 * (2:=2) FOSSA SÉPTICA

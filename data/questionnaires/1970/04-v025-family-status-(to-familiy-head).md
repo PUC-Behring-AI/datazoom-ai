@@ -1,4 +1,4 @@
-# 4. Parentesco ou relação com o Chefe.
+# Question 1970.4. Parentesco ou relação com o Chefe.
 * (1) Chefe
 * (2) Cônjuge
 * (3) Filho
@@ -12,7 +12,7 @@
 * (8) Empregado
 * (9) Individual (Em domicílio coletivo)
 
-## Variable v025. PARENTESCO OU RELAÇÃO COM O CHEFE DA FAMÍLIA
+## Variable 1970.v025. PARENTESCO OU RELAÇÃO COM O CHEFE DA FAMÍLIA
 * (0:=) IGNORADO
 * (1:=1) CHEFE DA FAMÍLIA
 * (2:=2) CÔNJUGE

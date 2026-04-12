@@ -1,4 +1,4 @@
-# 17. Se freqüenta ou freqüentou escola, indicar a última série e o grau da mesma, que concluiu com aprovação.[^1]
+# Question 1970.17. Se freqüenta ou freqüentou escola, indicar a última série e o grau da mesma, que concluiu com aprovação.[^1]
 * (1) Cursa 1º elementar [Série]
 * (2) 1ª série [Série]
 * (3) 2ª série [Série]
@@ -12,7 +12,7 @@
 
 [^1]: SOMENTE PARA PESSOAS DE 5 ANOS E MAIS
 
-## Variable v037. ULTIMA SERIE QUE CONCLUIU COM APROVAÇÃO NESTE CURSO QUE FREQUENTOU ANTERIOMENTE
+## Variable 1970.v037. ULTIMA SERIE QUE CONCLUIU COM APROVAÇÃO NESTE CURSO QUE FREQUENTOU ANTERIOMENTE
 * (0:=0) NENHUMA OU SEM DECLARAÇÃO
 * (1:=1) 1ª SERIE DO ELEMENTAR
 * (2:=2) 1ª SERIE
