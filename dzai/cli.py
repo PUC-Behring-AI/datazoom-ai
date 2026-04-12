@@ -37,7 +37,7 @@ def cli() -> None:
     '-t', '--type',
     'itemization_type',
     type=click.Choice(['any', 'question', 'variable']),
-    default='all',
+    default='any',
     help='Itemization type.')
 def parse(path: tuple[pathlib.Path, ...], itemization_type: str) -> None:
     from .model import Itemization, Question, Variable
