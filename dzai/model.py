@@ -220,8 +220,8 @@ class Itemization(Object):
         t['items'] = [x.to_dict() for x in self.items]
         return t
 
-    def to_plain_txt(self) -> str:
-        return '\n'.join(itertools.chain(
+    def to_plain_txt(self, single_line: bool = False) -> str:
+        return (' ' if single_line else '\n').join(itertools.chain(
             (self.text,), ('* ' + item.text for item in self.items)))
 
     #: Markdown patterns.

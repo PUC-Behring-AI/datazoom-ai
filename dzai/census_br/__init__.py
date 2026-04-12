@@ -8,8 +8,8 @@ import dataclasses
 import logging
 import re
 
-from ...model import Itemization, Question, Variable
-from ...typing import ClassVar, Final, Iterator, Self, Set
+from ..model import Itemization, Question, Variable
+from ..typing import ClassVar, Final, Iterator, Self, Set
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
@@ -49,7 +49,7 @@ class CensusBR:
         import importlib
         census = cls()
         with importlib.resources.path(  # pyright: ignore
-                'dzai.data.census_br') as dir:
+                'dzai.census_br') as dir:
             for obj in Itemization.of_markdown_dir(dir):
                 if isinstance(obj, Question):
                     census.questions.add(obj)  # type: ignore
@@ -74,6 +74,10 @@ class CensusBR:
                 else:
                     raise RuntimeError('should not get here')
         return census
+
+    def Q(self, label: str) -> Question:
+        """The question with the given label."""
+        return self.questions_by_label[label]
 
     @property
     def Q1970(self) -> Set[Question]:
@@ -104,6 +108,10 @@ class CensusBR:
     def Q2022(self) -> Set[Question]:
         """The 2022 questions."""
         return self.questions_by_year[2022]
+
+    def V(self, label: str) -> Question:
+        """The variable with the given label."""
+        return self.variables_by_label[label]
 
     @property
     def V1970(self) -> Set[Variable]:

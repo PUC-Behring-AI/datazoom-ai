@@ -4,9 +4,11 @@
 from __future__ import annotations
 
 import abc
+import dataclasses
 import functools
 import itertools
 import logging
+import pathlib
 import re
 
 from langchain_core.language_models import BaseLLM
@@ -16,6 +18,16 @@ from .model import Question
 from .typing import Any, Callable, ClassVar, Final, override, Set
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
+
+
+def _load_default_prompt(
+        filename: str,
+        format: str = 'mustache'
+) -> PromptTemplate:
+    import importlib
+    with importlib.resources.path('dzai.prompts') as dir:
+        return PromptTemplate.from_file(
+            dir / filename, template_format=format)
 
 
 class Task:
@@ -54,8 +66,11 @@ class LLM_Task(Task):
 class ClassificationTask(LLM_Task):
     """Classification task."""
 
-    #: Default prompt template.
-    default_prompt: ClassVar[PromptTemplate]
+    #: Default language.
+    default_language: ClassVar[str] = 'en'
+
+    #: Default prompt template indexed by language tag.
+    default_prompt: ClassVar[dict[str, PromptTemplate]]
 
     #: Prompt template.
     prompt: PromptTemplate
@@ -69,11 +84,13 @@ class ClassificationTask(LLM_Task):
     @abc.abstractmethod
     def __init__(
             self,
-            prompt: PromptTemplate | None = None, /,
+            language: str | None = None,
+            prompt: PromptTemplate | None = None,
             **kwargs: Any
     ) -> None:
         super().__init__(**kwargs)
-        self.prompt = prompt or self.default_prompt
+        self.language = language or self.default_language
+        self.prompt = prompt or self.default_prompt[self.language]
 
     @abc.abstractmethod
     def _input(self) -> str:
@@ -107,19 +124,25 @@ class BooleanClassificationTask(ClassificationTask):
 
     classes = ['yes', 'no']
 
-    _re_output: Final[re.Pattern] =\
+    _re_output: ClassVar[re.Pattern] =\
         re.compile('(yes|no|sim|não)', re.IGNORECASE)
 
-    _tr_output: Final[dict[str, str]] =\
-        {'sim': 'yes', 'não': 'no'}
+    _tr_output: ClassVar[dict[str, dict[str, str]]] =\
+        {'en': {},
+         'pt': {'sim': 'yes', 'não': 'no'}}
+
+    _tr_output_inv: ClassVar[dict[str, dict[str, str]]] =\
+        {'en': {},
+         'pt': {'yes': 'sim', 'no': 'não'}}
 
     @override
     def _output(self, response: str) -> str:
         m = self._re_output.match(response.strip())
         if not m:
             raise ValueError(response)
+        out = m.group(1).lower()
         return super()._output(
-            self._tr_output.get(m.group(1).lower(), response))
+            self._tr_output[self.language].get(out, out))
 
 
 class QuestionMatch(Task):
@@ -156,57 +179,12 @@ class QuestionMatch(Task):
 class QuestionPairMatch(BooleanClassificationTask):
     """Computes match of a pair of questions."""
 
+    default_prompt = {
+        'pt': _load_default_prompt('question-pair-match-pt.mustache'),
+        'en': _load_default_prompt('question-pair-match-en.mustache'),
+    }
+
     classes = ['yes', 'no']
-    default_prompt = PromptTemplate.from_template(
-        template='''\
-Aja como um cientista de dados. Você receberá duas perguntas \
-cada uma com um conjunto de alternativas de resposta. Responda \
-"SIM" se as perguntas tratarem exatamente do mesmo tema e possuírem
-alternativas de reposta similares. Caso contrário, responda "NÃO".
-
-Considere os seguintes exemplos:
-
-# EXEMPLO
-
-Pergunta 1: Qual a cor predominante do seu pet?
-* Branco
-* Cinza
-* Marrom
-* Outra
-
-Pergunta 2: De que cor é o seu animal de estimação?
-* Bege
-* Branco
-* Verde
-* Outra
-
-Saída: SIM
-
-# EXEMPLO
-
-Pergunta 1: Qual é a sua idade?
-* Entre 10 e 17 anos
-* Entre 18 e 30 anos
-* Mais de 30 anos
-
-Pergunta 2: Quantos quartos há na sua casa?
-* 1
-* 2
-* 3 a 5
-* Mais de 5
-
-Saída: NÃO
-
-Considerando os examplos acima, complete a saída para as perguntas abaixo. \
-Responda apenas com a saída "SIM" ou "NÃO". \
-Não inclua nenhum tipo de explicação ou sugestão adicional.
-
-Pergunta 1: {left}
-
-Pergunta 2: {right}
-
-Saída:
-        ''')
 
     #: Left question.
     left: Question
@@ -214,19 +192,37 @@ Saída:
     #: Right question.
     right: Question
 
+    @dataclasses.dataclass
+    class Example:
+        left: Question
+        right: Question
+        output: str
+
+        def to_dict(self, m: QuestionPairMatch) -> dict[str, str]:
+            return {
+                'left': self.left.to_plain_txt(True),
+                'right': self.right.to_plain_txt(True),
+                'output': m._tr_output_inv[m.language].get(
+                    self.output, self.output).upper()}
+
+    #: Examples.
+    examples: list[Example]
+
     def __init__(
             self,
             left: Question,
             right: Question,
-            prompt: PromptTemplate | None = None,
-            /, **kwargs: Any
+            examples: Iterable[Example] | None = None,
+            **kwargs: Any
     ) -> None:
-        super().__init__(prompt, **kwargs)
+        super().__init__(**kwargs)
         self.left = left
         self.right = right
+        self.examples = list(examples) or []
 
     @override
     def _input(self) -> str:
         return self.prompt.format(
-            left=self.left.to_plain_txt(),
-            right=self.right.to_plain_txt())
+            left=self.left.to_plain_txt(True),
+            right=self.right.to_plain_txt(True),
+            examples=[ex.to_dict(self) for ex in self.examples])
