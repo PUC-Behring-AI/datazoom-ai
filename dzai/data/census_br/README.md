@@ -1,6 +1,6 @@
-# Questionnaire dataset
+# Brazilian Census Questionnaires
 
-## General instructions
+## General instructions for transcription
 
 Try to be as faithful as possible to the original questionnaire document.
 * Preserve all capitalization and punctuation.
