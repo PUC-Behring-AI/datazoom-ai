@@ -6,7 +6,14 @@ from __future__ import annotations
 from collections.abc import Callable, Iterable, Iterator, Sequence, Set
 from typing import cast, ClassVar, Final
 
-from typing_extensions import Any, Literal, override, Self, TypeAlias
+from typing_extensions import (
+    Any,
+    Literal,
+    override,
+    Self,
+    TypeAlias,
+    TypedDict,
+)
 
 __all__ = (
     'Any',
@@ -22,4 +29,5 @@ __all__ = (
     'Sequence',
     'Set',
     'TypeAlias',
+    'TypedDict',
 )

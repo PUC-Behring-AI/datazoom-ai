@@ -159,7 +159,7 @@ class Object:
     def of_markdown_dir(cls, path: pathlib.Path | str) -> Iterator[Self]:
         """Loads model objects from Markdown files in directory."""
         yield from itertools.chain(*map(
-            cls.of_markdown_file, pathlib.Path(path).rglob('*.md')))
+            cls.of_markdown_file, sorted(pathlib.Path(path).rglob('*.md'))))
 
 
 @dataclasses.dataclass
