@@ -5,12 +5,23 @@ from __future__ import annotations
 
 import dataclasses
 import itertools
+import logging
 import pathlib
 import re
 
-from .typing import Any, cast, ClassVar, Iterator, override, Self, TypeAlias
+from .typing import (
+    Any,
+    cast,
+    ClassVar,
+    Final,
+    Iterator,
+    override,
+    Self,
+    TypeAlias,
+)
 
-_Markdown: TypeAlias = str | dict[str, Any] | list[dict[str, Any]]
+_logger: Final[logging.Logger] = logging.getLogger(__name__)
+_MD: TypeAlias = str | dict[str, Any] | list[dict[str, Any]]
 
 
 @dataclasses.dataclass
@@ -65,7 +76,7 @@ class Object:
         """Markdown tree."""
 
         #: Internal tree.
-        tree: _Markdown
+        tree: _MD
 
         @classmethod
         def parse(cls, text: str) -> Self:
@@ -75,7 +86,7 @@ class Object:
                 renderer=None, plugins=['footnotes'])(text))
 
         @property
-        def foonotes(self) -> _Markdown:
+        def foonotes(self) -> _MD:
             if isinstance(self.tree, list):
                 if self.tree[-1]['type'] == 'footnotes':
                     return self.tree[-1]['children']
@@ -83,7 +94,7 @@ class Object:
 
         def dfs(
                 self,
-                tree: _Markdown | None = None
+                tree: _MD | None = None
         ) -> Iterator[dict[str, Any]]:
             tree = tree if tree is not None else self.tree
             assert tree is not None
@@ -96,11 +107,11 @@ class Object:
             elif isinstance(tree, dict):
                 yield from self.dfs([tree])
 
-        def raw(self, tree: _Markdown | None = None) -> Iterator[str]:
+        def raw(self, tree: _MD | None = None) -> Iterator[str]:
             return (t['raw'] for t in self.dfs(tree)  # type: ignore
                     if 'type' in t and t['type'] == 'text' and 'raw' in t)
 
-        def resolve_footnote(self, key: _Markdown) -> _Markdown:
+        def resolve_footnote(self, key: _MD) -> _MD:
             try:
                 if isinstance(key, dict):
                     key = key['raw']
@@ -111,7 +122,7 @@ class Object:
                 pass
             return ''
 
-        def resolve_footnotes(self, tree: _Markdown) -> _Markdown:
+        def resolve_footnotes(self, tree: _MD) -> _MD:
             if isinstance(tree, str):
                 return tree
             else:
@@ -120,7 +131,7 @@ class Object:
                         if 'type' in t
                         and t['type'] == 'footnote_ref']
 
-        def resolve_footnotes_raw(self, tree: _Markdown) -> Iterator[str]:
+        def resolve_footnotes_raw(self, tree: _MD) -> Iterator[str]:
             return self.raw(self.resolve_footnotes(tree))
 
     @classmethod
@@ -135,6 +146,7 @@ class Object:
     @classmethod
     def of_markdown_file(cls, path: pathlib.Path | str) -> Iterator[Self]:
         """Loads model objects from Markdown file."""
+        _logger.debug('parsing Markdown file: %s', str(path))
         with open(path) as fp:
             try:
                 for obj in cls.of_markdown(fp.read()):

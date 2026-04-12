@@ -86,11 +86,11 @@ class ClassificationTask(LLM_Task):
         return response
 
     def _pre_invoke(self, input: str) -> None:
-        _logger.info('invoking model %s with input:\n%s',
-                     self._llm_describe(), input)
+        _logger.debug('invoking model %s with input:\n%s',
+                      self._llm_describe(), input)
 
     def _post_invoke(self, output: str) -> None:
-        _logger.info('model output:\n%s', output)
+        _logger.debug('model output:\n%s', output)
 
     @override
     def run(self) -> None:
