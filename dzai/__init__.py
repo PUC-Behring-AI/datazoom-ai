@@ -6,12 +6,10 @@ from __future__ import annotations
 import os
 
 from .__version__ import __description__, __title__, __version__  # noqa: F401
-from .document import Document
 from .model import Itemization, Question, Variable
 from .task import QuestionMatch, QuestionPairMatch
 
 __all__ = (
-    'Document',
     'Itemization',
     'Question',
     'QuestionMatch',
