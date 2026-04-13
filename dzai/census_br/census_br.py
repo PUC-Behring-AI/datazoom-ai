@@ -216,7 +216,7 @@ class CensusBR:
         def _load_gold_csv(
                 cls,
                 path: pathlib.Path
-        ) -> Iterator[Set[Question, Question]]:
+        ) -> Iterator[Set[Question]]:
             import csv
             cs = CensusBR()
             with open(path) as fp:
