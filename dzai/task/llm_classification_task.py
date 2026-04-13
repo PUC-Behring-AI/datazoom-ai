@@ -4,12 +4,15 @@
 from __future__ import annotations
 
 import abc
+import logging
 import re
 
 from langchain_core.prompts import PromptTemplate
 
-from ..typing import Any, cast, ClassVar, override
+from ..typing import Any, cast, ClassVar, Final, override
 from .llm_task import LLM_Task
+
+_logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
 class ClassificationTask(LLM_Task):
@@ -60,8 +63,14 @@ class ClassificationTask(LLM_Task):
         #: LLM message model dump (obtained via LangChain).
         message_model_dump: dict[str, Any]
 
+        #: LLM message text (obtained via LangChain).
+        message_text: str
+
         #: The class predicted by the LLM.
-        prediction: str
+        prediction: str | None
+
+        #: Error message.
+        error: str | None
 
     @override
     def run(self) -> Results:
@@ -71,12 +80,20 @@ class ClassificationTask(LLM_Task):
         results['language'] = self.language
         results['prompt'] = prompt
         results['message_model_dump'] = message.model_dump()
+        results['message_text'] = message.text
+        results['error'] = None
         try:
             prediction = self._parse_output(self._post_invoke(message.text))
         except ValueError as err:
-            raise self.RunError(str(err), results) from err
-        assert prediction in self.classes
-        results['prediction'] = prediction
+            _logger.error(err)
+            results['prediction'] = None
+            errmsg = str(err)
+            results['error'] = errmsg
+            raise self.RunError(errmsg, results) from err
+        else:
+            assert prediction in self.classes
+            results['prediction'] = prediction
+            results['error'] = None
         return results
 
 

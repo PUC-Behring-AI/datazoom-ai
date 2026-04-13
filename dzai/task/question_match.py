@@ -7,7 +7,7 @@ import functools
 import itertools
 
 from ..model import Question
-from ..typing import Any, Callable, Iterable, override, TypedDict
+from ..typing import Any, Callable, Iterable, override
 from .abc import Task
 from .question_pair_match import QuestionPairMatch
 
