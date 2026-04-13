@@ -13,7 +13,7 @@ from .object import Object
 
 @dataclasses.dataclass
 class Itemization(Object):
-    """Itemization object together with its sequence of items."""
+    """An itemization object together with its sequence of items."""
 
     @dataclasses.dataclass
     class Item(Object):
@@ -99,7 +99,7 @@ class Itemization(Object):
 
     @classmethod
     @override
-    def _of_markdown(cls, md: Object.Markdown) -> Iterator[Self]:
+    def _of_markdown(cls, md: Object._Markdown) -> Iterator[Self]:
         assert isinstance(md.tree, list)
         seen: list[tuple[int, type[Itemization], str]] = []  # seen sections
         it = iter(md.tree)

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import dataclasses
 import itertools
+import json
 import logging
 import pathlib
 
@@ -54,16 +55,14 @@ class Object:
     @classmethod
     def of_json(cls, s: str, /, **kwargs: Any) -> Self:
         """Converts JSON string to model object."""
-        import json
         return cls.of_dict(json.loads(s))
 
     def to_json(self, /, **kwargs: Any) -> str:
         """Converts model object to JSON string."""
-        import json
         return json.dumps(self.to_dict(), **kwargs)
 
     @dataclasses.dataclass
-    class Markdown:
+    class _Markdown:
         """Markdown tree."""
 
         #: The underlying tree.
@@ -125,13 +124,13 @@ class Object:
             return self.raw(self.resolve_footnotes(tree))
 
     @classmethod
-    def _of_markdown(cls, md: Markdown) -> Iterator[Self]:
+    def _of_markdown(cls, md: _Markdown) -> Iterator[Self]:
         raise NotImplementedError
 
     @classmethod
     def of_markdown(cls, text: str) -> Iterator[Self]:
         """Reads model objects from Markdown string."""
-        yield from cls._of_markdown(cls.Markdown.parse(text))
+        yield from cls._of_markdown(cls._Markdown.parse(text))
 
     @classmethod
     def of_markdown_file(cls, path: pathlib.Path | str) -> Iterator[Self]:
