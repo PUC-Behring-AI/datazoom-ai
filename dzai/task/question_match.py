@@ -4,10 +4,9 @@
 from __future__ import annotations
 
 import functools
-import itertools
 
 from ..model import Question
-from ..typing import Any, Callable, Iterable, override, TypedDict
+from ..typing import Any, Callable, Iterable, TypedDict
 from .abc import Task
 from .question_pair_match import QuestionPairMatch
 
@@ -36,18 +35,18 @@ class QuestionMatch(Task):
         self._mk_pair_match = functools.partial(QuestionPairMatch, **kwargs)
         self.collections = collections
 
-    @override
-    def run(self) -> None:
-        result = []
-        for (X, Y) in itertools.combinations(self.collections, 2):
-            for x, y in itertools.product(X, Y):
-                t: QuestionMatch.ResultEntry = {'left': x, 'right': y}
-                m = self._mk_pair_match(x, y)
-                try:
-                    m.run()
-                    assert m.result is not None
-                    t['result'] = m.result
-                except BaseException as err:
-                    t['error'] = err
-                result.append(t)
-        self.result = result
+    # @override
+    # def run(self) -> None:
+    #     result = []
+    #     for (X, Y) in itertools.combinations(self.collections, 2):
+    #         for x, y in itertools.product(X, Y):
+    #             t: QuestionMatch.ResultEntry = {'left': x, 'right': y}
+    #             m = self._mk_pair_match(x, y)
+    #             try:
+    #                 m.run()
+    #                 assert m.prediction is not None
+    #                 t['result'] = m.prediction
+    #             except BaseException as err:
+    #                 t['error'] = err
+    #             result.append(t)
+    #     self.result = result

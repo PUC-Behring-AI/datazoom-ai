@@ -5,10 +5,16 @@ from __future__ import annotations
 
 import abc
 
+from ..typing import TypedDict
+
 
 class Task:
     """Abstract base class for tasks."""
 
+    class Results(TypedDict):
+        """Task results."""
+
     @abc.abstractmethod
-    def run(self) -> None:
+    def run(self) -> Results:
+        """Run task."""
         raise NotImplementedError

@@ -4,15 +4,12 @@
 from __future__ import annotations
 
 import abc
-import logging
 import re
 
 from langchain_core.prompts import PromptTemplate
 
-from ..typing import Any, ClassVar, Final, override
+from ..typing import Any, cast, ClassVar, override
 from .llm_task import LLM_Task
-
-_logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
 class ClassificationTask(LLM_Task):
@@ -24,14 +21,11 @@ class ClassificationTask(LLM_Task):
     #: Default prompt template indexed by language tag.
     default_prompt: ClassVar[dict[str, PromptTemplate]]
 
-    #: Prompt template.
+    #: Prompt.
     prompt: PromptTemplate
 
-    #: Classes.
+    #: Prediction classes.
     classes: ClassVar[tuple[str, ...]]
-
-    #: Element in classes.
-    result: str | None = None
 
     @abc.abstractmethod
     def __init__(
@@ -45,47 +39,79 @@ class ClassificationTask(LLM_Task):
         self.prompt = prompt or self.default_prompt[self.language]
 
     @abc.abstractmethod
-    def _input(self) -> str:
+    def _read_input(self) -> str:
         raise NotImplementedError
 
     @abc.abstractmethod
-    def _output(self, response: str) -> str:
-        if response not in self.classes:
-            raise ValueError(response)
-        return response
+    def _parse_output(self, text: str) -> str:
+        if text not in self.classes:
+            raise ValueError(f'no such prediction class: {text}')
+        return text
+
+    class Results(LLM_Task.Results):
+        """Classification task results."""
+
+        #: The language tag used in the task.
+        language: str
+
+        #: The prompt used in the task.
+        prompt: str
+
+        #: LLM message model dump (obtained via LangChain).
+        message_model_dump: dict[str, Any]
+
+        #: The class predicted by the LLM.
+        prediction: str
 
     @override
-    def run(self) -> None:
-        if self.result is None:
-            input = self._input()
-            self._pre_invoke(input)
-            message = self._llm.invoke(input)
-            output = message.text
-            self._post_invoke(output)
-            self.result = self._output(output)
+    def run(self) -> Results:
+        results = cast(ClassificationTask.Results, super().run())
+        prompt = self._read_input()
+        message = self._llm.invoke(self._pre_invoke(prompt))
+        prediction = self._parse_output(self._post_invoke(message.text))
+        assert prediction in self.classes
+        results['language'] = self.language
+        results['prompt'] = prompt
+        results['message_model_dump'] = message.model_dump()
+        results['prediction'] = prediction
+        return results
 
 
 class BooleanClassificationTask(ClassificationTask):
-    """LLM-backed boolean classification task."""
+    """LLM-backed boolean (yes/no) classification task."""
 
     classes = ('yes', 'no')
 
-    _re_output: ClassVar[re.Pattern] =\
-        re.compile('(yes|no|sim|não)', re.IGNORECASE)
+    _re_prediction: ClassVar[re.Pattern] =\
+        re.compile(r'(yes|no|sim|não)', re.IGNORECASE)
 
-    _tr_output: ClassVar[dict[str, dict[str, str]]] =\
+    _tr_prediction: ClassVar[dict[str, dict[str, str]]] =\
         {'en': {},
          'pt': {'sim': 'yes', 'não': 'no'}}
 
-    _tr_output_inv: ClassVar[dict[str, dict[str, str]]] =\
+    _tr_prediction_inv: ClassVar[dict[str, dict[str, str]]] =\
         {'en': {},
          'pt': {'yes': 'sim', 'no': 'não'}}
 
-    @override
-    def _output(self, response: str) -> str:
-        m = self._re_output.match(response.strip())
+    def _prediction_to_text(self, prediction: str) -> str:
+        return self._tr_prediction_inv[self.language].get(
+            prediction, prediction)
+
+    def _text_to_prediction(self, text: str) -> str:
+        m = self._re_prediction.match(text.strip())
         if not m:
-            raise ValueError(response)
+            raise ValueError(
+                f'failed to parse (yes/no) prediction from: {text}')
         out = m.group(1).lower()
-        return super()._output(
-            self._tr_output[self.language].get(out, out))
+        return self._tr_prediction[self.language].get(out, out)
+
+    @override
+    def _parse_output(self, text: str) -> str:
+        return super()._parse_output(self._text_to_prediction(text))
+
+    class Results(ClassificationTask.Results):
+        """Boolean classification task results."""
+
+    @override
+    def run(self) -> Results:
+        return cast(BooleanClassificationTask.Results, super().run())

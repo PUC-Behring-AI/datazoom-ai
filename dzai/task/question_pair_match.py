@@ -4,9 +4,9 @@
 from __future__ import annotations
 
 from ..model import Question
-from ..typing import Any, Iterable, override, TypedDict
-from .llm_task import LLM_Task
+from ..typing import Any, cast, Iterable, override, TypedDict
 from .llm_classification_task import BooleanClassificationTask
+from .llm_task import LLM_Task
 
 
 class QuestionPairMatch(BooleanClassificationTask):
@@ -23,11 +23,10 @@ class QuestionPairMatch(BooleanClassificationTask):
     #: Right question.
     right: Question
 
-    #: Example.
     class Example(TypedDict):
         left: Question
         right: Question
-        output: str
+        prediction: str
 
     #: Examples.
     examples: list[Example]
@@ -45,16 +44,31 @@ class QuestionPairMatch(BooleanClassificationTask):
         self.examples = list(examples or [])
 
     @override
-    def _input(self) -> str:
+    def _read_input(self) -> str:
         return self.prompt.format(
             left=self.left.to_plain_txt(True),
             right=self.right.to_plain_txt(True),
-            examples=[self._input_format_example(ex)
+            examples=[self._read_input_format_example(ex)
                       for ex in self.examples])
 
-    def _input_format_example(self, t: Example) -> dict[str, str]:
+    def _read_input_format_example(self, t: Example) -> dict[str, str]:
         return {
             'left': t['left'].to_plain_txt(True),
             'right': t['right'].to_plain_txt(True),
-            'output': self._tr_output_inv[self.language].get(
-                t['output'], t['output']).upper()}
+            'prediction': self._prediction_to_text(t['prediction']).upper()}
+
+    class Results(BooleanClassificationTask.Results):
+        """Question pair match results."""
+
+        #: Left question.
+        left: dict[str, Any]
+
+        #: Right question.
+        right: dict[str, Any]
+
+    @override
+    def run(self) -> Results:
+        results = cast(QuestionPairMatch.Results, super().run())
+        results['left'] = self.left.to_dict()
+        results['right'] = self.right.to_dict()
+        return results

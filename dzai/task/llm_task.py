@@ -3,12 +3,13 @@
 
 from __future__ import annotations
 
+import abc
 import logging
 
 from langchain_core.language_models import BaseChatModel
 from langchain_core.prompts import PromptTemplate
 
-from ..typing import Any, Final
+from ..typing import Any, Final, override
 from .abc import Task
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
@@ -65,15 +66,27 @@ class LLM_Task(Task):
     ) -> None:
         self._llm = self._mk_llm(llm, **kwargs)
 
-    def _llm_describe(self) -> str:
+    def _llm_get_provider_and_model(self) -> tuple[str, str]:
         t = self._llm._get_ls_params()
-        params = [t.get('ls_provider'), t.get('ls_model_name')]
-        return '<' + ('-'.join(
-            filter(bool, params)) or 'unknown') + '>'  # type: ignore
+        return (t.get('ls_provider', 'unknown'),
+                t.get('ls_model_name', 'unknown'))
 
-    def _pre_invoke(self, input: str) -> None:
-        _logger.debug('invoking model %s with input:\n%s',
-                      self._llm_describe(), input)
+    def _pre_invoke(self, input: str) -> str:
+        _logger.debug('invoking model <%s> with input:\n%s',
+                      '-'.join(self._llm_get_provider_and_model()), input)
+        return input
 
-    def _post_invoke(self, output: str) -> None:
+    def _post_invoke(self, output: str) -> str:
         _logger.debug('model output:\n%s', output)
+        return output
+
+    class Results(Task.Results):
+        """LLM task results."""
+
+        #: LLM model dump (obtained via LangChain).
+        model_dump: dict[str, Any]
+
+    @abc.abstractmethod
+    @override
+    def run(self) -> Results:
+        return {'model_dump': self._llm.model_dump()}
