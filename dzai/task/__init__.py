@@ -3,7 +3,8 @@
 
 from __future__ import annotations
 
-from .task import QuestionMatch, QuestionPairMatch
+from .question_match import QuestionMatch
+from .question_pair_match import QuestionPairMatch
 
 __all__ = (
     'QuestionMatch',
