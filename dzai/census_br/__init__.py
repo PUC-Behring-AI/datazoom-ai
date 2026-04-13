@@ -49,7 +49,7 @@ class CensusBR:
         import importlib
         census = cls()
         with importlib.resources.path(  # pyright: ignore
-                'dzai.census_br') as dir:
+                'dzai.census_br.data') as dir:
             for obj in Itemization.of_markdown_dir(dir):
                 if isinstance(obj, Question):
                     census.questions.append(obj)  # type: ignore

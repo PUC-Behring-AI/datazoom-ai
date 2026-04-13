@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import abc
-import dataclasses
 import functools
 import itertools
 import logging
@@ -13,8 +12,8 @@ import re
 from langchain_core.language_models import BaseChatModel
 from langchain_core.prompts import PromptTemplate
 
-from .model import Question
-from .typing import (
+from ..model import Question
+from ..typing import (
     Any,
     Callable,
     ClassVar,
@@ -32,7 +31,8 @@ def _load_default_prompt(
         format: str = 'mustache'
 ) -> PromptTemplate:
     import importlib
-    with importlib.resources.path('dzai.prompts') as dir:  # pyright: ignore
+    with importlib.resources.path(  # pyright: ignore
+            'dzai.task.prompts') as dir:
         return PromptTemplate.from_file(
             dir / filename, template_format=format)
 
@@ -223,6 +223,7 @@ class QuestionPairMatch(BooleanClassificationTask):
             'right': t['right'].to_plain_txt(True),
             'output': self._tr_output_inv[self.language].get(
                 t['output'], t['output']).upper()}
+
 
 class QuestionMatch(Task):
     """Computes matches among sets of questions."""

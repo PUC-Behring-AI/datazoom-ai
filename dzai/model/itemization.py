@@ -1,0 +1,147 @@
+# Copyright (C) 2026 PUC-Rio/PUC-Behring Institute for AI
+# SPDX-License-Identifier: Apache-2.0
+
+from __future__ import annotations
+
+import dataclasses
+import itertools
+import re
+
+from ..typing import Any, cast, ClassVar, Iterator, override, Self
+from .object import Object
+
+
+@dataclasses.dataclass
+class Itemization(Object):
+    """Itemization object together with its sequence of items."""
+
+    @dataclasses.dataclass
+    class Item(Object):
+        """Item in an itemization."""
+
+        #: Parent itemization (if any).
+        parent: Itemization | None = dataclasses.field(
+            default_factory=type(None), compare=False)
+
+    #: Concrete subclasses.
+    _itemization_classes: ClassVar[list[type[Itemization]]] = []
+
+    #: Concrete class to be used for items.
+    _item_class: ClassVar[type[Item]]
+
+    @classmethod
+    def __init_subclass__(cls, /, item_class: str) -> None:
+        cls._itemization_classes.append(cls)
+        cls._item_class = getattr(cls, item_class)
+        cls._md_re_heading = re.compile(rf'{cls.__name__}\s+(\S+)\.(.*)')
+
+    @classmethod
+    def _iterate_other_itemization_classes(cls) -> Iterator[type[Itemization]]:
+        for other_cls in cls._itemization_classes:
+            if other_cls != cls:
+                yield other_cls
+
+    #: Itemization items (children).
+    items: list[Item] = dataclasses.field(default_factory=list)
+
+    def add_item(self, item: Item) -> None:
+        """Adds item to itemization."""
+        assert isinstance(item, self._item_class)
+        item.parent = self
+        self.items.append(item)  # type: ignore
+
+    @classmethod
+    @override
+    def of_dict(cls, t: dict[str, Any]) -> Self:
+        obj = super().of_dict(t)
+
+        def it() -> Iterator[Itemization.Item]:
+            for x in t.get('items', []):
+                item = cls._item_class.of_dict(x)
+                item.parent = obj
+                yield item
+        obj.items = list(it())
+        return obj
+
+    @override
+    def to_dict(self) -> dict[str, Any]:
+        t = super().to_dict()
+        t['items'] = [x.to_dict() for x in self.items]
+        return t
+
+    def to_plain_txt(self, single_line: bool = False) -> str:
+        """Converts itemization to plain text representation."""
+        return (' ' if single_line else '\n').join(itertools.chain(
+            (self.text,), ('* ' + item.text for item in self.items)))
+
+    #: Patterns used to parse the Markdown representation.
+    _md_re_heading: ClassVar[re.Pattern]
+    _md_re_item: ClassVar[re.Pattern] = re.compile(r'(?:\((.*?)\))?(.*)')
+    _md_re_coloneq: ClassVar[re.Pattern] = re.compile('(.*?):=(.*)')
+
+    class _Skip(BaseException):
+        pass
+
+    @classmethod
+    def _md_match_heading(cls, s: str) -> tuple[type[Itemization], str, str]:
+        for ty in cls._itemization_classes:
+            m = ty._md_re_heading.match(s)
+            if m is not None:
+                return ty, *map(str.strip, m.groups())  # type: ignore
+        raise cls._Skip
+
+    @classmethod
+    def _md_match_item(cls, s: str) -> tuple[str, str]:
+        m = cls._md_re_item.match(s)
+        if m is None:
+            raise cls._Skip
+        return tuple(map(str.strip, m.groups()))  # type: ignore
+
+    @classmethod
+    @override
+    def _of_markdown(cls, md: Object.Markdown) -> Iterator[Self]:
+        assert isinstance(md.tree, list)
+        seen: list[tuple[int, type[Itemization], str]] = []  # seen sections
+        it = iter(md.tree)
+        for t in it:
+            try:
+                label: str
+                text: str
+                s: str
+                if t['type'] == 'heading':
+                    level = t['attrs']['level']
+                    while seen and level <= seen[-1][0]:
+                        seen.pop()
+                    s = t['children'][0]['raw']
+                    ty, label, text = cls._md_match_heading(s)
+                    seen.append((level, ty, label))
+                    if cls is not Itemization and cls != ty:
+                        raise cls._Skip
+                    obj = ty(label=label, text=text, comments=list(
+                        md.resolve_footnotes_raw(t['children'])))
+                    saved_it, it = itertools.tee(it, 2)
+                    t = next(it)
+                    try:
+                        for x in t['children']:
+                            metadata = {}
+                            s = ''.join(md.raw(x))
+                            label, text = ty._md_match_item(s)
+                            m = ty._md_re_coloneq.match(label)
+                            if m is not None:
+                                k, v = m.groups()
+                                label = k
+                                if v:
+                                    if len(seen) > 1:
+                                        v = f'{seen[-2][2]}({v})'
+                                    metadata['map'] = v
+                            obj.add_item(ty._item_class(
+                                label=label, text=text, comments=list(
+                                    md.resolve_footnotes_raw(x)),
+                                metadata=metadata))
+                    except (KeyError, IndexError, cls._Skip):
+                        it = saved_it
+                        continue
+                    else:
+                        yield cast(Self, obj)
+            except (KeyError, IndexError, cls._Skip):
+                continue
