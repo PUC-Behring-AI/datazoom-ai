@@ -18,6 +18,7 @@ from ..typing import (
     cast,
     ClassVar,
     Final,
+    Iterable,
     Iterator,
     Self,
     Sequence,
@@ -30,7 +31,7 @@ _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 T = TypeVar('T')
 
-with importlib.resources.path('dzai.census_br') as dir:
+with importlib.resources.path('dzai.census_br') as dir:  # pyright: ignore
     _DATA_DIR: Final[pathlib.Path] = dir / 'data'
 
 
@@ -166,8 +167,8 @@ class CensusBR:
         """The 2022 variables."""
         return self.variables_by_year[2022]
 
-    def print_statistics(self) -> None:
-        """Prints Census BR statistics."""
+    def print_summary(self) -> None:
+        """Prints Census BR summary."""
         import pandas
 
         def it() -> Iterator[dict[str, int | float]]:
@@ -187,16 +188,20 @@ class CensusBR:
                     'values': num_ws,
                     'values/variable': (num_ws/num_vs
                                         if num_vs > 0 else float('nan'))}
-        df = pandas.DataFrame(list(it()))
-        print('== STATS ==')
-        print(df)
-        print()
-        print('-- TOTAL --')
-        print(df[['questions', 'answers', 'variables', 'values']].sum())
-        print()
-        print('-- MEAN --')
-        print(df[['questions', 'answers', 'answers/question',
-                  'variables', 'values', 'values/variable']].mean())
+        with pandas.option_context('display.float_format', '{:.1f}'.format):
+            df = pandas.DataFrame(list(it()))
+            print('== STATS ==')
+            print(df)
+            print()
+            print('-- COUNT --')
+            print(df[[
+                'questions', 'answers',
+                'variables', 'values']].sum().to_string())
+            print()
+            print('-- MEAN --')
+            print(df[
+                ['questions', 'answers', 'answers/question',
+                 'variables', 'values', 'values/variable']].mean().to_string())
 
     @classmethod
     def _load_gold(cls, filename: str, f: Callable[[pathlib.Path], T]) -> T:
@@ -223,3 +228,13 @@ class CensusBR:
                 for left, right, comment in csv.reader(fp):
                     if left and right:
                         yield frozenset((cs.Q(left), cs.Q(right)))
+
+        def __init__(
+                self,
+                collections: Iterable[Iterable[Question]] | None,
+                **kwargs: Any
+        ) -> None:
+            if collections is None:
+                collections = CensusBR().questions_by_year.values()
+            assert collections is not None
+            super().__init__(collections, **kwargs)
