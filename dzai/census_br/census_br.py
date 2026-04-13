@@ -5,75 +5,98 @@ from __future__ import annotations
 
 import collections
 import dataclasses
+import importlib
 import logging
+import pathlib
 import re
 
 from ..model import Itemization, Question, Variable
-from ..typing import ClassVar, Final, Iterator, Self, Sequence
+from ..task import QuestionMatch
+from ..typing import (
+    Any,
+    Callable,
+    cast,
+    ClassVar,
+    Final,
+    Iterator,
+    Self,
+    Sequence,
+    Set,
+    TypeVar,
+)
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
+T = TypeVar('T')
+
+with importlib.resources.path('dzai.census_br') as dir:
+    _DATA_DIR: Final[pathlib.Path] = dir / 'data'
+
+
 @dataclasses.dataclass
 class CensusBR:
+    """The Census BR dataset."""
+
+    #: Singleton instance.
+    _instance: ClassVar[CensusBR | None] = None
+
+    def __new__(cls, *args: Any, **kwargs: Any) -> Self:
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+        assert cls._instance is not None
+        return cast(Self, cls._instance)
 
     #: All questions.
-    questions: Sequence[Question] = dataclasses.field(default_factory=list)
+    questions: Sequence[Question]
 
     #: Questions by label.
-    questions_by_label: dict[str, Question] =\
-        dataclasses.field(default_factory=dict)
+    questions_by_label: dict[str, Question]
 
     #: Questions by year.
-    questions_by_year: dict[int, Sequence[Question]] =\
-        dataclasses.field(
-            default_factory=lambda: collections.defaultdict(list))
+    questions_by_year: dict[int, Sequence[Question]]
 
     #: All variables.
-    variables: Sequence[Question] = dataclasses.field(default_factory=list)
+    variables: Sequence[Question]
 
     #: Variables by label.
-    variables_by_label: dict[str, Variable] =\
-        dataclasses.field(default_factory=dict)
+    variables_by_label: dict[str, Variable]
 
     #: Variables by year.
-    variables_by_year: dict[int, Sequence[Variable]] =\
-        dataclasses.field(
-            default_factory=lambda: collections.defaultdict(list))
+    variables_by_year: dict[int, Sequence[Variable]]
 
     _re_split_label: ClassVar[re.Pattern] = re.compile(r'^(\d+)\.(.*)')
 
-    @classmethod
-    def load(cls) -> Self:
-        """Loads Census BR data."""
-        import importlib
-        census = cls()
-        with importlib.resources.path(  # pyright: ignore
-                'dzai.census_br.data') as dir:
-            for obj in Itemization.of_markdown_dir(dir):
-                if isinstance(obj, Question):
-                    census.questions.append(obj)  # type: ignore
-                    census.questions_by_label[obj.label] = obj
-                elif isinstance(obj, Variable):
-                    census.variables.append(obj)  # type: ignore
-                    census.variables_by_label[obj.label] = obj
-                else:
-                    _logger.warn(
-                        'unexpected itemization type: %s', type(obj))
-                    continue
-                m = cls._re_split_label.match(obj.label)
-                if m is None:
-                    _logger.warn('cannot determine year of %s', obj)
-                    continue
-                year = int(m.group(1))
-                obj.metadata['year'] = int(year)
-                if isinstance(obj, Question):
-                    census.questions_by_year[year].append(obj)  # type: ignore
-                elif isinstance(obj, Variable):
-                    census.variables_by_year[year].append(obj)  # type: ignore
-                else:
-                    raise RuntimeError('should not get here')
-        return census
+    def __init__(self) -> None:
+        self.questions = []
+        self.questions_by_label = dict()
+        self.questions_by_year = collections.defaultdict(list)
+        self.variables = []
+        self.variables_by_label = dict()
+        self.variables_by_year = collections.defaultdict(list)
+        for obj in Itemization.of_markdown_dir(_DATA_DIR):
+            if isinstance(obj, Question):
+                self.questions.append(obj)  # type: ignore
+                self.questions_by_label[obj.label] = obj
+            elif isinstance(obj, Variable):
+                self.variables.append(obj)  # type: ignore
+                self.variables_by_label[obj.label] = obj
+            else:
+                _logger.warn(
+                    'unexpected itemization type: %s', type(obj))
+                continue
+            m = self._re_split_label.match(obj.label)
+            if m is None:
+                _logger.warn('cannot determine year of %s', obj)
+                continue
+            year = int(m.group(1))
+            obj.metadata['year'] = int(year)
+            if isinstance(obj, Question):
+                self.questions_by_year[year].append(obj)  # type: ignore
+            elif isinstance(obj, Variable):
+                self.variables_by_year[year].append(obj)  # type: ignore
+            else:
+                raise RuntimeError('should not get here')
 
     def Q(self, label: str) -> Question:
         """The question with the given label."""
@@ -144,7 +167,7 @@ class CensusBR:
         return self.variables_by_year[2022]
 
     def print_statistics(self) -> None:
-        """Print general statistics about the Census BR dataset."""
+        """Prints Census BR statistics."""
         import pandas
 
         def it() -> Iterator[dict[str, int | float]]:
@@ -174,3 +197,29 @@ class CensusBR:
         print('-- MEAN --')
         print(df[['questions', 'answers', 'answers/question',
                   'variables', 'values', 'values/variable']].mean())
+
+    @classmethod
+    def _load_gold(cls, filename: str, f: Callable[[pathlib.Path], T]) -> T:
+        return f(_DATA_DIR / 'gold' / filename)
+
+    class QuestionMatch(QuestionMatch):
+        """Census BR question match."""
+
+        @classmethod
+        def load_gold_common_sense(cls) -> Set[Set[Question]]:
+            """Loads the 'common-sense' gold question match results."""
+            return frozenset(CensusBR._load_gold(
+                'question-pair-match-common-sense.csv',
+                cls._load_gold_csv))
+
+        @classmethod
+        def _load_gold_csv(
+                cls,
+                path: pathlib.Path
+        ) -> Iterator[Set[Question, Question]]:
+            import csv
+            cs = CensusBR()
+            with open(path) as fp:
+                for left, right, comment in csv.reader(fp):
+                    if left and right:
+                        yield frozenset((cs.Q(left), cs.Q(right)))

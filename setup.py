@@ -20,7 +20,7 @@ setuptools.setup(
     classifiers=[ 'License :: OSI Approved :: Apache Software License', 'Programming Language :: Python', 'Programming Language :: Python :: 3', 'Programming Language :: Python :: 3.9', 'Programming Language :: Python :: 3.10', 'Programming Language :: Python :: 3.11', 'Programming Language :: Python :: 3.12', 'Programming Language :: Python :: 3.13', 'Programming Language :: Python :: 3.14', ],
     python_requires='>=3.9',
     packages=setuptools.find_packages(exclude=['tests', 'tests.*']),
-    package_data={ 'dzai': ['py.typed'], 'dzai.census_br': ['**/*.md'], },
+    package_data={ 'dzai': ['py.typed'], 'dzai.census_br.data': ['**/*.csv'], 'dzai.census_br.data': ['**/*.md'], 'dzai.task.prompts': ['**/*.mustache'], },
     include_package_data=True,
     package_dir={'dzai': 'dzai'},
     install_requires=[ 'mistune', 'types-regex', 'typing-extensions', ],

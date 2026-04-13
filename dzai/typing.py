@@ -13,6 +13,7 @@ from typing_extensions import (
     Self,
     TypeAlias,
     TypedDict,
+    TypeVar,
 )
 
 __all__ = (
@@ -30,4 +31,5 @@ __all__ = (
     'Set',
     'TypeAlias',
     'TypedDict',
+    'TypeVar',
 )
