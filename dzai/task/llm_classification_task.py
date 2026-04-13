@@ -68,11 +68,14 @@ class ClassificationTask(LLM_Task):
         results = cast(ClassificationTask.Results, super().run())
         prompt = self._read_input()
         message = self._llm.invoke(self._pre_invoke(prompt))
-        prediction = self._parse_output(self._post_invoke(message.text))
-        assert prediction in self.classes
         results['language'] = self.language
         results['prompt'] = prompt
         results['message_model_dump'] = message.model_dump()
+        try:
+            prediction = self._parse_output(self._post_invoke(message.text))
+        except ValueError as err:
+            raise self.RunError(str(err), results) from err
+        assert prediction in self.classes
         results['prediction'] = prediction
         return results
 
@@ -99,7 +102,7 @@ class BooleanClassificationTask(ClassificationTask):
 
     def _text_to_prediction(self, text: str) -> str:
         m = self._re_prediction.match(text.strip())
-        if not m:
+        if m is None:
             raise ValueError(
                 f'failed to parse (yes/no) prediction from: {text}')
         out = m.group(1).lower()

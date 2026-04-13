@@ -14,6 +14,16 @@ class Task:
     class Results(TypedDict):
         """Task results."""
 
+    class TaskError(Exception):
+        """Task error."""
+
+    class RunError(TaskError):
+        """Run error."""
+
+        def __init__(self, message: str, results: Task.Results) -> None:
+            super().__init__(message)
+            self.results = results
+
     @abc.abstractmethod
     def run(self) -> Results:
         """Run task."""

@@ -68,7 +68,14 @@ class QuestionPairMatch(BooleanClassificationTask):
 
     @override
     def run(self) -> Results:
-        results = cast(QuestionPairMatch.Results, super().run())
-        results['left'] = self.left.to_dict()
-        results['right'] = self.right.to_dict()
-        return results
+        try:
+            results = cast(QuestionPairMatch.Results, super().run())
+            return self._run_patch_results(results)
+        except self.RunError as err:
+            self._run_patch_results(err.results)  # type: ignore
+            raise err
+
+    def _run_patch_results(self, t: Results) -> Results:
+        t['left'] = self.left.to_dict()
+        t['right'] = self.right.to_dict()
+        return t
