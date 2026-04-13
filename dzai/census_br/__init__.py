@@ -9,7 +9,7 @@ import logging
 import re
 
 from ..model import Itemization, Question, Variable
-from ..typing import ClassVar, Final, Iterator, Self, Set
+from ..typing import ClassVar, Final, Iterator, Self, Sequence
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
@@ -18,44 +18,44 @@ _logger: Final[logging.Logger] = logging.getLogger(__name__)
 class CensusBR:
 
     #: All questions.
-    questions: Set[Question] = dataclasses.field(default_factory=set)
+    questions: Sequence[Question] = dataclasses.field(default_factory=list)
 
     #: Questions by label.
     questions_by_label: dict[str, Question] =\
         dataclasses.field(default_factory=dict)
 
     #: Questions by year.
-    questions_by_year: dict[int, Set[Question]] =\
+    questions_by_year: dict[int, Sequence[Question]] =\
         dataclasses.field(
-            default_factory=lambda: collections.defaultdict(set))
+            default_factory=lambda: collections.defaultdict(list))
 
     #: All variables.
-    variables: Set[Question] = dataclasses.field(default_factory=set)
+    variables: Sequence[Question] = dataclasses.field(default_factory=list)
 
     #: Variables by label.
     variables_by_label: dict[str, Variable] =\
         dataclasses.field(default_factory=dict)
 
     #: Variables by year.
-    variables_by_year: dict[int, Set[Variable]] =\
+    variables_by_year: dict[int, Sequence[Variable]] =\
         dataclasses.field(
-            default_factory=lambda: collections.defaultdict(set))
+            default_factory=lambda: collections.defaultdict(list))
 
     _re_split_label: ClassVar[re.Pattern] = re.compile(r'^(\d+)\.(.*)')
 
     @classmethod
     def load(cls) -> Self:
-        """Loads BR census data."""
+        """Loads Census BR data."""
         import importlib
         census = cls()
         with importlib.resources.path(  # pyright: ignore
                 'dzai.census_br') as dir:
             for obj in Itemization.of_markdown_dir(dir):
                 if isinstance(obj, Question):
-                    census.questions.add(obj)  # type: ignore
+                    census.questions.append(obj)  # type: ignore
                     census.questions_by_label[obj.label] = obj
                 elif isinstance(obj, Variable):
-                    census.variables.add(obj)  # type: ignore
+                    census.variables.append(obj)  # type: ignore
                     census.variables_by_label[obj.label] = obj
                 else:
                     _logger.warn(
@@ -68,9 +68,9 @@ class CensusBR:
                 year = int(m.group(1))
                 obj.metadata['year'] = int(year)
                 if isinstance(obj, Question):
-                    census.questions_by_year[year].add(obj)  # type: ignore
+                    census.questions_by_year[year].append(obj)  # type: ignore
                 elif isinstance(obj, Variable):
-                    census.variables_by_year[year].add(obj)  # type: ignore
+                    census.variables_by_year[year].append(obj)  # type: ignore
                 else:
                     raise RuntimeError('should not get here')
         return census
@@ -80,70 +80,71 @@ class CensusBR:
         return self.questions_by_label[label]
 
     @property
-    def Q1970(self) -> Set[Question]:
+    def Q1970(self) -> Sequence[Question]:
         """The 1970 questions."""
         return self.questions_by_year[1970]
 
     @property
-    def Q1980(self) -> Set[Question]:
+    def Q1980(self) -> Sequence[Question]:
         """The 1980 questions."""
         return self.questions_by_year[1980]
 
     @property
-    def Q1991(self) -> Set[Question]:
+    def Q1991(self) -> Sequence[Question]:
         """The 1991 questions."""
         return self.questions_by_year[1991]
 
     @property
-    def Q2000(self) -> Set[Question]:
+    def Q2000(self) -> Sequence[Question]:
         """The 2000 questions."""
         return self.questions_by_year[2000]
 
     @property
-    def Q2010(self) -> Set[Question]:
+    def Q2010(self) -> Sequence[Question]:
         """The 2010 questions."""
         return self.questions_by_year[2010]
 
     @property
-    def Q2022(self) -> Set[Question]:
+    def Q2022(self) -> Sequence[Question]:
         """The 2022 questions."""
         return self.questions_by_year[2022]
 
-    def V(self, label: str) -> Question:
+    def V(self, label: str) -> Variable:
         """The variable with the given label."""
         return self.variables_by_label[label]
 
     @property
-    def V1970(self) -> Set[Variable]:
+    def V1970(self) -> Sequence[Variable]:
         """The 1970 variables."""
         return self.variables_by_year[1970]
 
     @property
-    def V1980(self) -> Set[Variable]:
+    def V1980(self) -> Sequence[Variable]:
         """The 1980 variables."""
         return self.variables_by_year[1980]
 
     @property
-    def V1991(self) -> Set[Variable]:
+    def V1991(self) -> Sequence[Variable]:
         """The 1991 variables."""
         return self.variables_by_year[1991]
 
     @property
-    def V2000(self) -> Set[Variable]:
+    def V2000(self) -> Sequence[Variable]:
         """The 2000 variables."""
         return self.variables_by_year[2000]
 
     @property
-    def V2010(self) -> Set[Variable]:
+    def V2010(self) -> Sequence[Variable]:
         """The 2010 variables."""
         return self.variables_by_year[2010]
 
     @property
-    def V2022(self) -> Set[Variable]:
+    def V2022(self) -> Sequence[Variable]:
         """The 2022 variables."""
         return self.variables_by_year[2022]
 
     def print_statistics(self) -> None:
+        """Print general statistics about the Census BR dataset."""
         import pandas
 
         def it() -> Iterator[dict[str, int | float]]:

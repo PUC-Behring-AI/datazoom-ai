@@ -10,11 +10,19 @@ import itertools
 import logging
 import re
 
-from langchain_core.language_models import BaseLLM
+from langchain_core.language_models import BaseChatModel
 from langchain_core.prompts import PromptTemplate
 
 from .model import Question
-from .typing import Any, Callable, ClassVar, Final, Iterable, override, Set
+from .typing import (
+    Any,
+    Callable,
+    ClassVar,
+    Final,
+    Iterable,
+    override,
+    TypedDict,
+)
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
@@ -24,7 +32,7 @@ def _load_default_prompt(
         format: str = 'mustache'
 ) -> PromptTemplate:
     import importlib
-    with importlib.resources.path('dzai.prompts') as dir:
+    with importlib.resources.path('dzai.prompts') as dir:  # pyright: ignore
         return PromptTemplate.from_file(
             dir / filename, template_format=format)
 
@@ -41,7 +49,11 @@ class LLM_Task(Task):
     """LLM task."""
 
     @classmethod
-    def _mk_llm(cls, llm: BaseLLM | None, **kwargs: Any) -> BaseLLM:
+    def _mk_llm(
+            cls,
+            llm: BaseChatModel | None,
+            **kwargs: Any
+    ) -> BaseChatModel:
         if llm is not None:
             return llm
         else:
@@ -51,8 +63,9 @@ class LLM_Task(Task):
                 model = kwargs.pop('model', 'llama3.2')
                 return ChatOllama(model=model, **kwargs)
             elif provider == 'openai':
-                import os
                 import getpass
+                import os
+
                 from langchain_openai import ChatOpenAI
                 if 'OPENAI_API_KEY' not in os.environ:
                     os.environ['OPENAI_API_KEY'] = getpass.getpass(
@@ -62,9 +75,13 @@ class LLM_Task(Task):
                 raise ValueError(f'bad provider: {provider}')
 
     #: The underlying language model.
-    _llm: BaseLLM
+    _llm: BaseChatModel
 
-    def __init__(self, llm: BaseLLM | None = None, **kwargs: Any) -> None:
+    def __init__(
+            self,
+            llm: BaseChatModel | None = None,
+            **kwargs: Any
+    ) -> None:
         self._llm = self._mk_llm(llm, **kwargs)
 
     def _llm_describe(self) -> str:
@@ -87,7 +104,7 @@ class ClassificationTask(LLM_Task):
     prompt: PromptTemplate
 
     #: Classes.
-    classes: ClassVar[list[str]]
+    classes: ClassVar[tuple[str, ...]]
 
     #: Element in classes.
     result: str | None = None
@@ -126,7 +143,7 @@ class ClassificationTask(LLM_Task):
             input = self._input()
             self._pre_invoke(input)
             message = self._llm.invoke(input)
-            output = message.content
+            output = message.text
             self._post_invoke(output)
             self.result = self._output(output)
 
@@ -134,7 +151,7 @@ class ClassificationTask(LLM_Task):
 class BooleanClassificationTask(ClassificationTask):
     """Boolean classification task."""
 
-    classes = ['yes', 'no']
+    classes = ('yes', 'no')
 
     _re_output: ClassVar[re.Pattern] =\
         re.compile('(yes|no|sim|não)', re.IGNORECASE)
@@ -157,37 +174,6 @@ class BooleanClassificationTask(ClassificationTask):
             self._tr_output[self.language].get(out, out))
 
 
-class QuestionMatch(Task):
-    """Computes matches among sets of questions."""
-
-    _mk_pair_match: Callable[[Question, Question], QuestionPairMatch]
-
-    #: Matched questions in the given partitions.
-    result: list[tuple[Question, Question]] | None = None
-
-    def __init__(
-            self,
-            partitions: Set[Set[Question]],
-            prompt: PromptTemplate | None = None,
-            /, **kwargs: Any
-    ) -> None:
-        super().__init__()
-        self._mk_pair_match = functools.partial(
-            QuestionPairMatch, prompt=prompt, **kwargs)
-        self.partitions = partitions
-
-    @override
-    def run(self) -> None:
-        result = []
-        for (X, Y) in itertools.combinations(self.partitions, 2):
-            for x, y in itertools.product(X, Y):
-                m = self._mk_pair_match(x, y)
-                m.run()
-                if m.result == 'yes':
-                    result.append((x, y))
-        self.result = result
-
-
 class QuestionPairMatch(BooleanClassificationTask):
     """Computes match of a pair of questions."""
 
@@ -196,26 +182,17 @@ class QuestionPairMatch(BooleanClassificationTask):
         'en': _load_default_prompt('question-pair-match-en.mustache'),
     }
 
-    classes = ['yes', 'no']
-
     #: Left question.
     left: Question
 
     #: Right question.
     right: Question
 
-    @dataclasses.dataclass
-    class Example:
+    #: Example.
+    class Example(TypedDict):
         left: Question
         right: Question
         output: str
-
-        def to_dict(self, m: QuestionPairMatch) -> dict[str, str]:
-            return {
-                'left': self.left.to_plain_txt(True),
-                'right': self.right.to_plain_txt(True),
-                'output': m._tr_output_inv[m.language].get(
-                    self.output, self.output).upper()}
 
     #: Examples.
     examples: list[Example]
@@ -230,11 +207,59 @@ class QuestionPairMatch(BooleanClassificationTask):
         super().__init__(**kwargs)
         self.left = left
         self.right = right
-        self.examples = list(examples) or []
+        self.examples = list(examples or [])
 
     @override
     def _input(self) -> str:
         return self.prompt.format(
             left=self.left.to_plain_txt(True),
             right=self.right.to_plain_txt(True),
-            examples=[ex.to_dict(self) for ex in self.examples])
+            examples=[self._input_format_example(ex)
+                      for ex in self.examples])
+
+    def _input_format_example(self, t: Example) -> dict[str, str]:
+        return {
+            'left': t['left'].to_plain_txt(True),
+            'right': t['right'].to_plain_txt(True),
+            'output': self._tr_output_inv[self.language].get(
+                t['output'], t['output']).upper()}
+
+class QuestionMatch(Task):
+    """Computes matches among sets of questions."""
+
+    _mk_pair_match: Callable[[Question, Question], QuestionPairMatch]
+
+    #: Entry in task result.
+    class ResultEntry(TypedDict, total=False):
+        left: Question
+        right: Question
+        result: str
+        error: BaseException
+
+    #: Matched questions in the given collections.
+    result: list[ResultEntry] | None = None
+
+    def __init__(
+            self,
+            collections: Iterable[Iterable[Question]],
+            **kwargs: Any
+    ) -> None:
+        super().__init__()
+        self._mk_pair_match = functools.partial(QuestionPairMatch, **kwargs)
+        self.collections = collections
+
+    @override
+    def run(self) -> None:
+        result = []
+        for (X, Y) in itertools.combinations(self.collections, 2):
+            for x, y in itertools.product(X, Y):
+                t: QuestionMatch.ResultEntry = {'left': x, 'right': y}
+                m = self._mk_pair_match(x, y)
+                try:
+                    m.run()
+                    assert m.result is not None
+                    t['result'] = m.result
+                except BaseException as err:
+                    t['error'] = err
+                result.append(t)
+        self.result = result
