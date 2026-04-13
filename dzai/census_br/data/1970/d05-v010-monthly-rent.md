@@ -1,0 +1,25 @@
+# Question 1970.d5. Aluguel mensal (NCr$)[^1]
+* (1) Até 15
+* (2) De 16 a 30
+* (3) De 31 a 60
+* (4) De 61 a 120
+* (5) De 121 a 240
+* (6) De 241 a 480
+* (7) De 481 a 960
+* (8) De 961 e mais
+* (9) Não paga aluguel
+
+[^1]: CARACTERÍSTICAS DO DOMICÍLIO
+
+## Variable 1970.v010. ALUGUEL OU PRESTAÇÃO MENSAL (SALÁRIO MÍNIMO VIGENTE NA ÉPOCA: CR$36.161,60)
+* (0:=) SEM DECLARAÇÃO 1
+* (1:=1) ATÉ 15 SALÁRIOS MÍNIMOS
+* (2:=2) DE 16 A 30 SALÁRIOS MÍNIMOS
+* (3:=3) DE 31 A 60 SALÁRIOS MÍNIMOS
+* (4:=4) DE 61 A 120 SALÁRIOS MÍNIMOS
+* (5:=5) DE 121 A 240 SALÁRIOS MÍNIMOS
+* (6:=6) DE 241 A 480 SALÁRIOS MÍNIMOS
+* (7:=7) DE 481 A 960 SALÁRIOS MÍNIMOS
+* (8:=8) DE 961 SALÁRIOS MÍNIMOS E MAIS
+* (9:=9) NÃO PAGA ALUGUEL
+* (:=) SEM DECLARAÇÃO 2
