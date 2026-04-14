@@ -1,10 +1,6 @@
----
-
 # Datazoom AI
 
-AI extensions for [Datazoom](https://github.com/datazoompuc).
-
----
+AI Tools for PUC-Rio's [Datazoom](https://github.com/datazoompuc).
 
 ## Installation
 
