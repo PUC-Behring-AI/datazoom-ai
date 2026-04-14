@@ -28,7 +28,7 @@ def cli() -> None:
     pass
 
 
-@cli.command(help='Parse itemization.')
+@cli.command(help='Parse questions or variables in Markdown.')
 @click.argument(
     'path',
     type=pathlib.Path,

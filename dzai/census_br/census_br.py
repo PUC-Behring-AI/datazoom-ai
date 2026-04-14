@@ -191,7 +191,7 @@ class CensusBR:
         with pandas.option_context('display.float_format', '{:.1f}'.format):
             df = pandas.DataFrame(list(it()))
             print('== STATS ==')
-            print(df)
+            print(df.to_string(index=False))
             print()
             print('-- COUNT --')
             print(df[[

@@ -23,6 +23,28 @@ class Itemization(Object):
         parent: Itemization | None = dataclasses.field(
             default_factory=type(None), compare=False)
 
+        def to_markdown(self, quoted: bool = False, heading: int = 1) -> str:
+            footnotes: list[str] = []
+
+            def it() -> Iterator[str]:
+                if quoted:
+                    yield '> '
+                yield f'* ({self.label}) {self.text}'
+                for cmt in self.comments:
+                    yield f' [^{len(footnotes) + 1}]'
+                    footnotes.append(cmt)
+                for i, text in enumerate(footnotes, 1):
+                    if quoted:
+                        yield '\n>\n>'
+                    else:
+                        yield '\n\n'
+                    yield f'[^{i}]: {text}'
+                yield '\n'
+            return ''.join(it())
+
+        def _repr_markdown_(self) -> str:
+            return self.to_markdown(quoted=True, heading=0)
+
     #: Concrete subclasses.
     _itemization_classes: ClassVar[list[type[Itemization]]] = []
 
@@ -145,3 +167,39 @@ class Itemization(Object):
                         yield cast(Self, obj)
             except (KeyError, IndexError, cls._Skip):
                 continue
+
+    def to_markdown(self, quoted: bool = False, heading: int = 1) -> str:
+        footnotes: list[str] = []
+
+        def it() -> Iterator[str]:
+            if quoted:
+                yield '> '
+            yield f'{"#" * heading} '
+            if not heading:
+                yield '**'
+            yield f'{type(self).__name__} {self.label}. '
+            yield self.text
+            if not heading:
+                yield '**'
+            for cmt in self.comments:
+                yield f' [^{len(footnotes) + 1}]'
+                footnotes.append(cmt)
+            for item in self.items:
+                yield '\n'
+                if quoted:
+                    yield '> '
+                yield f'* ({item.label}) {item.text}'
+                for cmt in item.comments:
+                    yield f' [^{len(footnotes) + 1}]'
+                    footnotes.append(cmt)
+            for i, text in enumerate(footnotes, 1):
+                if quoted:
+                    yield '\n>\n>'
+                else:
+                    yield '\n\n'
+                yield f'[^{i}]: {text}'
+            yield '\n'
+        return ''.join(it())
+
+    def _repr_markdown_(self) -> str:
+        return self.to_markdown(quoted=True, heading=0)
