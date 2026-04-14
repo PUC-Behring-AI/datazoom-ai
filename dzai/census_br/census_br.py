@@ -10,6 +10,8 @@ import logging
 import pathlib
 import re
 
+import pandas
+
 from ..model import Itemization, Question, Variable
 from ..task import QuestionMatch
 from ..typing import (
@@ -166,6 +168,64 @@ class CensusBR:
     def V2022(self) -> Sequence[Variable]:
         """The 2022 variables."""
         return self.variables_by_year[2022]
+
+    def _get_summary_dataframes(
+            self
+    ) -> tuple[pandas.DataFrame, pandas.DataFrame, pandas.DataFrame]:
+        """Census BR summary dataframes."""
+        def it() -> Iterator[dict[str, int | float]]:
+            for year in self.questions_by_year:
+                qs = self.questions_by_year[year]
+                vs = self.variables_by_year[year]
+                num_qs = len(qs)
+                num_vs = len(vs)
+                num_as = sum(len(q.items) for q in qs)
+                num_ws = sum(len(v.items) for v in vs)
+                yield {
+                    'year': year,
+                    'questions': num_qs,
+                    'answers': num_as,
+                    'answers/question': num_as/num_qs,
+                    'variables': num_vs,
+                    'values': num_ws,
+                    'values/variable': (num_ws/num_vs
+                                        if num_vs > 0 else float('nan'))}
+        df = pandas.DataFrame(list(it()))
+        df_sum = df[[
+            'questions', 'answers',
+            'variables', 'values']].sum().to_frame(name='sum')
+        df_mean = df[[
+            'questions', 'answers', 'answers/question',
+            'variables', 'values', 'values/variable']].mean().to_frame(
+                name='mean')
+        return df, df_sum, df_mean
+
+    def __str__(self) -> str:
+        f = (lambda x: f'{x:.1f}')
+
+        def it() -> Iterator[str]:
+            stats, count, mean = self._get_summary_dataframes()
+            yield stats.to_string(index=False, float_format=f)
+            yield ''
+            yield count.to_string(float_format=f)
+            yield ''
+            yield mean.to_string(float_format=f)
+        return '\n'.join(it())
+
+    def to_markdown(self) -> str:
+        def it() -> Iterator[str]:
+            stats, count, mean = self._get_summary_dataframes()
+            yield stats.to_markdown(
+                index=False,
+                floatfmt=('.0f', '.0f', '.0f', '.1f', '.0f', '.0f', '.1f'))
+            yield ''
+            yield count.to_markdown()
+            yield ''
+            yield mean.to_markdown(floatfmt=(None, '.1f'))
+        return '\n'.join(it())
+
+    def _repr_markdown_(self) -> str:
+        return self.to_markdown()
 
     def print_summary(self) -> None:
         """Prints Census BR summary."""
