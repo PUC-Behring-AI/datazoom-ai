@@ -3,6 +3,9 @@
 
 from __future__ import annotations
 
+import itertools
+import re
+
 from ..model import Question
 from ..typing import Any, cast, Iterable, override, TypedDict
 from .llm_classification_task import ClassificationTask
@@ -24,7 +27,7 @@ class QuestionTheme(ClassificationTask):
     themes: list[str]
 
     # The translation of the themes
-    # translation: list[str]
+    translation: list[str]
 
     class Example(TypedDict):
         question: Question
@@ -38,22 +41,32 @@ class QuestionTheme(ClassificationTask):
             self,
             question: Question,
             themes: list[str],
-            # translation: list[str] | None = None,
+            translation: list[str] | None = None,
             examples: Iterable[Example] | None = None,
             **kwargs: Any
     ) -> None:
         super().__init__(**kwargs)
         self.question = question
-        self.themes = themes
-        # self.translation = translation if translation else themes
+        self.translation = translation if translation else []
         self.examples = list(examples or [])
-        classes = tuple(self.themes)
+        self.classes = tuple(themes) # type:ignore
+        self.regex = r'\b(' + '|'.join(itertools.chain(self.classes, self.translation)) + r')\b'
+
+    def _text_to_prediction(self, text: str) -> str:
+        _re_prediction: re.Pattern = re.compile(self.regex, re.IGNORECASE)
+        
+        m = _re_prediction.search(text.strip())
+        if m is None:
+            raise ValueError(
+                f'failed to parse prediction from: {text}')
+        out = m.group(1).lower()
+        return out
 
     @override
     def _read_input(self) -> str:
         return self.prompt.format(
             question=self.question.to_plain_txt(True),
-            themes=[theme for theme in self.themes],
+            themes=[theme.lower() for theme in self.classes],
             examples=[self._read_input_format_example(ex) 
                       for ex in self.examples])
 
@@ -65,9 +78,7 @@ class QuestionTheme(ClassificationTask):
 
     @override
     def _parse_output(self, text: str) -> str:
-        if text not in self.classes:
-            raise ValueError(f'no such prediction class: {text}')
-        return text
+        return super()._parse_output(self._text_to_prediction(text))
 
     class Results(ClassificationTask.Results):
         """Question theme results."""
