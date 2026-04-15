@@ -284,7 +284,7 @@ class CensusBR:
         ) -> Iterator[Set[Question]]:
             import csv
             cs = CensusBR()
-            with open(path) as fp:
+            with open(path, encoding='utf-8') as fp:
                 for left, right, comment in csv.reader(fp):
                     if left and right:
                         yield frozenset((cs.Q(left), cs.Q(right)))

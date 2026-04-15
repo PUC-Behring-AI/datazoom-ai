@@ -136,7 +136,7 @@ class Object:
     def of_markdown_file(cls, path: pathlib.Path | str) -> Iterator[Self]:
         """Reads model objects from Markdown file."""
         _logger.debug('parsing Markdown file: %s', str(path))
-        with open(path) as fp:
+        with open(path, encoding='utf-8') as fp:
             try:
                 for obj in cls.of_markdown(fp.read()):
                     obj.metadata['file'] = str(path)
