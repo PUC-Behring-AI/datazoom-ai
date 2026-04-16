@@ -2,10 +2,10 @@
 import itertools
 import re
 import setuptools
-with open('dzai/__version__.py') as fp:
+with open('dzai/__version__.py', 'r', encoding='utf-8') as fp:
     text = fp.read()
     VERSION, = re.findall(r"__version__\s*=\s*'(.*)'", text)
-with open('README.md') as fp:
+with open('README.md', 'r', encoding='utf-8') as fp:
     README = fp.read()
 setuptools.setup(
     name='dzai',
