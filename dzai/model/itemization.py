@@ -91,7 +91,7 @@ class Itemization(Object):
         t['items'] = [x.to_dict() for x in self.items]
         return t
 
-    def to_plain_txt(self, single_line: bool = False) -> str:
+    def to_plain_text(self, single_line: bool = False) -> str:
         """Converts itemization to plain text representation."""
         return (' ' if single_line else '\n').join(itertools.chain(
             (self.text,), ('* ' + item.text for item in self.items)))

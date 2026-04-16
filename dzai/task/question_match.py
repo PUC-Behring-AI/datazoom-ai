@@ -7,6 +7,8 @@ import dataclasses
 import functools
 import itertools
 
+import pandas
+
 from ..model import Question
 from ..typing import Any, Callable, cast, Iterable, Iterator, override
 from .abc import Task
@@ -46,42 +48,29 @@ class QuestionMatch(Task):
             self.no = []
             self.error = []
 
-    @classmethod
-    def print_results_summary(cls, results: Results) -> None:
-        import pandas
+        def to_dataframe(self) -> pandas.DataFrame:
+            return pandas.concat([
+                res.to_dataframe() for res in itertools.chain(
+                    self.yes, self.no, self.error)])
 
-        def it() -> Iterator[dict[str, Any]]:
-            for k in ['yes', 'no', 'error']:
-                for res in results[k]:  # type: ignore
-                    yield {
-                        'left': res['left']['label'],
-                        'right': res['right']['label'],
-                        'prediction': k
-                    }
-        with pandas.option_context('display.float_format', '{:.1f}'.format):
-            df = pandas.DataFrame(list(it()))
-            print('== RESULTS ==')
-            print(df)
-            print()
-            print('-- COUNT --')
-            total = len(df.index)
-            num_yes = len(df.loc[df['prediction'] == 'yes'])
-            num_no = len(df.loc[df['prediction'] == 'no'])
-            num_error = len(df.loc[df['prediction'] == 'error'])
-            print(pandas.DataFrame(
-                [['yes', num_yes, num_yes/total*100],
-                 ['no', num_no, num_no/total*100],
-                 ['error', num_error, num_error/total*100],
-                 ['TOTAL', total, 100.]],
-                columns=['prediction', 'count', '%']))
+        def to_markdown(self) -> str:
+            return self.to_dataframe().to_markdown()
+
+        def _repr_markdown_(self) -> str:
+            return self.to_markdown()
 
     @override
     def _run(
             self,
             results: QuestionMatch.TResults
     ) -> QuestionMatch.TResults:
+        try:
+            import tqdm
+            progress = (lambda x: tqdm.tqdm(list(x)))
+        except ImportError:
+            progress = (lambda x: x)
         assert isinstance(results, QuestionMatch.Results)
-        for x, y in self._iterate_pairs():
+        for x, y in progress(self._iterate_pairs()):
             try:
                 m = self._mk_pair_match(x, y)
                 t = cast(QuestionPairMatch.Results, m.run())

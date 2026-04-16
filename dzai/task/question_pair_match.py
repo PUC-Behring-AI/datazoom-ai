@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import dataclasses
 
+import pandas
+
 from ..model import Question
 from ..typing import Any, Iterable, Iterator, override, Sequence, TypeAlias
 from .llm_classification_task import LLM_BooleanClassificationTask
@@ -69,8 +71,8 @@ class QuestionPairMatch(LLM_BooleanClassificationTask):
     @override
     def _read_input(self) -> str:
         return self.prompt_template.format(
-            left=self.left.to_plain_txt(single_line=True),
-            right=self.right.to_plain_txt(single_line=True),
+            left=self.left.to_plain_text(single_line=True),
+            right=self.right.to_plain_text(single_line=True),
             examples=[self._read_input_format_example(ex)
                       for ex in self.examples])
 
@@ -78,8 +80,8 @@ class QuestionPairMatch(LLM_BooleanClassificationTask):
             self,
             example: Example
     ) -> dict[str, str]:
-        return {'left': example.left.to_plain_txt(True),
-                'right': example.right.to_plain_txt(True),
+        return {'left': example.left.to_plain_text(single_line=True),
+                'right': example.right.to_plain_text(single_line=True),
                 'prediction': self._prediction_to_text(
                     example.prediction).upper()}
 
@@ -98,3 +100,23 @@ class QuestionPairMatch(LLM_BooleanClassificationTask):
             super().__init__(task)
             self.left = task.left
             self.right = task.right
+
+        def to_dataframe(self) -> pandas.DataFrame:
+            def it() -> Iterator[dict[str, Any]]:
+                yield {
+                    'left_label': self.left.label,
+                    'right_label': self.right.label,
+                    'left_plain_text': self.left.to_plain_text(
+                        single_line=True),
+                    'right_plain_text': self.right.to_plain_text(
+                        single_line=True),
+                    'prediction': (self.prediction
+                                   if self.prediction is not None
+                                   else 'error')}
+            return pandas.DataFrame(list(it()))
+
+        def to_markdown(self) -> str:
+            return self.to_dataframe().to_markdown()
+
+        def _repr_markdown_(self) -> str:
+            return self.to_markdown()

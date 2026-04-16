@@ -90,6 +90,33 @@ class LLM_ClassificationTask(LLM_Task):
             self.message_text = None
             self.prediction = None
 
+        @property
+        def total_time(self) -> float | None:
+            """Total time in seconds."""
+            if self.message_model_dump:
+                return (self.message_model_dump
+                        ['response_metadata']['total_duration'] / 1e9)
+            else:
+                return None
+
+        @property
+        def input_tokens(self) -> int | None:
+            """Input token usage."""
+            if self.message_model_dump:
+                return (self.message_model_dump
+                        ['usage_metadata']['input_tokens'])
+            else:
+                return None
+
+        @property
+        def output_tokens(self) -> int | None:
+            """Output token usage."""
+            if self.message_model_dump:
+                return (self.message_model_dump
+                        ['usage_metadata']['output_tokens'])
+            else:
+                return None
+
     @override
     def _run(
             self,
