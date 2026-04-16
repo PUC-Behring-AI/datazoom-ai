@@ -25,10 +25,10 @@ class LLM_ClassificationTask(LLM_Task):
     #: Default prompt template indexed by language tag.
     default_prompt_template: ClassVar[dict[str, PromptTemplate]]
 
-    #: Type of classification classes.
+    #: Type of classification buckets.
     Class = NewType('Class', str)
 
-    #: Prediction classes.
+    #: Classification buckets.
     classes: ClassVar[tuple[Class, ...]]
 
     #: Language.
@@ -37,17 +37,22 @@ class LLM_ClassificationTask(LLM_Task):
     #: Prompt.
     prompt_template: PromptTemplate
 
+    #: The ground truth (actual class).
+    ground_truth: Class | None
+
     @abc.abstractmethod
     def __init__(
             self,
             language: str | None = None,
             prompt_template: PromptTemplate | None = None,
+            ground_truth: Class | None = None,
             **kwargs: Any
     ) -> None:
         super().__init__(**kwargs)
         self.language = language or self.default_language
         self.prompt_template =\
             prompt_template or self.default_prompt_template[self.language]
+        self.ground_truth = ground_truth
 
     @abc.abstractmethod
     def _read_input(self) -> str:
@@ -56,7 +61,7 @@ class LLM_ClassificationTask(LLM_Task):
     @abc.abstractmethod
     def _parse_output(self, text: str) -> str:
         if text not in self.classes:
-            raise ValueError(f'no such prediction class: {text}')
+            raise ValueError(f'no such class: {text}')
         return text
 
     @dataclasses.dataclass
@@ -65,6 +70,9 @@ class LLM_ClassificationTask(LLM_Task):
 
         #: The language tag used in the task.
         language: str
+
+        #: The ground truth (actual class).
+        ground_truth: LLM_ClassificationTask.Class | None
 
         #: The prompt string used in the task.
         prompt: str | None
@@ -85,10 +93,12 @@ class LLM_ClassificationTask(LLM_Task):
             assert isinstance(task, LLM_ClassificationTask)
             super().__init__(task)
             self.language = task.language
+            self.ground_truth = task.ground_truth
             self.prompt = None
             self.message_model_dump = None
             self.message_text = None
             self.prediction = None
+            self.error = None
 
         @property
         def total_time(self) -> float | None:
@@ -101,7 +111,7 @@ class LLM_ClassificationTask(LLM_Task):
 
         @property
         def input_tokens(self) -> int | None:
-            """Input token usage."""
+            """Number of tokens sent to the LLM."""
             if self.message_model_dump:
                 return (self.message_model_dump
                         ['usage_metadata']['input_tokens'])
@@ -110,7 +120,7 @@ class LLM_ClassificationTask(LLM_Task):
 
         @property
         def output_tokens(self) -> int | None:
-            """Output token usage."""
+            """Number of tokens received from the LLM."""
             if self.message_model_dump:
                 return (self.message_model_dump
                         ['usage_metadata']['output_tokens'])

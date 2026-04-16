@@ -8,12 +8,17 @@ import dataclasses
 import pandas
 
 from ..model import Question
-from ..typing import Any, Iterable, Iterator, override, Sequence, TypeAlias
+from ..typing import (
+    Any,
+    Iterable,
+    Iterator,
+    override,
+    Self,
+    Sequence,
+    TypeAlias,
+)
 from .llm_classification_task import LLM_BooleanClassificationTask
 from .llm_task import LLM_Task
-
-TExample: TypeAlias =\
-    tuple[Question, Question, LLM_BooleanClassificationTask.Class]
 
 
 class QuestionPairMatch(LLM_BooleanClassificationTask):
@@ -42,6 +47,16 @@ class QuestionPairMatch(LLM_BooleanClassificationTask):
         #: Model prediction.
         prediction: QuestionPairMatch.Class
 
+        @classmethod
+        def check(cls, arg: Any) -> Self:
+            if isinstance(arg, cls):
+                return arg
+            else:
+                return cls(*arg)
+
+    TExample: TypeAlias = tuple[
+        Question, Question, LLM_BooleanClassificationTask.Class] | Example
+
     #: Examples.
     examples: Sequence[Example]
 
@@ -49,23 +64,13 @@ class QuestionPairMatch(LLM_BooleanClassificationTask):
             self,
             left: Question,
             right: Question,
-            examples: Iterable[Example | TExample] | None = None,
+            examples: Iterable[TExample] | None = None,
             **kwargs: Any
     ) -> None:
         super().__init__(**kwargs)
         self.left = left
         self.right = right
-        self.examples = list(self._iterate_examples(examples))
-
-    def _iterate_examples(
-            self,
-            examples: Iterable[Example | TExample] | None
-    ) -> Iterator[Example]:
-        for example in (examples or []):
-            if isinstance(example, self.Example):
-                yield example
-            else:
-                yield self.Example(*example)
+        self.examples = list(map(self.Example.check, examples or []))
 
     @override
     def _read_input(self) -> str:
@@ -98,18 +103,20 @@ class QuestionPairMatch(LLM_BooleanClassificationTask):
             self.right = task.right
 
         def to_dataframe(self) -> pandas.DataFrame:
-            def it() -> Iterator[dict[str, Any]]:
-                yield {
-                    'left_label': self.left.label,
-                    'right_label': self.right.label,
-                    'left_plain_text': self.left.to_plain_text(
-                        single_line=True),
-                    'right_plain_text': self.right.to_plain_text(
-                        single_line=True),
-                    'prediction': (self.prediction
-                                   if self.prediction is not None
-                                   else 'error')}
-            return pandas.DataFrame(list(it()))
+            def it() -> Iterator[tuple[str, Any]]:
+                yield 'left_label', self.left.label
+                yield 'right_label', self.right.label
+                yield 'left_plain_text', self.left.to_plain_text(
+                    single_line=True)
+                yield 'right_plain_text', self.right.to_plain_text(
+                    single_line=True)
+                if self.prediction is not None:
+                    yield 'prediction', self.prediction
+                else:
+                    yield 'prediction', self.error
+                if self.ground_truth is not None:
+                    yield 'ground_truth', self.ground_truth
+            return pandas.DataFrame([dict(it())])
 
         def to_markdown(self) -> str:
             return self.to_dataframe().to_markdown()

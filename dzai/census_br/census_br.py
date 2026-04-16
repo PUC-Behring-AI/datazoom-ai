@@ -13,10 +13,9 @@ import re
 import pandas
 
 from ..model import Itemization, Question, Variable
-from ..task import QuestionMatch
+from ..task import QuestionMatch, QuestionPairMatch
 from ..typing import (
     Any,
-    Callable,
     cast,
     ClassVar,
     Final,
@@ -24,7 +23,6 @@ from ..typing import (
     Iterator,
     Self,
     Sequence,
-    Set,
     TypeVar,
 )
 
@@ -105,6 +103,10 @@ class CensusBR:
         """The question with the given label."""
         return self.questions_by_label[label]
 
+    def Qs(self, *labels: str) -> Iterator[Question]:
+        """The questions with the given labels."""
+        return map(self.Q, labels)
+
     @property
     def Q1970(self) -> Sequence[Question]:
         """The 1970 questions."""
@@ -138,6 +140,10 @@ class CensusBR:
     def V(self, label: str) -> Variable:
         """The variable with the given label."""
         return self.variables_by_label[label]
+
+    def Vs(self, *labels: str) -> Iterator[Variable]:
+        """The variables with the given labels."""
+        return map(self.V, labels)
 
     @property
     def V1970(self) -> Sequence[Variable]:
@@ -227,31 +233,21 @@ class CensusBR:
     def _repr_markdown_(self) -> str:
         return self.to_markdown()
 
-    @classmethod
-    def _load_gold(cls, filename: str, f: Callable[[pathlib.Path], T]) -> T:
-        return f(_DATA_DIR / 'gold' / filename)
-
     class QuestionMatch(QuestionMatch):
         """Census BR question match."""
 
         @classmethod
-        def load_gold_common_sense(cls) -> Set[Set[Question]]:
-            """Loads the 'common-sense' gold question match results."""
-            return frozenset(CensusBR._load_gold(
-                'question-pair-match-common-sense.csv',
-                cls._load_gold_csv))
-
-        @classmethod
-        def _load_gold_csv(
+        def _load_ground_truth_csv(
                 cls,
                 path: pathlib.Path
-        ) -> Iterator[Set[Question]]:
+        ) -> Iterator[QuestionPairMatch.Example]:
             import csv
             cs = CensusBR()
             with open(path, 'r', encoding='utf-8') as fp:
                 for left, right, comment in csv.reader(fp):
                     if left and right:
-                        yield frozenset((cs.Q(left), cs.Q(right)))
+                        yield QuestionPairMatch.Example(
+                            cs.Q(left), cs.Q(right), QuestionPairMatch.YES)
 
         def __init__(
                 self,
@@ -262,3 +258,11 @@ class CensusBR:
                 collections = CensusBR().questions_by_year.values()
             assert collections is not None
             super().__init__(collections, **kwargs)
+
+        @classmethod
+        def load_ground_truth_common_sense(
+                cls
+        ) -> Iterable[QuestionPairMatch.Example]:
+            """The 'common-sense' ground-truth."""
+            return cls._load_ground_truth_csv(
+                _DATA_DIR / 'gold' / 'question-pair-match-common-sense.csv')
