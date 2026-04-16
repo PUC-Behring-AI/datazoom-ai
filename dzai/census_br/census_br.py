@@ -227,42 +227,6 @@ class CensusBR:
     def _repr_markdown_(self) -> str:
         return self.to_markdown()
 
-    def print_summary(self) -> None:
-        """Prints Census BR summary."""
-        import pandas
-
-        def it() -> Iterator[dict[str, int | float]]:
-            for year in self.questions_by_year:
-                qs = self.questions_by_year[year]
-                vs = self.variables_by_year[year]
-                num_qs = len(qs)
-                num_vs = len(vs)
-                num_as = sum(len(q.items) for q in qs)
-                num_ws = sum(len(v.items) for v in vs)
-                yield {
-                    'year': year,
-                    'questions': num_qs,
-                    'answers': num_as,
-                    'answers/question': num_as/num_qs,
-                    'variables': num_vs,
-                    'values': num_ws,
-                    'values/variable': (num_ws/num_vs
-                                        if num_vs > 0 else float('nan'))}
-        with pandas.option_context('display.float_format', '{:.1f}'.format):
-            df = pandas.DataFrame(list(it()))
-            print('== STATS ==')
-            print(df.to_string(index=False))
-            print()
-            print('-- COUNT --')
-            print(df[[
-                'questions', 'answers',
-                'variables', 'values']].sum().to_string())
-            print()
-            print('-- MEAN --')
-            print(df[
-                ['questions', 'answers', 'answers/question',
-                 'variables', 'values', 'values/variable']].mean().to_string())
-
     @classmethod
     def _load_gold(cls, filename: str, f: Callable[[pathlib.Path], T]) -> T:
         return f(_DATA_DIR / 'gold' / filename)

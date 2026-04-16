@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import abc
+import dataclasses
 import logging
 
 from langchain_core.language_models import BaseChatModel
@@ -80,13 +81,19 @@ class LLM_Task(Task):
         _logger.debug('model output:\n%s', output)
         return output
 
+    @dataclasses.dataclass
     class Results(Task.Results):
         """LLM task results."""
 
         #: LLM model dump (obtained via LangChain).
         model_dump: dict[str, Any]
 
+        def __init__(self, task: LLM_Task.TTask) -> None:
+            assert isinstance(task, LLM_Task)
+            super().__init__(task)
+            self.model_dump = task._llm.model_dump()
+
     @abc.abstractmethod
     @override
-    def run(self) -> Results:
-        return {'model_dump': self._llm.model_dump()}
+    def _run(self, results: LLM_Task.TResults) -> LLM_Task.TResults:
+        return results

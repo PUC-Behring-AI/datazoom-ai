@@ -3,12 +3,14 @@
 
 from __future__ import annotations
 
+import dataclasses
+
 from ..model import Question
 from ..typing import Any, override
-from .llm_classification_task import BooleanClassificationTask
+from .llm_classification_task import LLM_BooleanClassificationTask
 
 
-class QuestionYesNo(BooleanClassificationTask):
+class QuestionYesNo(LLM_BooleanClassificationTask):
 
     #: The question to classify.
     question: Question
@@ -21,12 +23,16 @@ class QuestionYesNo(BooleanClassificationTask):
         super().__init__(**kwargs)
         raise NotImplementedError
 
-    class Results(BooleanClassificationTask.Results):
+    @dataclasses.dataclass
+    class Results(LLM_BooleanClassificationTask.Results):
         """Question yes/no results."""
 
         #: Question.
-        question: dict[str, Any]
+        question: Question
 
     @override
-    def run(self) -> Results:
+    def _run(
+            self,
+            results: QuestionYesNo.TResults
+    ) -> QuestionYesNo.TResults:
         raise NotImplementedError

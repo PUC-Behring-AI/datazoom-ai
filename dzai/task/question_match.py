@@ -3,11 +3,12 @@
 
 from __future__ import annotations
 
+import dataclasses
 import functools
 import itertools
 
 from ..model import Question
-from ..typing import Any, Callable, Iterable, Iterator, override
+from ..typing import Any, Callable, cast, Iterable, Iterator, override
 from .abc import Task
 from .question_pair_match import QuestionPairMatch
 
@@ -26,6 +27,7 @@ class QuestionMatch(Task):
         self._mk_pair_match = functools.partial(QuestionPairMatch, **kwargs)
         self.collections = collections
 
+    @dataclasses.dataclass
     class Results(Task.Results):
         """Question pair match results."""
 
@@ -37,6 +39,12 @@ class QuestionMatch(Task):
 
         #: Pairs which caused errors (no answer or erroneous answer).
         error: list[QuestionPairMatch.Results]
+
+        def __init__(self, task: QuestionMatch.TTask) -> None:
+            super().__init__(task)
+            self.yes = []
+            self.no = []
+            self.error = []
 
     @classmethod
     def print_results_summary(cls, results: Results) -> None:
@@ -68,22 +76,25 @@ class QuestionMatch(Task):
                 columns=['prediction', 'count', '%']))
 
     @override
-    def run(self) -> Results:
-        results: QuestionMatch.Results = {'yes': [], 'no': [], 'error': []}
+    def _run(
+            self,
+            results: QuestionMatch.TResults
+    ) -> QuestionMatch.TResults:
+        assert isinstance(results, QuestionMatch.Results)
         for x, y in self._iterate_pairs():
             try:
                 m = self._mk_pair_match(x, y)
-                t = m.run()
-                if t['prediction'] == 'yes':
-                    results['yes'].append(t)
-                elif t['prediction'] == 'no':
-                    results['no'].append(t)
+                t = cast(QuestionPairMatch.Results, m.run())
+                if t.prediction == m.YES:
+                    results.yes.append(t)
+                elif t.prediction == m.NO:
+                    results.no.append(t)
                 else:
                     raise RuntimeError('should not get here')
             except self.RunError as err:
-                results['error'].append(err.results)  # type: ignore
+                results.error.append(err.results)  # type: ignore
         return results
 
     def _iterate_pairs(self) -> Iterator[tuple[Question, Question]]:
-        for (X, Y) in itertools.combinations(self.collections, 2):
-            yield from itertools.product(X, Y)
+        for (x, y) in itertools.combinations(self.collections, 2):
+            yield from itertools.product(x, y)

@@ -9,6 +9,7 @@ from typing import cast, ClassVar, Final
 from typing_extensions import (
     Any,
     Literal,
+    NewType,
     override,
     Self,
     TypeAlias,
@@ -25,6 +26,7 @@ __all__ = (
     'Iterable',
     'Iterator',
     'Literal',
+    'NewType',
     'override',
     'Self',
     'Sequence',

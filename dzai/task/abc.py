@@ -4,16 +4,27 @@
 from __future__ import annotations
 
 import abc
+import dataclasses
 import json
 
-from ..typing import TypedDict
+from ..typing import TypeVar
 
 
 class Task:
     """Abstract base class for tasks."""
 
-    class Results(TypedDict):
+    #: Type var bound to task.
+    TTask = TypeVar('TTask', bound='Task')
+
+    @dataclasses.dataclass
+    class Results:
         """Task results."""
+
+        def __init__(self, task: Task.TTask) -> None:
+            pass
+
+    #: Type var bount to task results.
+    TResults = TypeVar('TResults', bound=Results)
 
     class TaskError(Exception):
         """Task error."""
@@ -35,7 +46,10 @@ class Task:
         """Converts task results to JSON string."""
         return json.dumps(results)
 
-    @abc.abstractmethod
     def run(self) -> Results:
         """Run task."""
-        raise NotImplementedError
+        return self._run(self.Results(self))
+
+    @abc.abstractmethod
+    def _run(self, results: TResults) -> TResults:
+        return results
