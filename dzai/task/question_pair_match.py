@@ -22,8 +22,7 @@ class QuestionPairMatch(LLM_BooleanClassificationTask):
     #: Prompt template indexed by language tag.
     default_prompt_template = {
         'pt': LLM_Task._load_prompt('question-pair-match-pt.mustache'),
-        'en': LLM_Task._load_prompt('question-pair-match-en.mustache'),
-    }
+        'en': LLM_Task._load_prompt('question-pair-match-en.mustache')}
 
     #: Left question.
     left: Question
@@ -76,10 +75,7 @@ class QuestionPairMatch(LLM_BooleanClassificationTask):
             examples=[self._read_input_format_example(ex)
                       for ex in self.examples])
 
-    def _read_input_format_example(
-            self,
-            example: Example
-    ) -> dict[str, str]:
+    def _read_input_format_example(self, example: Example) -> dict[str, str]:
         return {'left': example.left.to_plain_text(single_line=True),
                 'right': example.right.to_plain_text(single_line=True),
                 'prediction': self._prediction_to_text(
