@@ -10,7 +10,7 @@ from langchain_core.language_models import BaseChatModel
 from langchain_core.prompts import PromptTemplate
 
 from ..typing import Any, Final, override, TypeVar
-from .abc import Task, TaskInput, TaskOutput
+from .abc import Task, TaskInput, TaskOutput, TaskParams
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
@@ -27,16 +27,29 @@ class LLM_TaskOutput(TaskOutput):
     #: LLM model dump (obtained via LangChain).
     model_dump: dict[str, Any]
 
+    @override
+    def to_dict(self) -> dict[str, Any]:
+        t = super().to_dict()
+        t['model_dump'] = self.model_dump
+        return t
+
+
+@dataclasses.dataclass
+class LLM_TaskParams(TaskParams):
+    """LLM task parameters."""
+
 
 TInput = TypeVar('TInput', bound=LLM_TaskInput)
 TOutput = TypeVar('TOutput', bound=LLM_TaskOutput)
+TParams = TypeVar('TParams', bound=LLM_TaskParams)
 
 
-class LLM_Task(Task[TInput, TOutput]):
+class LLM_Task(Task[TInput, TOutput, TParams]):
     """LLM-backed task."""
 
     _Input = LLM_TaskInput
     _Output = LLM_TaskOutput
+    _Params = LLM_TaskParams
 
     @classmethod
     def _load_default_prompt_template(
@@ -101,6 +114,11 @@ class LLM_Task(Task[TInput, TOutput]):
         return output
 
     @override
-    def _pre_run(self, input: TInput, /, **kwargs: Any) -> TOutput:
+    def _pre_run(
+            self,
+            params: TParams,
+            input: TInput, /,
+            **kwargs: Any
+    ) -> TOutput:
         return super()._pre_run(
-            input, model_dump=self._llm.model_dump(), **kwargs)
+            params, input, model_dump=self._llm.model_dump(), **kwargs)

@@ -11,6 +11,7 @@ from .llm_classification_task import (
     LLM_ClassificationTask,
     LLM_ClassificationTaskInput,
     LLM_ClassificationTaskOutput,
+    LLM_ClassificationTaskParams,
 )
 
 
@@ -24,15 +25,23 @@ class LLM_BooleanClassificationTaskOutput(LLM_ClassificationTaskOutput):
     """LLM-backed boolean classification task output."""
 
 
+@dataclasses.dataclass
+class LLM_BooleanClassificationTaskParams(LLM_ClassificationTaskParams):
+    """LLM-backed boolean classification task parameters."""
+
+
 TInput = TypeVar('TInput', bound=LLM_BooleanClassificationTaskInput)
 TOutput = TypeVar('TOutput', bound=LLM_BooleanClassificationTaskOutput)
+TParams = TypeVar('TParams', bound=LLM_BooleanClassificationTaskParams)
 
 
-class LLM_BooleanClassificationTask(LLM_ClassificationTask[TInput, TOutput]):
+class LLM_BooleanClassificationTask(
+        LLM_ClassificationTask[TInput, TOutput, TParams]):
     """LLM-backed boolean (yes/no) classification task."""
 
     _Input = LLM_BooleanClassificationTaskInput
     _Output = LLM_BooleanClassificationTaskOutput
+    _Params = LLM_BooleanClassificationTaskParams
 
     #: The "yes" class.
     YES: ClassVar[LLM_ClassificationTask.TClass] =\
@@ -80,5 +89,5 @@ class LLM_BooleanClassificationTask(LLM_ClassificationTask[TInput, TOutput]):
         return prediction
 
     @override
-    def _parse_output(self, text: str) -> str:
-        return super()._parse_output(self._text_to_prediction(text))
+    def _parse_output(self, params: TParams, text: str) -> str:
+        return super()._parse_output(params, self._text_to_prediction(text))

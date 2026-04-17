@@ -23,6 +23,7 @@ from .llm_boolean_classification_task import (
     LLM_BooleanClassificationTask,
     LLM_BooleanClassificationTaskInput,
     LLM_BooleanClassificationTaskOutput,
+    LLM_BooleanClassificationTaskParams,
 )
 
 
@@ -46,6 +47,21 @@ class QuestionPairMatchOutput(LLM_BooleanClassificationTaskOutput):
 
     #: Right question.
     right: Question
+
+    @classmethod
+    @override
+    def _of_kwargs(cls, **kwargs: dict[str, Any]) -> Self:
+        return super()._of_kwargs(
+            left=Question.check(kwargs.pop('left')),
+            right=Question.check(kwargs.pop('right')),
+            **kwargs)
+
+    @override
+    def to_dict(self) -> dict[str, Any]:
+        t = super().to_dict()
+        t['left'] = self.left.to_dict()
+        t['right'] = self.right.to_dict()
+        return t
 
     def to_dataframe(self) -> pandas.DataFrame:
         def it() -> Iterator[tuple[str, Any]]:
@@ -73,18 +89,26 @@ class QuestionPairMatchOutput(LLM_BooleanClassificationTaskOutput):
         return self.to_markdown()
 
 
+@dataclasses.dataclass
+class QuestionPairMatchParams(LLM_BooleanClassificationTaskParams):
+    """Question pair match parameters."""
+
+
 TInput = TypeVar('TInput', bound=QuestionPairMatchInput)
 TOutput = TypeVar('TOutput', bound=QuestionPairMatchOutput)
+TParams = TypeVar('TParams', bound=QuestionPairMatchParams)
 
 
-class QuestionPairMatch(LLM_BooleanClassificationTask[TInput, TOutput]):
+class QuestionPairMatch(
+        LLM_BooleanClassificationTask[TInput, TOutput, TParams]):
     """Tests whether two questions are similar (yes/no)."""
 
     _Input = QuestionPairMatchInput  # type: ignore
     _Output = QuestionPairMatchOutput  # type: ignore
+    _Params = QuestionPairMatchParams
 
     #: Prompt template indexed by language tag.
-    default_prompt_template = {
+    default_prompt_templates = {
         'pt': LLM_BooleanClassificationTask._load_default_prompt_template(
             'question-pair-match-pt.mustache'),
         'en': LLM_BooleanClassificationTask._load_default_prompt_template(
@@ -124,8 +148,8 @@ class QuestionPairMatch(LLM_BooleanClassificationTask[TInput, TOutput]):
         self.examples = list(map(self.Example.check, examples or []))
 
     @override
-    def _read_input(self, input: TInput) -> str:
-        return self.prompt_template.format(
+    def _read_input(self, params: TParams, input: TInput) -> str:
+        return params.prompt_template.format(
             left=input.left.to_plain_text(single_line=True),
             right=input.right.to_plain_text(single_line=True),
             examples=[self._read_input_format_example(ex)
@@ -138,6 +162,11 @@ class QuestionPairMatch(LLM_BooleanClassificationTask[TInput, TOutput]):
                     example.prediction).upper()}
 
     @override
-    def _pre_run(self, input: TInput, /, **kwargs: Any) -> TOutput:
+    def _pre_run(
+            self,
+            params: TParams,
+            input: TInput, /,
+            **kwargs: Any
+    ) -> TOutput:
         return cast(TOutput, super()._pre_run(
-            input, left=input.left, right=input.right, **kwargs))
+            params, input, left=input.left, right=input.right, **kwargs))

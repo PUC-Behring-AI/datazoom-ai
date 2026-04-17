@@ -11,7 +11,7 @@ import pandas
 
 from ..model import Question
 from ..typing import Any, Callable, Iterable, Iterator, override, TypeVar
-from .abc import Task, TaskInput, TaskOutput
+from .abc import Task, TaskInput, TaskOutput, TaskParams
 from .question_pair_match import QuestionPairMatch, QuestionPairMatchOutput
 
 
@@ -163,15 +163,22 @@ class QuestionMatchOutput(TaskOutput):
                     yield t
 
 
+@dataclasses.dataclass
+class QuestionMatchParams(TaskParams):
+    """Question match parameters."""
+
+
 TInput = TypeVar('TInput', bound=QuestionMatchInput)
 TOutput = TypeVar('TOutput', bound=QuestionMatchOutput)
+TParams = TypeVar('TParams', bound=QuestionMatchParams)
 
 
-class QuestionMatch(Task[TInput, TOutput]):
+class QuestionMatch(Task[TInput, TOutput, TParams]):
     """Computes pairwise matches over collections of questions."""
 
     _Input = QuestionMatchInput
     _Output = QuestionMatchOutput
+    _Params = QuestionMatchParams
 
     #: Ground-truth (used to compute precision, recall and F1).
     ground_truth: dict[
@@ -205,17 +212,18 @@ class QuestionMatch(Task[TInput, TOutput]):
         self._mk_pair_match = functools.partial(QuestionPairMatch, **kwargs)
 
     @override
-    def _pre_run(self, input: TInput, /, **kwargs: Any) -> TOutput:
+    def _pre_run(
+            self,
+            params: TParams,
+            input: TInput, /,
+            **kwargs: Any
+    ) -> TOutput:
         return super()._pre_run(
-            input,
-            yes=[],
-            no=[],
-            error=[],
-            ground_truth=self.ground_truth,
-            **kwargs)
+            params, input, yes=[], no=[], error=[],
+            ground_truth=self.ground_truth, **kwargs)
 
     @override
-    def _run(self, input: TInput, output: TOutput) -> None:
+    def _run(self, params: TParams, input: TInput, output: TOutput) -> None:
         try:
             import tqdm
             progress = (lambda x: tqdm.tqdm(list(x)))

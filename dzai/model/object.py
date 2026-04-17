@@ -35,6 +35,18 @@ class Object:
         default_factory=dict, compare=False)
 
     @classmethod
+    def check(cls, value: Any) -> Self:
+        """Coerces the given argument to an object."""
+        if isinstance(value, cls):
+            return value
+        elif isinstance(value, dict):
+            return cls.of_dict(value)
+        elif isinstance(value, str):
+            return cls.of_json(value)
+        else:
+            raise TypeError(f'bad {cls.__name__}: {value}')
+
+    @classmethod
     def of_dict(cls, t: dict[str, Any]) -> Self:
         """Converts dictionary to model object."""
         return cls(
