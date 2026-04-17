@@ -76,18 +76,34 @@ class QuestionMatch(Task):
             self.error = []
             self.ground_truth = task.ground_truth
 
-        def to_dataframe(self) -> pandas.DataFrame:
-            return pandas.concat([
+        def __str__(self) -> str:
+            f: Callable[[float], str] = (lambda x: f'{x:.3f}')
+
+            def it() -> Iterator[str]:
+                df, df_eval = self.to_summary_dataframes()
+                yield df.to_string(index=False, float_format=f)
+                if df_eval is not None:
+                    yield df_eval.to_string(index=False, float_format=f)
+            return '\n'.join(it())
+
+        def to_summary_dataframes(
+                self
+        ) -> tuple[pandas.DataFrame, pandas.DataFrame | None]:
+            df = pandas.concat([
                 res.to_dataframe() for res in itertools.chain(
                     self.yes, self.no, self.error)])
+            if self.evaluation_metrics is None:
+                return (df, None)
+            else:
+                return (df, pandas.DataFrame([self.evaluation_metrics]))
 
         def to_markdown(self) -> str:
             def it() -> Iterator[str]:
-                yield self.to_dataframe().to_markdown(index=False)
-                if self.ground_truth is not None:
+                df, df_eval = self.to_summary_dataframes()
+                yield df.to_markdown(index=False)
+                if df_eval is not None:
                     yield ''
-                    df = pandas.DataFrame([self.evaluation_metrics])
-                    yield df.to_markdown(
+                    yield df_eval.to_markdown(
                         index=False, floatfmt=('.3f', '.3f', '.3f', '.3f'))
             return '\n'.join(it())
 
@@ -95,13 +111,16 @@ class QuestionMatch(Task):
             return self.to_markdown()
 
         @property
-        def evaluation_metrics(self) -> dict[str, float | None]:
-            return {
-                'accuracy': self.accuracy,
-                'precision': self.precision,
-                'recall': self.recall,
-                'F1': self.F1,
-            }
+        def evaluation_metrics(self) -> dict[str, float | None] | None:
+            if self.ground_truth is None:
+                return None
+            else:
+                return {
+                    'accuracy': self.accuracy,
+                    'precision': self.precision,
+                    'recall': self.recall,
+                    'F1': self.F1,
+                }
 
         @property
         def accuracy(self) -> float | None:
