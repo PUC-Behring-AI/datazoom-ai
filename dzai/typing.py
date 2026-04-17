@@ -8,6 +8,7 @@ from typing import cast, ClassVar, Final
 
 from typing_extensions import (
     Any,
+    Generic,
     Literal,
     NewType,
     override,
@@ -23,6 +24,7 @@ __all__ = (
     'cast',
     'ClassVar',
     'Final',
+    'Generic',
     'Iterable',
     'Iterator',
     'Literal',

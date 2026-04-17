@@ -20,7 +20,6 @@ from ..typing import (
     cast,
     ClassVar,
     Final,
-    Iterable,
     Iterator,
     Self,
     Sequence,
@@ -249,16 +248,6 @@ class CensusBR:
                     if left and right:
                         yield QuestionPairMatch.Example(
                             cs.Q(left), cs.Q(right), QuestionPairMatch.YES)
-
-        def __init__(
-                self,
-                collections: Iterable[Iterable[Question]] | None,
-                **kwargs: Any
-        ) -> None:
-            if collections is None:
-                collections = CensusBR().questions_by_year.values()
-            assert collections is not None
-            super().__init__(collections, **kwargs)
 
         @classmethod
         def load_ground_truth_common_sense(

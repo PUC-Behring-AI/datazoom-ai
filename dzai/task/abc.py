@@ -5,51 +5,52 @@ from __future__ import annotations
 
 import abc
 import dataclasses
-import json
 
-from ..typing import TypeVar
+from ..typing import Any, cast, Generic, TypeVar
+
+TInput = TypeVar('TInput', bound='Task.Input')
+TOutput = TypeVar('TOutput', bound='Task.Output')
 
 
-class Task:
-    """Abstract base class for tasks."""
+class Task(Generic[TInput, TOutput]):
+    """Base class for tasks."""
 
-    #: Type var bound to task.
-    TTask = TypeVar('TTask', bound='Task')
+    @dataclasses.dataclass(kw_only=True)
+    class Input:
+        """Base class for task input"""
 
-    @dataclasses.dataclass
-    class Results:
-        """Task results."""
+    @dataclasses.dataclass(kw_only=True)
+    class Output:
+        """Base class for task output."""
 
-        def __init__(self, task: Task.TTask) -> None:
-            pass
-
-    #: Type var bount to task results.
-    TResults = TypeVar('TResults', bound=Results)
-
-    class TaskError(Exception):
+    class Error(Exception):
         """Task error."""
 
-    class RunError(TaskError):
-        """Run error."""
+    class RunError(Error):
+        """Task run error."""
 
-        def __init__(self, message: str, results: Task.Results) -> None:
+        def __init__(
+                self,
+                message: str,
+                input: TInput,
+                output: TOutput
+        ) -> None:
             super().__init__(message)
-            self.results = results
+            self.input = input
+            self.output = output
 
-    @classmethod
-    def results_of_json(cls, s: str) -> Results:
-        """Converts JSON string to task results."""
-        return json.loads(s)
-
-    @classmethod
-    def results_to_json(cls, results: Results, **kwargs) -> str:
-        """Converts task results to JSON string."""
-        return json.dumps(results)
-
-    def run(self) -> Results:
+    def run(self, input: TInput) -> TOutput:
         """Run task."""
-        return self._run(self.Results(self))
+        output = self._pre_run(input)
+        self._run(input, output)
+        return self._post_run(output)
+
+    def _pre_run(self, input: TInput, /, **kwargs: Any) -> TOutput:
+        return cast(TOutput, self.Output(**kwargs))
 
     @abc.abstractmethod
-    def _run(self, results: TResults) -> TResults:
-        return results
+    def _run(self, input: TInput, output: TOutput) -> None:
+        raise NotImplementedError
+
+    def _post_run(self, output: TOutput) -> TOutput:
+        return output

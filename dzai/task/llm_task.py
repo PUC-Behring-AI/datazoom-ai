@@ -3,21 +3,35 @@
 
 from __future__ import annotations
 
-import abc
 import dataclasses
 import logging
 
 from langchain_core.language_models import BaseChatModel
 from langchain_core.prompts import PromptTemplate
 
-from ..typing import Any, Final, override
+from ..typing import Any, Final, override, TypeVar
 from .abc import Task
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
-class LLM_Task(Task):
+TInput = TypeVar('TInput', bound='LLM_Task.Input')
+TOutput = TypeVar('TOutput', bound='LLM_Task.Output')
+
+
+class LLM_Task(Task[TInput, TOutput]):
     """LLM-backed task."""
+
+    @dataclasses.dataclass(kw_only=True)
+    class Input(Task.Input):
+        """LLM task input."""
+
+    @dataclasses.dataclass(kw_only=True)
+    class Output(Task.Output):
+        """LLM task output."""
+
+        #: LLM model dump (obtained via LangChain).
+        model_dump: dict[str, Any]
 
     @classmethod
     def _load_prompt(
@@ -81,19 +95,7 @@ class LLM_Task(Task):
         _logger.debug('model output:\n%s', output)
         return output
 
-    @dataclasses.dataclass
-    class Results(Task.Results):
-        """LLM task results."""
-
-        #: LLM model dump (obtained via LangChain).
-        model_dump: dict[str, Any]
-
-        def __init__(self, task: LLM_Task.TTask) -> None:
-            assert isinstance(task, LLM_Task)
-            super().__init__(task)
-            self.model_dump = task._llm.model_dump()
-
-    @abc.abstractmethod
     @override
-    def _run(self, results: LLM_Task.TResults) -> LLM_Task.TResults:
-        return results
+    def _pre_run(self, input: TInput, /, **kwargs: Any) -> TOutput:
+        return super()._pre_run(
+            input, model_dump=self._llm.model_dump(), **kwargs)
