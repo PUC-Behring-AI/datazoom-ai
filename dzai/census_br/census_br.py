@@ -13,13 +13,15 @@ import re
 import pandas
 
 from ..model import Itemization, Question, Variable
-from ..task import QuestionMatch, QuestionPairMatch
+from ..task import QuestionMatch as _QuestionMatch
+from ..task import QuestionPairMatch
 from ..typing import (
     Any,
     Callable,
     cast,
     ClassVar,
     Final,
+    Iterable,
     Iterator,
     Self,
     Sequence,
@@ -233,7 +235,7 @@ class CensusBR:
         """The 2022 variables."""
         return self.variables_by_year[2022]
 
-    class QuestionMatch(QuestionMatch):
+    class QuestionMatch(_QuestionMatch):
         """Census BR question match."""
 
         @classmethod

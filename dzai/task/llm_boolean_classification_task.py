@@ -7,30 +7,39 @@ import dataclasses
 import re
 
 from ..typing import ClassVar, override, TypeVar
-from .llm_classification_task import LLM_ClassificationTask
+from .llm_classification_task import (
+    LLM_ClassificationTask,
+    LLM_ClassificationTaskInput,
+    LLM_ClassificationTaskOutput,
+)
 
 
-TInput = TypeVar('TInput', bound='LLM_BooleanClassificationTask.Input')
-TOutput = TypeVar('TOutput', bound='LLM_BooleanClassificationTask.Output')
+@dataclasses.dataclass
+class LLM_BooleanClassificationTaskInput(LLM_ClassificationTaskInput):
+    """LLM-backed boolean classification task input."""
+
+
+@dataclasses.dataclass(kw_only=True)
+class LLM_BooleanClassificationTaskOutput(LLM_ClassificationTaskOutput):
+    """LLM-backed boolean classification task output."""
+
+
+TInput = TypeVar('TInput', bound=LLM_BooleanClassificationTaskInput)
+TOutput = TypeVar('TOutput', bound=LLM_BooleanClassificationTaskOutput)
 
 
 class LLM_BooleanClassificationTask(LLM_ClassificationTask[TInput, TOutput]):
     """LLM-backed boolean (yes/no) classification task."""
 
-    @dataclasses.dataclass
-    class Input(LLM_ClassificationTask.Input):
-        """LLM-backed boolean classification task input."""
-
-    @dataclasses.dataclass(kw_only=True)
-    class Output(LLM_ClassificationTask.Output):
-        """LLM-backed boolean classification task output."""
+    _Input = LLM_BooleanClassificationTaskInput
+    _Output = LLM_BooleanClassificationTaskOutput
 
     #: The "yes" class.
-    YES: ClassVar[LLM_ClassificationTask.Class] =\
+    YES: ClassVar[LLM_ClassificationTask.TClass] =\
         LLM_ClassificationTask.Class('yes')
 
     #: The "no" class.
-    NO: ClassVar[LLM_ClassificationTask.Class] =\
+    NO: ClassVar[LLM_ClassificationTask.TClass] =\
         LLM_ClassificationTask.Class('no')
 
     #: The two classification classes.
@@ -40,18 +49,18 @@ class LLM_BooleanClassificationTask(LLM_ClassificationTask[TInput, TOutput]):
         re.compile(r'(yes|no|sim|não)', re.IGNORECASE)
 
     _tr_prediction: ClassVar[dict[
-        str, dict[str, LLM_ClassificationTask.Class]]] =\
+        str, dict[str, LLM_ClassificationTask.TClass]]] =\
         {'en': {},
          'pt': {'sim': YES, 'não': NO}}
 
     _tr_prediction_inv: ClassVar[
-        dict[str, dict[LLM_ClassificationTask.Class, str]]] =\
+        dict[str, dict[LLM_ClassificationTask.TClass, str]]] =\
         {'en': {},
          'pt': {YES: 'sim', NO: 'não'}}
 
     def _prediction_to_text(
             self,
-            prediction: LLM_ClassificationTask.Class
+            prediction: LLM_ClassificationTask.TClass
     ) -> str:
         return self._tr_prediction_inv[self.language].get(
             prediction, prediction)
@@ -59,7 +68,7 @@ class LLM_BooleanClassificationTask(LLM_ClassificationTask[TInput, TOutput]):
     def _text_to_prediction(
             self,
             text: str
-    ) -> LLM_ClassificationTask.Class:
+    ) -> LLM_ClassificationTask.TClass:
         m = self._re_prediction.match(text.strip())
         if m is None:
             raise ValueError(

@@ -9,74 +9,95 @@ import logging
 
 from langchain_core.prompts import PromptTemplate
 
-from ..typing import Any, cast, ClassVar, Final, NewType, override, TypeVar
-from .llm_task import LLM_Task
+from ..typing import (
+    Any,
+    cast,
+    ClassVar,
+    Final,
+    NewType,
+    override,
+    TypeAlias,
+    TypeVar,
+)
+from .llm_task import LLM_Task, LLM_TaskInput, LLM_TaskOutput
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
-TInput = TypeVar('TInput', bound='LLM_ClassificationTask.Input')
-TOutput = TypeVar('TOutput', bound='LLM_ClassificationTask.Output')
+#: Type of classification classes.
+LLM_ClassificationTaskClass = NewType('LLM_ClassificationTaskClass', str)
+
+
+@dataclasses.dataclass
+class LLM_ClassificationTaskInput(LLM_TaskInput):
+    """LLM-backed classification task input."""
+
+
+@dataclasses.dataclass(kw_only=True)
+class LLM_ClassificationTaskOutput(LLM_TaskOutput):
+    """LLM-backed classification task output."""
+
+    #: The language tag used in the task.
+    language: str
+
+    #: The prompt string used in the task.
+    prompt: str
+
+    #: The ground truth (actual class).
+    ground_truth: LLM_ClassificationTaskClass | None = None
+
+    #: LLM message model dump (obtained via LangChain).
+    message_model_dump: dict[str, Any] | None = None
+
+    #: Message text (obtained via LangChain).
+    message_text: str | None = None
+
+    #: The class predicted by the LLM.
+    prediction: str | None = None
+
+    #: Error message.
+    error: str | None = None
+
+    @property
+    def total_duration(self) -> float | None:
+        """Total duration in seconds."""
+        if self.message_model_dump:
+            return (self.message_model_dump
+                    ['response_metadata']['total_duration'] / 1e9)
+        else:
+            return None
+
+    @property
+    def input_tokens(self) -> int | None:
+        """Number of tokens sent to the LLM."""
+        if self.message_model_dump:
+            return (self.message_model_dump
+                    ['usage_metadata']['input_tokens'])
+        else:
+            return None
+
+    @property
+    def output_tokens(self) -> int | None:
+        """Number of tokens received from the LLM."""
+        if self.message_model_dump:
+            return (self.message_model_dump
+                    ['usage_metadata']['output_tokens'])
+        else:
+            return None
+
+
+TInput = TypeVar('TInput', bound=LLM_ClassificationTaskInput)
+TOutput = TypeVar('TOutput', bound=LLM_ClassificationTaskOutput)
 
 
 class LLM_ClassificationTask(LLM_Task[TInput, TOutput]):
     """LLM-backed classification task."""
 
-    @dataclasses.dataclass
-    class Input(LLM_Task.Input):
-        """LLM-backed classification task input."""
+    _Input = LLM_ClassificationTaskInput
+    _Output = LLM_ClassificationTaskOutput  # type: ignore
 
-    @dataclasses.dataclass(kw_only=True)
-    class Output(LLM_Task.Output):
-        """LLM-backed classification task output."""
-
-        #: The language tag used in the task.
-        language: str
-
-        #: The prompt string used in the task.
-        prompt: str
-
-        #: The ground truth (actual class).
-        ground_truth: LLM_ClassificationTask.Class | None = None
-
-        #: LLM message model dump (obtained via LangChain).
-        message_model_dump: dict[str, Any] | None = None
-
-        #: Message text (obtained via LangChain).
-        message_text: str | None = None
-
-        #: The class predicted by the LLM.
-        prediction: str | None = None
-
-        #: Error message.
-        error: str | None = None
-
-        @property
-        def total_duration(self) -> float | None:
-            """Total duration in seconds."""
-            if self.message_model_dump:
-                return (self.message_model_dump
-                        ['response_metadata']['total_duration'] / 1e9)
-            else:
-                return None
-
-        @property
-        def input_tokens(self) -> int | None:
-            """Number of tokens sent to the LLM."""
-            if self.message_model_dump:
-                return (self.message_model_dump
-                        ['usage_metadata']['input_tokens'])
-            else:
-                return None
-
-        @property
-        def output_tokens(self) -> int | None:
-            """Number of tokens received from the LLM."""
-            if self.message_model_dump:
-                return (self.message_model_dump
-                        ['usage_metadata']['output_tokens'])
-            else:
-                return None
+    Class = LLM_ClassificationTaskClass
+    TClass: TypeAlias = LLM_ClassificationTaskClass
 
     #: Default language.
     default_language: ClassVar[str] = 'en'
@@ -84,11 +105,8 @@ class LLM_ClassificationTask(LLM_Task[TInput, TOutput]):
     #: Default prompt template indexed by language tag.
     default_prompt_template: ClassVar[dict[str, PromptTemplate]]
 
-    #: Type of classification buckets.
-    Class = NewType('Class', str)
-
     #: Classification buckets.
-    classes: ClassVar[tuple[Class, ...]]
+    classes: ClassVar[tuple[TClass, ...]]
 
     #: Language.
     language: str
@@ -97,14 +115,14 @@ class LLM_ClassificationTask(LLM_Task[TInput, TOutput]):
     prompt_template: PromptTemplate
 
     #: The ground truth (actual class).
-    ground_truth: Class | None
+    ground_truth: TClass | None
 
     @abc.abstractmethod
     def __init__(
             self,
             language: str | None = None,
             prompt_template: PromptTemplate | None = None,
-            ground_truth: Class | None = None,
+            ground_truth: TClass | None = None,
             **kwargs: Any
     ) -> None:
         super().__init__(**kwargs)
@@ -143,7 +161,8 @@ class LLM_ClassificationTask(LLM_Task[TInput, TOutput]):
         except ValueError as err:
             _logger.error(err)
             output.error = str(err)
-            raise self.RunError(output.error, input, output) from err
+            raise self.RunError(
+                output.error, input, output) from err  # pyright: ignore
         else:
             assert prediction in self.classes
             output.prediction = prediction

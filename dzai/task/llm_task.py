@@ -10,31 +10,36 @@ from langchain_core.language_models import BaseChatModel
 from langchain_core.prompts import PromptTemplate
 
 from ..typing import Any, Final, override, TypeVar
-from .abc import Task
+from .abc import Task, TaskInput, TaskOutput
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
-TInput = TypeVar('TInput', bound='LLM_Task.Input')
-TOutput = TypeVar('TOutput', bound='LLM_Task.Output')
+@dataclasses.dataclass
+class LLM_TaskInput(TaskInput):
+    """LLM task input."""
+
+
+@dataclasses.dataclass(kw_only=True)
+class LLM_TaskOutput(TaskOutput):
+    """LLM task output."""
+
+    #: LLM model dump (obtained via LangChain).
+    model_dump: dict[str, Any]
+
+
+TInput = TypeVar('TInput', bound=LLM_TaskInput)
+TOutput = TypeVar('TOutput', bound=LLM_TaskOutput)
 
 
 class LLM_Task(Task[TInput, TOutput]):
     """LLM-backed task."""
 
-    @dataclasses.dataclass(kw_only=True)
-    class Input(Task.Input):
-        """LLM task input."""
-
-    @dataclasses.dataclass(kw_only=True)
-    class Output(Task.Output):
-        """LLM task output."""
-
-        #: LLM model dump (obtained via LangChain).
-        model_dump: dict[str, Any]
+    _Input = LLM_TaskInput
+    _Output = LLM_TaskOutput
 
     @classmethod
-    def _load_prompt(
+    def _load_default_prompt_template(
             cls,
             filename: str,
             format: str = 'mustache'
@@ -46,7 +51,7 @@ class LLM_Task(Task[TInput, TOutput]):
                 dir / filename, template_format=format)
 
     @classmethod
-    def _mk_llm(
+    def _make_llm(
             cls,
             llm: BaseChatModel | None,
             **kwargs: Any
@@ -79,7 +84,7 @@ class LLM_Task(Task[TInput, TOutput]):
             llm: BaseChatModel | None = None,
             **kwargs: Any
     ) -> None:
-        self._llm = self._mk_llm(llm, **kwargs)
+        self._llm = self._make_llm(llm, **kwargs)
 
     def _llm_get_provider_and_model(self) -> tuple[str, str]:
         t = self._llm._get_ls_params()

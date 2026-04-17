@@ -5,29 +5,82 @@ from __future__ import annotations
 
 import abc
 import dataclasses
+import json
 
-from ..typing import Any, cast, Generic, TypeVar
+from ..typing import Any, cast, ClassVar, Generic, Self, TypeVar
 
-TInput = TypeVar('TInput', bound='Task.Input')
-TOutput = TypeVar('TOutput', bound='Task.Output')
+
+@dataclasses.dataclass
+class TaskInput:
+    """Base class for task inputs."""
+
+    @classmethod
+    def of_dict(cls, t: dict[str, Any]) -> Self:
+        """Converts dictionary to task inputs."""
+        return cls()
+
+    def to_dict(self) -> dict[str, Any]:
+        """Converts task inputs to dictionary."""
+        return dict()
+
+    @classmethod
+    def of_json(cls, s: str) -> Self:
+        """Converts JSON string to task inputs."""
+        return cls.of_dict(json.loads(s))
+
+    def to_json(self, **kwargs) -> str:
+        """Converts task inputs to JSON string."""
+        return json.dumps(self.to_dict(), **kwargs)
+
+
+@dataclasses.dataclass(kw_only=True)
+class TaskOutput:
+    """Base class for task outputs."""
+
+    @classmethod
+    def of_dict(cls, t: dict[str, Any]) -> Self:
+        """Converts dictionary to task outputs."""
+        return cls()
+
+    def to_dict(self) -> dict[str, Any]:
+        """Converts task outputs to dictionary."""
+        return dict()
+
+    @classmethod
+    def of_json(cls, s: str) -> Self:
+        """Converts JSON string to task outputs."""
+        return cls.of_dict(json.loads(s))
+
+    def to_json(self, **kwargs) -> str:
+        """Converts task outputs to JSON string."""
+        return json.dumps(self.to_dict(), **kwargs)
+
+
+TInput = TypeVar('TInput', bound=TaskInput)
+TOutput = TypeVar('TOutput', bound=TaskOutput)
 
 
 class Task(Generic[TInput, TOutput]):
     """Base class for tasks."""
 
-    @dataclasses.dataclass(kw_only=True)
-    class Input:
-        """Base class for task input"""
+    _Input: ClassVar[type[TaskInput]] = TaskInput
+    _Output: ClassVar[type[TaskOutput]] = TaskOutput
 
-    @dataclasses.dataclass(kw_only=True)
-    class Output:
-        """Base class for task output."""
+    @classmethod
+    def Input(cls, *args: Any, **kwargs: Any) -> TInput:
+        """Creates task input from the given arguments."""
+        return cast(TInput, cls._Input(*args, **kwargs))
+
+    @classmethod
+    def Output(cls, *args: Any, **kwargs: Any) -> TOutput:
+        """Creates task output from the given arguments."""
+        return cast(TOutput, cls._Output(*args, **kwargs))
 
     class Error(Exception):
         """Task error."""
 
     class RunError(Error):
-        """Task run error."""
+        """Task run error (raised by `Task.run()`)."""
 
         def __init__(
                 self,
@@ -46,7 +99,7 @@ class Task(Generic[TInput, TOutput]):
         return self._post_run(output)
 
     def _pre_run(self, input: TInput, /, **kwargs: Any) -> TOutput:
-        return cast(TOutput, self.Output(**kwargs))
+        return self.Output(**kwargs)
 
     @abc.abstractmethod
     def _run(self, input: TInput, output: TOutput) -> None:

@@ -19,66 +19,75 @@ from ..typing import (
     TypeAlias,
     TypeVar,
 )
-from .llm_boolean_classification_task import LLM_BooleanClassificationTask
+from .llm_boolean_classification_task import (
+    LLM_BooleanClassificationTask,
+    LLM_BooleanClassificationTaskInput,
+    LLM_BooleanClassificationTaskOutput,
+)
 
 
-TInput = TypeVar('TInput', bound='QuestionPairMatch.Input')
-TOutput = TypeVar('TOutput', bound='QuestionPairMatch.Output')
+@dataclasses.dataclass
+class QuestionPairMatchInput(LLM_BooleanClassificationTaskInput):
+    """Question pair match input."""
+
+    #: Left question.
+    left: Question
+
+    #: Right question.
+    right: Question
+
+
+@dataclasses.dataclass(kw_only=True)
+class QuestionPairMatchOutput(LLM_BooleanClassificationTaskOutput):
+    """Question pair match output."""
+
+    #: Left question.
+    left: Question
+
+    #: Right question.
+    right: Question
+
+    def to_dataframe(self) -> pandas.DataFrame:
+        def it() -> Iterator[tuple[str, Any]]:
+            yield 'left_label', self.left.label
+            yield 'right_label', self.right.label
+            yield 'left_plain_text', self.left.to_plain_text(
+                single_line=True)
+            yield 'right_plain_text', self.right.to_plain_text(
+                single_line=True)
+            if self.prediction is not None:
+                yield 'prediction', self.prediction
+            else:
+                yield 'prediction', self.error
+            if self.ground_truth is not None:
+                yield 'ground_truth', self.ground_truth
+        return pandas.DataFrame([dict(it())])
+
+    def __str__(self) -> str:
+        return self.to_dataframe().to_string(index=False)
+
+    def to_markdown(self) -> str:
+        return self.to_dataframe().to_markdown()
+
+    def _repr_markdown_(self) -> str:
+        return self.to_markdown()
+
+
+TInput = TypeVar('TInput', bound=QuestionPairMatchInput)
+TOutput = TypeVar('TOutput', bound=QuestionPairMatchOutput)
 
 
 class QuestionPairMatch(LLM_BooleanClassificationTask[TInput, TOutput]):
     """Tests whether two questions are similar (yes/no)."""
 
-    @dataclasses.dataclass
-    class Input(LLM_BooleanClassificationTask.Input):
-        """Question pair match input."""
-
-        #: Left question.
-        left: Question
-
-        #: Right question.
-        right: Question
-
-    @dataclasses.dataclass(kw_only=True)
-    class Output(LLM_BooleanClassificationTask.Output):
-        """Question pair match output."""
-
-        #: Left question.
-        left: Question
-
-        #: Right question.
-        right: Question
-
-        def to_dataframe(self) -> pandas.DataFrame:
-            def it() -> Iterator[tuple[str, Any]]:
-                yield 'left_label', self.left.label
-                yield 'right_label', self.right.label
-                yield 'left_plain_text', self.left.to_plain_text(
-                    single_line=True)
-                yield 'right_plain_text', self.right.to_plain_text(
-                    single_line=True)
-                if self.prediction is not None:
-                    yield 'prediction', self.prediction
-                else:
-                    yield 'prediction', self.error
-                if self.ground_truth is not None:
-                    yield 'ground_truth', self.ground_truth
-            return pandas.DataFrame([dict(it())])
-
-        def __str__(self) -> str:
-            return self.to_dataframe().to_string(index=False)
-
-        def to_markdown(self) -> str:
-            return self.to_dataframe().to_markdown()
-
-        def _repr_markdown_(self) -> str:
-            return self.to_markdown()
+    _Input = QuestionPairMatchInput  # type: ignore
+    _Output = QuestionPairMatchOutput  # type: ignore
 
     #: Prompt template indexed by language tag.
     default_prompt_template = {
-        'pt': LLM_BooleanClassificationTask._load_prompt(
+        'pt': LLM_BooleanClassificationTask._load_default_prompt_template(
             'question-pair-match-pt.mustache'),
-        'en': LLM_BooleanClassificationTask._load_prompt(
+        'en': LLM_BooleanClassificationTask._load_default_prompt_template(
             'question-pair-match-en.mustache')}
 
     @dataclasses.dataclass
@@ -91,7 +100,7 @@ class QuestionPairMatch(LLM_BooleanClassificationTask[TInput, TOutput]):
         right: Question
 
         #: Model prediction.
-        prediction: QuestionPairMatch.Class
+        prediction: QuestionPairMatch.TClass
 
         @classmethod
         def check(cls, arg: Any) -> Self:
@@ -101,7 +110,7 @@ class QuestionPairMatch(LLM_BooleanClassificationTask[TInput, TOutput]):
                 return cls(*arg)
 
     TExample: TypeAlias = tuple[
-        Question, Question, LLM_BooleanClassificationTask.Class] | Example
+        Question, Question, LLM_BooleanClassificationTask.TClass] | Example
 
     #: Examples.
     examples: Sequence[Example]
