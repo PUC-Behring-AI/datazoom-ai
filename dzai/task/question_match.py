@@ -11,30 +11,22 @@ import pandas
 
 from ..model import Question
 from ..typing import Any, Callable, Iterable, Iterator, override, TypeVar
-from .abc import Task, TaskInput, TaskOutput, TaskParams
-from .question_pair_match import QuestionPairMatch, QuestionPairMatchOutput
+from .abc import Task, TaskResults
+from .question_pair_match import QuestionPairMatch, QuestionPairMatchResults
 
 
 @dataclasses.dataclass
-class QuestionMatchInput(TaskInput):
-    """Question match input."""
-
-    #: Question collections.
-    collections: Iterable[Iterable[Question]]
-
-
-@dataclasses.dataclass
-class QuestionMatchOutput(TaskOutput):
-    """Question match output."""
+class QuestionMatchResults(TaskResults):
+    """Question match results."""
 
     #: Matching pairs (answer was "yes").
-    yes: list[QuestionPairMatchOutput]
+    yes: list[QuestionPairMatchResults]
 
     #: Non-matching pairs (answer was "no").
-    no: list[QuestionPairMatchOutput]
+    no: list[QuestionPairMatchResults]
 
     #: Pairs which caused errors (no answer or erroneous answer).
-    error: list[QuestionPairMatchOutput]
+    error: list[QuestionPairMatchResults]
 
     #: Ground-truth (used to compute precision, recall and F1).
     ground_truth: dict[
@@ -128,33 +120,33 @@ class QuestionMatchOutput(TaskOutput):
 
     def iterate_true_positives(
             self
-    ) -> Iterator[QuestionPairMatchOutput]:
+    ) -> Iterator[QuestionPairMatchResults]:
         return self._match_results_against_ground_truth(
             self.yes, QuestionPairMatch.YES)
 
     def iterate_false_positives(
             self
-    ) -> Iterator[QuestionPairMatchOutput]:
+    ) -> Iterator[QuestionPairMatchResults]:
         return self._match_results_against_ground_truth(
             self.yes, QuestionPairMatch.NO)
 
     def iterate_true_negatives(
             self
-    ) -> Iterator[QuestionPairMatchOutput]:
+    ) -> Iterator[QuestionPairMatchResults]:
         return self._match_results_against_ground_truth(
             self.no, QuestionPairMatch.NO)
 
     def iterate_false_negatives(
             self
-    ) -> Iterator[QuestionPairMatchOutput]:
+    ) -> Iterator[QuestionPairMatchResults]:
         return self._match_results_against_ground_truth(
             self.no, QuestionPairMatch.YES)
 
     def _match_results_against_ground_truth(
             self,
-            results: Iterable[QuestionPairMatchOutput],
+            results: Iterable[QuestionPairMatchResults],
             actual: QuestionPairMatch.TClass
-    ) -> Iterator[QuestionPairMatchOutput]:
+    ) -> Iterator[QuestionPairMatchResults]:
         if self.ground_truth is None:
             raise AttributeError('no ground truth')
         else:
@@ -163,22 +155,16 @@ class QuestionMatchOutput(TaskOutput):
                     yield t
 
 
-@dataclasses.dataclass
-class QuestionMatchParams(TaskParams):
-    """Question match parameters."""
+TResults = TypeVar('TResults', bound=QuestionMatchResults)
 
 
-TInput = TypeVar('TInput', bound=QuestionMatchInput)
-TOutput = TypeVar('TOutput', bound=QuestionMatchOutput)
-TParams = TypeVar('TParams', bound=QuestionMatchParams)
-
-
-class QuestionMatch(Task[TInput, TOutput, TParams]):
+class QuestionMatch(Task[TResults]):
     """Computes pairwise matches over collections of questions."""
 
-    _Input = QuestionMatchInput
-    _Output = QuestionMatchOutput
-    _Params = QuestionMatchParams
+    _Results = QuestionMatchResults
+
+    #: Question collections.
+    collections: Iterable[Iterable[Question]]
 
     #: Ground-truth (used to compute precision, recall and F1).
     ground_truth: dict[
@@ -192,11 +178,13 @@ class QuestionMatch(Task[TInput, TOutput, TParams]):
 
     def __init__(
             self,
+            collections: Iterable[Iterable[Question]],
             ground_truth: Iterable[QuestionPairMatch.TExample] | None = None,
             ground_truth_default: QuestionPairMatch.TClass | None = None,
             **kwargs: Any
     ) -> None:
-        super().__init__()
+        super().__init__(**kwargs)
+        self.collections = collections
         if ground_truth is None:
             self.ground_truth = None
         else:
@@ -212,42 +200,38 @@ class QuestionMatch(Task[TInput, TOutput, TParams]):
         self._mk_pair_match = functools.partial(QuestionPairMatch, **kwargs)
 
     @override
-    def _pre_run(
-            self,
-            params: TParams,
-            input: TInput, /,
-            **kwargs: Any
-    ) -> TOutput:
+    def _pre_run(self, **kwargs: Any) -> TResults:
         return super()._pre_run(
-            params, input, yes=[], no=[], error=[],
-            ground_truth=self.ground_truth, **kwargs)
+            yes=[],
+            no=[],
+            error=[],
+            ground_truth=self.ground_truth,
+            **kwargs)
 
     @override
-    def _run(self, params: TParams, input: TInput, output: TOutput) -> None:
+    def _run(self, results: TResults) -> TResults:
         try:
             import tqdm
             progress = (lambda x: tqdm.tqdm(list(x)))
         except ImportError:
             progress = (lambda x: x)
-        for x, y in progress(self._iterate_pairs(input)):
+        for x, y in progress(self._iterate_pairs()):
             try:
                 m = self._mk_pair_match(
-                    ground_truth=(  # type: ignore
+                    x, y, ground_truth=(  # type: ignore
                         self.ground_truth[(x, y)]
                         if self.ground_truth else None))
-                t = m.run(m.Input(x, y))
+                t = m.run()
                 if t.prediction == m.YES:
-                    output.yes.append(t)
+                    results.yes.append(t)
                 elif t.prediction == m.NO:
-                    output.no.append(t)
+                    results.no.append(t)
                 else:
                     raise RuntimeError('should not get here')
             except self.RunError as err:
-                output.error.append(err.results)  # type: ignore
+                results.error.append(err.results)  # type: ignore
+        return results
 
-    def _iterate_pairs(
-            self,
-            input: TInput
-    ) -> Iterator[tuple[Question, Question]]:
-        for (x, y) in itertools.combinations(input.collections, 2):
+    def _iterate_pairs(self) -> Iterator[tuple[Question, Question]]:
+        for (x, y) in itertools.combinations(self.collections, 2):
             yield from itertools.product(x, y)

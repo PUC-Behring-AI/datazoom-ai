@@ -10,19 +10,14 @@ from langchain_core.language_models import BaseChatModel
 from langchain_core.prompts import PromptTemplate
 
 from ..typing import Any, Final, override, TypeVar
-from .abc import Task, TaskInput, TaskOutput, TaskParams
+from .abc import Task, TaskResults
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
-@dataclasses.dataclass
-class LLM_TaskInput(TaskInput):
-    """LLM task input."""
-
-
 @dataclasses.dataclass(kw_only=True)
-class LLM_TaskOutput(TaskOutput):
-    """LLM task output."""
+class LLM_TaskResults(TaskResults):
+    """LLM task results."""
 
     #: LLM model dump (obtained via LangChain).
     model_dump: dict[str, Any]
@@ -34,22 +29,13 @@ class LLM_TaskOutput(TaskOutput):
         return t
 
 
-@dataclasses.dataclass
-class LLM_TaskParams(TaskParams):
-    """LLM task parameters."""
+TResults = TypeVar('TResults', bound=LLM_TaskResults)
 
 
-TInput = TypeVar('TInput', bound=LLM_TaskInput)
-TOutput = TypeVar('TOutput', bound=LLM_TaskOutput)
-TParams = TypeVar('TParams', bound=LLM_TaskParams)
-
-
-class LLM_Task(Task[TInput, TOutput, TParams]):
+class LLM_Task(Task[TResults]):
     """LLM-backed task."""
 
-    _Input = LLM_TaskInput
-    _Output = LLM_TaskOutput
-    _Params = LLM_TaskParams
+    _Results = LLM_TaskResults
 
     @classmethod
     def _load_default_prompt_template(
@@ -109,16 +95,12 @@ class LLM_Task(Task[TInput, TOutput, TParams]):
                       '-'.join(self._llm_get_provider_and_model()), input)
         return input
 
-    def _post_invoke(self, output: str) -> str:
-        _logger.debug('model output:\n%s', output)
-        return output
+    def _post_invoke(self, results: str) -> str:
+        _logger.debug('model results:\n%s', results)
+        return results
 
     @override
-    def _pre_run(
-            self,
-            params: TParams,
-            input: TInput, /,
-            **kwargs: Any
-    ) -> TOutput:
+    def _pre_run(self, **kwargs: Any) -> TResults:
         return super()._pre_run(
-            params, input, model_dump=self._llm.model_dump(), **kwargs)
+            model_dump=self._llm.model_dump(),
+            **kwargs)

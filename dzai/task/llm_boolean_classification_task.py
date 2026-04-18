@@ -9,39 +9,22 @@ import re
 from ..typing import ClassVar, override, TypeVar
 from .llm_classification_task import (
     LLM_ClassificationTask,
-    LLM_ClassificationTaskInput,
-    LLM_ClassificationTaskOutput,
-    LLM_ClassificationTaskParams,
+    LLM_ClassificationTaskResults,
 )
 
 
-@dataclasses.dataclass
-class LLM_BooleanClassificationTaskInput(LLM_ClassificationTaskInput):
-    """LLM-backed boolean classification task input."""
-
-
 @dataclasses.dataclass(kw_only=True)
-class LLM_BooleanClassificationTaskOutput(LLM_ClassificationTaskOutput):
-    """LLM-backed boolean classification task output."""
+class LLM_BooleanClassificationTaskResults(LLM_ClassificationTaskResults):
+    """LLM-backed boolean classification task results."""
 
 
-@dataclasses.dataclass
-class LLM_BooleanClassificationTaskParams(LLM_ClassificationTaskParams):
-    """LLM-backed boolean classification task parameters."""
+TResults = TypeVar('TResults', bound=LLM_BooleanClassificationTaskResults)
 
 
-TInput = TypeVar('TInput', bound=LLM_BooleanClassificationTaskInput)
-TOutput = TypeVar('TOutput', bound=LLM_BooleanClassificationTaskOutput)
-TParams = TypeVar('TParams', bound=LLM_BooleanClassificationTaskParams)
-
-
-class LLM_BooleanClassificationTask(
-        LLM_ClassificationTask[TInput, TOutput, TParams]):
+class LLM_BooleanClassificationTask(LLM_ClassificationTask[TResults]):
     """LLM-backed boolean (yes/no) classification task."""
 
-    _Input = LLM_BooleanClassificationTaskInput
-    _Output = LLM_BooleanClassificationTaskOutput
-    _Params = LLM_BooleanClassificationTaskParams
+    _Results = LLM_BooleanClassificationTaskResults
 
     #: The "yes" class.
     YES: ClassVar[LLM_ClassificationTask.TClass] =\
@@ -89,5 +72,5 @@ class LLM_BooleanClassificationTask(
         return prediction
 
     @override
-    def _parse_output(self, params: TParams, text: str) -> str:
-        return super()._parse_output(params, self._text_to_prediction(text))
+    def _parse_output(self, text: str) -> str:
+        return super()._parse_output(self._text_to_prediction(text))

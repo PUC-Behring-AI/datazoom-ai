@@ -11,7 +11,6 @@ from langchain_core.prompts import PromptTemplate
 
 from ..typing import (
     Any,
-    cast,
     ClassVar,
     Final,
     NewType,
@@ -19,7 +18,7 @@ from ..typing import (
     TypeAlias,
     TypeVar,
 )
-from .llm_task import LLM_Task, LLM_TaskInput, LLM_TaskOutput, LLM_TaskParams
+from .llm_task import LLM_Task, LLM_TaskResults
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
@@ -28,14 +27,9 @@ _logger: Final[logging.Logger] = logging.getLogger(__name__)
 LLM_ClassificationTaskClass = NewType('LLM_ClassificationTaskClass', str)
 
 
-@dataclasses.dataclass
-class LLM_ClassificationTaskInput(LLM_TaskInput):
-    """LLM-backed classification task input."""
-
-
 @dataclasses.dataclass(kw_only=True)
-class LLM_ClassificationTaskOutput(LLM_TaskOutput):
-    """LLM-backed classification task output."""
+class LLM_ClassificationTaskResults(LLM_TaskResults):
+    """LLM-backed classification task results."""
 
     #: The language tag used in the task.
     language: str
@@ -98,32 +92,13 @@ class LLM_ClassificationTaskOutput(LLM_TaskOutput):
             return None
 
 
-@dataclasses.dataclass
-class LLM_ClassificationTaskParams(LLM_TaskParams):
-    """LLM-backed classification task parameters."""
-
-    #: Language.
-    language: str
-
-    #: Prompt template.
-    prompt_template: PromptTemplate
-
-    #: Ground-truth (expected class).
-    ground_truth: LLM_ClassificationTaskClass | None = None
+TResults = TypeVar('TResults', bound=LLM_ClassificationTaskResults)
 
 
-TInput = TypeVar('TInput', bound=LLM_ClassificationTaskInput)
-TOutput = TypeVar('TOutput', bound=LLM_ClassificationTaskOutput)
-TParams = TypeVar('TParams', bound=LLM_ClassificationTaskParams)
-
-
-class LLM_ClassificationTask(LLM_Task[TInput, TOutput, TParams]):
+class LLM_ClassificationTask(LLM_Task[TResults]):
     """LLM-backed classification task."""
 
-    _Input = LLM_ClassificationTaskInput
-    _Output = LLM_ClassificationTaskOutput  # type: ignore
-    _Params = LLM_ClassificationTaskParams  # type: ignore
-
+    _Results = LLM_ClassificationTaskResults  # type: ignore
     Class = LLM_ClassificationTaskClass
     TClass: TypeAlias = LLM_ClassificationTaskClass
 
@@ -185,88 +160,38 @@ class LLM_ClassificationTask(LLM_Task[TInput, TOutput, TParams]):
         return ground_truth
 
     @abc.abstractmethod
-    def _read_input(self, params: TParams, input: TInput) -> str:
+    def _read_input(self) -> str:
         raise NotImplementedError
 
     @abc.abstractmethod
-    def _parse_output(self, params: TParams, text: str) -> str:
+    def _parse_output(self, text: str) -> str:
         if text not in self.classes:
             raise ValueError(f'no such class: {text}')
         return text
 
     @override
-    def _prepare(
-            self, /,
-            language: str | None = None,
-            prompt_template: PromptTemplate | str | None = None,
-            ground_truth: TClass | None = None,
-            **kwargs: Any
-    ) -> TParams:
-        if language is not None:
-            language = self._check_language(language)
-        else:
-            language = self.language
-        if prompt_template is not None or language != self.language:
-            prompt_template = self._check_prompt_template(
-                prompt_template, language)
-        else:
-            prompt_template = self.prompt_template
-        if ground_truth is not None:
-            ground_truth = self._check_ground_truth(ground_truth)
-        else:
-            ground_truth = self.ground_truth
-        return self.Params(
-            language=language,
-            prompt_template=prompt_template,
-            ground_truth=ground_truth,
+    def _pre_run(self, **kwargs: Any) -> TResults:
+        return super()._pre_run(
+            language=self.language,
+            ground_truth=self.ground_truth,
+            prompt=self._read_input(),
             **kwargs)
 
     @override
-    def run(
-            self,
-            input: TInput, /,
-            language: str | None = None,
-            prompt_template: PromptTemplate | str | None = None,
-            ground_truth: TClass | None = None,
-            **kwargs: Any
-    ) -> TOutput:
-        return super().run(
-            input,
-            language=language,
-            prompt_template=prompt_template,
-            ground_truth=ground_truth,
-            **kwargs)
-
-    @override
-    def _pre_run(
-            self,
-            params: TParams,
-            input: TInput, /,
-            **kwargs: Any
-    ) -> TOutput:
-        return cast(TOutput, super()._pre_run(
-            params,
-            input,
-            language=params.language,
-            ground_truth=params.ground_truth,
-            prompt=self._read_input(params, input),
-            **kwargs))
-
-    @override
-    def _run(self, params: TParams, input: TInput, output: TOutput) -> None:
-        message = self._llm.invoke(self._pre_invoke(output.prompt))
-        output.message_model_dump = message.model_dump()
-        output.message_text = message.text
-        output.error = None
+    def _run(self, results: TResults) -> TResults:
+        message = self._llm.invoke(self._pre_invoke(results.prompt))
+        results.message_model_dump = message.model_dump()
+        results.message_text = message.text
+        results.error = None
         try:
-            prediction = self._parse_output(
-                params, self._post_invoke(message.text))
+            prediction = self._parse_output(self._post_invoke(message.text))
         except ValueError as err:
             _logger.error(err)
-            output.error = str(err)
+            results.error = str(err)
             raise self.RunError(
-                output.error, input, output) from err  # pyright: ignore
+                results.error, results) from err  # pyright: ignore
         else:
             assert prediction in self.classes
-            output.prediction = prediction
-        assert output.prediction is not None or output.error is not None
+            results.prediction = prediction
+        assert results.prediction is not None or results.error is not None
+        return results

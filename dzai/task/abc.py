@@ -10,13 +10,13 @@ import json
 from ..typing import Any, cast, ClassVar, Generic, Self, TypeVar
 
 
-@dataclasses.dataclass
-class TaskData:
-    """Base class for task data."""
+@dataclasses.dataclass(kw_only=True)
+class TaskResults:
+    """Base class for task results."""
 
     @classmethod
     def check(cls, value: Any) -> Self:
-        """Coerces the given value to task data."""
+        """Coerces the given value to task results."""
         if isinstance(value, cls):
             return value
         elif isinstance(value, dict):
@@ -32,64 +32,35 @@ class TaskData:
 
     @classmethod
     def of_dict(cls, t: dict[str, Any]) -> Self:
-        """Converts dictionary to task data."""
+        """Converts dictionary to task results."""
         return cls._of_kwargs(**t)
 
     def to_dict(self) -> dict[str, Any]:
-        """Converts task data to dictionary."""
+        """Converts task results to dictionary."""
         return dict()
 
     @classmethod
     def of_json(cls, s: str) -> Self:
-        """Converts JSON string to task data."""
+        """Converts JSON string to task results."""
         return cls.of_dict(json.loads(s))
 
-    def to_json(self, **kwargs) -> str:
-        """Converts task data to JSON string."""
+    def to_json(self, **kwargs: Any) -> str:
+        """Converts task results to JSON string."""
         return json.dumps(self.to_dict(), **kwargs)
 
 
-@dataclasses.dataclass
-class TaskInput(TaskData):
-    """Base class for task inputs."""
+TResults = TypeVar('TResults', bound=TaskResults)
 
 
-@dataclasses.dataclass(kw_only=True)
-class TaskOutput(TaskData):
-    """Base class for task outputs."""
-
-
-@dataclasses.dataclass
-class TaskParams(TaskData):
-    """Base class for task parameters."""
-
-
-TInput = TypeVar('TInput', bound=TaskInput)
-TOutput = TypeVar('TOutput', bound=TaskOutput)
-TParams = TypeVar('TParams', bound=TaskParams)
-
-
-class Task(Generic[TInput, TOutput, TParams]):
+class Task(Generic[TResults]):
     """Base class for tasks."""
 
-    _Input: ClassVar[type[TaskInput]] = TaskInput
-    _Output: ClassVar[type[TaskOutput]] = TaskOutput
-    _Params: ClassVar[type[TaskParams]] = TaskParams
+    _Results: ClassVar[type[TaskResults]] = TaskResults
 
     @classmethod
-    def Input(cls, *args: Any, **kwargs: Any) -> TInput:
-        """Creates task input from the given arguments."""
-        return cast(TInput, cls._Input(*args, **kwargs))
-
-    @classmethod
-    def Output(cls, *args: Any, **kwargs: Any) -> TOutput:
-        """Creates task output from the given arguments."""
-        return cast(TOutput, cls._Output(*args, **kwargs))
-
-    @classmethod
-    def Params(cls, *args: Any, **kwargs: Any) -> TParams:
-        """Creates task parameters from the given arguments."""
-        return cast(TParams, cls._Params(*args, **kwargs))
+    def Results(cls, *args: Any, **kwargs: Any) -> TResults:
+        """Creates task results from the given arguments."""
+        return cast(TResults, cls._Results(*args, **kwargs))
 
     class Error(Exception):
         """Task error."""
@@ -97,37 +68,23 @@ class Task(Generic[TInput, TOutput, TParams]):
     class RunError(Error):
         """Task run error (raised by `Task.run()`)."""
 
-        def __init__(
-                self,
-                message: str,
-                input: TInput,
-                output: TOutput
-        ) -> None:
+        def __init__(self, message: str, results: TResults) -> None:
             super().__init__(message)
-            self.input = input
-            self.output = output
+            self.results = results
 
-    def run(self, input: TInput, /, **kwargs: Any) -> TOutput:
+    def __init__(self, **kwargs: Any) -> None:
+        pass
+
+    def run(self) -> TResults:
         """Run task."""
-        params = self._prepare(**kwargs)
-        output = self._pre_run(params, input)
-        self._run(params, input, output)
-        return self._post_run(output)
+        return self._post_run(self._run(self._pre_run()))
 
-    def _prepare(self, /, **kwargs: Any) -> TParams:
-        return self.Params(**kwargs)
-
-    def _pre_run(
-            self,
-            params: TParams,
-            input: TInput, /,
-            **kwargs: Any
-    ) -> TOutput:
-        return self.Output(**kwargs)
+    def _pre_run(self, /, **kwargs) -> TResults:
+        return self.Results(**kwargs)
 
     @abc.abstractmethod
-    def _run(self, params: TParams, input: TInput, output: TOutput) -> None:
+    def _run(self, results: TResults) -> TResults:
         raise NotImplementedError
 
-    def _post_run(self, output: TOutput) -> TOutput:
-        return output
+    def _post_run(self, results: TResults) -> TResults:
+        return results
