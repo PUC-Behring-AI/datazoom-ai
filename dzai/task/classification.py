@@ -321,6 +321,12 @@ class BulkClassificationOutput(TaskOutput):
     #: Sequence of sub-task outputs.
     outputs: Sequence[ClassificationOutput]
 
+    @override
+    def to_dict(self) -> dict[str, Any]:
+        t = super().to_dict()
+        t['outputs'] = [out.to_dict() for out in self.outputs]
+        return t
+
 
 TBulkInput = TypeVar(
     'TBulkInput',
@@ -341,10 +347,26 @@ class BulkClassification(Task[TBulkInput, TBulkOutput]):
     Input: TypeAlias = ClassificationInput  # pyright: ignore
     Output: TypeAlias = ClassificationOutput  # pyright: ignore
 
+    #: Actual labels.
+    actual_labels: Sequence[ClassificationInput] | None
+
+    #: Default actual-label to be used if not found in `actual_labels`.
+    actual_labels_default: Classification.Label | None
+
     #: Helper function used to build a subtask from the given input.
     _make_subtask_callback: Callable[[ClassificationInput], Classification]
 
-    def __init__(self, **kwargs: Any) -> None:
+    def __init__(
+            self,
+            actual_labels: Iterable[ClassificationInput] | None = None,
+            actual_labels_default: Classification.Label | None = None,
+            **kwargs: Any,
+    ) -> None:
+        if actual_labels is None:
+            self.actual_labels = None
+        else:
+            self.actual_labels = list(actual_labels)
+        self.actual_labels_default = actual_labels_default
         self._make_subtask_callback = functools.partial(
             self._make_subtask, **kwargs)
         super().__init__(**kwargs)

@@ -22,7 +22,12 @@ from .boolean_classification import (
     BooleanClassificationInput,
     BooleanClassificationOutput,
 )
-from .classification import BulkClassification, Classification
+from .classification import (
+    BulkClassification,
+    BulkClassificationInput,
+    BulkClassificationOutput,
+    Classification,
+)
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -142,18 +147,58 @@ class SingleQuestionPairMatch(BooleanClassification[TInput, TOutput]):
             **kwargs)
 
 
-class QuestionPairMatch(BulkClassification):
-    """Bulk version of :class:`SingleQuestionPairMatch`."""
+@dataclasses.dataclass
+class QuestionPairMatchInput(BulkClassificationInput):
+    """Bulk question pair match input"""
+
+
+@dataclasses.dataclass
+class QuestionPairMatchOutput(BulkClassificationOutput):
+    """LLM-backed bulk classification task output."""
+
+    @classmethod
+    @override
+    def _of_kwargs(cls, **kwargs: dict[str, Any]) -> Self:
+        return super()._of_kwargs(
+            outputs=[SingleQuestionPairMatchOutput.check(out) for
+                     out in kwargs.pop('outputs')],
+            **kwargs)
+
+
+class QuestionPairMatch(
+        BulkClassification[QuestionPairMatchInput, QuestionPairMatchOutput]):
+    """Bulk question pair match."""
+
+    _Input = QuestionPairMatchInput
+    _Output = QuestionPairMatchOutput
+
+    Input: TypeAlias = QuestionPairMatchInput   # pyright: ignore
+    Output: TypeAlias = QuestionPairMatchOutput  # pyright: ignore
+
+    #: Dict version of actual-labels.
+    actual_labels_dict: dict[
+        tuple[Question, Question], Classification.Label] | None
 
     def __init__(
             self,
             input: Iterable[tuple[Question, Question]],
             **kwargs: Any
     ) -> None:
+        super().__init__(**kwargs)
+        if self.actual_labels is not None:  # parse actual labels
+            import collections
+            self.actual_labels_dict = collections.defaultdict(  # type: ignore
+                lambda: self.actual_labels_default)
+            for t in self.actual_labels:
+                assert isinstance(t, QuestionPairMatchInput)
+                assert t.actual_label is not None
+                self.actual_labels_dict[(t.left, t.right)] = (  # type: ignore
+                    t.actual_label)
+                self.actual_labels_dict[(t.right, t.left)] = (  # type: ignore
+                    t.actual_label)
         self.input = self.make_input(
             inputs=list(map(lambda t: SingleQuestionPairMatch.make_input(
                 left=t[0], right=t[1], actual_label=None), input)))
-        super().__init__(**kwargs)
 
     @override
     def _make_subtask(
@@ -163,7 +208,10 @@ class QuestionPairMatch(BulkClassification):
     ) -> Classification:
         assert isinstance(input, SingleQuestionPairMatchInput)
         return SingleQuestionPairMatch(
-            input.left, input.right, **kwargs)  # type: ignore
+            input.left, input.right, actual_label=(
+                self.actual_labels_dict[(input.left, input.right)]
+                if self.actual_labels_dict else None),
+            **kwargs)  # type: ignore
 
 
 class PairwiseQuestionMatch(QuestionPairMatch):
@@ -174,15 +222,11 @@ class PairwiseQuestionMatch(QuestionPairMatch):
             input: Iterable[Iterable[Question]],
             **kwargs: Any
     ) -> None:
-        self.input = self.make_input(inputs=list(
-            self._do_make_input_helper(input)))
-        super().__init__(**kwargs)
+        super().__init__(self._iterate_pairs(input), **kwargs)
 
-    def _do_make_input_helper(
+    def _iterate_pairs(
             self,
             input: Iterable[Iterable[Question]]
-    ) -> Iterator[SingleQuestionPairMatchInput]:
+    ) -> Iterator[tuple[Question, Question]]:
         for (X, Y) in itertools.combinations(input, 2):
-            for x, y in itertools.product(X, Y):
-                yield SingleQuestionPairMatch.make_input(
-                    left=x, right=y, actual_label=None)
+            yield from itertools.product(X, Y)

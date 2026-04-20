@@ -14,6 +14,16 @@ from ..typing import Any, cast, ClassVar, Generic, Self, TypeAlias, TypeVar
 class TaskData:
     """Base class for task data."""
 
+
+@dataclasses.dataclass
+class TaskInput(TaskData):
+    """Base class for task input."""
+
+
+@dataclasses.dataclass
+class TaskOutput(TaskData):
+    """Base class for task output."""
+
     @classmethod
     def check(cls, value: Any) -> Self:
         """Coerces the given value to task data."""
@@ -32,31 +42,21 @@ class TaskData:
 
     @classmethod
     def of_dict(cls, t: dict[str, Any]) -> Self:
-        """Converts dictionary to task data."""
+        """Converts dictionary to task output."""
         return cls._of_kwargs(**t)
 
     def to_dict(self) -> dict[str, Any]:
-        """Converts task data to dictionary."""
+        """Converts task output to dictionary."""
         return dict()
 
     @classmethod
     def of_json(cls, s: str) -> Self:
-        """Converts JSON string to task data."""
+        """Converts JSON string to task output."""
         return cls.of_dict(json.loads(s))
 
     def to_json(self, **kwargs: Any) -> str:
-        """Converts task data to JSON string."""
+        """Converts task output to JSON string."""
         return json.dumps(self.to_dict(), **kwargs)
-
-
-@dataclasses.dataclass
-class TaskInput(TaskData):
-    """Base class for task input."""
-
-
-@dataclasses.dataclass
-class TaskOutput(TaskData):
-    """Base class for task output."""
 
 
 TInput = TypeVar('TInput', bound=TaskInput, default=TaskInput)
