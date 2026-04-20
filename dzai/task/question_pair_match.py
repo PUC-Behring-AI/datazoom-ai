@@ -90,8 +90,7 @@ class QuestionPairMatchOutput(LLM_BooleanClassificationTaskOutput):
 TInput = TypeVar(
     'TInput',
     bound=QuestionPairMatchInput,
-    default=QuestionPairMatchInput,
-)
+    default=QuestionPairMatchInput)
 TOutput = TypeVar(
     'TOutput',
     bound=QuestionPairMatchOutput,
