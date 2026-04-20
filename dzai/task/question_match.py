@@ -235,9 +235,9 @@ class QuestionMatch(Task[TInput, TOutput]):
                         self.actual_label[(x, y)]
                         if self.actual_label else None))
                 t = m.run()
-                if t.prediction == m.YES:
+                if t.predicted_label == m.YES:
                     output.yes.append(t)
-                elif t.prediction == m.NO:
+                elif t.predicted_label == m.NO:
                     output.no.append(t)
                 else:
                     raise RuntimeError('should not get here')

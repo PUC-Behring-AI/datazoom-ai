@@ -69,10 +69,10 @@ class QuestionPairMatchOutput(LLM_BooleanClassificationTaskOutput):
                 single_line=True)
             yield 'right_plain_text', self.right.to_plain_text(
                 single_line=True)
-            if self.prediction is not None:
-                yield 'prediction', self.prediction
+            if self.predicted_label is not None:
+                yield 'predicted_label', self.predicted_label
             else:
-                yield 'prediction', self.error
+                yield 'predicted_label', self.error
             if self.actual_label is not None:
                 yield 'actual_label', self.actual_label
         return pandas.DataFrame([dict(it())])
@@ -157,7 +157,7 @@ class QuestionPairMatch(LLM_BooleanClassificationTask[TInput, TOutput]):
         assert example.actual_label is not None
         return {'left': example.left.to_plain_text(single_line=True),
                 'right': example.right.to_plain_text(single_line=True),
-                'prediction': self._prediction_to_text(
+                'predicted_label': self._label_to_text(
                     example.actual_label).upper()}
 
     @override

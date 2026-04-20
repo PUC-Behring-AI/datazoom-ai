@@ -59,7 +59,7 @@ class LLM_ClassificationTaskOutput(LLM_TaskOutput):
     message_text: str | None = None
 
     #: The class predicted by the LLM.
-    prediction: str | None = None
+    predicted_label: str | None = None
 
     #: Error message.
     error: str | None = None
@@ -72,7 +72,7 @@ class LLM_ClassificationTaskOutput(LLM_TaskOutput):
         t['actual_label'] = self.actual_label
         t['message_model_dump'] = self.message_model_dump
         t['message_text'] = self.message_text
-        t['prediction'] = self.prediction
+        t['predicted_label'] = self.predicted_label
         t['error'] = self.error
         return t
 
@@ -226,7 +226,7 @@ class LLM_ClassificationTask(LLM_Task[TInput, TOutput]):
         output.message_text = message.text
         output.error = None
         try:
-            prediction = self._parse_llm_output(
+            predicted_label = self._parse_llm_output(
                 self._post_invoke(message.text))
         except ValueError as err:
             _logger.error(err)
@@ -234,7 +234,7 @@ class LLM_ClassificationTask(LLM_Task[TInput, TOutput]):
             raise self.RunError(
                 output.error, output) from err  # pyright: ignore
         else:
-            assert prediction in self.labels
-            output.prediction = prediction
-        assert output.prediction is not None or output.error is not None
+            assert predicted_label in self.labels
+            output.predicted_label = predicted_label
+        assert output.predicted_label is not None or output.error is not None
         return output

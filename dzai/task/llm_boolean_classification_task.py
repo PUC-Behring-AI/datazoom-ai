@@ -55,40 +55,33 @@ class LLM_BooleanClassificationTask(
     #: The two classification labels.
     labels = (NO, YES)
 
-    _re_prediction: ClassVar[re.Pattern] =\
+    _re_label: ClassVar[re.Pattern] =\
         re.compile(r'(yes|no|sim|não)', re.IGNORECASE)
 
-    _tr_prediction: ClassVar[dict[
+    _tr_text_to_label: ClassVar[dict[
         str, dict[str, LLM_ClassificationTask.Label]]] =\
         {'en': {},
          'pt': {'sim': YES, 'não': NO}}
 
-    _tr_prediction_inv: ClassVar[
+    _tr_label_to_text: ClassVar[
         dict[str, dict[LLM_ClassificationTask.Label, str]]] =\
         {'en': {},
          'pt': {YES: 'sim', NO: 'não'}}
 
-    def _prediction_to_text(
-            self,
-            prediction: LLM_ClassificationTask.Label
-    ) -> str:
-        return self._tr_prediction_inv[self.language].get(
-            prediction, prediction)
+    def _label_to_text(self, label: LLM_ClassificationTask.Label) -> str:
+        return self._tr_label_to_text[self.language].get(label, label)
 
-    def _text_to_prediction(
-            self,
-            text: str
-    ) -> LLM_ClassificationTask.Label:
-        m = self._re_prediction.match(text.strip())
+    def _text_to_label(self, text: str) -> LLM_ClassificationTask.Label:
+        m = self._re_label.match(text.strip())
         if m is None:
             raise ValueError(
-                f'failed to parse (yes/no) prediction from: {text}')
+                f'failed to parse (yes/no) label from: {text}')
         out = m.group(1).lower()
-        prediction = LLM_ClassificationTask.make_label(
-            self._tr_prediction[self.language].get(out, out))
-        assert prediction in self.labels
-        return prediction
+        label = LLM_ClassificationTask.make_label(
+            self._tr_text_to_label[self.language].get(out, out))
+        assert label in self.labels
+        return label
 
     @override
     def _parse_llm_output(self, text: str) -> LLM_ClassificationTask.Label:
-        return super()._parse_llm_output(self._text_to_prediction(text))
+        return super()._parse_llm_output(self._text_to_label(text))
