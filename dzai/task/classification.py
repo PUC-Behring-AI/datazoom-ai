@@ -5,12 +5,15 @@ from __future__ import annotations
 
 import abc
 import dataclasses
+import functools
 import logging
 
+from langchain_core.language_models import BaseChatModel
 from langchain_core.prompts import PromptTemplate
 
 from ..typing import (
     Any,
+    Callable,
     cast,
     ClassVar,
     Final,
@@ -22,26 +25,29 @@ from ..typing import (
     TypeAlias,
     TypeVar,
 )
-from .llm_task import LLM_Task, LLM_TaskInput, LLM_TaskOutput
+from .abc import Task, TaskInput, TaskOutput
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
 #: Type of classification labels.
-LLM_ClassificationTaskLabel = NewType('LLM_ClassificationTaskLabel', str)
+ClassificationLabel = NewType('ClassificationLabel', str)
 
 
 @dataclasses.dataclass
-class LLM_ClassificationTaskInput(LLM_TaskInput):
+class ClassificationInput(TaskInput):
     """LLM-backed classification task input."""
 
     #: The actual label (ground-truth, if known).
-    actual_label: LLM_ClassificationTaskLabel | None = None
+    actual_label: ClassificationLabel | None = None
 
 
 @dataclasses.dataclass
-class LLM_ClassificationTaskOutput(LLM_TaskOutput):
+class ClassificationOutput(TaskOutput):
     """LLM-backed classification task output."""
+
+    #: LLM model dump (obtained via LangChain).
+    model_dump: dict[str, Any]
 
     #: The language tag used in the task.
     language: str
@@ -50,7 +56,7 @@ class LLM_ClassificationTaskOutput(LLM_TaskOutput):
     prompt: str
 
     #: The actual label (ground-truth).
-    actual_label: LLM_ClassificationTaskLabel | None = None
+    actual_label: ClassificationLabel | None = None
 
     #: LLM message model dump (obtained via LangChain).
     message_model_dump: dict[str, Any] | None = None
@@ -67,6 +73,7 @@ class LLM_ClassificationTaskOutput(LLM_TaskOutput):
     @override
     def to_dict(self) -> dict[str, Any]:
         t = super().to_dict()
+        t['model_dump'] = self.model_dump
         t['language'] = self.language
         t['prompt'] = self.prompt
         t['actual_label'] = self.actual_label
@@ -106,25 +113,25 @@ class LLM_ClassificationTaskOutput(LLM_TaskOutput):
 
 TInput = TypeVar(
     'TInput',
-    bound=LLM_ClassificationTaskInput,
-    default=LLM_ClassificationTaskInput)
+    bound=ClassificationInput,
+    default=ClassificationInput)
 TOutput = TypeVar(
     'TOutput',
-    bound=LLM_ClassificationTaskOutput,
-    default=LLM_ClassificationTaskOutput)
+    bound=ClassificationOutput,
+    default=ClassificationOutput)
 
 
-class LLM_ClassificationTask(LLM_Task[TInput, TOutput]):
+class Classification(Task[TInput, TOutput]):
     """LLM-backed classification task."""
 
-    _Input = LLM_ClassificationTaskInput
-    _Output = LLM_ClassificationTaskOutput  # type: ignore
+    _Input = ClassificationInput
+    _Output = ClassificationOutput  # type: ignore
 
-    Input: TypeAlias = LLM_ClassificationTaskInput  # pyright: ignore
-    Output: TypeAlias = LLM_ClassificationTaskOutput  # pyright: ignore
+    Input: TypeAlias = ClassificationInput  # pyright: ignore
+    Output: TypeAlias = ClassificationOutput  # pyright: ignore
 
-    Label: TypeAlias = LLM_ClassificationTaskLabel
-    make_label = LLM_ClassificationTaskLabel
+    Label: TypeAlias = ClassificationLabel
+    make_label = ClassificationLabel
 
     #: Default language.
     default_language: ClassVar[str] = 'en'
@@ -138,14 +145,52 @@ class LLM_ClassificationTask(LLM_Task[TInput, TOutput]):
     #: Examples.
     examples: Sequence[TInput]
 
-    #: Ground-truth (expected class).
-    actual_label: LLM_ClassificationTaskLabel | None = None
-
     #: Language.
     language: str
 
     #: Prompt template.
     prompt_template: PromptTemplate
+
+    #: The underlying language model.
+    _llm: BaseChatModel
+
+    @classmethod
+    def _load_default_prompt_template(
+            cls,
+            filename: str,
+            format: str = 'mustache'
+    ) -> PromptTemplate:
+        import importlib
+        with importlib.resources.path(  # pyright: ignore
+                'dzai.task.prompts') as dir:
+            return PromptTemplate.from_file(
+                dir / filename, template_format=format)
+
+    @classmethod
+    def _make_llm(
+            cls,
+            llm: BaseChatModel | None,
+            **kwargs: Any
+    ) -> BaseChatModel:
+        if llm is not None:
+            return llm
+        else:
+            provider = kwargs.pop('provider', 'ollama')
+            if provider == 'ollama':
+                from langchain_ollama import ChatOllama
+                model = kwargs.pop('model', 'llama3.2')
+                return ChatOllama(model=model, **kwargs)
+            elif provider == 'openai':
+                import getpass
+                import os
+
+                from langchain_openai import ChatOpenAI
+                if 'OPENAI_API_KEY' not in os.environ:
+                    os.environ['OPENAI_API_KEY'] = getpass.getpass(
+                        'Enter your OpenAI API key: ')
+                return ChatOpenAI(**kwargs)
+            else:
+                raise ValueError(f'bad provider: {provider}')
 
     @abc.abstractmethod
     def __init__(
@@ -154,6 +199,7 @@ class LLM_ClassificationTask(LLM_Task[TInput, TOutput]):
             actual_label: Label | None = None,
             language: str | None = None,
             prompt_template: PromptTemplate | str | None = None,
+            llm: BaseChatModel | None = None,
             **kwargs: Any
     ) -> None:
         super().__init__(**kwargs)
@@ -162,6 +208,7 @@ class LLM_ClassificationTask(LLM_Task[TInput, TOutput]):
         self.language = self._check_language(language)
         self.prompt_template = self._check_prompt_template(
             prompt_template, self.language)
+        self._llm = self._make_llm(llm, **kwargs)
 
     def _check_examples(
             self,
@@ -201,6 +248,24 @@ class LLM_ClassificationTask(LLM_Task[TInput, TOutput]):
             return PromptTemplate.from_template(
                 prompt_template, format='mustache')
 
+    @property
+    def _llm_provider_and_model_name(self) -> str:
+        t = self._llm._get_ls_params()
+        return (t.get('ls_provider', 'unknown') + '-'
+                + t.get('ls_model_name', 'unknown'))
+
+    def _pre_invoke(self, input: str) -> str:
+        _logger.debug(
+            'invoking model <%s> with input:\n%s',
+            self._llm_provider_and_model_name, input)
+        return input
+
+    def _post_invoke(self, output: str) -> str:
+        _logger.debug(
+            'model <%s> output:\n%s',
+            self._llm_provider_and_model_name, output)
+        return output
+
     @abc.abstractmethod
     def _generate_llm_input(self) -> str:
         raise NotImplementedError
@@ -209,11 +274,12 @@ class LLM_ClassificationTask(LLM_Task[TInput, TOutput]):
     def _parse_llm_output(self, text: str) -> Label:
         if text not in self.labels:
             raise ValueError(f'no such classification class: {text}')
-        return cast(LLM_ClassificationTaskLabel, text)
+        return cast(ClassificationLabel, text)
 
     @override
     def _pre_run(self, **kwargs: Any) -> TOutput:
         return super()._pre_run(
+            model_dump=self._llm.model_dump(),
             language=self.language,
             prompt=self._generate_llm_input(),
             actual_label=self.input.actual_label,
@@ -237,4 +303,74 @@ class LLM_ClassificationTask(LLM_Task[TInput, TOutput]):
             assert predicted_label in self.labels
             output.predicted_label = predicted_label
         assert output.predicted_label is not None or output.error is not None
+        return output
+
+
+@dataclasses.dataclass
+class BulkClassificationInput(TaskInput):
+    """LLM-backed bulk classification task input."""
+
+    #: Sequence of sub-task inputs.
+    inputs: Sequence[ClassificationInput]
+
+
+@dataclasses.dataclass
+class BulkClassificationOutput(TaskOutput):
+    """LLM-backed bulk classification task output."""
+
+    #: Sequence of sub-task outputs.
+    outputs: Sequence[ClassificationOutput]
+
+
+TBulkInput = TypeVar(
+    'TBulkInput',
+    bound=BulkClassificationInput,
+    default=BulkClassificationInput)
+TBulkOutput = TypeVar(
+    'TBulkOutput',
+    bound=BulkClassificationOutput,
+    default=BulkClassificationOutput)
+
+
+class BulkClassification(Task[TBulkInput, TBulkOutput]):
+    """LLM-backed bulk classification task."""
+
+    _Input = BulkClassificationInput
+    _Output = BulkClassificationOutput
+
+    Input: TypeAlias = ClassificationInput  # pyright: ignore
+    Output: TypeAlias = ClassificationOutput  # pyright: ignore
+
+    #: Helper function used to build a subtask from the given input.
+    _make_subtask_callback: Callable[[ClassificationInput], Classification]
+
+    def __init__(self, **kwargs: Any) -> None:
+        self._make_subtask_callback = functools.partial(
+            self._make_subtask, **kwargs)
+        super().__init__(**kwargs)
+
+    @abc.abstractmethod
+    def _make_subtask(
+            self,
+            input: ClassificationInput,
+            **kwargs: Any
+    ) -> Classification:
+        raise NotImplementedError
+
+    @override
+    def _pre_run(self, **kwargs: Any) -> TBulkOutput:
+        return super()._pre_run(
+            outputs=[],
+            **kwargs)
+
+    @override
+    def _run(self, output: TBulkOutput) -> TBulkOutput:
+        try:
+            import tqdm
+            progress = (lambda x: tqdm.tqdm(list(x)))
+        except ImportError:
+            progress = (lambda x: x)
+        for input in progress(self.input.inputs):
+            output.outputs.append(  # type: ignore
+                self._make_subtask_callback(input).run())
         return output

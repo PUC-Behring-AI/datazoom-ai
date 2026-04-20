@@ -7,13 +7,12 @@ import dataclasses
 
 from ..model import Question
 from ..typing import Any, Iterable, override
-from .llm_bulk_classification_task import LLM_BulkClassificationTask
-from .llm_classification_task import LLM_ClassificationTask
+from .classification import BulkClassification, Classification
 from .question_pair_match import QuestionPairMatch, QuestionPairMatchInput
 
 
 @dataclasses.dataclass
-class BulkQuestionPairMatch(LLM_BulkClassificationTask):
+class BulkQuestionPairMatch(BulkClassification):
 
     def __init__(
             self,
@@ -28,9 +27,9 @@ class BulkQuestionPairMatch(LLM_BulkClassificationTask):
     @override
     def _make_subtask(
             self,
-            input: LLM_ClassificationTask.Input,
+            input: Classification.Input,
             **kwargs: Any
-    ) -> LLM_ClassificationTask:
+    ) -> Classification:
         assert isinstance(input, QuestionPairMatchInput)
         return QuestionPairMatch(
             input.left, input.right, **kwargs)  # type: ignore

@@ -18,15 +18,15 @@ from ..typing import (
     TypeAlias,
     TypeVar,
 )
-from .llm_boolean_classification_task import (
-    LLM_BooleanClassificationTask,
-    LLM_BooleanClassificationTaskInput,
-    LLM_BooleanClassificationTaskOutput,
+from .boolean_classification import (
+    BooleanClassification,
+    BooleanClassificationInput,
+    BooleanClassificationOutput,
 )
 
 
 @dataclasses.dataclass(kw_only=True)
-class QuestionPairMatchInput(LLM_BooleanClassificationTaskInput):
+class QuestionPairMatchInput(BooleanClassificationInput):
     """Question pair match input."""
 
     #: Left question.
@@ -37,7 +37,7 @@ class QuestionPairMatchInput(LLM_BooleanClassificationTaskInput):
 
 
 @dataclasses.dataclass(kw_only=True)
-class QuestionPairMatchOutput(LLM_BooleanClassificationTaskOutput):
+class QuestionPairMatchOutput(BooleanClassificationOutput):
     """Question pair match output."""
 
     #: Left question.
@@ -97,7 +97,7 @@ TOutput = TypeVar(
     default=QuestionPairMatchOutput)
 
 
-class QuestionPairMatch(LLM_BooleanClassificationTask[TInput, TOutput]):
+class QuestionPairMatch(BooleanClassification[TInput, TOutput]):
     """Tests whether two questions are similar (yes/no)."""
 
     _Input = QuestionPairMatchInput   # type: ignore
@@ -108,9 +108,9 @@ class QuestionPairMatch(LLM_BooleanClassificationTask[TInput, TOutput]):
 
     #: Prompt template indexed by language tag.
     default_prompt_templates = {
-        'pt': LLM_BooleanClassificationTask._load_default_prompt_template(
+        'pt': BooleanClassification._load_default_prompt_template(
             'question-pair-match-pt.mustache'),
-        'en': LLM_BooleanClassificationTask._load_default_prompt_template(
+        'en': BooleanClassification._load_default_prompt_template(
             'question-pair-match-en.mustache')}
 
     def __init__(
@@ -120,7 +120,7 @@ class QuestionPairMatch(LLM_BooleanClassificationTask[TInput, TOutput]):
             examples: (Iterable[TInput]
                        | Iterable[tuple[
                            Question, Question,
-                           LLM_BooleanClassificationTask.Label | str]]
+                           BooleanClassification.Label | str]]
                        | None) = None,
             **kwargs: Any
     ) -> None:
