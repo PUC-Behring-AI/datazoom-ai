@@ -73,8 +73,8 @@ class QuestionPairMatchOutput(LLM_BooleanClassificationTaskOutput):
                 yield 'prediction', self.prediction
             else:
                 yield 'prediction', self.error
-            if self.ground_truth is not None:
-                yield 'ground_truth', self.ground_truth
+            if self.actual_label is not None:
+                yield 'actual_label', self.actual_label
         return pandas.DataFrame([dict(it())])
 
     def __str__(self) -> str:
@@ -135,9 +135,9 @@ class QuestionPairMatch(LLM_BooleanClassificationTask[TInput, TOutput]):
         def it() -> Iterator[TInput]:
             for example in (examples or []):
                 if isinstance(example, tuple):
-                    left, right, ground_truth = example
+                    left, right, actual_label = example
                     yield self.make_input(
-                        left=left, right=right, ground_truth=ground_truth)
+                        left=left, right=right, actual_label=actual_label)
                 else:
                     yield example
         return super()._check_examples(it())
@@ -154,11 +154,11 @@ class QuestionPairMatch(LLM_BooleanClassificationTask[TInput, TOutput]):
             self,
             example: TInput
     ) -> dict[str, str]:
-        assert example.ground_truth is not None
+        assert example.actual_label is not None
         return {'left': example.left.to_plain_text(single_line=True),
                 'right': example.right.to_plain_text(single_line=True),
                 'prediction': self._prediction_to_text(
-                    example.ground_truth).upper()}
+                    example.actual_label).upper()}
 
     @override
     def _pre_run(self, **kwargs: Any) -> TOutput:

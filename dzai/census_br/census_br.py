@@ -239,7 +239,7 @@ class CensusBR:
         """Census BR question match."""
 
         @classmethod
-        def _load_ground_truth_csv(
+        def _load_gold_csv(
                 cls,
                 path: pathlib.Path
         ) -> Iterator[QuestionPairMatch.Input]:
@@ -251,12 +251,11 @@ class CensusBR:
                         yield QuestionPairMatch.make_input(
                             left=cs.Q(left),
                             right=cs.Q(right),
-                            ground_truth=QuestionPairMatch.YES)
+                            actual_label=QuestionPairMatch.YES)
 
         @classmethod
-        def load_ground_truth_common_sense(
+        def load_gold_common_sense(
                 cls
         ) -> Iterable[QuestionPairMatch.Input]:
-            """The 'common-sense' ground-truth."""
-            return cls._load_ground_truth_csv(
+            return cls._load_gold_csv(
                 _DATA_DIR / 'gold' / 'question-pair-match-common-sense.csv')

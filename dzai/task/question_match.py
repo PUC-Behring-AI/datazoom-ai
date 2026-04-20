@@ -37,8 +37,8 @@ class QuestionMatchOutput(TaskOutput):
     #: Pairs which caused errors (no answer or erroneous answer).
     error: list[QuestionPairMatchOutput]
 
-    #: Ground-truth (used to compute precision, recall and F1).
-    ground_truth: dict[
+    #: Actual label (used to compute precision, recall and F1).
+    actual_label: dict[
         tuple[Question, Question], QuestionPairMatch.Label] | None
 
     def __str__(self) -> str:
@@ -77,7 +77,7 @@ class QuestionMatchOutput(TaskOutput):
 
     @property
     def evaluation_metrics(self) -> dict[str, float | None] | None:
-        if self.ground_truth is None:
+        if self.actual_label is None:
             return None
         else:
             return {
@@ -130,37 +130,37 @@ class QuestionMatchOutput(TaskOutput):
     def iterate_true_positives(
             self
     ) -> Iterator[QuestionPairMatchOutput]:
-        return self._match_output_against_ground_truth(
+        return self._match_output_against_actual_label(
             self.yes, QuestionPairMatch.YES)
 
     def iterate_false_positives(
             self
     ) -> Iterator[QuestionPairMatchOutput]:
-        return self._match_output_against_ground_truth(
+        return self._match_output_against_actual_label(
             self.yes, QuestionPairMatch.NO)
 
     def iterate_true_negatives(
             self
     ) -> Iterator[QuestionPairMatchOutput]:
-        return self._match_output_against_ground_truth(
+        return self._match_output_against_actual_label(
             self.no, QuestionPairMatch.NO)
 
     def iterate_false_negatives(
             self
     ) -> Iterator[QuestionPairMatchOutput]:
-        return self._match_output_against_ground_truth(
+        return self._match_output_against_actual_label(
             self.no, QuestionPairMatch.YES)
 
-    def _match_output_against_ground_truth(
+    def _match_output_against_actual_label(
             self,
             output: Iterable[QuestionPairMatchOutput],
             actual: QuestionPairMatch.Label
     ) -> Iterator[QuestionPairMatchOutput]:
-        if self.ground_truth is None:
-            raise AttributeError('no ground truth')
+        if self.actual_label is None:
+            raise AttributeError('no actual label')
         else:
             for t in output:
-                if self.ground_truth[(t.left, t.right)] == actual:
+                if self.actual_label[(t.left, t.right)] == actual:
                     yield t
 
 
@@ -177,12 +177,12 @@ class QuestionMatch(Task[TInput, TOutput]):
     #: Question collections.
     collections: Iterable[Iterable[Question]]
 
-    #: Ground-truth (used to compute precision, recall and F1).
-    ground_truth: dict[
+    #: Actual-label table  (used to compute precision, recall and F1).
+    actual_label: dict[
         tuple[Question, Question], QuestionPairMatch.Label] | None
 
-    #: Default value to assume for pairs not found in ground-truth.
-    ground_truth_default: QuestionPairMatch.Label | None
+    #: Default value to assume for pairs not found in actual-label table.
+    actual_label_default: QuestionPairMatch.Label | None
 
     #: Helper function used to build a pair match task from two questions.
     _mk_pair_match: Callable[[Question, Question], QuestionPairMatch]
@@ -190,25 +190,25 @@ class QuestionMatch(Task[TInput, TOutput]):
     def __init__(
             self,
             collections: Iterable[Iterable[Question]],
-            ground_truth: Iterable[QuestionPairMatchInput] | None = None,
-            ground_truth_default: QuestionPairMatch.Label | None = None,
+            actual_label: Iterable[QuestionPairMatchInput] | None = None,
+            actual_label_default: QuestionPairMatch.Label | None = None,
             **kwargs: Any
     ) -> None:
         super().__init__(**kwargs)
         self.collections = collections
-        if ground_truth is None:
-            self.ground_truth = None
+        if actual_label is None:
+            self.actual_label = None
         else:
             import collections as _collections
-            if ground_truth_default is not None:
-                self.ground_truth = _collections.defaultdict(
-                    lambda: ground_truth_default)
+            if actual_label_default is not None:
+                self.actual_label = _collections.defaultdict(
+                    lambda: actual_label_default)
             else:
-                self.ground_truth = dict()
-            for t in ground_truth:
-                assert t.ground_truth is not None
-                self.ground_truth[(t.left, t.right)] = t.ground_truth
-                self.ground_truth[(t.right, t.left)] = t.ground_truth
+                self.actual_label = dict()
+            for t in actual_label:
+                assert t.actual_label is not None
+                self.actual_label[(t.left, t.right)] = t.actual_label
+                self.actual_label[(t.right, t.left)] = t.actual_label
         self._mk_pair_match = functools.partial(
             QuestionPairMatch, **kwargs)  # type: ignore
 
@@ -218,7 +218,7 @@ class QuestionMatch(Task[TInput, TOutput]):
             yes=[],
             no=[],
             error=[],
-            ground_truth=self.ground_truth,
+            actual_label=self.actual_label,
             **kwargs)
 
     @override
@@ -231,9 +231,9 @@ class QuestionMatch(Task[TInput, TOutput]):
         for x, y in progress(self._iterate_pairs()):
             try:
                 m = self._mk_pair_match(
-                    x, y, ground_truth=(  # type: ignore
-                        self.ground_truth[(x, y)]
-                        if self.ground_truth else None))
+                    x, y, actual_label=(  # type: ignore
+                        self.actual_label[(x, y)]
+                        if self.actual_label else None))
                 t = m.run()
                 if t.prediction == m.YES:
                     output.yes.append(t)

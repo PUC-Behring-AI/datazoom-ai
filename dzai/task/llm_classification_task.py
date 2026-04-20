@@ -35,8 +35,8 @@ LLM_ClassificationTaskLabel = NewType('LLM_ClassificationTaskLabel', str)
 class LLM_ClassificationTaskInput(LLM_TaskInput):
     """LLM-backed classification task input."""
 
-    #: The ground-truth (actual class, if known).
-    ground_truth: LLM_ClassificationTaskLabel | None = None
+    #: The actual label (ground-truth, if known).
+    actual_label: LLM_ClassificationTaskLabel | None = None
 
 
 @dataclasses.dataclass
@@ -49,8 +49,8 @@ class LLM_ClassificationTaskOutput(LLM_TaskOutput):
     #: The prompt string used in the task.
     prompt: str
 
-    #: The ground-truth (actual class).
-    ground_truth: LLM_ClassificationTaskLabel | None = None
+    #: The actual label (ground-truth).
+    actual_label: LLM_ClassificationTaskLabel | None = None
 
     #: LLM message model dump (obtained via LangChain).
     message_model_dump: dict[str, Any] | None = None
@@ -69,7 +69,7 @@ class LLM_ClassificationTaskOutput(LLM_TaskOutput):
         t = super().to_dict()
         t['language'] = self.language
         t['prompt'] = self.prompt
-        t['ground_truth'] = self.ground_truth
+        t['actual_label'] = self.actual_label
         t['message_model_dump'] = self.message_model_dump
         t['message_text'] = self.message_text
         t['prediction'] = self.prediction
@@ -139,7 +139,7 @@ class LLM_ClassificationTask(LLM_Task[TInput, TOutput]):
     examples: Sequence[TInput]
 
     #: Ground-truth (expected class).
-    ground_truth: LLM_ClassificationTaskLabel | None = None
+    actual_label: LLM_ClassificationTaskLabel | None = None
 
     #: Language.
     language: str
@@ -151,14 +151,14 @@ class LLM_ClassificationTask(LLM_Task[TInput, TOutput]):
     def __init__(
             self,
             examples: Iterable[TInput] | None = None,
-            ground_truth: Label | None = None,
+            actual_label: Label | None = None,
             language: str | None = None,
             prompt_template: PromptTemplate | str | None = None,
             **kwargs: Any
     ) -> None:
         super().__init__(**kwargs)
         self.examples = self._check_examples(examples)
-        self.input.ground_truth = self._check_ground_truth(ground_truth)
+        self.input.actual_label = self._check_actual_label(actual_label)
         self.language = self._check_language(language)
         self.prompt_template = self._check_prompt_template(
             prompt_template, self.language)
@@ -170,17 +170,17 @@ class LLM_ClassificationTask(LLM_Task[TInput, TOutput]):
         def it() -> Iterator[TInput]:
             for example in (examples or []):
                 assert isinstance(example, self._Input), example
-                if example.ground_truth is None:
+                if example.actual_label is None:
                     raise ValueError(
                         f'bad example (no ground truth): {example}')
                 yield cast(TInput, example)
         return list(it())
 
-    def _check_ground_truth(
+    def _check_actual_label(
             self,
-            ground_truth: Label | None
+            actual_label: Label | None
     ) -> Label | None:
-        return ground_truth
+        return actual_label
 
     def _check_language(self, language: str | None) -> str:
         if language is None:
@@ -215,8 +215,8 @@ class LLM_ClassificationTask(LLM_Task[TInput, TOutput]):
     def _pre_run(self, **kwargs: Any) -> TOutput:
         return super()._pre_run(
             language=self.language,
-            ground_truth=self.input.ground_truth,
             prompt=self._generate_llm_input(),
+            actual_label=self.input.actual_label,
             **kwargs)
 
     @override
