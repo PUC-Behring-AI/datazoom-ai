@@ -4,8 +4,7 @@
 from __future__ import annotations
 
 import dataclasses
-
-import pandas
+import itertools
 
 from ..model import Question
 from ..typing import (
@@ -23,10 +22,11 @@ from .boolean_classification import (
     BooleanClassificationInput,
     BooleanClassificationOutput,
 )
+from .classification import BulkClassification, Classification
 
 
 @dataclasses.dataclass(kw_only=True)
-class QuestionPairMatchInput(BooleanClassificationInput):
+class SingleQuestionPairMatchInput(BooleanClassificationInput):
     """Question pair match input."""
 
     #: Left question.
@@ -37,7 +37,7 @@ class QuestionPairMatchInput(BooleanClassificationInput):
 
 
 @dataclasses.dataclass(kw_only=True)
-class QuestionPairMatchOutput(BooleanClassificationOutput):
+class SingleQuestionPairMatchOutput(BooleanClassificationOutput):
     """Question pair match output."""
 
     #: Left question.
@@ -61,50 +61,25 @@ class QuestionPairMatchOutput(BooleanClassificationOutput):
         t['right'] = self.right.to_dict()
         return t
 
-    def to_dataframe(self) -> pandas.DataFrame:
-        def it() -> Iterator[tuple[str, Any]]:
-            yield 'left_label', self.left.label
-            yield 'right_label', self.right.label
-            yield 'left_plain_text', self.left.to_plain_text(
-                single_line=True)
-            yield 'right_plain_text', self.right.to_plain_text(
-                single_line=True)
-            if self.predicted_label is not None:
-                yield 'predicted_label', self.predicted_label
-            else:
-                yield 'predicted_label', self.error
-            if self.actual_label is not None:
-                yield 'actual_label', self.actual_label
-        return pandas.DataFrame([dict(it())])
-
-    def __str__(self) -> str:
-        return self.to_dataframe().to_string(index=False)
-
-    def to_markdown(self) -> str:
-        return self.to_dataframe().to_markdown()
-
-    def _repr_markdown_(self) -> str:
-        return self.to_markdown()
-
 
 TInput = TypeVar(
     'TInput',
-    bound=QuestionPairMatchInput,
-    default=QuestionPairMatchInput)
+    bound=SingleQuestionPairMatchInput,
+    default=SingleQuestionPairMatchInput)
 TOutput = TypeVar(
     'TOutput',
-    bound=QuestionPairMatchOutput,
-    default=QuestionPairMatchOutput)
+    bound=SingleQuestionPairMatchOutput,
+    default=SingleQuestionPairMatchOutput)
 
 
-class QuestionPairMatch(BooleanClassification[TInput, TOutput]):
-    """Tests whether two questions are similar (yes/no)."""
+class SingleQuestionPairMatch(BooleanClassification[TInput, TOutput]):
+    """Tests whether two questions are similar."""
 
-    _Input = QuestionPairMatchInput   # type: ignore
-    _Output = QuestionPairMatchOutput  # type: ignore
+    _Input = SingleQuestionPairMatchInput   # type: ignore
+    _Output = SingleQuestionPairMatchOutput  # type: ignore
 
-    Input: TypeAlias = QuestionPairMatchInput  # pyright: ignore
-    Ouptut: TypeAlias = QuestionPairMatchOutput  # pyright: ignore
+    Input: TypeAlias = SingleQuestionPairMatchInput  # pyright: ignore
+    Ouptut: TypeAlias = SingleQuestionPairMatchOutput  # pyright: ignore
 
     #: Prompt template indexed by language tag.
     default_prompt_templates = {
@@ -165,3 +140,49 @@ class QuestionPairMatch(BooleanClassification[TInput, TOutput]):
             left=self.input.left,
             right=self.input.right,
             **kwargs)
+
+
+class QuestionPairMatch(BulkClassification):
+    """Bulk version of :class:`SingleQuestionPairMatch`."""
+
+    def __init__(
+            self,
+            input: Iterable[tuple[Question, Question]],
+            **kwargs: Any
+    ) -> None:
+        self.input = self.make_input(
+            inputs=list(map(lambda t: SingleQuestionPairMatch.make_input(
+                left=t[0], right=t[1], actual_label=None), input)))
+        super().__init__(**kwargs)
+
+    @override
+    def _make_subtask(
+            self,
+            input: Classification.Input,
+            **kwargs: Any
+    ) -> Classification:
+        assert isinstance(input, SingleQuestionPairMatchInput)
+        return SingleQuestionPairMatch(
+            input.left, input.right, **kwargs)  # type: ignore
+
+
+class PairwiseQuestionMatch(QuestionPairMatch):
+    """Computes pairwise matches over disjoint collections of questions."""
+
+    def __init__(
+            self,
+            input: Iterable[Iterable[Question]],
+            **kwargs: Any
+    ) -> None:
+        self.input = self.make_input(inputs=list(
+            self._do_make_input_helper(input)))
+        super().__init__(**kwargs)
+
+    def _do_make_input_helper(
+            self,
+            input: Iterable[Iterable[Question]]
+    ) -> Iterator[SingleQuestionPairMatchInput]:
+        for (X, Y) in itertools.combinations(input, 2):
+            for x, y in itertools.product(X, Y):
+                yield SingleQuestionPairMatch.make_input(
+                    left=x, right=y, actual_label=None)

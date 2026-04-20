@@ -13,8 +13,9 @@ import re
 import pandas
 
 from ..model import Itemization, Question, Variable
-from ..task import QuestionMatch as _QuestionMatch
-from ..task import QuestionPairMatch
+from ..task.question_pair_match import \
+    PairwiseQuestionMatch as _PairwiseQuestionMatch
+from ..task.question_pair_match import SingleQuestionPairMatch
 from ..typing import (
     Any,
     Callable,
@@ -235,27 +236,27 @@ class CensusBR:
         """The 2022 variables."""
         return self.variables_by_year[2022]
 
-    class QuestionMatch(_QuestionMatch):
-        """Census BR question match."""
+    class PairwiseQuestionMatch(_PairwiseQuestionMatch):
+        """Census BR pairwise question match."""
 
         @classmethod
         def _load_gold_csv(
                 cls,
                 path: pathlib.Path
-        ) -> Iterator[QuestionPairMatch.Input]:
+        ) -> Iterator[SingleQuestionPairMatch.Input]:
             import csv
             cs = CensusBR()
             with open(path, 'r', encoding='utf-8') as fp:
                 for left, right, comment in csv.reader(fp):
                     if left and right:
-                        yield QuestionPairMatch.make_input(
+                        yield SingleQuestionPairMatch.make_input(
                             left=cs.Q(left),
                             right=cs.Q(right),
-                            actual_label=QuestionPairMatch.YES)
+                            actual_label=SingleQuestionPairMatch.YES)
 
         @classmethod
         def load_gold_common_sense(
                 cls
-        ) -> Iterable[QuestionPairMatch.Input]:
+        ) -> Iterable[SingleQuestionPairMatch.Input]:
             return cls._load_gold_csv(
                 _DATA_DIR / 'gold' / 'question-pair-match-common-sense.csv')

@@ -55,9 +55,6 @@ class ClassificationOutput(TaskOutput):
     #: The prompt string used in the task.
     prompt: str
 
-    #: The actual label (ground-truth).
-    actual_label: ClassificationLabel | None = None
-
     #: LLM message model dump (obtained via LangChain).
     message_model_dump: dict[str, Any] | None = None
 
@@ -66,6 +63,9 @@ class ClassificationOutput(TaskOutput):
 
     #: The class predicted by the LLM.
     predicted_label: str | None = None
+
+    #: The actual label (ground-truth).
+    actual_label: ClassificationLabel | None = None
 
     #: Error message.
     error: str | None = None
@@ -76,10 +76,10 @@ class ClassificationOutput(TaskOutput):
         t['model_dump'] = self.model_dump
         t['language'] = self.language
         t['prompt'] = self.prompt
-        t['actual_label'] = self.actual_label
         t['message_model_dump'] = self.message_model_dump
         t['message_text'] = self.message_text
         t['predicted_label'] = self.predicted_label
+        t['actual_label'] = self.actual_label
         t['error'] = self.error
         return t
 
