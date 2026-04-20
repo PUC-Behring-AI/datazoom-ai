@@ -10,13 +10,13 @@ import json
 from ..typing import Any, cast, ClassVar, Generic, Self, TypeVar
 
 
-@dataclasses.dataclass(kw_only=True)
-class TaskResults:
-    """Base class for task results."""
+@dataclasses.dataclass
+class TaskOutput:
+    """Base class for task outputs."""
 
     @classmethod
     def check(cls, value: Any) -> Self:
-        """Coerces the given value to task results."""
+        """Coerces the given value to task outputs."""
         if isinstance(value, cls):
             return value
         elif isinstance(value, dict):
@@ -32,35 +32,35 @@ class TaskResults:
 
     @classmethod
     def of_dict(cls, t: dict[str, Any]) -> Self:
-        """Converts dictionary to task results."""
+        """Converts dictionary to task outputs."""
         return cls._of_kwargs(**t)
 
     def to_dict(self) -> dict[str, Any]:
-        """Converts task results to dictionary."""
+        """Converts task outputs to dictionary."""
         return dict()
 
     @classmethod
     def of_json(cls, s: str) -> Self:
-        """Converts JSON string to task results."""
+        """Converts JSON string to task outputs."""
         return cls.of_dict(json.loads(s))
 
     def to_json(self, **kwargs: Any) -> str:
-        """Converts task results to JSON string."""
+        """Converts task outputs to JSON string."""
         return json.dumps(self.to_dict(), **kwargs)
 
 
-TResults = TypeVar('TResults', bound=TaskResults, default=TaskResults)
+TOutput = TypeVar('TOutput', bound=TaskOutput, default=TaskOutput)
 
 
-class Task(Generic[TResults]):
+class Task(Generic[TOutput]):
     """Base class for tasks."""
 
-    _Results: ClassVar[type[TaskResults]] = TaskResults
+    _Output: ClassVar[type[TaskOutput]] = TaskOutput
 
     @classmethod
-    def Results(cls, *args: Any, **kwargs: Any) -> TResults:
-        """Creates task results from the given arguments."""
-        return cast(TResults, cls._Results(*args, **kwargs))
+    def Output(cls, *args: Any, **kwargs: Any) -> TOutput:
+        """Creates task output from the given arguments."""
+        return cast(TOutput, cls._Output(*args, **kwargs))
 
     class Error(Exception):
         """Task error."""
@@ -68,23 +68,23 @@ class Task(Generic[TResults]):
     class RunError(Error):
         """Task run error (raised by `Task.run()`)."""
 
-        def __init__(self, message: str, results: TResults) -> None:
+        def __init__(self, message: str, output: TOutput) -> None:
             super().__init__(message)
-            self.results = results
+            self.output = output
 
     def __init__(self, **kwargs: Any) -> None:
         pass
 
-    def run(self) -> TResults:
+    def run(self) -> TOutput:
         """Run task."""
         return self._post_run(self._run(self._pre_run()))
 
-    def _pre_run(self, /, **kwargs) -> TResults:
-        return self.Results(**kwargs)
+    def _pre_run(self, /, **kwargs) -> TOutput:
+        return self.Output(**kwargs)
 
     @abc.abstractmethod
-    def _run(self, results: TResults) -> TResults:
+    def _run(self, output: TOutput) -> TOutput:
         raise NotImplementedError
 
-    def _post_run(self, results: TResults) -> TResults:
-        return results
+    def _post_run(self, output: TOutput) -> TOutput:
+        return output

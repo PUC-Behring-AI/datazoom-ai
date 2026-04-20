@@ -10,14 +10,14 @@ from langchain_core.language_models import BaseChatModel
 from langchain_core.prompts import PromptTemplate
 
 from ..typing import Any, Final, override, TypeVar
-from .abc import Task, TaskResults
+from .abc import Task, TaskOutput
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
-@dataclasses.dataclass(kw_only=True)
-class LLM_TaskResults(TaskResults):
-    """LLM task results."""
+@dataclasses.dataclass
+class LLM_TaskOutput(TaskOutput):
+    """LLM task outputs."""
 
     #: LLM model dump (obtained via LangChain).
     model_dump: dict[str, Any]
@@ -29,13 +29,13 @@ class LLM_TaskResults(TaskResults):
         return t
 
 
-TResults = TypeVar('TResults', bound=LLM_TaskResults, default=LLM_TaskResults)
+TOutput = TypeVar('TOutput', bound=LLM_TaskOutput, default=LLM_TaskOutput)
 
 
-class LLM_Task(Task[TResults]):
+class LLM_Task(Task[TOutput]):
     """LLM-backed task."""
 
-    _Results = LLM_TaskResults
+    _Output = LLM_TaskOutput
 
     @classmethod
     def _load_default_prompt_template(
@@ -85,22 +85,26 @@ class LLM_Task(Task[TResults]):
     ) -> None:
         self._llm = self._make_llm(llm, **kwargs)
 
-    def _llm_get_provider_and_model(self) -> tuple[str, str]:
+    @property
+    def _llm_provider_and_model_name(self) -> str:
         t = self._llm._get_ls_params()
-        return (t.get('ls_provider', 'unknown'),
-                t.get('ls_model_name', 'unknown'))
+        return (t.get('ls_provider', 'unknown') + '-'
+                + t.get('ls_model_name', 'unknown'))
 
     def _pre_invoke(self, input: str) -> str:
-        _logger.debug('invoking model <%s> with input:\n%s',
-                      '-'.join(self._llm_get_provider_and_model()), input)
+        _logger.debug(
+            'invoking model <%s> with input:\n%s',
+            self._llm_provider_and_model_name, input)
         return input
 
-    def _post_invoke(self, results: str) -> str:
-        _logger.debug('model results:\n%s', results)
-        return results
+    def _post_invoke(self, output: str) -> str:
+        _logger.debug(
+            'model <%s> output:\n%s',
+            self._llm_provider_and_model_name, output)
+        return output
 
     @override
-    def _pre_run(self, **kwargs: Any) -> TResults:
+    def _pre_run(self, **kwargs: Any) -> TOutput:
         return super()._pre_run(
             model_dump=self._llm.model_dump(),
             **kwargs)

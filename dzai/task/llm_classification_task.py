@@ -11,6 +11,7 @@ from langchain_core.prompts import PromptTemplate
 
 from ..typing import (
     Any,
+    cast,
     ClassVar,
     Final,
     NewType,
@@ -18,7 +19,7 @@ from ..typing import (
     TypeAlias,
     TypeVar,
 )
-from .llm_task import LLM_Task, LLM_TaskResults
+from .llm_task import LLM_Task, LLM_TaskOutput
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
@@ -27,9 +28,9 @@ _logger: Final[logging.Logger] = logging.getLogger(__name__)
 LLM_ClassificationTaskClass = NewType('LLM_ClassificationTaskClass', str)
 
 
-@dataclasses.dataclass(kw_only=True)
-class LLM_ClassificationTaskResults(LLM_TaskResults):
-    """LLM-backed classification task results."""
+@dataclasses.dataclass
+class LLM_ClassificationTaskOutput(LLM_TaskOutput):
+    """LLM-backed classification task outputs."""
 
     #: The language tag used in the task.
     language: str
@@ -92,16 +93,16 @@ class LLM_ClassificationTaskResults(LLM_TaskResults):
             return None
 
 
-TResults = TypeVar(
-    'TResults',
-    bound=LLM_ClassificationTaskResults,
-    default=LLM_ClassificationTaskResults)
+TOutput = TypeVar(
+    'TOutput',
+    bound=LLM_ClassificationTaskOutput,
+    default=LLM_ClassificationTaskOutput)
 
 
-class LLM_ClassificationTask(LLM_Task[TResults]):
+class LLM_ClassificationTask(LLM_Task[TOutput]):
     """LLM-backed classification task."""
 
-    _Results = LLM_ClassificationTaskResults  # type: ignore
+    _Output = LLM_ClassificationTaskOutput  # type: ignore
     Class = LLM_ClassificationTaskClass
     TClass: TypeAlias = LLM_ClassificationTaskClass
 
@@ -163,38 +164,39 @@ class LLM_ClassificationTask(LLM_Task[TResults]):
         return ground_truth
 
     @abc.abstractmethod
-    def _read_input(self) -> str:
+    def _generate_llm_input(self) -> str:
         raise NotImplementedError
 
     @abc.abstractmethod
-    def _parse_output(self, text: str) -> str:
+    def _parse_llm_output(self, text: str) -> TClass:
         if text not in self.classes:
-            raise ValueError(f'no such class: {text}')
-        return text
+            raise ValueError(f'no such classification class: {text}')
+        return cast(LLM_ClassificationTaskClass, text)
 
     @override
-    def _pre_run(self, **kwargs: Any) -> TResults:
+    def _pre_run(self, **kwargs: Any) -> TOutput:
         return super()._pre_run(
             language=self.language,
             ground_truth=self.ground_truth,
-            prompt=self._read_input(),
+            prompt=self._generate_llm_input(),
             **kwargs)
 
     @override
-    def _run(self, results: TResults) -> TResults:
-        message = self._llm.invoke(self._pre_invoke(results.prompt))
-        results.message_model_dump = message.model_dump()
-        results.message_text = message.text
-        results.error = None
+    def _run(self, output: TOutput) -> TOutput:
+        message = self._llm.invoke(self._pre_invoke(output.prompt))
+        output.message_model_dump = message.model_dump()
+        output.message_text = message.text
+        output.error = None
         try:
-            prediction = self._parse_output(self._post_invoke(message.text))
+            prediction = self._parse_llm_output(
+                self._post_invoke(message.text))
         except ValueError as err:
             _logger.error(err)
-            results.error = str(err)
+            output.error = str(err)
             raise self.RunError(
-                results.error, results) from err  # pyright: ignore
+                output.error, output) from err  # pyright: ignore
         else:
             assert prediction in self.classes
-            results.prediction = prediction
-        assert results.prediction is not None or results.error is not None
-        return results
+            output.prediction = prediction
+        assert output.prediction is not None or output.error is not None
+        return output

@@ -20,13 +20,13 @@ from ..typing import (
 )
 from .llm_boolean_classification_task import (
     LLM_BooleanClassificationTask,
-    LLM_BooleanClassificationTaskResults,
+    LLM_BooleanClassificationTaskOutput,
 )
 
 
 @dataclasses.dataclass(kw_only=True)
-class QuestionPairMatchResults(LLM_BooleanClassificationTaskResults):
-    """Question pair match results."""
+class QuestionPairMatchOutput(LLM_BooleanClassificationTaskOutput):
+    """Question pair match outputs."""
 
     #: Left question.
     left: Question
@@ -75,13 +75,13 @@ class QuestionPairMatchResults(LLM_BooleanClassificationTaskResults):
         return self.to_markdown()
 
 
-TResults = TypeVar('TResults', bound=QuestionPairMatchResults)
+TOutput = TypeVar('TOutput', bound=QuestionPairMatchOutput)
 
 
-class QuestionPairMatch(LLM_BooleanClassificationTask[TResults]):
+class QuestionPairMatch(LLM_BooleanClassificationTask[TOutput]):
     """Tests whether two questions are similar (yes/no)."""
 
-    _Results = QuestionPairMatchResults  # type: ignore
+    _Output = QuestionPairMatchOutput  # type: ignore
 
     #: Prompt template indexed by language tag.
     default_prompt_templates = {
@@ -134,21 +134,24 @@ class QuestionPairMatch(LLM_BooleanClassificationTask[TResults]):
         self.examples = list(map(self.Example.check, examples or []))
 
     @override
-    def _read_input(self) -> str:
+    def _generate_llm_input(self) -> str:
         return self.prompt_template.format(
             left=self.left.to_plain_text(single_line=True),
             right=self.right.to_plain_text(single_line=True),
-            examples=[self._read_input_format_example(ex)
+            examples=[self._generate_llm_input_format_example(ex)
                       for ex in self.examples])
 
-    def _read_input_format_example(self, example: Example) -> dict[str, str]:
+    def _generate_llm_input_format_example(
+            self,
+            example: Example
+    ) -> dict[str, str]:
         return {'left': example.left.to_plain_text(single_line=True),
                 'right': example.right.to_plain_text(single_line=True),
                 'prediction': self._prediction_to_text(
                     example.prediction).upper()}
 
     @override
-    def _pre_run(self, **kwargs: Any) -> TResults:
+    def _pre_run(self, **kwargs: Any) -> TOutput:
         return super()._pre_run(
             left=self.left,
             right=self.right,
