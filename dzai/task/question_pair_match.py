@@ -121,7 +121,7 @@ class QuestionPairMatch(LLM_BooleanClassificationTask[TInput, TOutput]):
             examples: (Iterable[TInput]
                        | Iterable[tuple[
                            Question, Question,
-                           LLM_BooleanClassificationTask.TClass | str]]
+                           LLM_BooleanClassificationTask.Label | str]]
                        | None) = None,
             **kwargs: Any
     ) -> None:

@@ -27,8 +27,8 @@ from .llm_task import LLM_Task, LLM_TaskInput, LLM_TaskOutput
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
-#: Type of classification classes.
-LLM_ClassificationTaskClass = NewType('LLM_ClassificationTaskClass', str)
+#: Type of classification labels.
+LLM_ClassificationTaskLabel = NewType('LLM_ClassificationTaskLabel', str)
 
 
 @dataclasses.dataclass
@@ -36,7 +36,7 @@ class LLM_ClassificationTaskInput(LLM_TaskInput):
     """LLM-backed classification task input."""
 
     #: The ground-truth (actual class, if known).
-    ground_truth: LLM_ClassificationTaskClass | None = None
+    ground_truth: LLM_ClassificationTaskLabel | None = None
 
 
 @dataclasses.dataclass
@@ -50,7 +50,7 @@ class LLM_ClassificationTaskOutput(LLM_TaskOutput):
     prompt: str
 
     #: The ground-truth (actual class).
-    ground_truth: LLM_ClassificationTaskClass | None = None
+    ground_truth: LLM_ClassificationTaskLabel | None = None
 
     #: LLM message model dump (obtained via LangChain).
     message_model_dump: dict[str, Any] | None = None
@@ -123,8 +123,8 @@ class LLM_ClassificationTask(LLM_Task[TInput, TOutput]):
     Input: TypeAlias = LLM_ClassificationTaskInput  # pyright: ignore
     Output: TypeAlias = LLM_ClassificationTaskOutput  # pyright: ignore
 
-    Class = LLM_ClassificationTaskClass
-    TClass: TypeAlias = LLM_ClassificationTaskClass
+    Label: TypeAlias = LLM_ClassificationTaskLabel
+    make_label = LLM_ClassificationTaskLabel
 
     #: Default language.
     default_language: ClassVar[str] = 'en'
@@ -132,14 +132,14 @@ class LLM_ClassificationTask(LLM_Task[TInput, TOutput]):
     #: Default prompt templates (indexed by language tag).
     default_prompt_templates: ClassVar[dict[str, PromptTemplate]]
 
-    #: The classes to be used in classification.
-    classes: ClassVar[tuple[TClass, ...]]
+    #: The labels to be considered in classification.
+    labels: ClassVar[tuple[Label, ...]]
 
     #: Examples.
     examples: Sequence[TInput]
 
     #: Ground-truth (expected class).
-    ground_truth: LLM_ClassificationTaskClass | None = None
+    ground_truth: LLM_ClassificationTaskLabel | None = None
 
     #: Language.
     language: str
@@ -151,7 +151,7 @@ class LLM_ClassificationTask(LLM_Task[TInput, TOutput]):
     def __init__(
             self,
             examples: Iterable[TInput] | None = None,
-            ground_truth: TClass | None = None,
+            ground_truth: Label | None = None,
             language: str | None = None,
             prompt_template: PromptTemplate | str | None = None,
             **kwargs: Any
@@ -178,8 +178,8 @@ class LLM_ClassificationTask(LLM_Task[TInput, TOutput]):
 
     def _check_ground_truth(
             self,
-            ground_truth: TClass | None
-    ) -> TClass | None:
+            ground_truth: Label | None
+    ) -> Label | None:
         return ground_truth
 
     def _check_language(self, language: str | None) -> str:
@@ -206,10 +206,10 @@ class LLM_ClassificationTask(LLM_Task[TInput, TOutput]):
         raise NotImplementedError
 
     @abc.abstractmethod
-    def _parse_llm_output(self, text: str) -> TClass:
-        if text not in self.classes:
+    def _parse_llm_output(self, text: str) -> Label:
+        if text not in self.labels:
             raise ValueError(f'no such classification class: {text}')
-        return cast(LLM_ClassificationTaskClass, text)
+        return cast(LLM_ClassificationTaskLabel, text)
 
     @override
     def _pre_run(self, **kwargs: Any) -> TOutput:
@@ -234,7 +234,7 @@ class LLM_ClassificationTask(LLM_Task[TInput, TOutput]):
             raise self.RunError(
                 output.error, output) from err  # pyright: ignore
         else:
-            assert prediction in self.classes
+            assert prediction in self.labels
             output.prediction = prediction
         assert output.prediction is not None or output.error is not None
         return output

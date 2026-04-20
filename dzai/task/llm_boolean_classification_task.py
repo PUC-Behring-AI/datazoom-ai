@@ -45,32 +45,32 @@ class LLM_BooleanClassificationTask(
     Output: TypeAlias = LLM_BooleanClassificationTaskOutput  # pyright: ignore
 
     #: The "yes" class.
-    YES: ClassVar[LLM_ClassificationTask.TClass] =\
-        LLM_ClassificationTask.Class('yes')
+    YES: ClassVar[LLM_ClassificationTask.Label] =\
+        LLM_ClassificationTask.make_label('yes')
 
     #: The "no" class.
-    NO: ClassVar[LLM_ClassificationTask.TClass] =\
-        LLM_ClassificationTask.Class('no')
+    NO: ClassVar[LLM_ClassificationTask.Label] =\
+        LLM_ClassificationTask.make_label('no')
 
-    #: The two classification classes.
-    classes = (YES, NO)
+    #: The two classification labels.
+    labels = (NO, YES)
 
     _re_prediction: ClassVar[re.Pattern] =\
         re.compile(r'(yes|no|sim|não)', re.IGNORECASE)
 
     _tr_prediction: ClassVar[dict[
-        str, dict[str, LLM_ClassificationTask.TClass]]] =\
+        str, dict[str, LLM_ClassificationTask.Label]]] =\
         {'en': {},
          'pt': {'sim': YES, 'não': NO}}
 
     _tr_prediction_inv: ClassVar[
-        dict[str, dict[LLM_ClassificationTask.TClass, str]]] =\
+        dict[str, dict[LLM_ClassificationTask.Label, str]]] =\
         {'en': {},
          'pt': {YES: 'sim', NO: 'não'}}
 
     def _prediction_to_text(
             self,
-            prediction: LLM_ClassificationTask.TClass
+            prediction: LLM_ClassificationTask.Label
     ) -> str:
         return self._tr_prediction_inv[self.language].get(
             prediction, prediction)
@@ -78,17 +78,17 @@ class LLM_BooleanClassificationTask(
     def _text_to_prediction(
             self,
             text: str
-    ) -> LLM_ClassificationTask.TClass:
+    ) -> LLM_ClassificationTask.Label:
         m = self._re_prediction.match(text.strip())
         if m is None:
             raise ValueError(
                 f'failed to parse (yes/no) prediction from: {text}')
         out = m.group(1).lower()
-        prediction = LLM_ClassificationTask.Class(
+        prediction = LLM_ClassificationTask.make_label(
             self._tr_prediction[self.language].get(out, out))
-        assert prediction in self.classes
+        assert prediction in self.labels
         return prediction
 
     @override
-    def _parse_llm_output(self, text: str) -> LLM_ClassificationTask.TClass:
+    def _parse_llm_output(self, text: str) -> LLM_ClassificationTask.Label:
         return super()._parse_llm_output(self._text_to_prediction(text))

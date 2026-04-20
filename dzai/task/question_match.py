@@ -39,7 +39,7 @@ class QuestionMatchOutput(TaskOutput):
 
     #: Ground-truth (used to compute precision, recall and F1).
     ground_truth: dict[
-        tuple[Question, Question], QuestionPairMatch.TClass] | None
+        tuple[Question, Question], QuestionPairMatch.Label] | None
 
     def __str__(self) -> str:
         f: Callable[[float], str] = (lambda x: f'{x:.3f}')
@@ -154,7 +154,7 @@ class QuestionMatchOutput(TaskOutput):
     def _match_output_against_ground_truth(
             self,
             output: Iterable[QuestionPairMatchOutput],
-            actual: QuestionPairMatch.TClass
+            actual: QuestionPairMatch.Label
     ) -> Iterator[QuestionPairMatchOutput]:
         if self.ground_truth is None:
             raise AttributeError('no ground truth')
@@ -179,10 +179,10 @@ class QuestionMatch(Task[TInput, TOutput]):
 
     #: Ground-truth (used to compute precision, recall and F1).
     ground_truth: dict[
-        tuple[Question, Question], QuestionPairMatch.TClass] | None
+        tuple[Question, Question], QuestionPairMatch.Label] | None
 
     #: Default value to assume for pairs not found in ground-truth.
-    ground_truth_default: QuestionPairMatch.TClass | None
+    ground_truth_default: QuestionPairMatch.Label | None
 
     #: Helper function used to build a pair match task from two questions.
     _mk_pair_match: Callable[[Question, Question], QuestionPairMatch]
@@ -191,7 +191,7 @@ class QuestionMatch(Task[TInput, TOutput]):
             self,
             collections: Iterable[Iterable[Question]],
             ground_truth: Iterable[QuestionPairMatchInput] | None = None,
-            ground_truth_default: QuestionPairMatch.TClass | None = None,
+            ground_truth_default: QuestionPairMatch.Label | None = None,
             **kwargs: Any
     ) -> None:
         super().__init__(**kwargs)
