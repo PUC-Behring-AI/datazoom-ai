@@ -242,19 +242,21 @@ class CensusBR:
         def _load_ground_truth_csv(
                 cls,
                 path: pathlib.Path
-        ) -> Iterator[QuestionPairMatch.Example]:
+        ) -> Iterator[QuestionPairMatch.Input]:
             import csv
             cs = CensusBR()
             with open(path, 'r', encoding='utf-8') as fp:
                 for left, right, comment in csv.reader(fp):
                     if left and right:
-                        yield QuestionPairMatch.Example(
-                            cs.Q(left), cs.Q(right), QuestionPairMatch.YES)
+                        yield QuestionPairMatch.make_input(
+                            left=cs.Q(left),
+                            right=cs.Q(right),
+                            ground_truth=QuestionPairMatch.YES)
 
         @classmethod
         def load_ground_truth_common_sense(
                 cls
-        ) -> Iterable[QuestionPairMatch.Example]:
+        ) -> Iterable[QuestionPairMatch.Input]:
             """The 'common-sense' ground-truth."""
             return cls._load_ground_truth_csv(
                 _DATA_DIR / 'gold' / 'question-pair-match-common-sense.csv')

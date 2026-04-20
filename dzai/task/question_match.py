@@ -11,13 +11,22 @@ import pandas
 
 from ..model import Question
 from ..typing import Any, Callable, Iterable, Iterator, override, TypeVar
-from .abc import Task, TaskOutput
-from .question_pair_match import QuestionPairMatch, QuestionPairMatchOutput
+from .abc import Task, TaskInput, TaskOutput
+from .question_pair_match import (
+    QuestionPairMatch,
+    QuestionPairMatchInput,
+    QuestionPairMatchOutput,
+)
+
+
+@dataclasses.dataclass
+class QuestionMatchInput(TaskInput):
+    """Question match input."""
 
 
 @dataclasses.dataclass
 class QuestionMatchOutput(TaskOutput):
-    """Question match outputs."""
+    """Question match output."""
 
     #: Matching pairs (answer was "yes").
     yes: list[QuestionPairMatchOutput]
@@ -155,12 +164,14 @@ class QuestionMatchOutput(TaskOutput):
                     yield t
 
 
+TInput = TypeVar('TInput', bound=QuestionMatchInput)
 TOutput = TypeVar('TOutput', bound=QuestionMatchOutput)
 
 
-class QuestionMatch(Task[TOutput]):
+class QuestionMatch(Task[TInput, TOutput]):
     """Computes pairwise matches over collections of questions."""
 
+    _Input = QuestionMatchInput
     _Output = QuestionMatchOutput
 
     #: Question collections.
@@ -179,7 +190,7 @@ class QuestionMatch(Task[TOutput]):
     def __init__(
             self,
             collections: Iterable[Iterable[Question]],
-            ground_truth: Iterable[QuestionPairMatch.TExample] | None = None,
+            ground_truth: Iterable[QuestionPairMatchInput] | None = None,
             ground_truth_default: QuestionPairMatch.TClass | None = None,
             **kwargs: Any
     ) -> None:
@@ -194,10 +205,12 @@ class QuestionMatch(Task[TOutput]):
                     lambda: ground_truth_default)
             else:
                 self.ground_truth = dict()
-            for t in map(QuestionPairMatch.Example.check, ground_truth):
-                self.ground_truth[(t.left, t.right)] = t.prediction
-                self.ground_truth[(t.right, t.left)] = t.prediction
-        self._mk_pair_match = functools.partial(QuestionPairMatch, **kwargs)
+            for t in ground_truth:
+                assert t.ground_truth is not None
+                self.ground_truth[(t.left, t.right)] = t.ground_truth
+                self.ground_truth[(t.right, t.left)] = t.ground_truth
+        self._mk_pair_match = functools.partial(
+            QuestionPairMatch, **kwargs)  # type: ignore
 
     @override
     def _pre_run(self, **kwargs: Any) -> TOutput:

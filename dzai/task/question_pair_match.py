@@ -20,13 +20,25 @@ from ..typing import (
 )
 from .llm_boolean_classification_task import (
     LLM_BooleanClassificationTask,
+    LLM_BooleanClassificationTaskInput,
     LLM_BooleanClassificationTaskOutput,
 )
 
 
 @dataclasses.dataclass(kw_only=True)
+class QuestionPairMatchInput(LLM_BooleanClassificationTaskInput):
+    """Question pair match input."""
+
+    #: Left question.
+    left: Question
+
+    #: Right question.
+    right: Question
+
+
+@dataclasses.dataclass(kw_only=True)
 class QuestionPairMatchOutput(LLM_BooleanClassificationTaskOutput):
-    """Question pair match outputs."""
+    """Question pair match output."""
 
     #: Left question.
     left: Question
@@ -75,13 +87,25 @@ class QuestionPairMatchOutput(LLM_BooleanClassificationTaskOutput):
         return self.to_markdown()
 
 
-TOutput = TypeVar('TOutput', bound=QuestionPairMatchOutput)
+TInput = TypeVar(
+    'TInput',
+    bound=QuestionPairMatchInput,
+    default=QuestionPairMatchInput,
+)
+TOutput = TypeVar(
+    'TOutput',
+    bound=QuestionPairMatchOutput,
+    default=QuestionPairMatchOutput)
 
 
-class QuestionPairMatch(LLM_BooleanClassificationTask[TOutput]):
+class QuestionPairMatch(LLM_BooleanClassificationTask[TInput, TOutput]):
     """Tests whether two questions are similar (yes/no)."""
 
+    _Input = QuestionPairMatchInput   # type: ignore
     _Output = QuestionPairMatchOutput  # type: ignore
+
+    Input: TypeAlias = QuestionPairMatchInput  # pyright: ignore
+    Ouptut: TypeAlias = QuestionPairMatchOutput  # pyright: ignore
 
     #: Prompt template indexed by language tag.
     default_prompt_templates = {
@@ -90,69 +114,55 @@ class QuestionPairMatch(LLM_BooleanClassificationTask[TOutput]):
         'en': LLM_BooleanClassificationTask._load_default_prompt_template(
             'question-pair-match-en.mustache')}
 
-    @dataclasses.dataclass
-    class Example:
-
-        #: Left question.
-        left: Question
-
-        #: Right question.
-        right: Question
-
-        #: Model prediction.
-        prediction: QuestionPairMatch.TClass
-
-        @classmethod
-        def check(cls, arg: Any) -> Self:
-            if isinstance(arg, cls):
-                return arg
-            else:
-                return cls(*arg)
-
-    TExample: TypeAlias = tuple[
-        Question, Question, LLM_BooleanClassificationTask.TClass] | Example
-
-    #: Left question.
-    left: Question
-
-    #: Right question.
-    right: Question
-
-    #: Examples.
-    examples: Sequence[Example]
-
     def __init__(
             self,
             left: Question,
             right: Question,
-            examples: Iterable[TExample] | None = None,
+            examples: (Iterable[TInput]
+                       | Iterable[tuple[
+                           Question, Question,
+                           LLM_BooleanClassificationTask.TClass | str]]
+                       | None) = None,
             **kwargs: Any
     ) -> None:
-        super().__init__(**kwargs)
-        self.left = Question.check(left)
-        self.right = Question.check(right)
-        self.examples = list(map(self.Example.check, examples or []))
+        self.input = self.make_input(
+            left=Question.check(left),
+            right=Question.check(right))
+        super().__init__(examples=examples, **kwargs)  # type: ignore
+
+    @override
+    def _check_examples(self, examples: Any) -> Sequence[TInput]:
+        def it() -> Iterator[TInput]:
+            for example in (examples or []):
+                if isinstance(example, tuple):
+                    left, right, ground_truth = example
+                    yield self.make_input(
+                        left=left, right=right, ground_truth=ground_truth)
+                else:
+                    yield example
+        return super()._check_examples(it())
 
     @override
     def _generate_llm_input(self) -> str:
         return self.prompt_template.format(
-            left=self.left.to_plain_text(single_line=True),
-            right=self.right.to_plain_text(single_line=True),
+            left=self.input.left.to_plain_text(single_line=True),
+            right=self.input.right.to_plain_text(single_line=True),
             examples=[self._generate_llm_input_format_example(ex)
                       for ex in self.examples])
 
     def _generate_llm_input_format_example(
             self,
-            example: Example
+            example: TInput
     ) -> dict[str, str]:
+        assert example.ground_truth is not None
         return {'left': example.left.to_plain_text(single_line=True),
                 'right': example.right.to_plain_text(single_line=True),
                 'prediction': self._prediction_to_text(
-                    example.prediction).upper()}
+                    example.ground_truth).upper()}
 
     @override
     def _pre_run(self, **kwargs: Any) -> TOutput:
         return super()._pre_run(
-            left=self.left,
-            right=self.right,
+            left=self.input.left,
+            right=self.input.right,
             **kwargs)

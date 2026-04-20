@@ -7,16 +7,16 @@ import abc
 import dataclasses
 import json
 
-from ..typing import Any, cast, ClassVar, Generic, Self, TypeVar
+from ..typing import Any, cast, ClassVar, Generic, Self, TypeAlias, TypeVar
 
 
 @dataclasses.dataclass
-class TaskOutput:
-    """Base class for task outputs."""
+class TaskData:
+    """Base class for task data."""
 
     @classmethod
     def check(cls, value: Any) -> Self:
-        """Coerces the given value to task outputs."""
+        """Coerces the given value to task data."""
         if isinstance(value, cls):
             return value
         elif isinstance(value, dict):
@@ -32,33 +32,53 @@ class TaskOutput:
 
     @classmethod
     def of_dict(cls, t: dict[str, Any]) -> Self:
-        """Converts dictionary to task outputs."""
+        """Converts dictionary to task data."""
         return cls._of_kwargs(**t)
 
     def to_dict(self) -> dict[str, Any]:
-        """Converts task outputs to dictionary."""
+        """Converts task data to dictionary."""
         return dict()
 
     @classmethod
     def of_json(cls, s: str) -> Self:
-        """Converts JSON string to task outputs."""
+        """Converts JSON string to task data."""
         return cls.of_dict(json.loads(s))
 
     def to_json(self, **kwargs: Any) -> str:
-        """Converts task outputs to JSON string."""
+        """Converts task data to JSON string."""
         return json.dumps(self.to_dict(), **kwargs)
 
 
+@dataclasses.dataclass
+class TaskInput(TaskData):
+    """Base class for task input."""
+
+
+@dataclasses.dataclass
+class TaskOutput(TaskData):
+    """Base class for task output."""
+
+
+TInput = TypeVar('TInput', bound=TaskInput, default=TaskInput)
 TOutput = TypeVar('TOutput', bound=TaskOutput, default=TaskOutput)
 
 
-class Task(Generic[TOutput]):
+class Task(Generic[TInput, TOutput]):
     """Base class for tasks."""
 
+    _Input: ClassVar[type[TaskInput]] = TaskInput
     _Output: ClassVar[type[TaskOutput]] = TaskOutput
 
+    Input: TypeAlias = TaskInput
+    Output: TypeAlias = TaskOutput
+
     @classmethod
-    def Output(cls, *args: Any, **kwargs: Any) -> TOutput:
+    def make_input(cls, *args: Any, **kwargs: Any) -> TInput:
+        """Creates task input from the given arguments."""
+        return cast(TInput, cls._Input(*args, **kwargs))
+
+    @classmethod
+    def make_output(cls, *args: Any, **kwargs: Any) -> TOutput:
         """Creates task output from the given arguments."""
         return cast(TOutput, cls._Output(*args, **kwargs))
 
@@ -72,7 +92,10 @@ class Task(Generic[TOutput]):
             super().__init__(message)
             self.output = output
 
-    def __init__(self, **kwargs: Any) -> None:
+    #: Task input.
+    input: TInput
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
         pass
 
     def run(self) -> TOutput:
@@ -80,7 +103,7 @@ class Task(Generic[TOutput]):
         return self._post_run(self._run(self._pre_run()))
 
     def _pre_run(self, /, **kwargs) -> TOutput:
-        return self.Output(**kwargs)
+        return self.make_output(**kwargs)
 
     @abc.abstractmethod
     def _run(self, output: TOutput) -> TOutput:

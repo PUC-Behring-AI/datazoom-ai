@@ -9,15 +9,20 @@ import logging
 from langchain_core.language_models import BaseChatModel
 from langchain_core.prompts import PromptTemplate
 
-from ..typing import Any, Final, override, TypeVar
-from .abc import Task, TaskOutput
+from ..typing import Any, Final, override, TypeAlias, TypeVar
+from .abc import Task, TaskInput, TaskOutput
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
 @dataclasses.dataclass
+class LLM_TaskInput(TaskInput):
+    """LLM task input."""
+
+
+@dataclasses.dataclass
 class LLM_TaskOutput(TaskOutput):
-    """LLM task outputs."""
+    """LLM task output."""
 
     #: LLM model dump (obtained via LangChain).
     model_dump: dict[str, Any]
@@ -29,13 +34,18 @@ class LLM_TaskOutput(TaskOutput):
         return t
 
 
+TInput = TypeVar('TInput', bound=LLM_TaskInput, default=LLM_TaskInput)
 TOutput = TypeVar('TOutput', bound=LLM_TaskOutput, default=LLM_TaskOutput)
 
 
-class LLM_Task(Task[TOutput]):
+class LLM_Task(Task[TInput, TOutput]):
     """LLM-backed task."""
 
+    _Input = LLM_TaskInput
     _Output = LLM_TaskOutput
+
+    Input: TypeAlias = LLM_TaskInput  # pyright: ignore
+    Output: TypeAlias = LLM_TaskOutput  # pyright: ignore
 
     @classmethod
     def _load_default_prompt_template(
