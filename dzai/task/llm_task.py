@@ -29,7 +29,7 @@ class LLM_TaskResults(TaskResults):
         return t
 
 
-TResults = TypeVar('TResults', bound=LLM_TaskResults)
+TResults = TypeVar('TResults', bound=LLM_TaskResults, default=LLM_TaskResults)
 
 
 class LLM_Task(Task[TResults]):

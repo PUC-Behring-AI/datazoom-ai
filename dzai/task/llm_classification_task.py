@@ -92,7 +92,10 @@ class LLM_ClassificationTaskResults(LLM_TaskResults):
             return None
 
 
-TResults = TypeVar('TResults', bound=LLM_ClassificationTaskResults)
+TResults = TypeVar(
+    'TResults',
+    bound=LLM_ClassificationTaskResults,
+    default=LLM_ClassificationTaskResults)
 
 
 class LLM_ClassificationTask(LLM_Task[TResults]):

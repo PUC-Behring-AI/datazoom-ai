@@ -49,7 +49,7 @@ class TaskResults:
         return json.dumps(self.to_dict(), **kwargs)
 
 
-TResults = TypeVar('TResults', bound=TaskResults)
+TResults = TypeVar('TResults', bound=TaskResults, default=TaskResults)
 
 
 class Task(Generic[TResults]):
