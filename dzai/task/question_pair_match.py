@@ -27,19 +27,14 @@ class QuestionPairMatch1(C[tuple[Question, Question]]):
 
         @classmethod
         @override
-        def _of_kwargs(
-                cls,
-                left: dict[str, Any],
-                right: dict[str, Any],
-                **kwargs: Any
-        ) -> Self:
+        def _of_kwargs(cls, /, **kwargs: Any) -> Self:
             return super()._of_kwargs(
-                left=Question.of_dict(left),
-                right=Question.of_dict(right),
+                left=Question.of_dict(kwargs.pop('left')),
+                right=Question.of_dict(kwargs.pop('right')),
                 **kwargs)
 
         @override
-        def to_dict(self) -> str:
+        def to_dict(self) -> dict[str, Any]:
             t = super().to_dict()
             t['left'] = self.left.to_dict()
             t['right'] = self.right.to_dict()
@@ -84,14 +79,10 @@ class QuestionPairMatch(BulkC[tuple[Question, Question]]):
 
         @classmethod
         @override
-        def _of_kwargs(
-                cls,
-                output: Sequence[dict[str, Any]],
-                **kwargs: Any
-        ) -> Self:
+        def _of_kwargs(cls, /, **kwargs: Any) -> Self:
             return super()._of_kwargs(
                 output=[QuestionPairMatch1.Results.of_dict(out)
-                        for out in output], **kwargs)
+                        for out in kwargs.pop('output')], **kwargs)
 
         def _repr_markdown_(self) -> str:
             import pandas

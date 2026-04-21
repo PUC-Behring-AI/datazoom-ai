@@ -70,7 +70,7 @@ class Classification(Task[TInput, Label]):
         message_text: str | None = None
 
         @override
-        def to_dict(self) -> str:
+        def to_dict(self) -> dict[str, Any]:
             t = super().to_dict()
             if self.output is not None:
                 t['output'] = self.output
@@ -317,11 +317,12 @@ class BulkClassification(
 
         @classmethod
         @override
-        def _of_kwargs(cls, labels: Sequence[str], **kwargs: Any) -> Self:
-            return super()._of_kwargs(labels=tuple(labels), **kwargs)
+        def _of_kwargs(cls, /, **kwargs: Any) -> Self:
+            return super()._of_kwargs(
+                labels=tuple(kwargs.pop('labels')), **kwargs)
 
         @override
-        def to_dict(self) -> str:
+        def to_dict(self) -> dict[str, Any]:
             t = super().to_dict()
             if self.output is not None:
                 t['output'] = [out.to_dict() for out in self.output]

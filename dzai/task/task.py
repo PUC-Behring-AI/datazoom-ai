@@ -28,7 +28,7 @@ class Task(Generic[TInput, TOutput]):
         error: str | None
 
         @classmethod
-        def _of_kwargs(cls, **kwargs: Any) -> Self:
+        def _of_kwargs(cls, /, **kwargs: Any) -> Self:
             return cls(**kwargs)
 
         @classmethod
