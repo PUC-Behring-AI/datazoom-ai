@@ -13,9 +13,7 @@ import re
 import pandas
 
 from ..model import Itemization, Question, Variable
-from ..task.question_pair_match import \
-    PairwiseQuestionMatch as _PairwiseQuestionMatch
-from ..task.question_pair_match import SingleQuestionPairMatch
+from ..task import PairwiseQuestionMatch as _PairwiseQuestionMatch
 from ..typing import (
     Any,
     Callable,
@@ -45,6 +43,9 @@ class CensusBR:
     #: Singleton instance.
     _instance: ClassVar[CensusBR | None] = None
 
+    #: Flag that indicates whether singleton instance was initialized.
+    _instance_init_called: ClassVar[bool] = False
+
     def __new__(cls, *args: Any, **kwargs: Any) -> Self:
         if cls._instance is None:
             cls._instance = super().__new__(cls)
@@ -72,19 +73,24 @@ class CensusBR:
     _re_split_label: ClassVar[re.Pattern] = re.compile(r'^(\d+)\.(.*)')
 
     def __init__(self) -> None:
+        if self._instance_init_called:
+            return              # nothing to do
         self.questions = []
         self.questions_by_label = dict()
         self.questions_by_year = collections.defaultdict(list)
         self.variables = []
         self.variables_by_label = dict()
         self.variables_by_year = collections.defaultdict(list)
+        num_qs, num_vs = 0, 0
         for obj in Itemization.of_markdown_dir(_DATA_DIR):
             if isinstance(obj, Question):
                 self.questions.append(obj)  # type: ignore
                 self.questions_by_label[obj.label] = obj
+                num_qs += 1
             elif isinstance(obj, Variable):
                 self.variables.append(obj)  # type: ignore
                 self.variables_by_label[obj.label] = obj
+                num_vs += 1
             else:
                 _logger.warn(
                     'unexpected itemization type: %s', type(obj))
@@ -101,6 +107,10 @@ class CensusBR:
                 self.variables_by_year[year].append(obj)  # type: ignore
             else:
                 raise RuntimeError('should not get here')
+        _logger.debug(
+            'loaded %d questions, %d variables from %s',
+            num_qs, num_vs, _DATA_DIR)
+        type(self)._instance_init_called = True
 
     def __str__(self) -> str:
         f: Callable[[float], str] = (lambda x: f'{x:.1f}')
@@ -240,23 +250,20 @@ class CensusBR:
         """Census BR pairwise question match."""
 
         @classmethod
-        def _load_gold_csv(
+        def _load_ground_truth_csv(
                 cls,
                 path: pathlib.Path
-        ) -> Iterator[SingleQuestionPairMatch.Input]:
+        ) -> Iterator[tuple[tuple[Question, Question], str]]:
             import csv
             cs = CensusBR()
             with open(path, 'r', encoding='utf-8') as fp:
                 for left, right, comment in csv.reader(fp):
                     if left and right:
-                        yield SingleQuestionPairMatch.make_input(
-                            left=cs.Q(left),
-                            right=cs.Q(right),
-                            actual_label=SingleQuestionPairMatch.YES)
+                        yield (cs.Q(left), cs.Q(right)), 'yes'
 
         @classmethod
-        def load_gold_common_sense(
+        def load_ground_truth_common_sense(
                 cls
-        ) -> Iterable[SingleQuestionPairMatch.Input]:
-            return cls._load_gold_csv(
+        ) -> Iterable[tuple[tuple[Question, Question], str]]:
+            return cls._load_ground_truth_csv(
                 _DATA_DIR / 'gold' / 'question-pair-match-common-sense.csv')

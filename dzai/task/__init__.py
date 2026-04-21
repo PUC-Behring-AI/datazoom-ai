@@ -3,9 +3,14 @@
 
 from __future__ import annotations
 
-from .question_pair_match import PairwiseQuestionMatch, QuestionPairMatch
+from .question_pair_match import (
+    PairwiseQuestionMatch,
+    QuestionPairMatch,
+    QuestionPairMatch1,
+)
 
 __all__ = (
     'PairwiseQuestionMatch',
     'QuestionPairMatch',
+    'QuestionPairMatch1',
 )

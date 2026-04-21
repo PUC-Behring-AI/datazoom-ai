@@ -5,8 +5,8 @@ from __future__ import annotations
 
 import abc
 import dataclasses
-import functools
 import logging
+import re
 
 from langchain_core.language_models import BaseChatModel
 from langchain_core.prompts import PromptTemplate
@@ -18,134 +18,72 @@ from ..typing import (
     ClassVar,
     Final,
     Iterable,
-    Iterator,
     NewType,
     override,
     Sequence,
     TypeAlias,
     TypeVar,
 )
-from .abc import Task, TaskInput, TaskOutput
+from .task import Task
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
+TInput = TypeVar('TInput')
 
 #: Type of classification labels.
-ClassificationLabel = NewType('ClassificationLabel', str)
+Label = NewType('Label', str)
 
 
-@dataclasses.dataclass
-class ClassificationInput(TaskInput):
-    """LLM-backed classification task input."""
-
-    #: The actual label (ground-truth, if known).
-    actual_label: ClassificationLabel | None = None
-
-
-@dataclasses.dataclass
-class ClassificationOutput(TaskOutput):
-    """LLM-backed classification task output."""
-
-    #: LLM model dump (obtained via LangChain).
-    model_dump: dict[str, Any]
-
-    #: The language tag used in the task.
-    language: str
-
-    #: The prompt string used in the task.
-    prompt: str
-
-    #: LLM message model dump (obtained via LangChain).
-    message_model_dump: dict[str, Any] | None = None
-
-    #: Message text (obtained via LangChain).
-    message_text: str | None = None
-
-    #: The class predicted by the LLM.
-    predicted_label: str | None = None
-
-    #: The actual label (ground-truth).
-    actual_label: ClassificationLabel | None = None
-
-    #: Error message.
-    error: str | None = None
-
-    @override
-    def to_dict(self) -> dict[str, Any]:
-        t = super().to_dict()
-        t['model_dump'] = self.model_dump
-        t['language'] = self.language
-        t['prompt'] = self.prompt
-        t['message_model_dump'] = self.message_model_dump
-        t['message_text'] = self.message_text
-        t['predicted_label'] = self.predicted_label
-        t['actual_label'] = self.actual_label
-        t['error'] = self.error
-        return t
-
-    @property
-    def total_duration(self) -> float | None:
-        """Total duration in seconds."""
-        if self.message_model_dump:
-            return (self.message_model_dump
-                    ['response_metadata']['total_duration'] / 1e9)
-        else:
-            return None
-
-    @property
-    def input_tokens(self) -> int | None:
-        """Number of tokens sent to the LLM."""
-        if self.message_model_dump:
-            return (self.message_model_dump
-                    ['usage_metadata']['input_tokens'])
-        else:
-            return None
-
-    @property
-    def output_tokens(self) -> int | None:
-        """Number of tokens received from the LLM."""
-        if self.message_model_dump:
-            return (self.message_model_dump
-                    ['usage_metadata']['output_tokens'])
-        else:
-            return None
-
-
-TInput = TypeVar(
-    'TInput',
-    bound=ClassificationInput,
-    default=ClassificationInput)
-TOutput = TypeVar(
-    'TOutput',
-    bound=ClassificationOutput,
-    default=ClassificationOutput)
-
-
-class Classification(Task[TInput, TOutput]):
+class Classification(Task[TInput, Label]):
     """LLM-backed classification task."""
 
-    _Input = ClassificationInput
-    _Output = ClassificationOutput  # type: ignore
+    #: Alias for the type of classification labels.
+    Label: TypeAlias = Label
 
-    Input: TypeAlias = ClassificationInput  # pyright: ignore
-    Output: TypeAlias = ClassificationOutput  # pyright: ignore
+    #: Classification label constructor.
+    as_label = Label
 
-    Label: TypeAlias = ClassificationLabel
-    make_label = ClassificationLabel
+    @dataclasses.dataclass
+    class Results(Task.Results[Label]):
+        """LLM-backed classification task results."""
 
-    #: Default language.
+        #: LLM model digest (computed from model dump).
+        model_digest: str
+
+        #: LLM model dump (obtained via LangChain).
+        model_dump: dict[str, Any]
+
+        #: The language tag used in the task.
+        language: str
+
+        #: The prompt string used in the task.
+        prompt: str
+
+        #: Ground-truth (true label, if known).
+        ground_truth: Label | None = None
+
+        #: LLM message model dump (obtained via LangChain).
+        message_model_dump: dict[str, Any] | None = None
+
+        #: Message text (obtained via LangChain).
+        message_text: str | None = None
+
+    #: Default language tag.
     default_language: ClassVar[str] = 'en'
 
     #: Default prompt templates (indexed by language tag).
     default_prompt_templates: ClassVar[dict[str, PromptTemplate]]
 
-    #: The labels to be considered in classification.
+    #: Classification labels (must be set in subclass).
     labels: ClassVar[tuple[Label, ...]]
 
     #: Examples.
-    examples: Sequence[TInput]
+    examples: Sequence[tuple[TInput, Label]]
 
-    #: Language.
+    #: Ground-truth.
+    ground_truth: Label | None
+
+    #: Language tag.
     language: str
 
     #: Prompt template.
@@ -192,19 +130,19 @@ class Classification(Task[TInput, TOutput]):
             else:
                 raise ValueError(f'bad provider: {provider}')
 
-    @abc.abstractmethod
     def __init__(
             self,
-            examples: Iterable[TInput] | None = None,
-            actual_label: Label | None = None,
+            input: TInput,
+            examples: Iterable[tuple[TInput, Label | str]] | None = None,
+            ground_truth: Label | str | None = None,
             language: str | None = None,
             prompt_template: PromptTemplate | str | None = None,
             llm: BaseChatModel | None = None,
             **kwargs: Any
     ) -> None:
-        super().__init__(**kwargs)
+        super().__init__(input)
         self.examples = self._check_examples(examples)
-        self.input.actual_label = self._check_actual_label(actual_label)
+        self.ground_truth = self._check_ground_truth(ground_truth)
         self.language = self._check_language(language)
         self.prompt_template = self._check_prompt_template(
             prompt_template, self.language)
@@ -212,22 +150,15 @@ class Classification(Task[TInput, TOutput]):
 
     def _check_examples(
             self,
-            examples: Iterable[TInput] | None
-    ) -> Sequence[TInput]:
-        def it() -> Iterator[TInput]:
-            for example in (examples or []):
-                assert isinstance(example, self._Input), example
-                if example.actual_label is None:
-                    raise ValueError(
-                        f'bad example (no ground truth): {example}')
-                yield cast(TInput, example)
-        return list(it())
+            examples: Iterable[tuple[TInput, Label | str]] | None
+    ) -> Sequence[tuple[TInput, Label]]:
+        return examples or []   # type: ignore
 
-    def _check_actual_label(
+    def _check_ground_truth(
             self,
-            actual_label: Label | None
+            ground_truth: Label | str | None
     ) -> Label | None:
-        return actual_label
+        return Label(ground_truth) if ground_truth is not None else None
 
     def _check_language(self, language: str | None) -> str:
         if language is None:
@@ -254,6 +185,13 @@ class Classification(Task[TInput, TOutput]):
         return (t.get('ls_provider', 'unknown') + '-'
                 + t.get('ls_model_name', 'unknown'))
 
+    @property
+    def _llm_provider_and_model_digest(self) -> str:
+        import hashlib
+        s = (self._llm_provider_and_model_name + ' '
+             + self._llm.model_dump_json(exclude_unset=True))
+        return hashlib.sha256(s.encode('utf-8')).hexdigest()
+
     def _pre_invoke(self, input: str) -> str:
         _logger.debug(
             'invoking model <%s> with input:\n%s',
@@ -273,126 +211,272 @@ class Classification(Task[TInput, TOutput]):
     @abc.abstractmethod
     def _parse_llm_output(self, text: str) -> Label:
         if text not in self.labels:
-            raise ValueError(f'no such classification class: {text}')
-        return cast(ClassificationLabel, text)
+            raise ValueError(f'no such classification label: {text}')
+        return cast(Label, text)
 
     @override
-    def _pre_run(self, **kwargs: Any) -> TOutput:
-        return super()._pre_run(
+    def _make_results(self, /, **kwargs: Any) -> Results:
+        return super()._make_results(  # type: ignore
+            model_digest=self._llm_provider_and_model_digest,
             model_dump=self._llm.model_dump(),
             language=self.language,
             prompt=self._generate_llm_input(),
-            actual_label=self.input.actual_label,
+            ground_truth=self.ground_truth,
             **kwargs)
 
     @override
-    def _run(self, output: TOutput) -> TOutput:
-        message = self._llm.invoke(self._pre_invoke(output.prompt))
-        output.message_model_dump = message.model_dump()
-        output.message_text = message.text
-        output.error = None
+    def _run(self) -> Results:
+        results = self._make_results()
+        message = self._llm.invoke(self._pre_invoke(results.prompt))
+        results.message_model_dump = message.model_dump()
+        results.message_text = message.text
         try:
             predicted_label = self._parse_llm_output(
                 self._post_invoke(message.text))
         except ValueError as err:
             _logger.error(err)
-            output.error = str(err)
-            raise self.RunError(
-                output.error, output) from err  # pyright: ignore
+            results.error = str(err)
+            raise self.Error(
+                results.error, results=results) from err  # pyright: ignore
         else:
             assert predicted_label in self.labels
-            output.predicted_label = predicted_label
-        assert output.predicted_label is not None or output.error is not None
-        return output
+            results.output = predicted_label  # type: ignore
+        assert results.output is not None or results.error is not None
+        return results
 
 
-@dataclasses.dataclass
-class BulkClassificationInput(TaskInput):
-    """LLM-backed bulk classification task input."""
+class BooleanClassification(Classification[TInput]):
+    """LLM-backed boolean (yes/no) classification task."""
 
-    #: Sequence of sub-task inputs.
-    inputs: Sequence[ClassificationInput]
+    #: The "yes" label.
+    YES: ClassVar[Classification.Label] = Label('yes')
 
+    #: The "no" label.
+    NO: ClassVar[Classification.Label] = Label('no')
 
-@dataclasses.dataclass
-class BulkClassificationOutput(TaskOutput):
-    """LLM-backed bulk classification task output."""
+    #: Boolean classification labels.
+    labels = (NO, YES)
 
-    #: Sequence of sub-task outputs.
-    outputs: Sequence[ClassificationOutput]
+    _re_label: ClassVar[re.Pattern] =\
+        re.compile(r'(yes|no|sim|não)', re.IGNORECASE)
+
+    _tr_text_to_label: ClassVar[dict[str, dict[str, Label]]] =\
+        {'en': {},
+         'pt': {'sim': YES, 'não': NO}}
+
+    _tr_label_to_text: ClassVar[dict[str, dict[Label, str]]] =\
+        {'en': {},
+         'pt': {YES: 'sim', NO: 'não'}}
+
+    def _label_to_text(self, label: Label) -> str:
+        return self._tr_label_to_text[self.language].get(label, label)
+
+    def _text_to_label(self, text: str) -> Label:
+        m = self._re_label.match(text.strip())
+        if m is None:
+            raise ValueError(
+                f'failed to parse (yes/no) label from: {text}')
+        out = m.group(1).lower()
+        label = Label(self._tr_text_to_label[self.language].get(out, out))
+        assert label in self.labels
+        return label
 
     @override
-    def to_dict(self) -> dict[str, Any]:
-        t = super().to_dict()
-        t['outputs'] = [out.to_dict() for out in self.outputs]
-        return t
+    def _parse_llm_output(self, text: str) -> Label:
+        return super()._parse_llm_output(self._text_to_label(text))
 
 
-TBulkInput = TypeVar(
-    'TBulkInput',
-    bound=BulkClassificationInput,
-    default=BulkClassificationInput)
-TBulkOutput = TypeVar(
-    'TBulkOutput',
-    bound=BulkClassificationOutput,
-    default=BulkClassificationOutput)
-
-
-class BulkClassification(Task[TBulkInput, TBulkOutput]):
+class BulkClassification(
+        Task[Sequence[TInput], Sequence[Classification.Results]]):
     """LLM-backed bulk classification task."""
 
-    _Input = BulkClassificationInput
-    _Output = BulkClassificationOutput
+    @dataclasses.dataclass
+    class Results(Task.Results[Sequence[Classification.Results]]):
+        """LLM-backed bulk classification task results."""
 
-    Input: TypeAlias = ClassificationInput  # pyright: ignore
-    Output: TypeAlias = ClassificationOutput  # pyright: ignore
+        #: Whether to assume a boolean classification.
+        labels: tuple[Classification.Label, ...] | None = None
 
-    #: Actual labels.
-    actual_labels: Sequence[ClassificationInput] | None
+        #: Whether ground-truth is available.
+        ground_truth: bool = False
 
-    #: Default actual-label to be used if not found in `actual_labels`.
-    actual_labels_default: Classification.Label | None
+        def _check_labels_and_ground_truth(self) -> None:
+            if self.labels is None:
+                raise ValueError('no labels')
+            if self.ground_truth is False:
+                raise ValueError('no ground truth')
 
-    #: Helper function used to build a subtask from the given input.
-    _make_subtask_callback: Callable[[ClassificationInput], Classification]
+        @property
+        def predicted_labels(self) -> Sequence[Label]:
+            """The predicted labels of all classification results."""
+            self._check_labels_and_ground_truth()
+            assert self.output
+            return [t.output for t in self.output if t.output is not None]
+
+        @property
+        def predicted_indices(self) -> Sequence[int]:
+            """The predicted labels as indices."""
+            assert self.labels
+            return list(map(self.labels.index, self.predicted_labels))
+
+        @property
+        def true_labels(self) -> Sequence[Label]:
+            """The true labels of all classification results."""
+            self._check_labels_and_ground_truth()
+            assert self.output
+            return [t.ground_truth for t in self.output  # type: ignore
+                    if t.output is not None]
+
+        @property
+        def true_indices(self) -> Sequence[int]:
+            """The true labels as indices."""
+            assert self.labels
+            return list(map(self.labels.index, self.true_labels))
+
+        def accuracy_score(self, **kwargs: Any) -> float:
+            """Gets the accuracy score of the results."""
+            from sklearn.metrics import accuracy_score  # type: ignore
+            return accuracy_score(
+                self.true_labels, self.predicted_labels, **kwargs)
+
+        def precision_score(self, **kwargs: Any) -> float:
+            """Gets the precision score of the results."""
+            from sklearn.metrics import precision_score  # type: ignore
+            return precision_score(
+                self.true_indices, self.predicted_indices,
+                labels=self.labels, **kwargs)
+
+        def recall_score(self, **kwargs: Any) -> float:
+            """Gets the recall score of the results."""
+            from sklearn.metrics import recall_score  # type: ignore
+            return recall_score(
+                self.true_indices, self.predicted_indices,
+                labels=self.labels, **kwargs)
+
+        def f1_score(self, **kwargs: Any) -> float:
+            """Gets the recall score of the results."""
+            from sklearn.metrics import f1_score  # type: ignore
+            return f1_score(
+                self.true_indices, self.predicted_indices,
+                labels=self.labels, **kwargs)
+
+        def precision_recall_fscore_support(
+                self,
+                **kwargs: Any,
+        ) -> tuple[Any, Any, Any, Any]:
+            """Gets precision, recall, F-measure, and support."""
+            from sklearn.metrics import (  # type: ignore
+                precision_recall_fscore_support,
+            )
+            return precision_recall_fscore_support(
+                self.true_indices,
+                self.predicted_indices,
+                average=kwargs.get('average', 'binary'),
+                **kwargs)
+
+        def classification_report(self, **kwargs: Any) -> str | dict[str, Any]:
+            """Gets the classification report of the results."""
+            from sklearn.metrics import classification_report  # type: ignore
+            return classification_report(
+                self.true_labels, self.predicted_labels, **kwargs)
+
+        def confusion_matrix(self, **kwargs: Any) -> Any:
+            """Gets the confusion matrix of the results."""
+            from sklearn.metrics import confusion_matrix  # type: ignore
+            return confusion_matrix(
+                self.true_labels, self.predicted_labels,
+                labels=self.labels, **kwargs)
+
+        def confusion_matrix_display(self, **kwargs) -> Any:
+            """Gets the confusion matrix display of results."""
+            from sklearn.metrics import ConfusionMatrixDisplay  # type: ignore
+            return ConfusionMatrixDisplay.from_predictions(
+                self.true_labels, self.predicted_labels,
+                labels=self.labels, **kwargs)
+
+    #: Ground-truth.
+    ground_truth: Sequence[tuple[TInput, Label]] | None
+
+    #: Fallback ground-truth (used if input is not found in `ground-truth`).
+    ground_truth_fallback: Label | None
+
+    #: Callback used to build a classification task from the given input.
+    _classification_task_cb: Callable[[TInput], Classification[TInput]]
 
     def __init__(
             self,
-            actual_labels: Iterable[ClassificationInput] | None = None,
-            actual_labels_default: Classification.Label | None = None,
-            **kwargs: Any,
+            input: Sequence[TInput],
+            ground_truth: Iterable[tuple[TInput, Label | str]] | None = None,
+            ground_truth_fallback: Label | str | None = None,
+            **kwargs: Any
     ) -> None:
-        if actual_labels is None:
-            self.actual_labels = None
+        super().__init__(list(input))
+        self.ground_truth = self._check_ground_truth(ground_truth)
+        self.ground_truth_fallback = self._check_ground_truth_fallback(
+            ground_truth_fallback)
+        self._classification_task_cb = self._make_classification_task_cb(
+            **kwargs)
+
+    def _check_ground_truth(
+            self,
+            ground_truth: Iterable[tuple[TInput, Label | str]] | None
+    ) -> Sequence[tuple[TInput, Label]] | None:
+        if ground_truth is not None:
+            return list(ground_truth)  # type: ignore
         else:
-            self.actual_labels = list(actual_labels)
-        self.actual_labels_default = actual_labels_default
-        self._make_subtask_callback = functools.partial(
-            self._make_subtask, **kwargs)
-        super().__init__(**kwargs)
+            return None
+
+    def _check_ground_truth_fallback(
+            self,
+            ground_truth_fallback: Label | str | None
+    ) -> Label | None:
+        return ground_truth_fallback  # type: ignore
+
+    def _make_classification_task_cb(
+            self,
+            **kwargs: Any
+    ) -> Callable[[TInput], Classification[TInput]]:
+        def cb(input: TInput) -> Classification[TInput]:
+            ground_truth: Classification.Label | None =\
+                self.ground_truth_fallback
+            if self.ground_truth is not None:
+                for x, gt in self.ground_truth:
+                    if x == input:
+                        ground_truth = gt
+                        break
+            return self._make_classification_task(
+                input, ground_truth=ground_truth, **kwargs)
+        return cb
 
     @abc.abstractmethod
-    def _make_subtask(
+    def _make_classification_task(
             self,
-            input: ClassificationInput,
+            input: TInput,
             **kwargs: Any
-    ) -> Classification:
+    ) -> Classification[TInput]:
         raise NotImplementedError
 
     @override
-    def _pre_run(self, **kwargs: Any) -> TBulkOutput:
-        return super()._pre_run(
-            outputs=[],
-            **kwargs)
+    def _make_results(self, /, **kwargs: Any) -> Results:
+        return super()._make_results(  # type: ignore
+            ground_truth=self.ground_truth is not None, **kwargs)
 
     @override
-    def _run(self, output: TBulkOutput) -> TBulkOutput:
+    def _run(self) -> Task.Results[Sequence[Classification.Results]]:
         try:
             import tqdm
             progress = (lambda x: tqdm.tqdm(list(x)))
         except ImportError:
             progress = (lambda x: x)
-        for input in progress(self.input.inputs):
-            output.outputs.append(  # type: ignore
-                self._make_subtask_callback(input).run())
-        return output
+        results = self._make_results()
+        results.output = []
+        for input in progress(self.input):
+            try:
+                task = self._classification_task_cb(input)
+                results.labels = task.labels
+                results.output.append(task.run())  # type: ignore
+            except self.Error as err:
+                assert err.results is not None
+                results.error = str(err)  # last error message
+                results.output.append(err.results)  # type: ignore
+        return results

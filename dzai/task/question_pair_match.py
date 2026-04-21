@@ -7,222 +7,115 @@ import dataclasses
 import itertools
 
 from ..model import Question
-from ..typing import (
-    Any,
-    Iterable,
-    Iterator,
-    override,
-    Self,
-    Sequence,
-    TypeAlias,
-    TypeVar,
-)
-from .boolean_classification import (
-    BooleanClassification,
-    BooleanClassificationInput,
-    BooleanClassificationOutput,
-)
-from .classification import (
-    BulkClassification,
-    BulkClassificationInput,
-    BulkClassificationOutput,
-    Classification,
-)
+from ..typing import Any, Iterable, Iterator, override, Sequence
+from .classification import BooleanClassification as C
+from .classification import BulkClassification as BulkC
 
 
-@dataclasses.dataclass(kw_only=True)
-class SingleQuestionPairMatchInput(BooleanClassificationInput):
-    """Question pair match input."""
+class QuestionPairMatch1(C[tuple[Question, Question]]):
+    """Computes question similarity over a single pair of questions."""
 
-    #: Left question.
-    left: Question
+    @dataclasses.dataclass(kw_only=True)
+    class Results(C.Results):
+        """Question pair match results."""
 
-    #: Right question.
-    right: Question
+        #: Left question.
+        left: Question
 
-
-@dataclasses.dataclass(kw_only=True)
-class SingleQuestionPairMatchOutput(BooleanClassificationOutput):
-    """Question pair match output."""
-
-    #: Left question.
-    left: Question
-
-    #: Right question.
-    right: Question
-
-    @classmethod
-    @override
-    def _of_kwargs(cls, **kwargs: dict[str, Any]) -> Self:
-        return super()._of_kwargs(
-            left=Question.check(kwargs.pop('left')),
-            right=Question.check(kwargs.pop('right')),
-            **kwargs)
-
-    @override
-    def to_dict(self) -> dict[str, Any]:
-        t = super().to_dict()
-        t['left'] = self.left.to_dict()
-        t['right'] = self.right.to_dict()
-        return t
-
-
-TInput = TypeVar(
-    'TInput',
-    bound=SingleQuestionPairMatchInput,
-    default=SingleQuestionPairMatchInput)
-TOutput = TypeVar(
-    'TOutput',
-    bound=SingleQuestionPairMatchOutput,
-    default=SingleQuestionPairMatchOutput)
-
-
-class SingleQuestionPairMatch(BooleanClassification[TInput, TOutput]):
-    """Tests whether two questions are similar."""
-
-    _Input = SingleQuestionPairMatchInput   # type: ignore
-    _Output = SingleQuestionPairMatchOutput  # type: ignore
-
-    Input: TypeAlias = SingleQuestionPairMatchInput  # pyright: ignore
-    Ouptut: TypeAlias = SingleQuestionPairMatchOutput  # pyright: ignore
+        #: Right question.
+        right: Question
 
     #: Prompt template indexed by language tag.
     default_prompt_templates = {
-        'pt': BooleanClassification._load_default_prompt_template(
+        'pt': C._load_default_prompt_template(
             'question-pair-match-pt.mustache'),
-        'en': BooleanClassification._load_default_prompt_template(
+        'en': C._load_default_prompt_template(
             'question-pair-match-en.mustache')}
-
-    def __init__(
-            self,
-            left: Question,
-            right: Question,
-            examples: (Iterable[TInput]
-                       | Iterable[tuple[
-                           Question, Question,
-                           BooleanClassification.Label | str]]
-                       | None) = None,
-            **kwargs: Any
-    ) -> None:
-        self.input = self.make_input(
-            left=Question.check(left),
-            right=Question.check(right))
-        super().__init__(examples=examples, **kwargs)  # type: ignore
-
-    @override
-    def _check_examples(self, examples: Any) -> Sequence[TInput]:
-        def it() -> Iterator[TInput]:
-            for example in (examples or []):
-                if isinstance(example, tuple):
-                    left, right, actual_label = example
-                    yield self.make_input(
-                        left=left, right=right, actual_label=actual_label)
-                else:
-                    yield example
-        return super()._check_examples(it())
 
     @override
     def _generate_llm_input(self) -> str:
         return self.prompt_template.format(
-            left=self.input.left.to_plain_text(single_line=True),
-            right=self.input.right.to_plain_text(single_line=True),
+            left=self.input[0].to_plain_text(single_line=True),
+            right=self.input[1].to_plain_text(single_line=True),
             examples=[self._generate_llm_input_format_example(ex)
                       for ex in self.examples])
 
     def _generate_llm_input_format_example(
             self,
-            example: TInput
+            example: tuple[tuple[Question, Question], C.Label]
     ) -> dict[str, str]:
-        assert example.actual_label is not None
-        return {'left': example.left.to_plain_text(single_line=True),
-                'right': example.right.to_plain_text(single_line=True),
-                'predicted_label': self._label_to_text(
-                    example.actual_label).upper()}
+        (left, right), ground_truth = example
+        return {'left': left.to_plain_text(single_line=True),
+                'right': right.to_plain_text(single_line=True),
+                'predicted_label': self._label_to_text(ground_truth).upper()}
 
     @override
-    def _pre_run(self, **kwargs: Any) -> TOutput:
-        return super()._pre_run(
-            left=self.input.left,
-            right=self.input.right,
-            **kwargs)
+    def _make_results(self, **kwargs: Any) -> C.Results:
+        return super()._make_results(
+            left=self.input[0], right=self.input[1], **kwargs)
 
 
-@dataclasses.dataclass
-class QuestionPairMatchInput(BulkClassificationInput):
-    """Bulk question pair match input"""
+class QuestionPairMatch(BulkC[tuple[Question, Question]]):
+    """Computes question similarity over a sequence of question pairs."""
 
+    @dataclasses.dataclass
+    class Results(BulkC.Results):
+        """Question pair match task results."""
 
-@dataclasses.dataclass
-class QuestionPairMatchOutput(BulkClassificationOutput):
-    """LLM-backed bulk classification task output."""
+        def _repr_markdown_(self) -> str:
+            import pandas
+            if self.output is None:
+                assert self.error
+                return self.error
+            else:
+                def it() -> Iterator[dict[str, Any]]:
+                    assert self.output is not None
+                    for t in self.output:
+                        assert isinstance(t, QuestionPairMatch1.Results)
+                        yield {'left_label': t.left.label,
+                               'right_label': t.right.label,
+                               'left_plain_text': t.left.to_plain_text(
+                                   single_line=True),
+                               'right_plain_text': t.right.to_plain_text(
+                                   single_line=True),
+                               'predicted_label': t.output,
+                               'true_label': t.ground_truth}
+                return pandas.DataFrame(list(it())).to_markdown()
 
-    @classmethod
     @override
-    def _of_kwargs(cls, **kwargs: dict[str, Any]) -> Self:
-        return super()._of_kwargs(
-            outputs=[SingleQuestionPairMatchOutput.check(out) for
-                     out in kwargs.pop('outputs')],
-            **kwargs)
-
-
-class QuestionPairMatch(
-        BulkClassification[QuestionPairMatchInput, QuestionPairMatchOutput]):
-    """Bulk question pair match."""
-
-    _Input = QuestionPairMatchInput
-    _Output = QuestionPairMatchOutput
-
-    Input: TypeAlias = QuestionPairMatchInput   # pyright: ignore
-    Output: TypeAlias = QuestionPairMatchOutput  # pyright: ignore
-
-    #: Dict version of actual-labels.
-    actual_labels_dict: dict[
-        tuple[Question, Question], Classification.Label] | None
-
-    def __init__(
+    def _check_ground_truth(
             self,
-            input: Iterable[tuple[Question, Question]],
-            **kwargs: Any
-    ) -> None:
-        super().__init__(**kwargs)
-        if self.actual_labels is not None:  # parse actual labels
-            import collections
-            self.actual_labels_dict = collections.defaultdict(  # type: ignore
-                lambda: self.actual_labels_default)
-            for t in self.actual_labels:
-                assert isinstance(t, QuestionPairMatchInput)
-                assert t.actual_label is not None
-                self.actual_labels_dict[(t.left, t.right)] = (  # type: ignore
-                    t.actual_label)
-                self.actual_labels_dict[(t.right, t.left)] = (  # type: ignore
-                    t.actual_label)
-        self.input = self.make_input(
-            inputs=list(map(lambda t: SingleQuestionPairMatch.make_input(
-                left=t[0], right=t[1], actual_label=None), input)))
+            ground_truth: Iterable[
+                tuple[tuple[Question, Question], C.Label | str]] | None
+    ) -> Sequence[tuple[tuple[Question, Question], C.Label]] | None:
+        if ground_truth is not None:
+            def it() -> Iterator[
+                    tuple[tuple[Question, Question], C.Label]]:
+                for (left, right), label in ground_truth:
+                    yield (left, right), C.as_label(label)
+                    yield (right, left), C.as_label(label)
+            return list(it())
+        else:
+            return None
 
     @override
-    def _make_subtask(
+    def _make_classification_task(
             self,
-            input: Classification.Input,
+            input: tuple[Question, Question],
             **kwargs: Any
-    ) -> Classification:
-        assert isinstance(input, SingleQuestionPairMatchInput)
-        return SingleQuestionPairMatch(
-            input.left, input.right, actual_label=(
-                self.actual_labels_dict[(input.left, input.right)]
-                if self.actual_labels_dict else None),
-            **kwargs)  # type: ignore
+    ) -> QuestionPairMatch1:
+        return QuestionPairMatch1(input, **kwargs)
 
 
 class PairwiseQuestionMatch(QuestionPairMatch):
-    """Computes pairwise matches over disjoint collections of questions."""
+    """Computes pairwise question similarity over collections of questions."""
 
     def __init__(
             self,
             input: Iterable[Iterable[Question]],
             **kwargs: Any
     ) -> None:
-        super().__init__(self._iterate_pairs(input), **kwargs)
+        super().__init__(list(self._iterate_pairs(input)), **kwargs)
 
     def _iterate_pairs(
             self,
