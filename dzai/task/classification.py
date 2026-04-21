@@ -20,6 +20,7 @@ from ..typing import (
     Iterable,
     NewType,
     override,
+    Self,
     Sequence,
     TypeAlias,
     TypeVar,
@@ -67,6 +68,20 @@ class Classification(Task[TInput, Label]):
 
         #: Message text (obtained via LangChain).
         message_text: str | None = None
+
+        @override
+        def to_dict(self) -> str:
+            t = super().to_dict()
+            if self.output is not None:
+                t['output'] = self.output
+            t['model_digest'] = self.model_digest
+            t['model_dump'] = self.model_dump
+            t['language'] = self.language
+            t['prompt'] = self.prompt
+            t['ground_truth'] = self.ground_truth
+            t['message_model_dump'] = self.message_model_dump
+            t['message_text'] = self.message_text
+            return t
 
     #: Default language tag.
     default_language: ClassVar[str] = 'en'
@@ -218,7 +233,7 @@ class Classification(Task[TInput, Label]):
     def _make_results(self, /, **kwargs: Any) -> Results:
         return super()._make_results(  # type: ignore
             model_digest=self._llm_provider_and_model_digest,
-            model_dump=self._llm.model_dump(),
+            model_dump=self._llm.model_dump(exclude_unset=True),
             language=self.language,
             prompt=self._generate_llm_input(),
             ground_truth=self.ground_truth,
@@ -299,6 +314,20 @@ class BulkClassification(
 
         #: Whether ground-truth is available.
         ground_truth: bool = False
+
+        @classmethod
+        @override
+        def _of_kwargs(cls, labels: Sequence[str], **kwargs: Any) -> Self:
+            return super()._of_kwargs(labels=tuple(labels), **kwargs)
+
+        @override
+        def to_dict(self) -> str:
+            t = super().to_dict()
+            if self.output is not None:
+                t['output'] = [out.to_dict() for out in self.output]
+            t['labels'] = self.labels
+            t['ground_truth'] = self.ground_truth
+            return t
 
         def _check_labels_and_ground_truth(self) -> None:
             if self.labels is None:

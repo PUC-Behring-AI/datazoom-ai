@@ -28,13 +28,17 @@ class Task(Generic[TInput, TOutput]):
         error: str | None
 
         @classmethod
+        def _of_kwargs(cls, **kwargs: Any) -> Self:
+            return cls(**kwargs)
+
+        @classmethod
         def of_dict(cls, t: dict[str, Any]) -> Self:
             """Converts dictionary to task results."""
-            return cls(**t)
+            return cls._of_kwargs(**t)
 
         def to_dict(self) -> dict[str, Any]:
             """Converts task results to dictionary."""
-            return dict()
+            return {'output': None, 'error': self.error}
 
         @classmethod
         def of_json(cls, s: str) -> Self:

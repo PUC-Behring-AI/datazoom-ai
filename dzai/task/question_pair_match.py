@@ -7,7 +7,7 @@ import dataclasses
 import itertools
 
 from ..model import Question
-from ..typing import Any, Iterable, Iterator, override, Sequence
+from ..typing import Any, Iterable, Iterator, override, Self, Sequence
 from .classification import BooleanClassification as C
 from .classification import BulkClassification as BulkC
 
@@ -24,6 +24,26 @@ class QuestionPairMatch1(C[tuple[Question, Question]]):
 
         #: Right question.
         right: Question
+
+        @classmethod
+        @override
+        def _of_kwargs(
+                cls,
+                left: dict[str, Any],
+                right: dict[str, Any],
+                **kwargs: Any
+        ) -> Self:
+            return super()._of_kwargs(
+                left=Question.of_dict(left),
+                right=Question.of_dict(right),
+                **kwargs)
+
+        @override
+        def to_dict(self) -> str:
+            t = super().to_dict()
+            t['left'] = self.left.to_dict()
+            t['right'] = self.right.to_dict()
+            return t
 
     #: Prompt template indexed by language tag.
     default_prompt_templates = {
@@ -61,6 +81,17 @@ class QuestionPairMatch(BulkC[tuple[Question, Question]]):
     @dataclasses.dataclass
     class Results(BulkC.Results):
         """Question pair match task results."""
+
+        @classmethod
+        @override
+        def _of_kwargs(
+                cls,
+                output: Sequence[dict[str, Any]],
+                **kwargs: Any
+        ) -> Self:
+            return super()._of_kwargs(
+                output=[QuestionPairMatch1.Results.of_dict(out)
+                        for out in output], **kwargs)
 
         def _repr_markdown_(self) -> str:
             import pandas
