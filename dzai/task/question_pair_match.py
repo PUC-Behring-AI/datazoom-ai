@@ -40,6 +40,13 @@ class QuestionPairMatch1(C[tuple[Question, Question]]):
             t['right'] = self.right.to_dict()
             return t
 
+        @override
+        def digest(self) -> str:
+            return self._hexdigest(
+                super().digest(),
+                self.left.to_json(),
+                self.right.to_json())
+
     #: Prompt template indexed by language tag.
     default_prompt_templates = {
         'pt': C._load_default_prompt_template(

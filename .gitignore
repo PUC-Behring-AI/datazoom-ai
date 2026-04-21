@@ -6,6 +6,7 @@
 /.cache
 /.mypy_cache
 /build
+/cache
 /dist
 /env.sh
 /Makefile_local.conf

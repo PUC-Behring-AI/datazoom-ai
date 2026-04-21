@@ -5,13 +5,19 @@ from __future__ import annotations
 
 import abc
 import dataclasses
+import itertools
 import json
+import logging
+import os
+import pathlib
 
-from ..typing import Any, Generic, Self, TypeVar
+from ..typing import Any, Final, Generic, Self, TypeVar
 
 T = TypeVar('T')
 TInput = TypeVar('TInput')
 TOutput = TypeVar('TOutput')
+
+_logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
 class Task(Generic[TInput, TOutput]):
@@ -49,6 +55,17 @@ class Task(Generic[TInput, TOutput]):
             """Converts task results to JSON string."""
             return json.dumps(self.to_dict(), **kwargs)
 
+        @classmethod
+        def _hexdigest(cls, arg: Any, *args: Any) -> str:
+            import hashlib
+            import json
+            s = ''.join(map(json.dumps, itertools.chain((arg,), args)))
+            return hashlib.sha256(s.encode('utf-8')).hexdigest()
+
+        def digest(self) -> str:
+            """Computes digest identifier for results."""
+            return self._hexdigest('')
+
     class Error(Exception):
         """Task error."""
 
@@ -63,16 +80,60 @@ class Task(Generic[TInput, TOutput]):
     #: Task input.
     input: TInput
 
-    def __init__(self, input: TInput) -> None:
+    #: Whether to cache results.
+    cache: bool
+
+    #: Cache dir.
+    cache_dir: pathlib.Path | None
+
+    def __init__(
+            self,
+            input: TInput,
+            cache: bool | None = None,
+            cache_dir: pathlib.Path | str | None = None,
+            **kwargs: Any
+    ) -> None:
         self.input = input
-        self.results = None
+        if cache is None:
+            cache = bool(os.getenv('DZAI_TASK_CACHE', False))
+        self.cache = bool(cache)
+        if cache_dir is None:
+            cache_dir = os.getenv('DZAI_TASK_CACHE_DIR')
+        if cache_dir is not None:
+            cache_dir = pathlib.Path(cache_dir)
+        self.cache_dir = cache_dir
 
     def run(self) -> Results[TOutput]:
         """Run task."""
-        return self._post_run(self._run())
+        results = self._post_run(self._run())
+        if (not hasattr(results, '_cached')
+                and self.cache and self.cache_dir is not None):
+            self.cache_dir.mkdir(parents=True, exist_ok=True)
+            path = (self.cache_dir / results.digest()).with_suffix('.json')
+            with open(path, 'w', encoding='utf-8') as fp:
+                fp.write(results.to_json(indent=2))
+                fp.write('\n')
+            _logger.debug('wrote results to cache: %s', path)
+        return results
 
     def _make_results(self, /, **kwargs: Any) -> Results[TOutput]:
         return self.Results(output=None, error=None, **kwargs)
+
+    def _make_results_trying_cached(self) -> tuple[Results[TOutput], bool]:
+        results = self._make_results()
+        if self.cache and self.cache_dir is not None:
+            path = (self.cache_dir / results.digest()).with_suffix('.json')
+            if path.exists():
+                with open(path, 'r') as fp:
+                    try:
+                        cached_results = results.of_dict(json.load(fp))
+                        _logger.info('cache hit: %s', path)
+                        setattr(cached_results, '_cached', True)
+                        return cached_results, True
+                    except Exception:
+                        _logger.error(
+                            'failed to load cached results: %s', path)
+        return results, False
 
     @abc.abstractmethod
     def _run(self) -> Results[TOutput]:

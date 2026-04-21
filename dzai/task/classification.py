@@ -18,6 +18,7 @@ from ..typing import (
     ClassVar,
     Final,
     Iterable,
+    Iterator,
     NewType,
     override,
     Self,
@@ -48,9 +49,6 @@ class Classification(Task[TInput, Label]):
     class Results(Task.Results[Label]):
         """LLM-backed classification task results."""
 
-        #: LLM model digest (computed from model dump).
-        model_digest: str
-
         #: LLM model dump (obtained via LangChain).
         model_dump: dict[str, Any]
 
@@ -74,7 +72,6 @@ class Classification(Task[TInput, Label]):
             t = super().to_dict()
             if self.output is not None:
                 t['output'] = self.output
-            t['model_digest'] = self.model_digest
             t['model_dump'] = self.model_dump
             t['language'] = self.language
             t['prompt'] = self.prompt
@@ -82,6 +79,15 @@ class Classification(Task[TInput, Label]):
             t['message_model_dump'] = self.message_model_dump
             t['message_text'] = self.message_text
             return t
+
+        @override
+        def digest(self) -> str:
+            return self._hexdigest(
+                super().digest(),
+                self.model_dump,
+                self.language,
+                self.prompt,
+                self.ground_truth)
 
     #: Default language tag.
     default_language: ClassVar[str] = 'en'
@@ -152,22 +158,34 @@ class Classification(Task[TInput, Label]):
             ground_truth: Label | str | None = None,
             language: str | None = None,
             prompt_template: PromptTemplate | str | None = None,
+            skip_biased_examples: bool | None = None,
             llm: BaseChatModel | None = None,
             **kwargs: Any
     ) -> None:
-        super().__init__(input)
-        self.examples = self._check_examples(examples)
+        super().__init__(input, **kwargs)
+        self.examples = self._check_examples(examples, skip_biased_examples)
         self.ground_truth = self._check_ground_truth(ground_truth)
         self.language = self._check_language(language)
         self.prompt_template = self._check_prompt_template(
             prompt_template, self.language)
+        kwargs.pop('cache', None)  # conflicts with LangChaing parameter
         self._llm = self._make_llm(llm, **kwargs)
 
     def _check_examples(
             self,
-            examples: Iterable[tuple[TInput, Label | str]] | None
+            examples: Iterable[tuple[TInput, Label | str]] | None,
+            skip_biased: bool | None,
     ) -> Sequence[tuple[TInput, Label]]:
-        return examples or []   # type: ignore
+        if skip_biased is False:
+            return list(examples or [])  # type: ignore
+        else:
+            def it() -> Iterator[tuple[TInput, Label]]:
+                for x, l in (examples or []):
+                    if x == self.input:
+                        _logger.info('skipping biased example: %s', (x, l))
+                    else:
+                        yield (x, Label(l))
+            return list(it())
 
     def _check_ground_truth(
             self,
@@ -200,13 +218,6 @@ class Classification(Task[TInput, Label]):
         return (t.get('ls_provider', 'unknown') + '-'
                 + t.get('ls_model_name', 'unknown'))
 
-    @property
-    def _llm_provider_and_model_digest(self) -> str:
-        import hashlib
-        s = (self._llm_provider_and_model_name + ' '
-             + self._llm.model_dump_json(exclude_unset=True))
-        return hashlib.sha256(s.encode('utf-8')).hexdigest()
-
     def _pre_invoke(self, input: str) -> str:
         _logger.debug(
             'invoking model <%s> with input:\n%s',
@@ -232,7 +243,6 @@ class Classification(Task[TInput, Label]):
     @override
     def _make_results(self, /, **kwargs: Any) -> Results:
         return super()._make_results(  # type: ignore
-            model_digest=self._llm_provider_and_model_digest,
             model_dump=self._llm.model_dump(exclude_unset=True),
             language=self.language,
             prompt=self._generate_llm_input(),
@@ -241,7 +251,10 @@ class Classification(Task[TInput, Label]):
 
     @override
     def _run(self) -> Results:
-        results = self._make_results()
+        results, status = self._make_results_trying_cached()
+        assert isinstance(results, self.Results)
+        if status:              # cache hit
+            return results
         message = self._llm.invoke(self._pre_invoke(results.prompt))
         results.message_model_dump = message.model_dump()
         results.message_text = message.text
@@ -329,6 +342,12 @@ class BulkClassification(
             t['labels'] = self.labels
             t['ground_truth'] = self.ground_truth
             return t
+
+        @override
+        def digest(self) -> str:
+            return self._hexdigest(
+                super().digest(),
+                bool(self.ground_truth))
 
         def _check_labels_and_ground_truth(self) -> None:
             if self.labels is None:
@@ -440,7 +459,7 @@ class BulkClassification(
             ground_truth_fallback: Label | str | None = None,
             **kwargs: Any
     ) -> None:
-        super().__init__(list(input))
+        super().__init__(list(input), **kwargs)
         self.ground_truth = self._check_ground_truth(ground_truth)
         self.ground_truth_fallback = self._check_ground_truth_fallback(
             ground_truth_fallback)
@@ -489,7 +508,7 @@ class BulkClassification(
     @override
     def _make_results(self, /, **kwargs: Any) -> Results:
         return super()._make_results(  # type: ignore
-            ground_truth=self.ground_truth is not None, **kwargs)
+            ground_truth=bool(self.ground_truth), **kwargs)
 
     @override
     def _run(self) -> Task.Results[Sequence[Classification.Results]]:
@@ -498,6 +517,11 @@ class BulkClassification(
             progress = (lambda x: tqdm.tqdm(list(x)))
         except ImportError:
             progress = (lambda x: x)
+        ##
+        # FIXME: We're deliberately *not* using the results cache in the
+        # bulk case.  To make it work, we need to be able to differentiate
+        # between results generated from different inputs.
+        ##
         results = self._make_results()
         results.output = []
         for input in progress(self.input):
