@@ -91,25 +91,42 @@ class QuestionPairMatch(BulkC[tuple[Question, Question]]):
                 output=[QuestionPairMatch1.Results.of_dict(out)
                         for out in kwargs.pop('output')], **kwargs)
 
-        def _repr_markdown_(self) -> str:
+        def to_dataframe(self) -> Any:
+            """Converts results to data frame."""
             import pandas
+
+            def it() -> Iterator[dict[str, Any]]:
+                assert self.output is not None
+                for t in self.output:
+                    assert isinstance(t, QuestionPairMatch1.Results)
+                    yield {'left_label': t.left.label,
+                           'right_label': t.right.label,
+                           'left_plain_text': t.left.to_plain_text(
+                               single_line=True),
+                           'right_plain_text': t.right.to_plain_text(
+                               single_line=True),
+                           'predicted_label': t.output,
+                           'true_label': t.ground_truth,
+                           'input_tokens': t.input_tokens,
+                           'output_tokens': t.output_tokens,
+                           'total_tokens': t.total_tokens}
+            return pandas.DataFrame(list(it()))
+
+        def _repr_markdown_(self) -> str:
             if self.output is None:
                 assert self.error
                 return self.error
             else:
-                def it() -> Iterator[dict[str, Any]]:
-                    assert self.output is not None
-                    for t in self.output:
-                        assert isinstance(t, QuestionPairMatch1.Results)
-                        yield {'left_label': t.left.label,
-                               'right_label': t.right.label,
-                               'left_plain_text': t.left.to_plain_text(
-                                   single_line=True),
-                               'right_plain_text': t.right.to_plain_text(
-                                   single_line=True),
-                               'predicted_label': t.output,
-                               'true_label': t.ground_truth}
-                return pandas.DataFrame(list(it())).to_markdown()
+                def it() -> Iterator[str]:
+                    df = self.to_dataframe()
+                    df_sum = df[[
+                        'input_tokens',
+                        'output_tokens',
+                        'total_tokens']].sum().to_frame(name='sum')
+                    yield df.to_markdown()
+                    yield ''
+                    yield df_sum.to_markdown()
+                return '\n'.join(it())
 
     @override
     def _check_ground_truth(

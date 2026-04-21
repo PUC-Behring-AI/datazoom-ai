@@ -89,6 +89,27 @@ class Classification(Task[TInput, Label]):
                 self.prompt,
                 self.ground_truth)
 
+        @property
+        def _message_mode_dump(self) -> dict[str, Any]:
+            if self.message_model_dump is None:
+                raise ValueError('no message model dump')
+            return self.message_model_dump
+
+        @property
+        def input_tokens(self) -> int:
+            """The number of input tokens used."""
+            return self._message_mode_dump['usage_metadata']['input_tokens']
+
+        @property
+        def output_tokens(self) -> int:
+            """The number of output tokens used."""
+            return self._message_mode_dump['usage_metadata']['output_tokens']
+
+        @property
+        def total_tokens(self) -> int:
+            """The total number of tokens used."""
+            return self._message_mode_dump['usage_metadata']['total_tokens']
+
     #: Default language tag.
     default_language: ClassVar[str] = 'en'
 
@@ -349,6 +370,24 @@ class BulkClassification(
                 super().digest(),
                 bool(self.ground_truth))
 
+        @property
+        def input_tokens(self) -> int:
+            """The number of input tokens used."""
+            assert self.output is not None
+            return sum(t.input_tokens for t in self.output)
+
+        @property
+        def output_tokens(self) -> int:
+            """The number of output tokens used."""
+            assert self.output is not None
+            return sum(t.output_tokens for t in self.output)
+
+        @property
+        def total_tokens(self) -> int:
+            """The total number of tokens used."""
+            assert self.output is not None
+            return sum(t.total_tokens for t in self.output)
+
         def _check_labels_and_ground_truth(self) -> None:
             if self.labels is None:
                 raise ValueError('no labels')
@@ -359,27 +398,27 @@ class BulkClassification(
         def predicted_labels(self) -> Sequence[Label]:
             """The predicted labels of all classification results."""
             self._check_labels_and_ground_truth()
-            assert self.output
+            assert self.output is not None
             return [t.output for t in self.output if t.output is not None]
 
         @property
         def predicted_indices(self) -> Sequence[int]:
             """The predicted labels as indices."""
-            assert self.labels
+            assert self.labels is not None
             return list(map(self.labels.index, self.predicted_labels))
 
         @property
         def true_labels(self) -> Sequence[Label]:
             """The true labels of all classification results."""
             self._check_labels_and_ground_truth()
-            assert self.output
+            assert self.output is not None
             return [t.ground_truth for t in self.output  # type: ignore
                     if t.output is not None]
 
         @property
         def true_indices(self) -> Sequence[int]:
             """The true labels as indices."""
-            assert self.labels
+            assert self.labels is not None
             return list(map(self.labels.index, self.true_labels))
 
         def accuracy_score(self, **kwargs: Any) -> float:
