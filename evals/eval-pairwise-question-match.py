@@ -4,24 +4,28 @@
 
 import itertools
 import pathlib
+import random
 
 from dzai.census_br import CensusBR
 
 CENSUS = CensusBR()
-INPUT = [CENSUS.Q1970, CENSUS.Q1980]
 GROUND_TRUTH = CensusBR.PairwiseQuestionMatch.GroundTruthCommonSense()
 GROUND_TRUTH_FALLBACK = 'no'
+
+yes = random.sample(GROUND_TRUTH, 3)
+yes_left, yes_right = zip(*((l, r) for (l, r), _, in yes))
+left = list(CENSUS.Q1970.sample(10)) + list(yes_left)
+right = list(CENSUS.Q1980.sample(10)) + list(yes_right)
+INPUT = [set(left), set(right)]
+
 EXAMPLES = [
     ((CENSUS.Q('1970.d10'), CENSUS.Q('1991.2.25')), 'no'),
     ((CENSUS.Q('1991.2.8'), CENSUS.Q('2022.3.01')), 'yes')]
 SETUPS = list(itertools.product(
     [
         ('ollama', 'llama3.2'),
-        ('ollama', 'mistral'),
-        ('ollama', 'qwen3'),
         ('openai', 'gpt-5.4'),
         ('openai', 'gpt-5.4-mini'),
-        ('openai', 'gpt-5.4-nano'),
     ],
     ['pt', 'en'],
     [True, False]))
