@@ -8,7 +8,7 @@ import pathlib
 from dzai.census_br import CensusBR
 
 CENSUS = CensusBR()
-INPUT = [CENSUS.Q1970.sample(4), CENSUS.Q1980.sample(4)]
+INPUT = [CENSUS.Q1970, CENSUS.Q1980]
 GROUND_TRUTH = CensusBR.PairwiseQuestionMatch.GroundTruthCommonSense()
 GROUND_TRUTH_FALLBACK = 'no'
 EXAMPLES = [
@@ -17,8 +17,11 @@ EXAMPLES = [
 SETUPS = list(itertools.product(
     [
         ('ollama', 'llama3.2'),
-        ('ollama', 'llama3.3'),
-        # ('openai', 'gpt-5.4')
+        ('ollama', 'mistral'),
+        ('ollama', 'qwen3'),
+        ('openai', 'gpt-5.4'),
+        ('openai', 'gpt-5.4-mini'),
+        ('openai', 'gpt-5.4-nano'),
     ],
     ['pt', 'en'],
     [True, False]))
@@ -48,7 +51,7 @@ def eval(
         seed=0)
     results = task.run()
     assert isinstance(results, CENSUS.PairwiseQuestionMatch.Results)
-    print(results.classification_report(zero_division=0.))
+    print(results.classification_report())
     filename = pathlib.Path(
         f'{provider}-{model}-{language}-{"ex" if examples else "noex"}.json')
     with open(OUTDIR / filename, 'w', encoding='utf-8') as fp:

@@ -99,17 +99,21 @@ class QuestionPairMatch(BulkC[tuple[Question, Question]]):
                 assert self.output is not None
                 for t in self.output:
                     assert isinstance(t, QuestionPairMatch1.Results)
-                    yield {'left_label': t.left.label,
-                           'right_label': t.right.label,
-                           'left_plain_text': t.left.to_plain_text(
-                               single_line=True),
-                           'right_plain_text': t.right.to_plain_text(
-                               single_line=True),
-                           'predicted_label': t.output,
-                           'true_label': t.ground_truth,
-                           'input_tokens': t.input_tokens,
-                           'output_tokens': t.output_tokens,
-                           'total_tokens': t.total_tokens}
+                    yield {
+                        'model_name': t.model_name,
+                        'model_provider': t.model_provider,
+                        'left_label': t.left.label,
+                        'right_label': t.right.label,
+                        'left_plain_text': t.left.to_plain_text(
+                            single_line=True),
+                        'right_plain_text': t.right.to_plain_text(
+                            single_line=True),
+                        'predicted_label': t.output,
+                        'true_label': t.ground_truth,
+                        'error': t.error,
+                        'input_tokens': t.input_tokens,
+                        'output_tokens': t.output_tokens,
+                        'total_tokens': t.total_tokens}
             return pandas.DataFrame(list(it()))
 
         def _repr_markdown_(self) -> str:

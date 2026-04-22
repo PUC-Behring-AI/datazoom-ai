@@ -90,25 +90,68 @@ class Classification(Task[TInput, Label]):
                 self.ground_truth)
 
         @property
-        def _message_mode_dump(self) -> dict[str, Any]:
+        def _mmd(self) -> dict[str, Any]:
             if self.message_model_dump is None:
                 raise ValueError('no message model dump')
             return self.message_model_dump
 
         @property
+        def _mmd_response_metadata(self) -> dict[str, Any]:
+            return self._mmd['response_metadata']
+
+        @property
+        def model_name(self) -> str:
+            """The model name."""
+            return self._mmd_response_metadata['model_name']
+
+        @property
+        def model_provider(self) -> str:
+            """The model provider."""
+            return self._mmd_response_metadata['model_provider']
+
+        @property
+        def done(self) -> bool:
+            """The done flag."""
+            return self._mmd_response_metadata['done']
+
+        @property
+        def done_reason(self) -> str:
+            """The done-reason string."""
+            return self._mmd_response_metadata['done_reason']
+
+        @property
+        def load_duration(self) -> float:
+            """The load duration in seconds."""
+            return self._mmd_response_metadata['load_duration'] / 1e9
+
+        @property
+        def eval_duration(self) -> float:
+            """The evaluation duration in seconds."""
+            return self._mmd_response_metadata['eval_duration'] / 1e9
+
+        @property
+        def total_duration(self) -> float:
+            """The total duration in seconds."""
+            return self._mmd_response_metadata['total_duration'] / 1e9
+
+        @property
+        def _mmd_usage_metadata(self) -> dict[str, Any]:
+            return self._mmd['usage_metadata']
+
+        @property
         def input_tokens(self) -> int:
-            """The number of input tokens used."""
-            return self._message_mode_dump['usage_metadata']['input_tokens']
+            """The input token count."""
+            return self._mmd_usage_metadata['input_tokens']
 
         @property
         def output_tokens(self) -> int:
-            """The number of output tokens used."""
-            return self._message_mode_dump['usage_metadata']['output_tokens']
+            """The output token count."""
+            return self._mmd_usage_metadata['output_tokens']
 
         @property
         def total_tokens(self) -> int:
-            """The total number of tokens used."""
-            return self._message_mode_dump['usage_metadata']['total_tokens']
+            """The total token count."""
+            return self._mmd_usage_metadata['total_tokens']
 
     #: Default language tag.
     default_language: ClassVar[str] = 'en'
@@ -189,7 +232,9 @@ class Classification(Task[TInput, Label]):
         self.language = self._check_language(language)
         self.prompt_template = self._check_prompt_template(
             prompt_template, self.language)
-        kwargs.pop('cache', None)  # conflicts with LangChaing parameter
+        # These conflict with LangChain parameters:
+        kwargs.pop('cache', None)
+        kwargs.pop('cache_dir', None)
         self._llm = self._make_llm(llm, **kwargs)
 
     def _check_examples(
@@ -347,7 +392,7 @@ class BulkClassification(
         labels: tuple[Classification.Label, ...] | None = None
 
         #: Whether ground-truth is available.
-        ground_truth: bool = False
+        has_ground_truth: bool = False
 
         @classmethod
         @override
@@ -361,42 +406,61 @@ class BulkClassification(
             if self.output is not None:
                 t['output'] = [out.to_dict() for out in self.output]
             t['labels'] = self.labels
-            t['ground_truth'] = self.ground_truth
+            t['has_ground_truth'] = self.has_ground_truth
             return t
 
         @override
         def digest(self) -> str:
             return self._hexdigest(
                 super().digest(),
-                bool(self.ground_truth))
+                bool(self.has_ground_truth))
+
+        def _iterate_output_attr(self, name: str) -> Iterator[Any]:
+            assert self.output is not None
+            return (getattr(t, name) for t in self.output)
+
+        def _sum_output_attr(self, name: str) -> int | float:
+            return sum(self._iterate_output_attr(name))
+
+        @property
+        def load_duration(self) -> float:
+            """The load duration in seconds."""
+            return self._sum_output_attr('load_duration')  # type: ignore
+
+        @property
+        def eval_duration(self) -> float:
+            """The evaluation duration in seconds."""
+            return self._sum_output_attr('eval_duration')  # type: ignore
+
+        @property
+        def total_duration(self) -> float:
+            """The total duration in seconds."""
+            return self._sum_output_attr('total_duration')  # type: ignore
 
         @property
         def input_tokens(self) -> int:
-            """The number of input tokens used."""
-            assert self.output is not None
-            return sum(t.input_tokens for t in self.output)
+            """The input token count."""
+            return self._sum_output_attr('input_tokens')  # type: ignore
 
         @property
         def output_tokens(self) -> int:
-            """The number of output tokens used."""
-            assert self.output is not None
-            return sum(t.output_tokens for t in self.output)
+            """The output token count."""
+            return self._sum_output_attr('output_tokens')  # type: ignore
 
         @property
         def total_tokens(self) -> int:
-            """The total number of tokens used."""
-            assert self.output is not None
-            return sum(t.total_tokens for t in self.output)
+            """The total token count."""
+            return self._sum_output_attr('total_tokens')  # type: ignore
 
         def _check_labels_and_ground_truth(self) -> None:
             if self.labels is None:
                 raise ValueError('no labels')
-            if self.ground_truth is False:
+            if self.has_ground_truth is False:
                 raise ValueError('no ground truth')
 
         @property
         def predicted_labels(self) -> Sequence[Label]:
-            """The predicted labels of all classification results."""
+            """The predicted labels of all sub-task results."""
             self._check_labels_and_ground_truth()
             assert self.output is not None
             return [t.output for t in self.output if t.output is not None]
@@ -409,7 +473,7 @@ class BulkClassification(
 
         @property
         def true_labels(self) -> Sequence[Label]:
-            """The true labels of all classification results."""
+            """The true labels of all sub-task results."""
             self._check_labels_and_ground_truth()
             assert self.output is not None
             return [t.ground_truth for t in self.output  # type: ignore
@@ -422,54 +486,66 @@ class BulkClassification(
             return list(map(self.labels.index, self.true_labels))
 
         def accuracy_score(self, **kwargs: Any) -> float:
-            """Gets the accuracy score of the results."""
+            """Gets the accuracy score of results."""
             from sklearn.metrics import accuracy_score  # type: ignore
             return accuracy_score(
                 self.true_labels, self.predicted_labels, **kwargs)
 
         def precision_score(self, **kwargs: Any) -> float:
-            """Gets the precision score of the results."""
+            """Gets the precision score of results."""
             from sklearn.metrics import precision_score  # type: ignore
             return precision_score(
                 self.true_indices, self.predicted_indices,
-                labels=self.labels, **kwargs)
+                labels=self.labels,
+                pos_label=kwargs.pop('pos_label', 1),
+                zero_division=kwargs.pop('zero_division', 0.),
+                **kwargs)
 
         def recall_score(self, **kwargs: Any) -> float:
-            """Gets the recall score of the results."""
+            """Gets the recall score of results."""
             from sklearn.metrics import recall_score  # type: ignore
             return recall_score(
                 self.true_indices, self.predicted_indices,
-                labels=self.labels, **kwargs)
+                labels=self.labels,
+                pos_label=kwargs.pop('pos_label', 1),
+                zero_division=kwargs.pop('zero_division', 0.),
+                **kwargs)
 
         def f1_score(self, **kwargs: Any) -> float:
-            """Gets the recall score of the results."""
+            """Gets the recall score of results."""
             from sklearn.metrics import f1_score  # type: ignore
             return f1_score(
                 self.true_indices, self.predicted_indices,
+                pos_label=kwargs.pop('pos_label', 1),
+                zero_division=kwargs.pop('zero_division', 0.),
                 labels=self.labels, **kwargs)
 
         def precision_recall_fscore_support(
                 self,
                 **kwargs: Any,
         ) -> tuple[Any, Any, Any, Any]:
-            """Gets precision, recall, F-measure, and support."""
+            """Gets precision, recall, F-measure, and support of results."""
             from sklearn.metrics import (  # type: ignore
                 precision_recall_fscore_support,
             )
             return precision_recall_fscore_support(
                 self.true_indices,
                 self.predicted_indices,
-                average=kwargs.get('average', 'binary'),
+                pos_label=kwargs.pop('pos_label', 1),
+                average=kwargs.pop('average', 'binary'),
+                zero_division=kwargs.pop('zero_division', 0.),
                 **kwargs)
 
         def classification_report(self, **kwargs: Any) -> str | dict[str, Any]:
-            """Gets the classification report of the results."""
+            """Gets the classification report of results."""
             from sklearn.metrics import classification_report  # type: ignore
             return classification_report(
-                self.true_labels, self.predicted_labels, **kwargs)
+                self.true_labels, self.predicted_labels,
+                zero_division=kwargs.pop('zero_division', 0.),
+                **kwargs)
 
         def confusion_matrix(self, **kwargs: Any) -> Any:
-            """Gets the confusion matrix of the results."""
+            """Gets the confusion matrix of results."""
             from sklearn.metrics import confusion_matrix  # type: ignore
             return confusion_matrix(
                 self.true_labels, self.predicted_labels,
@@ -547,7 +623,7 @@ class BulkClassification(
     @override
     def _make_results(self, /, **kwargs: Any) -> Results:
         return super()._make_results(  # type: ignore
-            ground_truth=bool(self.ground_truth), **kwargs)
+            has_ground_truth=bool(self.ground_truth), **kwargs)
 
     @override
     def _run(self) -> Task.Results[Sequence[Classification.Results]]:
@@ -557,9 +633,10 @@ class BulkClassification(
         except ImportError:
             progress = (lambda x: x)
         ##
-        # FIXME: We're deliberately *not* using the results cache in the
-        # bulk case.  To make it work, we need to be able to differentiate
-        # between results generated from different inputs.
+        # FIXME: We're deliberately *not* using the cache in the bulk case.
+        # To make it work, we need to be able to differentiate between
+        # results generated from different inputs, which is currently not
+        # supported.
         ##
         results = self._make_results()
         results.output = []
