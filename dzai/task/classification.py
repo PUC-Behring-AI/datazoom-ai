@@ -398,7 +398,9 @@ class BulkClassification(
         @override
         def _of_kwargs(cls, /, **kwargs: Any) -> Self:
             return super()._of_kwargs(
-                labels=tuple(kwargs.pop('labels')), **kwargs)
+                labels=tuple(kwargs.pop('labels')),
+                has_ground_truth=bool(kwargs.pop('has_ground_truth')),
+                **kwargs)
 
         @override
         def to_dict(self) -> dict[str, Any]:
