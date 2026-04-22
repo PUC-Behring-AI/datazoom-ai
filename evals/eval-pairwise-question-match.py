@@ -14,8 +14,8 @@ GROUND_TRUTH_FALLBACK = 'no'
 
 yes = random.sample(GROUND_TRUTH, 3)
 yes_left, yes_right = zip(*((l, r) for (l, r), _, in yes))
-left = list(CENSUS.Q1970.sample(10)) + list(yes_left)
-right = list(CENSUS.Q1980.sample(10)) + list(yes_right)
+left = list(CENSUS.Q1970.sample(15)) + list(yes_left)
+right = list(CENSUS.Q1980.sample(15)) + list(yes_right)
 INPUT = [set(left), set(right)]
 
 EXAMPLES = [
@@ -25,6 +25,7 @@ SETUPS = list(itertools.product(
     [
         ('ollama', 'llama3.2'),
         ('openai', 'gpt-5.4'),
+        ('openai', 'gpt-5.2'),
         ('openai', 'gpt-5.4-mini'),
     ],
     ['pt', 'en'],
