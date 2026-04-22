@@ -14,6 +14,7 @@ import pandas
 
 from ..model import Itemization, Question, Variable
 from ..task import PairwiseQuestionMatch as _PairwiseQuestionMatch
+from ..task import QuestionPairMatch1
 from ..typing import (
     Any,
     Callable,
@@ -178,35 +179,66 @@ class CensusBR:
         """The questions with the given labels."""
         return map(self.Q, labels)
 
+    @dataclasses.dataclass
+    class QuestionSequence(Sequence[Question]):
+        """Question sequence."""
+
+        #: Underlying data.
+        data: Sequence[Question]
+
+        def __getitem__(self, i):
+            return self.data[i]
+
+        def __len__(self) -> int:
+            return len(self.data)
+
+        def sample(
+                self,
+                k: int = 1,
+                counts: Sequence[int] | None = None
+        ) -> Self:
+            """Gets a random sample of question sequence."""
+            import random
+            return type(self)(random.sample(self.data, k))
+
+        def product(
+                self,
+                other: Sequence[Question],
+                *others: Sequence[Question]
+        ) -> Iterator[tuple[Question, Question]]:
+            """Computes the product of question sequence and others."""
+            import itertools
+            return itertools.product(self, other, *others)  # type: ignore
+
     @property
-    def Q1970(self) -> Sequence[Question]:
+    def Q1970(self) -> QuestionSequence:
         """The 1970 questions."""
-        return self.questions_by_year[1970]
+        return self.QuestionSequence(self.questions_by_year[1970])
 
     @property
-    def Q1980(self) -> Sequence[Question]:
+    def Q1980(self) -> QuestionSequence:
         """The 1980 questions."""
-        return self.questions_by_year[1980]
+        return self.QuestionSequence(self.questions_by_year[1980])
 
     @property
-    def Q1991(self) -> Sequence[Question]:
+    def Q1991(self) -> QuestionSequence:
         """The 1991 questions."""
-        return self.questions_by_year[1991]
+        return self.QuestionSequence(self.questions_by_year[1991])
 
     @property
-    def Q2000(self) -> Sequence[Question]:
+    def Q2000(self) -> QuestionSequence:
         """The 2000 questions."""
-        return self.questions_by_year[2000]
+        return self.QuestionSequence(self.questions_by_year[2000])
 
     @property
-    def Q2010(self) -> Sequence[Question]:
+    def Q2010(self) -> QuestionSequence:
         """The 2010 questions."""
-        return self.questions_by_year[2010]
+        return self.QuestionSequence(self.questions_by_year[2010])
 
     @property
-    def Q2022(self) -> Sequence[Question]:
+    def Q2022(self) -> QuestionSequence:
         """The 2022 questions."""
-        return self.questions_by_year[2022]
+        return self.QuestionSequence(self.questions_by_year[2022])
 
     def V(self, label: str) -> Variable:
         """The variable with the given label."""
@@ -249,21 +281,70 @@ class CensusBR:
     class PairwiseQuestionMatch(_PairwiseQuestionMatch):
         """Census BR pairwise question match."""
 
-        @classmethod
-        def _load_ground_truth_csv(
-                cls,
-                path: pathlib.Path
-        ) -> Iterator[tuple[tuple[Question, Question], str]]:
-            import csv
-            cs = CensusBR()
-            with open(path, 'r', encoding='utf-8') as fp:
-                for left, right, comment in csv.reader(fp):
-                    if left and right:
-                        yield (cs.Q(left), cs.Q(right)), 'yes'
+        @dataclasses.dataclass
+        class GroundTruth(Sequence[
+                tuple[tuple[Question, Question], QuestionPairMatch1.Label]]):
+            """Ground-truth collection for pairwise question match."""
 
-        @classmethod
-        def load_ground_truth_common_sense(
-                cls
-        ) -> Iterable[tuple[tuple[Question, Question], str]]:
-            return cls._load_ground_truth_csv(
-                _DATA_DIR / 'gold' / 'question-pair-match-common-sense.csv')
+            #: Underlying data.
+            data: Sequence[tuple[tuple[Question, Question],
+                                 QuestionPairMatch1.Label]] = ()
+
+            def __post_init__(self) -> None:
+                self._data_dict = {}
+                for (l, r), t in self.data:
+                    self._data_dict[(l, r)] = t
+                    self._data_dict[(r, l)] = t
+
+            def __getitem__(self, i):
+                return self.data[i]
+
+            def __iter__(
+                    self
+            ) -> Iterator[tuple[tuple[Question, Question],
+                                QuestionPairMatch1.Label]]:
+                return iter(self.data)
+
+            def __len__(self) -> int:
+                return len(self.data)
+
+            @classmethod
+            def _load_csv(
+                    cls,
+                    path: pathlib.Path
+            ) -> Iterator[tuple[tuple[Question, Question],
+                                QuestionPairMatch1.Label]]:
+                import csv
+                cs = CensusBR()
+                with open(path, 'r', encoding='utf-8') as fp:
+                    for left, right, comment in csv.reader(fp):
+                        if left and right:
+                            yield ((cs.Q(left), cs.Q(right)),
+                                   QuestionPairMatch1.Label('yes'))
+
+            def filter(
+                    self,
+                    label: QuestionPairMatch1.Label | str,
+                    population: Iterable[tuple[Question, Question]]
+            ) -> Iterator[tuple[Question, Question]]:
+                """Gets all examples with label occurring in population."""
+                for lr in population:
+                    if lr in self._data_dict:
+                        if self._data_dict[lr] == label:
+                            yield lr
+
+            def lookup(
+                    self,
+                    key: tuple[Question, Question],
+                    default: QuestionPairMatch1.Label | None = None
+            ) -> QuestionPairMatch1.Label | None:
+                """Gets the label associated with the given question pair."""
+                return self._data_dict.get(key, default)
+
+        @dataclasses.dataclass
+        class GroundTruthCommonSense(GroundTruth):
+            def __post_init__(self) -> None:
+                self.data = tuple(self._load_csv(
+                    _DATA_DIR / 'gold'
+                    / 'question-pair-match-common-sense.csv'))
+                super().__post_init__()

@@ -69,7 +69,7 @@ class QuestionPairMatch1(C[tuple[Question, Question]]):
         (left, right), ground_truth = example
         return {'left': left.to_plain_text(single_line=True),
                 'right': right.to_plain_text(single_line=True),
-                'predicted_label': self._label_to_text(ground_truth).upper()}
+                'label': self._label_to_text(ground_truth).upper()}
 
     @override
     def _make_results(self, **kwargs: Any) -> C.Results:
