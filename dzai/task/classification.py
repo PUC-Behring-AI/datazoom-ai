@@ -6,6 +6,7 @@ from __future__ import annotations
 import abc
 import dataclasses
 import logging
+import random
 import re
 
 from langchain_core.language_models import BaseChatModel
@@ -55,9 +56,9 @@ class Classification(Task[TInput, Label]):
     #: Classification label constructor.
     as_label = Label
 
-    @dataclasses.dataclass
+    @dataclasses.dataclass(frozen=True)
     class GroundTruthPair(Generic[T]):
-        """Pair associating a piece of input to a true label."""
+        """Pair associating input to true label."""
 
         @classmethod
         def check(cls, value: Any) -> Self:
@@ -83,6 +84,13 @@ class Classification(Task[TInput, Label]):
         """Mapping of inputs to labels."""
 
         @classmethod
+        def _get_ground_truth_pair_class(
+                cls
+        ) -> type[Classification.GroundTruthPair[T]]:
+            """Gets the class of ground-truth pairs."""
+            return Classification.GroundTruthPair
+
+        @classmethod
         def check(cls, value: Any) -> Self:
             """Coerces value to ground-truth map."""
             if isinstance(value, cls):
@@ -90,7 +98,8 @@ class Classification(Task[TInput, Label]):
             elif isinstance(value, Mapping):
                 value = value.items()
             try:
-                return cls(map(Classification.GroundTruthPair.check, value))
+                return cls(map(
+                    cls._get_ground_truth_pair_class().check, value))
             except Exception:
                 raise TypeError(f'bad {cls.__name__}: {value}')
 
@@ -103,7 +112,7 @@ class Classification(Task[TInput, Label]):
                     Classification.TGroundTruthPair[T]],  # pyright: ignore
         ) -> None:
             self._map = {gt.input: gt.label for gt in map(  # type: ignore
-                Classification.GroundTruthPair.check, items)}
+                self._get_ground_truth_pair_class().check, items)}
 
         def __getitem__(self, k: T) -> Label:
             return self._map[k]
@@ -116,6 +125,24 @@ class Classification(Task[TInput, Label]):
 
         def __str__(self) -> str:
             return str(self._map)
+
+        def sample(
+                self,
+                k: int | Mapping[TLabel, int] = 1
+        ) -> Sequence[Classification.GroundTruthPair[T]]:
+            """Gets a random sample of ground-truth pairs."""
+            def it() -> Iterator[tuple[T, Label]]:
+                items = list(self._map.items())
+                if isinstance(k, int):
+                    yield from random.sample(items, k)
+                else:
+                    for label, size in k.items():
+                        population = [x for x in items if x[1] == label]
+                        if len(population) < size:
+                            raise ValueError(
+                                f'not enough pairs with label: {label}')
+                        yield from random.sample(population, size)
+            return list(map(self._get_ground_truth_pair_class().check, it()))
 
     #: Type alias for ground-truth map coercible values.
     TGroundTruth: TypeAlias = Mapping[T, Label] | Iterable[TGroundTruthPair[T]]
@@ -435,12 +462,18 @@ class BulkClassification(
         Task[Sequence[TInput], Sequence[Classification.Results]]):
     """LLM-backed bulk classification task."""
 
+    @classmethod
+    @abc.abstractmethod
+    def _get_subtask_class(cls) -> type[Classification]:
+        """Gets the class of subtasks."""
+        raise NotImplementedError
+
     @dataclasses.dataclass
     class Results(Task.Results[Sequence[Classification.Results]]):
         """LLM-backed bulk classification task results."""
 
         #: Whether to assume a boolean classification.
-        labels: tuple[Classification.Label, ...] | None = None
+        labels: tuple[Classification.Label, ...]
 
         #: Whether ground-truth is available.
         has_ground_truth: bool = False
@@ -603,7 +636,7 @@ class BulkClassification(
     ground_truth_fallback_label: Label | None
 
     #: Callback used to build a classification task from the given input.
-    _classification_task_cb: Callable[[TInput], Classification[TInput]]
+    _subtask_cb: Callable[[TInput], Classification[TInput]]
 
     def __init__(
             self,
@@ -618,8 +651,7 @@ class BulkClassification(
         self.ground_truth_fallback_label =\
             self._check_ground_truth_fallback_label(
                 ground_truth_fallback_label)
-        self._classification_task_cb = self._make_classification_task_cb(
-            **kwargs)
+        self._subtask_cb = self._make_subtask_cb(**kwargs)
 
     def _check_ground_truth(
             self,
@@ -627,7 +659,8 @@ class BulkClassification(
                 TInput] | None
     ) -> Classification.GroundTruth | None:
         if ground_truth is not None:
-            return Classification.GroundTruth.check(ground_truth)
+            return self._get_subtask_class().GroundTruth.check(
+                ground_truth)
         else:
             return None
 
@@ -637,7 +670,7 @@ class BulkClassification(
     ) -> Label | None:
         return ground_truth_fallback_label  # type: ignore
 
-    def _make_classification_task_cb(  # TODO
+    def _make_subtask_cb(
             self,
             **kwargs: Any
     ) -> Callable[[TInput], Classification[TInput]]:
@@ -646,21 +679,20 @@ class BulkClassification(
             if self.ground_truth is not None:
                 true_label = self.ground_truth.get(
                     input, self.ground_truth_fallback_label)
-            return self._make_classification_task(
-                input, true_label=true_label, **kwargs)
+            return self._make_subtask(input, true_label=true_label, **kwargs)
         return cb
 
-    @abc.abstractmethod
-    def _make_classification_task(
+    def _make_subtask(
             self,
             input: TInput,
             **kwargs: Any
     ) -> Classification[TInput]:
-        raise NotImplementedError
+        return self._get_subtask_class()(input, **kwargs)
 
     @override
     def _make_results(self, /, **kwargs: Any) -> Results:
         return super()._make_results(  # type: ignore
+            labels=self._get_subtask_class().labels,
             has_ground_truth=bool(self.ground_truth), **kwargs)
 
     @override
@@ -680,8 +712,7 @@ class BulkClassification(
         results.output = []
         for input in progress(self.input):
             try:
-                task = self._classification_task_cb(input)
-                results.labels = task.labels
+                task = self._subtask_cb(input)
                 results.output.append(task.run())  # type: ignore
             except self.Error as err:
                 assert err.results is not None

@@ -13,7 +13,23 @@ from .classification import BulkClassification as BulkC
 
 
 class QuestionPairMatch1(C[tuple[Question, Question]]):
-    """Computes question similarity over a single pair of questions."""
+    """Computes question similarity over a single question pair."""
+
+    @dataclasses.dataclass
+    class GroundTruth(C.GroundTruth[tuple[Question, Question]]):
+        """Question pair match ground-truth mapping."""
+
+        def __init__(
+                self,
+                items: Iterable[C.TGroundTruthPair[  # pyright: ignore
+                    tuple[Question, Question]]],
+        ) -> None:
+            super().__init__(items)
+            _new_map: dict[tuple[Question, Question], C.Label] = {}
+            for (l, r), v in self._map.items():
+                _new_map[(l, r)] = v
+                _new_map[(r, l)] = v
+            self._map = _new_map
 
     @dataclasses.dataclass(kw_only=True)
     class Results(C.Results):
@@ -80,6 +96,11 @@ class QuestionPairMatch1(C[tuple[Question, Question]]):
 class QuestionPairMatch(BulkC[tuple[Question, Question]]):
     """Computes question similarity over a sequence of question pairs."""
 
+    @classmethod
+    @override
+    def _get_subtask_class(cls) -> type[C]:
+        return QuestionPairMatch1
+
     @dataclasses.dataclass
     class Results(BulkC.Results):
         """Question pair match task results."""
@@ -131,14 +152,6 @@ class QuestionPairMatch(BulkC[tuple[Question, Question]]):
                     yield ''
                     yield df_sum.to_markdown()
                 return '\n'.join(it())
-
-    @override
-    def _make_classification_task(
-            self,
-            input: tuple[Question, Question],
-            **kwargs: Any
-    ) -> QuestionPairMatch1:
-        return QuestionPairMatch1(input, **kwargs)
 
 
 class PairwiseQuestionMatch(QuestionPairMatch):

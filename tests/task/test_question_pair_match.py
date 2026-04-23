@@ -32,6 +32,21 @@ class Test(unittest.TestCase):
             model='llama3.2',
             temperature=0.,
             seed=0)
+        self.assertEqual(task.input, [(q1, q2), (q1, q3), (q1, q4)])
+        self.assertFalse(task.cache)
+        self.assertIsNone(task.cache_dir)
+        self.assertIsNotNone(task.ground_truth)
+        gt = task.ground_truth
+        assert gt is not None
+        self.assertEqual(gt[(q1, q2)], 'yes')
+        self.assertEqual(gt[(q2, q1)], 'yes')
+        self.assertEqual(gt[(q1, q3)], 'no')
+        self.assertEqual(gt[(q3, q1)], 'no')
+        self.assertEqual(gt[(q1, q4)], 'yes')
+        self.assertEqual(gt[(q4, q1)], 'yes')
+        self.assertRaises(KeyError, gt.__getitem__, (q2, q3))
+        self.assertIsNone(task.ground_truth_fallback_label)
+
         res = task.run()
         assert isinstance(res, QuestionPairMatch.Results)
         # We assume the run was successful (error is None).
