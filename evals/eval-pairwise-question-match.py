@@ -5,6 +5,7 @@
 import itertools
 import pathlib
 import random
+import sys
 
 from dzai.census_br import CensusBR
 
@@ -12,15 +13,25 @@ CENSUS = CensusBR()
 GROUND_TRUTH = CensusBR.PairwiseQuestionMatch.GroundTruthCommonSense()
 GROUND_TRUTH_FALLBACK = 'no'
 
-yes = random.sample(GROUND_TRUTH, 3)
-yes_left, yes_right = zip(*((l, r) for (l, r), _, in yes))
-left = list(CENSUS.Q1970.sample(15)) + list(yes_left)
-right = list(CENSUS.Q1980.sample(15)) + list(yes_right)
-INPUT = [set(left), set(right)]
+all_yes = list(GROUND_TRUTH)
+examples_yes = random.sample(all_yes, 2)
+done = False
+while not done:
+    a, b = random.choice(CENSUS.Q1970), random.choice(CENSUS.Q1991)
+    c, d = random.choice(CENSUS.Q1980), random.choice(CENSUS.Q1991)
+    for lr, _ in GROUND_TRUTH:
+        if lr != (a, b) and lr != (b, a) and lr != (c, d) and lr != (c, c):
+            done = True
+            break
+examples_no = [((b, a), 'no'), ((c, d), 'no')]
+EXAMPLES = examples_yes + examples_no
+random.shuffle(EXAMPLES)
+for (l, r), t in EXAMPLES:
+    print(l.label, r.label, t)
+    if t == 'yes':
+        assert ((l, r), t) in GROUND_TRUTH
+sys.exit(0)
 
-EXAMPLES = [
-    ((CENSUS.Q('1970.d10'), CENSUS.Q('1991.2.25')), 'no'),
-    ((CENSUS.Q('1991.2.8'), CENSUS.Q('2022.3.01')), 'yes')]
 SETUPS = list(itertools.product(
     [
         ('ollama', 'llama3.2'),
