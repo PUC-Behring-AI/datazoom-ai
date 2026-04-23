@@ -15,7 +15,7 @@ import re
 import pandas
 
 from ..model import Itemization, Question, Variable
-from ..task import PairwiseQuestionMatch as PQM
+from ..task import QuestionPairMatch as QPM
 from ..task import QuestionPairMatch1 as QPM1
 from ..typing import (
     Any,
@@ -25,6 +25,7 @@ from ..typing import (
     Final,
     Iterable,
     Iterator,
+    override,
     Self,
     Set,
     TypeVar,
@@ -281,6 +282,25 @@ class CensusBR:
                                     seen.add(pair)
                     return cls(it())
 
+            def to_dataframe(self) -> Any:
+                """Converts ground-truth to data frame."""
+                import pandas
+
+                def it() -> Iterator[dict[str, Any]]:
+                    for (left, right), label in self.items():
+                        yield {
+                            'left_label': left.label,
+                            'right_label': right.label,
+                            'left_plain_text': left.to_plain_text(
+                                single_line=True),
+                            'right_plain_text': right.to_plain_text(
+                                single_line=True),
+                            'label': label}
+                return pandas.DataFrame(list(it()))
+
+            def _repr_markdown_(self) -> str:
+                return self.to_dataframe().to_markdown()
+
         @classmethod
         def common_sense_ground_truth(
                 cls,
@@ -316,5 +336,13 @@ class CensusBR:
                 yield from gt.iterate_pairs()
             return type(gt)(it())
 
-    class PairwiseQuestionMatch(PQM):
+    class QuestionPairMatch(QPM):
+        """Census BR question pair match."""
+
+        @classmethod
+        @override
+        def _get_subtask_class(cls) -> type[QPM1]:
+            return CensusBR.QuestionPairMatch1
+
+    class PairwiseQuestionMatch(QuestionPairMatch):
         """Census BR pairwise question match."""

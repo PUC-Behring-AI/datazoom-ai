@@ -132,6 +132,25 @@ class Classification(Task[TInput, Label]):
                 self._get_ground_truth_pair_class().check,
                 self._map.items())  # type: ignore
 
+        def label_count(
+                self,
+                label: TLabel
+        ) -> int:
+            """Counts count of entries with label."""
+            label = Label(label)
+            n = 0
+            for l in self.values():
+                if l == label:
+                    n += 1
+            return n
+
+        def label_proportion(self) -> dict[Label, float]:
+            """Gets the label proportion among all entries."""
+            label_counts = {
+                l: self.label_count(l) for l in set(self.values())}
+            total_counts = sum(label_counts.values())
+            return {l: n / total_counts for l, n in label_counts.items()}
+
         def sample(
                 self,
                 spec: int | Mapping[TLabel, int] = 1,
@@ -164,6 +183,17 @@ class Classification(Task[TInput, Label]):
                     yield sample
                     seen.update(map(lambda t: t.input, sample))
             return list(it())
+
+        def sample_input(self, spec: int,) -> Sequence[T]:
+            """Gets sample inputs and examples."""
+            label_counts = {l: self.label_count(l) for l in set(self.values())}
+            total_counts = sum(label_counts.values())
+            input_labels_spec = {
+                l: round(spec * n / total_counts)
+                for l, n in label_counts.items()}
+            print(input_labels_spec)
+            return [x.input
+                    for x in self.sample(input_labels_spec)]  # type: ignore
 
     #: Type alias for ground-truth map coercible values.
     TGroundTruth: TypeAlias = Mapping[T, Label] | Iterable[TGroundTruthPair[T]]
