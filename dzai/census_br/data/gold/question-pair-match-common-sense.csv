@@ -1,95 +1,98 @@
-1970.d1,1980.4.5,dom. família
-1970.d2,1980.2.1,dom. espécie
-1970.d3,1980.2.1,dom. situação
-1970.d4,1980.2.9,dom. condição
-1970.d5,,dom. alguel
-1970.d6,,dom. tempo de residência
-1970.d7,1980.2.6,dom. água
-1970.d8,1980.2.7,dom. esgoto
-1970.d9,1980.2.16,dom. luz
-1970.d10,1980.2.14,dom. fogão
-1970.d11,1980.2.17,dom. rádio
-1970.d12,1980.2.18,dom. geladeira
-1970.d13,1980.2.19,dom. televisão
-1970.d14,1980.2.20,dom. automóvel
-1970.p2,1980.4.1,pes. sexo
-1970.p3,1980.4.2,pes. presença
-1970.p4,1980.4.4,pes. parentesco/relação chefe família
-1970.p7,,pes. religião
-1970.p8,1980.4.11,pes. nacionalidade
-1970.p11,1980.4.17,pes. tempo res. estado
-1970.p12,1980.4.16,pes. tempo res. cidade
-1970.p14,1980.4.14,pes. sit. res. anterior
-1970.p15,1980.4.19,pes. alfabetizado
-1970.p16,,pes. se freq. escola
-1970.p17.1,1980.4.23,pes. última série
-1970.p17.2,1980.4.24,pes. último grau
-1970.p19,1980.4.43,pes. estado civil
-1970.p22,1980.4.25,pes. ocupação principal
-1970.p25,1980.4.29,pes. posição ocupação
-1970.p26,1980.4.36,pes. ocupação última semana
-1970.p27,1980.4.31,pes. horas ocupação última semana
-1970.p28,1980.4.41,pes. tempo procura trabalho
-1970.d2,1991.2.1,dom. espécie
-1970.d7,1991.2.5,dom. água
-1970.d8,1991.2.6,dom. esgoto
-1970.d4,1991.2.8,dom. condição
-1970.d10,1980.2.14,dom. fogão
-1970.d13,1991.2.17,dom. telefone
-1970.d9,1991.2.21,dom. luz
-1970.d11,1991.2.20,dom. rádio
-1970.d12,1991.2.22,dom. geladeira
-1970.d13,1991.2.23,dom. televisão
-1970.d13,1991.2.24,dom. televisão
-1970.d14,1991.2.18,dom. automóvel
-1970.d14,1991.2.19,dom. automóvel
-1970.p2,1991.3.1,pes. sexo
-1970.p3,,pes. presença
-1970.p4,1991.3.3,pes. parentesco/relação chefe família
-1970.d1,1991.3.4,dom./pes. família
-1970.p14,1991.3.20,pes. sit. res. anterior.
-1970.p15,1991.3.23,pes. alfabetizado
-1970.p17.1,1991.3.27,pes. última série
-1970.p17.2,1991.3.28,pes. último grau
-1970.p22,1991.3.58,pes. ocupação principal
-1970.p25,1991.3.49,pes. posição ocupação
-1970.p19,1991.3.32,pes. natureza união
-1970.p19,1991.3.33,pes. situação conjugal
-1980.1.6,,dom. situação
-1980.2.1,1991.2.1,dom. espécie
-1980.2.2,1991.2.2,dom. tipo
-1980.2.3,1991.2.3,dom. paredes
-1980.2.4,,dom. piso
-1980.2.5,1991.2.4,dom. cobertura
-1980.2.6,1991.2.5,dom. água
-1980.2.7,1991.2.6,dom. esgoto
-1980.2.8,1991.2.7,dom. instalação sanitária
-1980.2.9,1991.2.8,dom. condição
-1980.2.14,1991.2.10,dom. fogão
-1980.2.15,1991.2.17,dom. telefone
-1980.2.16,1991.2.21,dom. luz
-1980.2.17,1991.2.20,dom. rádio
-1980.2.18,1991.2.22,dom. geladeira
-1980.2.19,1991.2.23,dom. televisão
-1980.2.19,1991.2.24,dom. televisão
-1980.2.20,1991.2.18,dom. automóvel
-1980.2.20,1991.2.19,dom. automóvel
-1980.4.1,1991.3.1,pes. sexo
-1980.4.2,,pes. presença
-1980.4.3,1991.3.2,pes. parentesco/relação chefe domicílio
-1980.4.4,1991.3.3,pes. parentesco/relação chefe família
-1980.4.5,1991.3.4,pes. família
-1980.4.9,1991.3.11,pes. deficiência
-1980.4.13,1991.3.14,pes. nasc. cidade
-1980.4.14,1991.3.20,pes. sit. res. anterior.
-1980.4.19,1991.3.23,pes. alfabetizado
-1980.4.20,1991.3.24,pes. série atual
-1980.4.21,1991.3.25,pes. grau
-1980.4.22,1991.3.26,pes. curso não seriado
-1980.4.23,1991.3.27,pes. última série
-1980.4.24,1991.3.28,pes. último grau
-1980.4.25,1991.3.58,pes. ocupação principal
-1980.4.29,1991.3.49,pes. posição ocupação
-1980.4.35,1991.3.53,pes. previdência
-1980.4.43,1991.3.32,pes. natureza união
-1980.4.43,1991.3.33,pes. situação conjugal
+left,right,label,comment
+1970.d1,1980.4.5,yes,dom. família
+1970.d2,1980.2.1,yes,dom. espécie
+1970.d3,1980.2.1,yes,dom. situação
+1970.d4,1980.2.9,yes,dom. condição
+1970.d5,*,no,dom. alguel
+1970.d6,*,no,dom. tempo de residência
+1970.d7,1980.2.6,yes,dom. água
+1970.d8,1980.2.7,yes,dom. esgoto
+1970.d9,1980.2.16,yes,dom. luz
+1970.d10,1980.2.14,yes,dom. fogão
+1970.d11,1980.2.17,yes,dom. rádio
+1970.d12,1980.2.18,yes,dom. geladeira
+1970.d13,1980.2.19,yes,dom. televisão
+1970.d14,1980.2.20,yes,dom. automóvel
+1970.p2,1980.4.1,yes,pes. sexo
+1970.p3,1980.4.2,yes,pes. presença
+1970.p4,1980.4.4,yes,pes. parentesco/relação chefe família
+1970.p7,*,no,pes. religião
+1970.p8,1980.4.11,yes,pes. nacionalidade
+1970.p11,1980.4.17,yes,pes. tempo res. estado
+1970.p12,1980.4.16,yes,pes. tempo res. cidade
+1970.p14,1980.4.14,yes,pes. sit. res. anterior
+1970.p15,1980.4.19,yes,pes. alfabetizado
+1970.p16,*,no,pes. se freq. escola
+1970.p17.1,1980.4.23,yes,pes. última série
+1970.p17.2,1980.4.24,yes,pes. último grau
+1970.p19,1980.4.43,yes,pes. estado civil
+1970.p22,1980.4.25,yes,pes. ocupação principal
+1970.p25,1980.4.29,yes,pes. posição ocupação
+1970.p26,1980.4.36,yes,pes. ocupação última semana
+1970.p27,1980.4.31,yes,pes. horas ocupação última semana
+1970.p28,1980.4.41,yes,pes. tempo procura trabalho
+
+1970.d2,1991.2.1,yes,dom. espécie
+1970.d7,1991.2.5,yes,dom. água
+1970.d8,1991.2.6,yes,dom. esgoto
+1970.d4,1991.2.8,yes,dom. condição
+1970.d10,1991.2.10,yes,dom. fogão
+1970.d13,1991.2.17,yes,dom. telefone
+1970.d9,1991.2.21,yes,dom. luz
+1970.d11,1991.2.20,yes,dom. rádio
+1970.d12,1991.2.22,yes,dom. geladeira
+1970.d13,1991.2.23,yes,dom. televisão
+1970.d13,1991.2.24,yes,dom. televisão
+1970.d14,1991.2.18,yes,dom. automóvel
+1970.d14,1991.2.19,yes,dom. automóvel
+1970.p2,1991.3.1,yes,pes. sexo
+1970.p3,*,no,pes. presença
+1970.p4,1991.3.3,yes,pes. parentesco/relação chefe família
+1970.d1,1991.3.4,yes,dom./pes. família
+1970.p14,1991.3.20,yes,pes. sit. res. anterior.
+1970.p15,1991.3.23,yes,pes. alfabetizado
+1970.p17.1,1991.3.27,yes,pes. última série
+1970.p17.2,1991.3.28,yes,pes. último grau
+1970.p22,1991.3.58,yes,pes. ocupação principal
+1970.p25,1991.3.49,yes,pes. posição ocupação
+1970.p19,1991.3.32,yes,pes. natureza união
+1970.p19,1991.3.33,yes,pes. situação conjugal
+
+1980.1.6,*,no,dom. situação
+1980.2.1,1991.2.1,yes,dom. espécie
+1980.2.2,1991.2.2,yes,dom. tipo
+1980.2.3,1991.2.3,yes,dom. paredes
+1980.2.4,*,no,dom. piso
+1980.2.5,1991.2.4,yes,dom. cobertura
+1980.2.6,1991.2.5,yes,dom. água
+1980.2.7,1991.2.6,yes,dom. esgoto
+1980.2.8,1991.2.7,yes,dom. instalação sanitária
+1980.2.9,1991.2.8,yes,dom. condição
+1980.2.14,1991.2.10,yes,dom. fogão
+1980.2.15,1991.2.17,yes,dom. telefone
+1980.2.16,1991.2.21,yes,dom. luz
+1980.2.17,1991.2.20,yes,dom. rádio
+1980.2.18,1991.2.22,yes,dom. geladeira
+1980.2.19,1991.2.23,yes,dom. televisão
+1980.2.19,1991.2.24,yes,dom. televisão
+1980.2.20,1991.2.18,yes,dom. automóvel
+1980.2.20,1991.2.19,yes,dom. automóvel
+1980.4.1,1991.3.1,yes,pes. sexo
+1980.4.2,*,no,pes. presença
+1980.4.3,1991.3.2,yes,pes. parentesco/relação chefe domicílio
+1980.4.4,1991.3.3,yes,pes. parentesco/relação chefe família
+1980.4.5,1991.3.4,yes,pes. família
+1980.4.9,1991.3.11,yes,pes. deficiência
+1980.4.13,1991.3.14,yes,pes. nasc. cidade
+1980.4.14,1991.3.20,yes,pes. sit. res. anterior.
+1980.4.19,1991.3.23,yes,pes. alfabetizado
+1980.4.20,1991.3.24,yes,pes. série atual
+1980.4.21,1991.3.25,yes,pes. grau
+1980.4.22,1991.3.26,yes,pes. curso não seriado
+1980.4.23,1991.3.27,yes,pes. última série
+1980.4.24,1991.3.28,yes,pes. último grau
+1980.4.25,1991.3.58,yes,pes. ocupação principal
+1980.4.29,1991.3.49,yes,pes. posição ocupação
+1980.4.35,1991.3.53,yes,pes. previdência
+1980.4.43,1991.3.32,yes,pes. natureza união
+1980.4.43,1991.3.33,yes,pes. situação conjugal

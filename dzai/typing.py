@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from collections.abc import (
     Callable,
+    Container,
     Hashable,
     Iterable,
     Iterator,
@@ -18,7 +19,6 @@ from typing_extensions import (
     Any,
     Generic,
     Literal,
-    NamedTuple,
     NewType,
     override,
     Self,
@@ -32,6 +32,7 @@ __all__ = (
     'Callable',
     'cast',
     'ClassVar',
+    'Container',
     'Final',
     'Generic',
     'Hashable',
@@ -39,7 +40,6 @@ __all__ = (
     'Iterator',
     'Literal',
     'Mapping',
-    'NamedTuple',
     'NewType',
     'override',
     'Self',

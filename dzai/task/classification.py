@@ -126,23 +126,44 @@ class Classification(Task[TInput, Label]):
         def __str__(self) -> str:
             return str(self._map)
 
+        def iterate_pairs(self) -> Iterator[Classification.GroundTruthPair[T]]:
+            """Iterate over all ground-truth pairs in ground-truth map."""
+            return map(
+                self._get_ground_truth_pair_class().check,
+                self._map.items())  # type: ignore
+
         def sample(
                 self,
-                k: int | Mapping[TLabel, int] = 1
+                spec: int | Mapping[TLabel, int] = 1,
+                exclude: Callable[[T], bool] | None = None
         ) -> Sequence[Classification.GroundTruthPair[T]]:
             """Gets a random sample of ground-truth pairs."""
             def it() -> Iterator[tuple[T, Label]]:
-                items = list(self._map.items())
-                if isinstance(k, int):
-                    yield from random.sample(items, k)
+                items = [x for x in self._map.items()
+                         if not (exclude and exclude(x[0]))]
+                if isinstance(spec, int):
+                    yield from random.sample(items, spec)
                 else:
-                    for label, size in k.items():
+                    for label, size in spec.items():
                         population = [x for x in items if x[1] == label]
                         if len(population) < size:
                             raise ValueError(
                                 f'not enough pairs with label: {label}')
                         yield from random.sample(population, size)
             return list(map(self._get_ground_truth_pair_class().check, it()))
+
+        def disjoint_samples(
+                self,
+                specs: Iterable[int | Mapping[TLabel, int]] = (1,)
+        ) -> Sequence[Sequence[Classification.GroundTruthPair[T]]]:
+            """Gets disjoint random samples of ground-truth pairs."""
+            def it() -> Iterator[Sequence[Classification.GroundTruthPair[T]]]:
+                seen: set[T] = set()
+                for spec in specs:
+                    sample = self.sample(spec, exclude=seen.__contains__)
+                    yield sample
+                    seen.update(map(lambda t: t.input, sample))
+            return list(it())
 
     #: Type alias for ground-truth map coercible values.
     TGroundTruth: TypeAlias = Mapping[T, Label] | Iterable[TGroundTruthPair[T]]

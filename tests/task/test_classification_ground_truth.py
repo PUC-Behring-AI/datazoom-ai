@@ -49,6 +49,21 @@ class Test(unittest.TestCase):
         self.assertEqual(num_yes, 2)
         self.assertEqual(num_no, 1)
 
+    def test_disjoint_samples(self) -> None:
+        gt = C.GroundTruth[int].check({
+            1: 'yes',
+            2: 'no',
+            5: 'no',
+            6: 'yes',
+            7: 'yes',
+        })
+        samples = gt.disjoint_samples([{'yes': 3, 'no': 1}, {'no': 1}])
+        self.assertEqual(len(samples), 2)
+        self.assertEqual(len(samples[0]), 4)
+        self.assertEqual(len(samples[1]), 1)
+        self.assertRaises(ValueError, gt.disjoint_samples, [4, 8])
+        self.assertRaises(ValueError, gt.disjoint_samples, [2, 1, 3])
+
 
 if __name__ == '__main__':
     unittest.main()

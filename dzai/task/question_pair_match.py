@@ -15,7 +15,6 @@ from .classification import BulkClassification as BulkC
 class QuestionPairMatch1(C[tuple[Question, Question]]):
     """Computes question similarity over a single question pair."""
 
-    @dataclasses.dataclass
     class GroundTruth(C.GroundTruth[tuple[Question, Question]]):
         """Question pair match ground-truth mapping."""
 
