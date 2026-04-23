@@ -8,6 +8,7 @@ import dataclasses
 import importlib
 import logging
 import pathlib
+import random
 import re
 
 import pandas
@@ -192,13 +193,16 @@ class CensusBR:
         def __len__(self) -> int:
             return len(self.data)
 
+        def choice(self) -> Question:
+            """Gets a random question from question sequence."""
+            return random.choice(self.data)
+
         def sample(
                 self,
                 k: int = 1,
                 counts: Sequence[int] | None = None
         ) -> Self:
             """Gets a random sample of question sequence."""
-            import random
             return type(self)(random.sample(self.data, k))
 
         def product(

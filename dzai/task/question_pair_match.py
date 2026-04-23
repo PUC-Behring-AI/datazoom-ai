@@ -7,7 +7,7 @@ import dataclasses
 import itertools
 
 from ..model import Question
-from ..typing import Any, Iterable, Iterator, override, Self, Sequence
+from ..typing import Any, Iterable, Iterator, override, Self
 from .classification import BooleanClassification as C
 from .classification import BulkClassification as BulkC
 
@@ -64,12 +64,12 @@ class QuestionPairMatch1(C[tuple[Question, Question]]):
 
     def _generate_llm_input_format_example(
             self,
-            example: tuple[tuple[Question, Question], C.Label]
+            example: C.GroundTruthPair[tuple[Question, Question]]
     ) -> dict[str, str]:
-        (left, right), ground_truth = example
+        (left, right), label = example.input, example.label
         return {'left': left.to_plain_text(single_line=True),
                 'right': right.to_plain_text(single_line=True),
-                'label': self._label_to_text(ground_truth).upper()}
+                'label': self._label_to_text(label).upper()}
 
     @override
     def _make_results(self, **kwargs: Any) -> C.Results:
@@ -109,7 +109,7 @@ class QuestionPairMatch(BulkC[tuple[Question, Question]]):
                         'right_plain_text': t.right.to_plain_text(
                             single_line=True),
                         'predicted_label': t.output,
-                        'true_label': t.ground_truth,
+                        'true_label': t.true_label,
                         'error': t.error,
                         'input_tokens': t.input_tokens,
                         'output_tokens': t.output_tokens,
@@ -131,22 +131,6 @@ class QuestionPairMatch(BulkC[tuple[Question, Question]]):
                     yield ''
                     yield df_sum.to_markdown()
                 return '\n'.join(it())
-
-    @override
-    def _check_ground_truth(
-            self,
-            ground_truth: Iterable[
-                tuple[tuple[Question, Question], C.Label | str]] | None
-    ) -> Sequence[tuple[tuple[Question, Question], C.Label]] | None:
-        if ground_truth is not None:
-            def it() -> Iterator[
-                    tuple[tuple[Question, Question], C.Label]]:
-                for (left, right), label in ground_truth:
-                    yield (left, right), C.as_label(label)
-                    yield (right, left), C.as_label(label)
-            return list(it())
-        else:
-            return None
 
     @override
     def _make_classification_task(

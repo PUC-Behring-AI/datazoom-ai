@@ -17,8 +17,11 @@ from ..typing import (
     cast,
     ClassVar,
     Final,
+    Generic,
+    Hashable,
     Iterable,
     Iterator,
+    Mapping,
     NewType,
     override,
     Self,
@@ -30,20 +33,92 @@ from .task import Task
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
-TInput = TypeVar('TInput')
+T = TypeVar('T', bound=Hashable)
+TInput = TypeVar('TInput', bound=Hashable)
 
 #: Type of classification labels.
 Label = NewType('Label', str)
+
+#: Type of classification-label coercible values.
+TLabel: TypeAlias = Label | str
 
 
 class Classification(Task[TInput, Label]):
     """LLM-backed classification task."""
 
-    #: Alias for the type of classification labels.
+    #: Type alias for classification labels.
     Label: TypeAlias = Label
+
+    #: Type alias for classification-label coercible values.
+    TLabel: TypeAlias = TLabel
 
     #: Classification label constructor.
     as_label = Label
+
+    @dataclasses.dataclass
+    class GroundTruthPair(Generic[T]):
+        """Pair associating a piece of input to a true label."""
+
+        @classmethod
+        def check(cls, value: Any) -> Self:
+            """Coerces value to ground-truth."""
+            if isinstance(value, cls):
+                return value
+            else:
+                try:
+                    return cls(*value)
+                except Exception:
+                    raise TypeError(f'bad {cls.__name__}: {value}')
+
+        #: Input.
+        input: T
+
+        #: True label.
+        label: Label
+
+    #: Type alias for ground-truth coercible values.
+    TGroundTruthPair: TypeAlias = GroundTruthPair[T] | tuple[T, TLabel]
+
+    class GroundTruth(Mapping[T, Label]):
+        """Mapping of inputs to labels."""
+
+        @classmethod
+        def check(cls, value: Any) -> Self:
+            """Coerces value to ground-truth map."""
+            if isinstance(value, cls):
+                return value
+            elif isinstance(value, Mapping):
+                value = value.items()
+            try:
+                return cls(map(Classification.GroundTruthPair.check, value))
+            except Exception:
+                raise TypeError(f'bad {cls.__name__}: {value}')
+
+        #: The underlying map.
+        _map: dict[T, Label]
+
+        def __init__(
+                self,
+                items: Iterable[
+                    Classification.TGroundTruthPair[T]],  # pyright: ignore
+        ) -> None:
+            self._map = {gt.input: gt.label for gt in map(  # type: ignore
+                Classification.GroundTruthPair.check, items)}
+
+        def __getitem__(self, k: T) -> Label:
+            return self._map[k]
+
+        def __iter__(self) -> Iterator[T]:
+            return iter(self._map)
+
+        def __len__(self) -> int:
+            return len(self._map)
+
+        def __str__(self) -> str:
+            return str(self._map)
+
+    #: Type alias for ground-truth map coercible values.
+    TGroundTruth: TypeAlias = Mapping[T, Label] | Iterable[TGroundTruthPair[T]]
 
     @dataclasses.dataclass
     class Results(Task.Results[Label]):
@@ -58,8 +133,8 @@ class Classification(Task[TInput, Label]):
         #: The prompt string used in the task.
         prompt: str
 
-        #: Ground-truth (true label, if known).
-        ground_truth: Label | None = None
+        #: True label (if known).
+        true_label: Label | None = None
 
         #: LLM message model dump (obtained via LangChain).
         message_model_dump: dict[str, Any] | None = None
@@ -75,7 +150,7 @@ class Classification(Task[TInput, Label]):
             t['model_dump'] = self.model_dump
             t['language'] = self.language
             t['prompt'] = self.prompt
-            t['ground_truth'] = self.ground_truth
+            t['true_label'] = self.true_label
             t['message_model_dump'] = self.message_model_dump
             t['message_text'] = self.message_text
             return t
@@ -87,7 +162,7 @@ class Classification(Task[TInput, Label]):
                 self.model_dump,
                 self.language,
                 self.prompt,
-                self.ground_truth)
+                self.true_label)
 
         @property
         def _mmd(self) -> dict[str, Any]:
@@ -100,39 +175,14 @@ class Classification(Task[TInput, Label]):
             return self._mmd['response_metadata']
 
         @property
-        def model_name(self) -> str:
-            """The model name."""
-            return self._mmd_response_metadata['model_name']
-
-        @property
         def model_provider(self) -> str:
             """The model provider."""
             return self._mmd_response_metadata['model_provider']
 
         @property
-        def done(self) -> bool:
-            """The done flag."""
-            return self._mmd_response_metadata['done']
-
-        @property
-        def done_reason(self) -> str:
-            """The done-reason string."""
-            return self._mmd_response_metadata['done_reason']
-
-        @property
-        def load_duration(self) -> float:
-            """The load duration in seconds."""
-            return self._mmd_response_metadata['load_duration'] / 1e9
-
-        @property
-        def eval_duration(self) -> float:
-            """The evaluation duration in seconds."""
-            return self._mmd_response_metadata['eval_duration'] / 1e9
-
-        @property
-        def total_duration(self) -> float:
-            """The total duration in seconds."""
-            return self._mmd_response_metadata['total_duration'] / 1e9
+        def model_name(self) -> str:
+            """The model name."""
+            return self._mmd_response_metadata['model_name']
 
         @property
         def _mmd_usage_metadata(self) -> dict[str, Any]:
@@ -163,10 +213,10 @@ class Classification(Task[TInput, Label]):
     labels: ClassVar[tuple[Label, ...]]
 
     #: Examples.
-    examples: Sequence[tuple[TInput, Label]]
+    examples: Sequence[GroundTruthPair[TInput]]
 
-    #: Ground-truth.
-    ground_truth: Label | None
+    #: True label (if known).
+    true_label: Label | None
 
     #: Language tag.
     language: str
@@ -218,8 +268,8 @@ class Classification(Task[TInput, Label]):
     def __init__(
             self,
             input: TInput,
-            examples: Iterable[tuple[TInput, Label | str]] | None = None,
-            ground_truth: Label | str | None = None,
+            examples: Iterable[tuple[TInput, TLabel]] | None = None,
+            true_label: TLabel | None = None,
             language: str | None = None,
             prompt_template: PromptTemplate | str | None = None,
             skip_biased_examples: bool | None = None,
@@ -228,7 +278,7 @@ class Classification(Task[TInput, Label]):
     ) -> None:
         super().__init__(input, **kwargs)
         self.examples = self._check_examples(examples, skip_biased_examples)
-        self.ground_truth = self._check_ground_truth(ground_truth)
+        self.true_label = self._check_true_label(true_label)
         self.language = self._check_language(language)
         self.prompt_template = self._check_prompt_template(
             prompt_template, self.language)
@@ -239,25 +289,26 @@ class Classification(Task[TInput, Label]):
 
     def _check_examples(
             self,
-            examples: Iterable[tuple[TInput, Label | str]] | None,
+            examples: Iterable[TGroundTruthPair[TInput]] | None,
             skip_biased: bool | None,
-    ) -> Sequence[tuple[TInput, Label]]:
+    ) -> Sequence[GroundTruthPair[TInput]]:
         if skip_biased is False:
             return list(examples or [])  # type: ignore
         else:
-            def it() -> Iterator[tuple[TInput, Label]]:
-                for x, l in (examples or []):
-                    if x == self.input:
-                        _logger.info('skipping biased example: %s', (x, l))
+            def it() -> Iterator[Classification.GroundTruthPair[TInput]]:
+                gt: Classification.GroundTruthPair[TInput]
+                for gt in map(self.GroundTruthPair.check, (examples or [])):
+                    if gt.input == self.input:
+                        _logger.info('skipping biased example: %s', gt)
                     else:
-                        yield (x, Label(l))
+                        yield gt
             return list(it())
 
-    def _check_ground_truth(
+    def _check_true_label(
             self,
-            ground_truth: Label | str | None
+            true_label: TLabel | None
     ) -> Label | None:
-        return Label(ground_truth) if ground_truth is not None else None
+        return Label(true_label) if true_label is not None else None
 
     def _check_language(self, language: str | None) -> str:
         if language is None:
@@ -312,7 +363,7 @@ class Classification(Task[TInput, Label]):
             model_dump=self._llm.model_dump(exclude_unset=True),
             language=self.language,
             prompt=self._generate_llm_input(),
-            ground_truth=self.ground_truth,
+            true_label=self.true_label,
             **kwargs)
 
     @override
@@ -425,21 +476,6 @@ class BulkClassification(
             return sum(self._iterate_output_attr(name))
 
         @property
-        def load_duration(self) -> float:
-            """The load duration in seconds."""
-            return self._sum_output_attr('load_duration')  # type: ignore
-
-        @property
-        def eval_duration(self) -> float:
-            """The evaluation duration in seconds."""
-            return self._sum_output_attr('eval_duration')  # type: ignore
-
-        @property
-        def total_duration(self) -> float:
-            """The total duration in seconds."""
-            return self._sum_output_attr('total_duration')  # type: ignore
-
-        @property
         def input_tokens(self) -> int:
             """The input token count."""
             return self._sum_output_attr('input_tokens')  # type: ignore
@@ -478,7 +514,7 @@ class BulkClassification(
             """The true labels of all sub-task results."""
             self._check_labels_and_ground_truth()
             assert self.output is not None
-            return [t.ground_truth for t in self.output  # type: ignore
+            return [t.true_label for t in self.output  # type: ignore
                     if t.output is not None]
 
         @property
@@ -560,11 +596,11 @@ class BulkClassification(
                 self.true_labels, self.predicted_labels,
                 labels=self.labels, **kwargs)
 
-    #: Ground-truth.
-    ground_truth: Sequence[tuple[TInput, Label]] | None
+    #: Ground-truth map.
+    ground_truth: Classification.GroundTruth | None
 
-    #: Fallback ground-truth (used if input is not found in `ground-truth`).
-    ground_truth_fallback: Label | None
+    #: Fallback label (to be assumed for inputs not found in ground-truth).
+    ground_truth_fallback_label: Label | None
 
     #: Callback used to build a classification task from the given input.
     _classification_task_cb: Callable[[TInput], Classification[TInput]]
@@ -572,46 +608,46 @@ class BulkClassification(
     def __init__(
             self,
             input: Sequence[TInput],
-            ground_truth: Iterable[tuple[TInput, Label | str]] | None = None,
-            ground_truth_fallback: Label | str | None = None,
+            ground_truth: Classification.TGroundTruth[  # pyright: ignore
+                TInput] | None = None,
+            ground_truth_fallback_label: TLabel | None = None,
             **kwargs: Any
     ) -> None:
         super().__init__(list(input), **kwargs)
         self.ground_truth = self._check_ground_truth(ground_truth)
-        self.ground_truth_fallback = self._check_ground_truth_fallback(
-            ground_truth_fallback)
+        self.ground_truth_fallback_label =\
+            self._check_ground_truth_fallback_label(
+                ground_truth_fallback_label)
         self._classification_task_cb = self._make_classification_task_cb(
             **kwargs)
 
     def _check_ground_truth(
             self,
-            ground_truth: Iterable[tuple[TInput, Label | str]] | None
-    ) -> Sequence[tuple[TInput, Label]] | None:
+            ground_truth: Classification.TGroundTruth[  # pyright: ignore
+                TInput] | None
+    ) -> Classification.GroundTruth | None:
         if ground_truth is not None:
-            return list(ground_truth)  # type: ignore
+            return Classification.GroundTruth.check(ground_truth)
         else:
             return None
 
-    def _check_ground_truth_fallback(
+    def _check_ground_truth_fallback_label(
             self,
-            ground_truth_fallback: Label | str | None
+            ground_truth_fallback_label: TLabel | None
     ) -> Label | None:
-        return ground_truth_fallback  # type: ignore
+        return ground_truth_fallback_label  # type: ignore
 
-    def _make_classification_task_cb(
+    def _make_classification_task_cb(  # TODO
             self,
             **kwargs: Any
     ) -> Callable[[TInput], Classification[TInput]]:
         def cb(input: TInput) -> Classification[TInput]:
-            ground_truth: Classification.Label | None =\
-                self.ground_truth_fallback
+            true_label: Label | None = None
             if self.ground_truth is not None:
-                for x, gt in self.ground_truth:
-                    if x == input:
-                        ground_truth = gt
-                        break
+                true_label = self.ground_truth.get(
+                    input, self.ground_truth_fallback_label)
             return self._make_classification_task(
-                input, ground_truth=ground_truth, **kwargs)
+                input, true_label=true_label, **kwargs)
         return cb
 
     @abc.abstractmethod

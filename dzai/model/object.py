@@ -33,7 +33,7 @@ class Object:
 
     @classmethod
     def check(cls, value: Any) -> Self:
-        """Coerces the given argument to an object."""
+        """Coerces value to object."""
         if isinstance(value, cls):
             return value
         elif isinstance(value, dict):
