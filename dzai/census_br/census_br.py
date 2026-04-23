@@ -280,26 +280,7 @@ class CensusBR:
                                 else:
                                     yield pair
                                     seen.add(pair)
-                    return cls(it())
-
-            def to_dataframe(self) -> Any:
-                """Converts ground-truth to data frame."""
-                import pandas
-
-                def it() -> Iterator[dict[str, Any]]:
-                    for (left, right), label in self.items():
-                        yield {
-                            'left_label': left.label,
-                            'right_label': right.label,
-                            'left_plain_text': left.to_plain_text(
-                                single_line=True),
-                            'right_plain_text': right.to_plain_text(
-                                single_line=True),
-                            'label': label}
-                return pandas.DataFrame(list(it()))
-
-            def _repr_markdown_(self) -> str:
-                return self.to_dataframe().to_markdown()
+                    return cls(it()).symmetric()  # type: ignore
 
         @classmethod
         def common_sense_ground_truth(
@@ -333,7 +314,7 @@ class CensusBR:
                         yield gt._get_ground_truth_pair_class()(
                             pair, gt.get(pair, QPM1.Label(
                                 fallback_label)))
-                yield from gt.iterate_pairs()
+                yield from gt.pairs()
             return type(gt)(it())
 
     class QuestionPairMatch(QPM):

@@ -18,17 +18,41 @@ class QuestionPairMatch1(C[tuple[Question, Question]]):
     class GroundTruth(C.GroundTruth[tuple[Question, Question]]):
         """Question pair match ground-truth mapping."""
 
-        def __init__(
-                self,
-                items: Iterable[C.TGroundTruthPair[  # pyright: ignore
-                    tuple[Question, Question]]],
-        ) -> None:
-            super().__init__(items)
-            _new_map: dict[tuple[Question, Question], C.Label] = {}
-            for (l, r), v in self._map.items():
-                _new_map[(l, r)] = v
-                _new_map[(r, l)] = v
-            self._map = _new_map
+        def symmetric(self) -> QuestionPairMatch1.GroundTruth:
+            """Extends ground-truth with converse question pairs."""
+            def it() -> Iterator[C.GroundTruthPair[tuple[Question, Question]]]:
+                for t in self.pairs():
+                    yield t
+                    yield type(t)((t.input[1], t.input[0]), t.label)
+            return type(self)(it())
+
+        def to_dataframe(self) -> Any:
+            """Converts ground-truth to detailed data frame."""
+            import pandas
+
+            def it() -> Iterator[dict[str, Any]]:
+                for (left, right), label in self.items():
+                    yield {
+                        'left_label': left.label,
+                        'right_label': right.label,
+                        'left_plain_text': left.to_plain_text(
+                            single_line=True),
+                        'right_plain_text': right.to_plain_text(
+                            single_line=True),
+                        'label': label}
+            return pandas.DataFrame(list(it()))
+
+        def to_summary_dataframe(self) -> Any:
+            """Converts ground-truth to summary data frame."""
+            import pandas
+            df = self.to_dataframe()
+            labels = df['label']
+            return pandas.concat(
+                [labels.value_counts(),
+                 labels.value_counts(normalize=True)], axis=1)
+
+        def _repr_markdown_(self) -> Any:
+            return self.to_summary_dataframe().to_markdown()
 
     @dataclasses.dataclass(kw_only=True)
     class Results(C.Results):
@@ -151,6 +175,14 @@ class QuestionPairMatch(BulkC[tuple[Question, Question]]):
                     yield ''
                     yield df_sum.to_markdown()
                 return '\n'.join(it())
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        if self.ground_truth is not None:
+            # Make sure that the converse pairs are defined in ground-truth.
+            assert isinstance(
+                self.ground_truth, QuestionPairMatch1.GroundTruth)
+            self.ground_truth = self.ground_truth.symmetric()
 
 
 class PairwiseQuestionMatch(QuestionPairMatch):

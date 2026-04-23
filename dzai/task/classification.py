@@ -126,36 +126,33 @@ class Classification(Task[TInput, Label]):
         def __str__(self) -> str:
             return str(self._map)
 
-        def iterate_pairs(self) -> Iterator[Classification.GroundTruthPair[T]]:
+        def contains(self, pair: Classification.GroundTruthPair[T]) -> bool:
+            """Tests whether ground-truth pair in ground-truth map."""
+            return pair.input in self and self[pair.input] == pair.label
+
+        def pairs(self) -> Iterator[Classification.GroundTruthPair[T]]:
             """Iterate over all ground-truth pairs in ground-truth map."""
             return map(
                 self._get_ground_truth_pair_class().check,
                 self._map.items())  # type: ignore
 
-        def label_count(
-                self,
-                label: TLabel
-        ) -> int:
-            """Counts count of entries with label."""
-            label = Label(label)
-            n = 0
-            for l in self.values():
-                if l == label:
-                    n += 1
-            return n
+        def label_counts(self) -> dict[Label, int]:
+            """Gets the total counts of distinct labels."""
+            import collections
+            t = collections.defaultdict(lambda: 0)  # type: ignore
+            for label in self.values():
+                t[label] += 1
+            return t
 
-        def label_proportion(self) -> dict[Label, float]:
-            """Gets the label proportion among all entries."""
-            label_counts = {
-                l: self.label_count(l) for l in set(self.values())}
-            total_counts = sum(label_counts.values())
-            return {l: n / total_counts for l, n in label_counts.items()}
+        def label_proportions(self) -> dict[Label, float]:
+            """Gets the proportion of distinct labels."""
+            return {l: n / len(self) for l, n in self.label_counts().items()}
 
         def sample(
                 self,
                 spec: int | Mapping[TLabel, int] = 1,
                 exclude: Callable[[T], bool] | None = None
-        ) -> Sequence[Classification.GroundTruthPair[T]]:
+        ) -> Classification.GroundTruth[T]:
             """Gets a random sample of ground-truth pairs."""
             def it() -> Iterator[tuple[T, Label]]:
                 items = [x for x in self._map.items()
@@ -169,31 +166,30 @@ class Classification(Task[TInput, Label]):
                             raise ValueError(
                                 f'not enough pairs with label: {label}')
                         yield from random.sample(population, size)
-            return list(map(self._get_ground_truth_pair_class().check, it()))
+            res = list(map(self._get_ground_truth_pair_class().check, it()))
+            print(len(res))
+            random.shuffle(res)
+            return type(self)(res)
 
         def disjoint_samples(
                 self,
                 specs: Iterable[int | Mapping[TLabel, int]] = (1,)
-        ) -> Sequence[Sequence[Classification.GroundTruthPair[T]]]:
+        ) -> Sequence[Classification.GroundTruth[T]]:
             """Gets disjoint random samples of ground-truth pairs."""
-            def it() -> Iterator[Sequence[Classification.GroundTruthPair[T]]]:
+            def it() -> Iterator[Classification.GroundTruth[T]]:
                 seen: set[T] = set()
                 for spec in specs:
                     sample = self.sample(spec, exclude=seen.__contains__)
                     yield sample
-                    seen.update(map(lambda t: t.input, sample))
+                    seen.update(sample.keys())
             return list(it())
 
-        def sample_input(self, spec: int,) -> Sequence[T]:
-            """Gets sample inputs and examples."""
-            label_counts = {l: self.label_count(l) for l in set(self.values())}
-            total_counts = sum(label_counts.values())
-            input_labels_spec = {
-                l: round(spec * n / total_counts)
-                for l, n in label_counts.items()}
-            print(input_labels_spec)
-            return [x.input
-                    for x in self.sample(input_labels_spec)]  # type: ignore
+        def shrink(self, size: int) -> Classification.GroundTruth[T]:
+            """Shrinks ground-truth trying to keep label proportions."""
+            assert size < len(self)
+            return self.sample(
+                {l: round(size * p) for l, p in
+                 self.label_proportions().items()})  # type: ignore
 
     #: Type alias for ground-truth map coercible values.
     TGroundTruth: TypeAlias = Mapping[T, Label] | Iterable[TGroundTruthPair[T]]
