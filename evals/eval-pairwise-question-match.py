@@ -5,32 +5,40 @@
 import itertools
 import pathlib
 import random
+import re
 import sys
 
 from dzai.census_br import CensusBR
 
 CENSUS = CensusBR()
-GROUND_TRUTH = CensusBR.PairwiseQuestionMatch.GroundTruthCommonSense()
-GROUND_TRUTH_FALLBACK = 'no'
+COMMOM_SENSE = CENSUS.QuestionPairMatch1.common_sense_ground_truth(
+    fallback_label='no')
 
-all_yes = list(GROUND_TRUTH)
-examples_yes = random.sample(all_yes, 2)
-done = False
-while not done:
-    a, b = random.choice(CENSUS.Q1970), random.choice(CENSUS.Q1991)
-    c, d = random.choice(CENSUS.Q1980), random.choice(CENSUS.Q1991)
-    for lr, _ in GROUND_TRUTH:
-        if lr != (a, b) and lr != (b, a) and lr != (c, d) and lr != (c, c):
-            done = True
-            break
-examples_no = [((b, a), 'no'), ((c, d), 'no')]
-EXAMPLES = examples_yes + examples_no
-random.shuffle(EXAMPLES)
-for (l, r), t in EXAMPLES:
-    print(l.label, r.label, t)
-    if t == 'yes':
-        assert ((l, r), t) in GROUND_TRUTH
-sys.exit(0)
+while True:
+    print('== INPUT ==')
+    INPUT = COMMOM_SENSE.shrink(200)
+    print(INPUT.to_dataframe())
+    print(INPUT.to_summary_dataframe())
+    print()
+    print('== EXAMPLES ==')
+    EXAMPLES = COMMOM_SENSE.sample(
+        {'yes': 2, 'no': 2}, exclude=INPUT.__contains__)
+    print(EXAMPLES.to_dataframe())
+    print(EXAMPLES.to_summary_dataframe())
+    print()
+    command = None
+    while not command:
+        res = input('continue [(y)es/(n)no/(r)eroll]? ')
+        m = re.match(r'(y|n|r|yes|no|reroll)', res, re.IGNORECASE)
+        if not m:
+            continue
+        command = m.group(1).lower()
+    if command == 'y':
+        break
+    elif command == 'n':
+        sys.exit(0)
+    else:
+        pass
 
 SETUPS = list(itertools.product(
     [
@@ -42,7 +50,6 @@ SETUPS = list(itertools.product(
     ['pt', 'en'],
     [True, False]))
 
-
 OUTDIR = pathlib.Path('runs')
 OUTDIR.mkdir(parents=True, exist_ok=True)
 
@@ -53,12 +60,11 @@ def eval(
         examples: bool
 ) -> None:
     provider, model = provider_model
-    task = CENSUS.PairwiseQuestionMatch(
-        INPUT,
+    task = CENSUS.QuestionPairMatch(
+        INPUT.keys(),
         language=language,
-        examples=EXAMPLES if examples else None,
-        ground_truth=GROUND_TRUTH,
-        ground_truth_fallback=GROUND_TRUTH_FALLBACK,
+        examples=EXAMPLES.pairs() if examples else None,
+        ground_truth=COMMOM_SENSE,
         cache_dir='cache',
         cache=True,
         provider=provider,
@@ -76,5 +82,5 @@ def eval(
 
 
 for setup in SETUPS:
-    print('***', setup, '***')
+    print('===', setup, '===')
     eval(*setup)
