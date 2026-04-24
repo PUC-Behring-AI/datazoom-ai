@@ -1,0 +1,46 @@
+{
+  "q1": {
+    "question": "CONDIÇÃO DE OCUPAÇÃO",
+    "answers": [
+      "Já acabou de pagar (Próprio)",
+      "Não acabou de pagar (Próprio)",
+      "Alugado",
+      "Empregador (Cedido por)",
+      "Particular (Cedido por)",
+      "Outra"
+    ]
+  },
+  "q2": {
+    "question": "CONDIÇÃO DE OCUPAÇÃO",
+    "answers": [
+      "A construção e o terreno (Próprio)",
+      "Só a construção (Próprio)",
+      "Alugado",
+      "Por empregador (Cedido)",
+      "Por particular (Cedido)",
+      "Outra"
+    ]
+  },
+  "edges": [
+    {
+      "c1_answer": "Alugado",
+      "c2_answer": "Alugado",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "Empregador (Cedido por)",
+      "c2_answer": "Por empregador (Cedido)",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "Particular (Cedido por)",
+      "c2_answer": "Por particular (Cedido)",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "Outra",
+      "c2_answer": "Outra",
+      "relation": "equal"
+    }
+  ]
+}

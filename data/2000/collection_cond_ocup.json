@@ -1,0 +1,13 @@
+[
+  {
+    "question": "ESTE DOMICÍLIO É",
+    "answers": [
+      "PRÓPRIO - JÁ PAGO",
+      "PRÓPRIO - AINDA PAGANDO",
+      "ALUGADO",
+      "CEDIDO POR EMPREGADOR",
+      "CEDIDO DE OUTRA FORMA",
+      "OUTRA CONDIÇÃO"
+    ]
+  }
+]

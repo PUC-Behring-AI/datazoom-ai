@@ -1,0 +1,112 @@
+[
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Casa"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA"
+    },
+    "relation": "superset"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Casa"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA DE VILA OU EM CONDOMÍNIO"
+    },
+    "relation": "superset"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Apartamento"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "APARTAMENTO"
+    },
+    "relation": "equal"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Casa"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "APARTAMENTO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Casa"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "HABITAÇÃO EM CASA DE CÔMODOS OU CORTIÇO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Casa"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "HABITAÇÃO INDÍGENA SEM PAREDES OU MALOCA"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Apartamento"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Apartamento"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA DE VILA OU EM CONDOMÍNIO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Apartamento"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "HABITAÇÃO EM CASA DE CÔMODOS OU CORTIÇO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Apartamento"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "HABITAÇÃO INDÍGENA SEM PAREDES OU MALOCA"
+    },
+    "relation": "different"
+  }
+]

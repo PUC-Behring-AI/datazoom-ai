@@ -1,0 +1,233 @@
+[
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Isolada ou de condomínio (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA"
+    },
+    "relation": "subset"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em conjunto residencial popular (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA"
+    },
+    "relation": "subset"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em aglomerado subnormal (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA"
+    },
+    "relation": "subset"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Isolado ou de condomínio (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "APARTAMENTO"
+    },
+    "relation": "subset"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em conjunto residencial popular (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "APARTAMENTO"
+    },
+    "relation": "subset"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em aglomerado subnormal (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "APARTAMENTO"
+    },
+    "relation": "subset"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Cômodo(s)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CÔMODO"
+    },
+    "relation": "equal"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Isolada ou de condomínio (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "APARTAMENTO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Isolada ou de condomínio (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CÔMODO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em conjunto residencial popular (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "APARTAMENTO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em conjunto residencial popular (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CÔMODO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em aglomerado subnormal (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "APARTAMENTO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em aglomerado subnormal (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CÔMODO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Isolado ou de condomínio (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Isolado ou de condomínio (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CÔMODO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em conjunto residencial popular (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em conjunto residencial popular (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CÔMODO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em aglomerado subnormal (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em aglomerado subnormal (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CÔMODO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Cômodo(s)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Cômodo(s)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "APARTAMENTO"
+    },
+    "relation": "different"
+  }
+]

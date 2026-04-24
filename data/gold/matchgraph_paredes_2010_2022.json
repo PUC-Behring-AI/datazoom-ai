@@ -1,0 +1,75 @@
+{
+  "q1": {
+    "question": "PAREDES",
+    "answers": [
+      "ALVENARIA COM REVESTIMENTO",
+      "ALVENARIA SEM REVESTIMENTO",
+      "MADEIRA APROPRIADA PARA CONSTRUÇÃO (APARELHADA)",
+      "TAIPA REVESTIDA",
+      "TAIPA NÃO REVESTIDA",
+      "MADEIRA APROVEITADA",
+      "PALHA",
+      "OUTRO MATERIAL",
+      "SEM PAREDE"
+    ]
+  },
+  "q2": {
+    "question": "PAREDES",
+    "answers": [
+      "ALVENARIA OU TAIPA COM REVESTIMENTO",
+      "ALVENARIA SEM REVESTIMENTO",
+      "TAIPA SEM REVESTIMENTO",
+      "MADEIRA PARA CONSTRUÇÃO",
+      "MADEIRA APROVEITADA DE TAPUME, EMBALAGENS, ANDAIMES",
+      "OUTRO MATERIAL",
+      "SEM PAREDE"
+    ]
+  },
+  "edges": [
+    {
+      "c1_answer": "ALVENARIA COM REVESTIMENTO",
+      "c2_answer": "ALVENARIA OU TAIPA COM REVESTIMENTO",
+      "relation": "subset"
+    },
+    {
+      "c1_answer": "ALVENARIA SEM REVESTIMENTO",
+      "c2_answer": "ALVENARIA SEM REVESTIMENTO",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "MADEIRA APROPRIADA PARA CONSTRUÇÃO (APARELHADA)",
+      "c2_answer": "MADEIRA PARA CONSTRUÇÃO",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "TAIPA REVESTIDA",
+      "c2_answer": "ALVENARIA OU TAIPA COM REVESTIMENTO",
+      "relation": "subset"
+    },
+    {
+      "c1_answer": "TAIPA NÃO REVESTIDA",
+      "c2_answer": "TAIPA SEM REVESTIMENTO",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "MADEIRA APROVEITADA",
+      "c2_answer": "MADEIRA APROVEITADA DE TAPUME, EMBALAGENS, ANDAIMES",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "PALHA",
+      "c2_answer": "OUTRO MATERIAL",
+      "relation": "subset"
+    },
+    {
+      "c1_answer": "OUTRO MATERIAL",
+      "c2_answer": "OUTRO MATERIAL",
+      "relation": "subset"
+    },
+    {
+      "c1_answer": "SEM PAREDE",
+      "c2_answer": "SEM PAREDE",
+      "relation": "equal"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "q1": {
+    "question": "CONDIÇÃO DE OCUPAÇÃO",
+    "answers": [
+      "Já pago (Próprio)",
+      "Em aquisição (Próprio)",
+      "Alugado",
+      "Cedido",
+      "Outra"
+    ]
+  },
+  "q2": {
+    "question": "ESTE DOMICÍLIO É",
+    "answers": [
+      "PRÓPRIO - JÁ PAGO",
+      "PRÓPRIO - AINDA PAGANDO",
+      "ALUGADO",
+      "CEDIDO POR EMPREGADOR",
+      "CEDIDO DE OUTRA FORMA",
+      "OUTRA CONDIÇÃO"
+    ]
+  },
+  "edges": [
+    {
+      "c1_answer": "Já pago (Próprio)",
+      "c2_answer": "PRÓPRIO - JÁ PAGO",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "Em aquisição (Próprio)",
+      "c2_answer": "PRÓPRIO - AINDA PAGANDO",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "Alugado",
+      "c2_answer": "ALUGADO",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "Cedido",
+      "c2_answer": "CEDIDO POR EMPREGADOR",
+      "relation": "superset"
+    },
+    {
+      "c1_answer": "Cedido",
+      "c2_answer": "CEDIDO DE OUTRA FORMA",
+      "relation": "superset"
+    },
+    {
+      "c1_answer": "Outra",
+      "c2_answer": "OUTRA CONDIÇÃO",
+      "relation": "equal"
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+[
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Já pago (Próprio)"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "PRÓPRIO DE ALGUM MORADOR - JÁ PAGO"
+    },
+    "relation": "equal"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Em aquisição (Próprio)"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "PRÓPRIO DE ALGUM MORADOR - AINDA PAGANDO"
+    },
+    "relation": "equal"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Alugado"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "ALUGADO"
+    },
+    "relation": "equal"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Cedido"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "CEDIDO POR EMPREGADOR"
+    },
+    "relation": "superset"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Cedido"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "CEDIDO DE OUTRA FORMA"
+    },
+    "relation": "superset"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Outra"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "OUTRA CONDIÇÃO"
+    },
+    "relation": "equal"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Já pago (Próprio)"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "PRÓPRIO DE ALGUM MORADOR - AINDA PAGANDO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Já pago (Próprio)"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "ALUGADO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Já pago (Próprio)"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "CEDIDO POR EMPREGADOR"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Já pago (Próprio)"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "CEDIDO DE OUTRA FORMA"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Já pago (Próprio)"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "OUTRA CONDIÇÃO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Em aquisição (Próprio)"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "PRÓPRIO DE ALGUM MORADOR - JÁ PAGO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Em aquisição (Próprio)"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "ALUGADO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Em aquisição (Próprio)"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "CEDIDO POR EMPREGADOR"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Em aquisição (Próprio)"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "CEDIDO DE OUTRA FORMA"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Em aquisição (Próprio)"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "OUTRA CONDIÇÃO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Alugado"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "PRÓPRIO DE ALGUM MORADOR - JÁ PAGO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Alugado"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "PRÓPRIO DE ALGUM MORADOR - AINDA PAGANDO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Alugado"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "CEDIDO POR EMPREGADOR"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Alugado"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "CEDIDO DE OUTRA FORMA"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Alugado"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "OUTRA CONDIÇÃO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Cedido"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "PRÓPRIO DE ALGUM MORADOR - JÁ PAGO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Cedido"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "PRÓPRIO DE ALGUM MORADOR - AINDA PAGANDO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Cedido"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "ALUGADO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Cedido"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "OUTRA CONDIÇÃO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Outra"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "PRÓPRIO DE ALGUM MORADOR - JÁ PAGO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Outra"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "PRÓPRIO DE ALGUM MORADOR - AINDA PAGANDO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Outra"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "ALUGADO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Outra"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "CEDIDO POR EMPREGADOR"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Outra"
+    },
+    "pair2": {
+      "question": "ESTE DOMICÍLIO É",
+      "answer": "CEDIDO DE OUTRA FORMA"
+    },
+    "relation": "different"
+  }
+]

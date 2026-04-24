@@ -1,0 +1,56 @@
+{
+  "q1": {
+    "question": "ESTE DOMICÍLIO É",
+    "answers": [
+      "PRÓPRIO - JÁ PAGO",
+      "PRÓPRIO - AINDA PAGANDO",
+      "ALUGADO",
+      "CEDIDO POR EMPREGADOR",
+      "CEDIDO DE OUTRA FORMA",
+      "OUTRA CONDIÇÃO"
+    ]
+  },
+  "q2": {
+    "question": "ESTE DOMICÍLIO É",
+    "answers": [
+      "PRÓPRIO DE ALGUM MORADOR - JÁ PAGO",
+      "PRÓPRIO DE ALGUM MORADOR - AINDA PAGANDO",
+      "ALUGADO",
+      "CEDIDO POR EMPREGADOR",
+      "CEDIDO DE OUTRA FORMA",
+      "OUTRA CONDIÇÃO"
+    ]
+  },
+  "edges": [
+    {
+      "c1_answer": "PRÓPRIO - JÁ PAGO",
+      "c2_answer": "PRÓPRIO DE ALGUM MORADOR - JÁ PAGO",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "PRÓPRIO - AINDA PAGANDO",
+      "c2_answer": "PRÓPRIO DE ALGUM MORADOR - AINDA PAGANDO",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "ALUGADO",
+      "c2_answer": "ALUGADO",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "CEDIDO POR EMPREGADOR",
+      "c2_answer": "CEDIDO POR EMPREGADOR",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "CEDIDO DE OUTRA FORMA",
+      "c2_answer": "CEDIDO DE OUTRA FORMA",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "OUTRA CONDIÇÃO",
+      "c2_answer": "OUTRA CONDIÇÃO",
+      "relation": "equal"
+    }
+  ]
+}

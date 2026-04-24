@@ -1,0 +1,55 @@
+{
+  "q1": {
+    "question": "CONDIÇÃO DE OCUPAÇÃO",
+    "answers": [
+      "Já pago (Próprio)",
+      "Em aquisição (Próprio)",
+      "Alugado",
+      "Cedido",
+      "Outra"
+    ]
+  },
+  "q2": {
+    "question": "CONDIÇÃO DE OCUPAÇÃO",
+    "answers": [
+      "Já acabou de pagar (Próprio)",
+      "Não acabou de pagar (Próprio)",
+      "Alugado",
+      "Empregador (Cedido por)",
+      "Particular (Cedido por)",
+      "Outra"
+    ]
+  },
+  "edges": [
+    {
+      "c1_answer": "Já pago (Próprio)",
+      "c2_answer": "Já acabou de pagar (Próprio)",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "Em aquisição (Próprio)",
+      "c2_answer": "Não acabou de pagar (Próprio)",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "Alugado",
+      "c2_answer": "Alugado",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "Cedido",
+      "c2_answer": "Empregador (Cedido por)",
+      "relation": "superset"
+    },
+    {
+      "c1_answer": "Cedido",
+      "c2_answer": "Particular (Cedido por)",
+      "relation": "superset"
+    },
+    {
+      "c1_answer": "Outra",
+      "c2_answer": "Outra",
+      "relation": "equal"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "q1": {
+    "question": "TIPO",
+    "answers": [
+      "Casa",
+      "Apartamento"
+    ]
+  },
+  "q2": {
+    "question": "TIPO",
+    "answers": [
+      "CASA",
+      "CASA DE VILA OU EM CONDOMÍNIO",
+      "APARTAMENTO",
+      "HABITAÇÃO EM CASA DE CÔMODOS OU CORTIÇO",
+      "HABITAÇÃO INDÍGENA SEM PAREDES OU MALOCA"
+    ]
+  },
+  "edges": [
+    {
+      "c1_answer": "Casa",
+      "c2_answer": "CASA",
+      "relation": "superset"
+    },
+    {
+      "c1_answer": "Casa",
+      "c2_answer": "CASA DE VILA OU EM CONDOMÍNIO",
+      "relation": "superset"
+    },
+    {
+      "c1_answer": "Apartamento",
+      "c2_answer": "APARTAMENTO",
+      "relation": "equal"
+    }
+  ]
+}

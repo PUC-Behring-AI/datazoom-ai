@@ -1,0 +1,12 @@
+[
+  {
+    "question": "CONDIÇÃO DE OCUPAÇÃO",
+    "answers": [
+      "Já pago (Próprio)",
+      "Em aquisição (Próprio)",
+      "Alugado",
+      "Cedido",
+      "Outra"
+    ]
+  }
+]

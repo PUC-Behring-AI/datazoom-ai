@@ -1,0 +1,14 @@
+[
+  {
+    "question": "ESTE DOMICÍLIO É",
+    "answers": [
+      "JÁ PAGO, HERDADO OU GANHO (PRÓPRIO DE ALGUM MORADOR)",
+      "AINDA PAGANDO (PRÓPRIO DE ALGUM MORADOR)",
+      "ALUGADO",
+      "POR EMPREGADOR (CEDIDO OU EMPRESTADO)",
+      "POR FAMILIAR (CEDIDO OU EMPRESTADO)",
+      "OUTRA FORMA (CEDIDO OU EMPRESTADO)",
+      "OUTRA CONDIÇÃO"
+    ]
+  }
+]

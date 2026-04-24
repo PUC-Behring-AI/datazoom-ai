@@ -1,0 +1,398 @@
+[
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Alugado"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Alugado"
+    },
+    "relation": "equal"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Empregador (Cedido por)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Por empregador (Cedido)"
+    },
+    "relation": "equal"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Particular (Cedido por)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Por particular (Cedido)"
+    },
+    "relation": "equal"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Outra"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Outra"
+    },
+    "relation": "equal"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Já acabou de pagar (Próprio)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "A construção e o terreno (Próprio)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Já acabou de pagar (Próprio)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Só a construção (Próprio)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Já acabou de pagar (Próprio)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Alugado"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Já acabou de pagar (Próprio)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Por empregador (Cedido)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Já acabou de pagar (Próprio)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Por particular (Cedido)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Já acabou de pagar (Próprio)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Outra"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Não acabou de pagar (Próprio)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "A construção e o terreno (Próprio)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Não acabou de pagar (Próprio)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Só a construção (Próprio)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Não acabou de pagar (Próprio)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Alugado"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Não acabou de pagar (Próprio)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Por empregador (Cedido)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Não acabou de pagar (Próprio)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Por particular (Cedido)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Não acabou de pagar (Próprio)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Outra"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Alugado"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "A construção e o terreno (Próprio)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Alugado"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Só a construção (Próprio)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Alugado"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Por empregador (Cedido)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Alugado"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Por particular (Cedido)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Alugado"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Outra"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Empregador (Cedido por)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "A construção e o terreno (Próprio)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Empregador (Cedido por)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Só a construção (Próprio)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Empregador (Cedido por)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Alugado"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Empregador (Cedido por)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Por particular (Cedido)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Empregador (Cedido por)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Outra"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Particular (Cedido por)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "A construção e o terreno (Próprio)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Particular (Cedido por)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Só a construção (Próprio)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Particular (Cedido por)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Alugado"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Particular (Cedido por)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Por empregador (Cedido)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Particular (Cedido por)"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Outra"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Outra"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "A construção e o terreno (Próprio)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Outra"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Só a construção (Próprio)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Outra"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Alugado"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Outra"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Por empregador (Cedido)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Outra"
+    },
+    "pair2": {
+      "question": "CONDIÇÃO DE OCUPAÇÃO",
+      "answer": "Por particular (Cedido)"
+    },
+    "relation": "different"
+  }
+]

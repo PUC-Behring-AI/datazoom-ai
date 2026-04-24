@@ -1,0 +1,62 @@
+{
+  "q1": {
+    "question": "PAREDES",
+    "answers": [
+      "Alvenaria",
+      "Madeira Aparelhada",
+      "Taipa não revestida",
+      "Material aproveitado",
+      "Palha",
+      "Outro"
+    ]
+  },
+  "q2": {
+    "question": "PAREDES",
+    "answers": [
+      "ALVENARIA OU TAIPA COM REVESTIMENTO",
+      "ALVENARIA SEM REVESTIMENTO",
+      "TAIPA SEM REVESTIMENTO",
+      "MADEIRA PARA CONSTRUÇÃO",
+      "MADEIRA APROVEITADA DE TAPUME, EMBALAGENS, ANDAIMES",
+      "OUTRO MATERIAL",
+      "SEM PAREDE"
+    ]
+  },
+  "edges": [
+    {
+      "c1_answer": "Alvenaria",
+      "c2_answer": "ALVENARIA SEM REVESTIMENTO",
+      "relation": "superset"
+    },
+    {
+      "c1_answer": "Madeira Aparelhada",
+      "c2_answer": "MADEIRA PARA CONSTRUÇÃO",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "Taipa não revestida",
+      "c2_answer": "TAIPA SEM REVESTIMENTO",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "Material aproveitado",
+      "c2_answer": "MADEIRA APROVEITADA DE TAPUME, EMBALAGENS, ANDAIMES",
+      "relation": "superset"
+    },
+    {
+      "c1_answer": "Palha",
+      "c2_answer": "OUTRO MATERIAL",
+      "relation": "subset"
+    },
+    {
+      "c1_answer": "Outro",
+      "c2_answer": "OUTRO MATERIAL",
+      "relation": "superset"
+    },
+    {
+      "c1_answer": "Outro",
+      "c2_answer": "SEM PAREDE",
+      "relation": "superset"
+    }
+  ]
+}

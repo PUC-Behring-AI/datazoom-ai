@@ -1,0 +1,52 @@
+{
+  "q1": {
+    "question": "CONDIÇÃO DE OCUPAÇÃO",
+    "answers": [
+      "A construção e o terreno (Próprio)",
+      "Só a construção (Próprio)",
+      "Alugado",
+      "Por empregador (Cedido)",
+      "Por particular (Cedido)",
+      "Outra"
+    ]
+  },
+  "q2": {
+    "question": "ESTE DOMICÍLIO É",
+    "answers": [
+      "JÁ PAGO, HERDADO OU GANHO (PRÓPRIO DE ALGUM MORADOR)",
+      "AINDA PAGANDO (PRÓPRIO DE ALGUM MORADOR)",
+      "ALUGADO",
+      "POR EMPREGADOR (CEDIDO OU EMPRESTADO)",
+      "POR FAMILIAR (CEDIDO OU EMPRESTADO)",
+      "OUTRA FORMA (CEDIDO OU EMPRESTADO)",
+      "OUTRA CONDIÇÃO"
+    ]
+  },
+  "edges": [
+    {
+      "c1_answer": "Alugado",
+      "c2_answer": "ALUGADO",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "Por empregador (Cedido)",
+      "c2_answer": "POR EMPREGADOR (CEDIDO OU EMPRESTADO)",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "Por particular (Cedido)",
+      "c2_answer": "POR FAMILIAR (CEDIDO OU EMPRESTADO)",
+      "relation": "superset"
+    },
+    {
+      "c1_answer": "Por particular (Cedido)",
+      "c2_answer": "OUTRA FORMA (CEDIDO OU EMPRESTADO)",
+      "relation": "superset"
+    },
+    {
+      "c1_answer": "Outra",
+      "c2_answer": "OUTRA CONDIÇÃO",
+      "relation": "equal"
+    }
+  ]
+}

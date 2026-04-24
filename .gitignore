@@ -23,7 +23,6 @@ __pycache__
 AGENTS.md
 
 # Data and temporary files
-data/
 *.csv
 *.log
 *.tmp

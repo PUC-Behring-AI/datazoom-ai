@@ -1,0 +1,62 @@
+{
+  "q1": {
+    "question": "ESTE DOMICÍLIO É",
+    "answers": [
+      "PRÓPRIO - JÁ PAGO",
+      "PRÓPRIO - AINDA PAGANDO",
+      "ALUGADO",
+      "CEDIDO POR EMPREGADOR",
+      "CEDIDO DE OUTRA FORMA",
+      "OUTRA CONDIÇÃO"
+    ]
+  },
+  "q2": {
+    "question": "ESTE DOMICÍLIO É",
+    "answers": [
+      "JÁ PAGO, HERDADO OU GANHO (PRÓPRIO DE ALGUM MORADOR)",
+      "AINDA PAGANDO (PRÓPRIO DE ALGUM MORADOR)",
+      "ALUGADO",
+      "POR EMPREGADOR (CEDIDO OU EMPRESTADO)",
+      "POR FAMILIAR (CEDIDO OU EMPRESTADO)",
+      "OUTRA FORMA (CEDIDO OU EMPRESTADO)",
+      "OUTRA CONDIÇÃO"
+    ]
+  },
+  "edges": [
+    {
+      "c1_answer": "PRÓPRIO - JÁ PAGO",
+      "c2_answer": "JÁ PAGO, HERDADO OU GANHO (PRÓPRIO DE ALGUM MORADOR)",
+      "relation": "subset"
+    },
+    {
+      "c1_answer": "PRÓPRIO - AINDA PAGANDO",
+      "c2_answer": "AINDA PAGANDO (PRÓPRIO DE ALGUM MORADOR)",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "ALUGADO",
+      "c2_answer": "ALUGADO",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "CEDIDO POR EMPREGADOR",
+      "c2_answer": "POR EMPREGADOR (CEDIDO OU EMPRESTADO)",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "CEDIDO DE OUTRA FORMA",
+      "c2_answer": "POR FAMILIAR (CEDIDO OU EMPRESTADO)",
+      "relation": "superset"
+    },
+    {
+      "c1_answer": "CEDIDO DE OUTRA FORMA",
+      "c2_answer": "OUTRA FORMA (CEDIDO OU EMPRESTADO)",
+      "relation": "superset"
+    },
+    {
+      "c1_answer": "OUTRA CONDIÇÃO",
+      "c2_answer": "OUTRA CONDIÇÃO",
+      "relation": "equal"
+    }
+  ]
+}

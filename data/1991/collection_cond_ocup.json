@@ -1,0 +1,13 @@
+[
+  {
+    "question": "CONDIÇÃO DE OCUPAÇÃO",
+    "answers": [
+      "A construção e o terreno (Próprio)",
+      "Só a construção (Próprio)",
+      "Alugado",
+      "Por empregador (Cedido)",
+      "Por particular (Cedido)",
+      "Outra"
+    ]
+  }
+]

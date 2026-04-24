@@ -1,0 +1,68 @@
+[
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Casa"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA"
+    },
+    "relation": "equal"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Apartamento"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "APARTAMENTO"
+    },
+    "relation": "equal"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Casa"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "APARTAMENTO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Casa"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CÔMODO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Apartamento"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Apartamento"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CÔMODO"
+    },
+    "relation": "different"
+  }
+]

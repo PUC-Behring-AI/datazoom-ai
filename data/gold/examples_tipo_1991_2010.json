@@ -1,0 +1,387 @@
+[
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Isolada ou de condomínio (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA"
+    },
+    "relation": "superset"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Isolada ou de condomínio (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA DE VILA OU EM CONDOMÍNIO"
+    },
+    "relation": "superset"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em conjunto residencial popular (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA DE VILA OU EM CONDOMÍNIO"
+    },
+    "relation": "subset"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em aglomerado subnormal (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA"
+    },
+    "relation": "subset"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Isolado ou de condomínio (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "APARTAMENTO"
+    },
+    "relation": "subset"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em conjunto residencial popular (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "APARTAMENTO"
+    },
+    "relation": "subset"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em aglomerado subnormal (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "APARTAMENTO"
+    },
+    "relation": "subset"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Cômodo(s)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "HABITAÇÃO EM: CASA DE CÔMODOS, CORTIÇO OU CABEÇA DE PORCO"
+    },
+    "relation": "equal"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Isolada ou de condomínio (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "APARTAMENTO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Isolada ou de condomínio (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "HABITAÇÃO EM: CASA DE CÔMODOS, CORTIÇO OU CABEÇA DE PORCO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Isolada ou de condomínio (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "OCA OU MALOCA"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em conjunto residencial popular (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em conjunto residencial popular (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "APARTAMENTO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em conjunto residencial popular (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "HABITAÇÃO EM: CASA DE CÔMODOS, CORTIÇO OU CABEÇA DE PORCO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em conjunto residencial popular (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "OCA OU MALOCA"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em aglomerado subnormal (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA DE VILA OU EM CONDOMÍNIO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em aglomerado subnormal (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "APARTAMENTO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em aglomerado subnormal (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "HABITAÇÃO EM: CASA DE CÔMODOS, CORTIÇO OU CABEÇA DE PORCO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em aglomerado subnormal (Casa)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "OCA OU MALOCA"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Isolado ou de condomínio (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Isolado ou de condomínio (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA DE VILA OU EM CONDOMÍNIO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Isolado ou de condomínio (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "HABITAÇÃO EM: CASA DE CÔMODOS, CORTIÇO OU CABEÇA DE PORCO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Isolado ou de condomínio (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "OCA OU MALOCA"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em conjunto residencial popular (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em conjunto residencial popular (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA DE VILA OU EM CONDOMÍNIO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em conjunto residencial popular (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "HABITAÇÃO EM: CASA DE CÔMODOS, CORTIÇO OU CABEÇA DE PORCO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em conjunto residencial popular (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "OCA OU MALOCA"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em aglomerado subnormal (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em aglomerado subnormal (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA DE VILA OU EM CONDOMÍNIO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em aglomerado subnormal (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "HABITAÇÃO EM: CASA DE CÔMODOS, CORTIÇO OU CABEÇA DE PORCO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em aglomerado subnormal (Apartamento)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "OCA OU MALOCA"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Cômodo(s)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Cômodo(s)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "CASA DE VILA OU EM CONDOMÍNIO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Cômodo(s)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "APARTAMENTO"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Cômodo(s)"
+    },
+    "pair2": {
+      "question": "TIPO",
+      "answer": "OCA OU MALOCA"
+    },
+    "relation": "different"
+  }
+]

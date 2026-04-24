@@ -1,0 +1,55 @@
+{
+  "q1": {
+    "question": "PAREDES",
+    "answers": [
+      "Alvenaria",
+      "Madeira Preparada",
+      "Taipa não revestida",
+      "Madeira aproveitada",
+      "Outro"
+    ]
+  },
+  "q2": {
+    "question": "PAREDES",
+    "answers": [
+      "Alvenaria",
+      "Madeira Aparelhada",
+      "Taipa não revestida",
+      "Material aproveitado",
+      "Palha",
+      "Outro"
+    ]
+  },
+  "edges": [
+    {
+      "c1_answer": "Alvenaria",
+      "c2_answer": "Alvenaria",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "Madeira Preparada",
+      "c2_answer": "Madeira Aparelhada",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "Taipa não revestida",
+      "c2_answer": "Taipa não revestida",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "Madeira aproveitada",
+      "c2_answer": "Material aproveitado",
+      "relation": "subset"
+    },
+    {
+      "c1_answer": "Outro",
+      "c2_answer": "Palha",
+      "relation": "superset"
+    },
+    {
+      "c1_answer": "Outro",
+      "c2_answer": "Outro",
+      "relation": "superset"
+    }
+  ]
+}

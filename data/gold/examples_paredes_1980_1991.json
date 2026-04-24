@@ -1,0 +1,332 @@
+[
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Alvenaria"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Alvenaria"
+    },
+    "relation": "equal"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Madeira Preparada"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Madeira Aparelhada"
+    },
+    "relation": "equal"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Taipa não revestida"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Taipa não revestida"
+    },
+    "relation": "equal"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Madeira aproveitada"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Material aproveitado"
+    },
+    "relation": "subset"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Outro"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Palha"
+    },
+    "relation": "superset"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Outro"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Outro"
+    },
+    "relation": "superset"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Alvenaria"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Madeira Aparelhada"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Alvenaria"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Taipa não revestida"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Alvenaria"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Material aproveitado"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Alvenaria"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Palha"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Alvenaria"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Outro"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Madeira Preparada"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Alvenaria"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Madeira Preparada"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Taipa não revestida"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Madeira Preparada"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Material aproveitado"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Madeira Preparada"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Palha"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Madeira Preparada"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Outro"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Taipa não revestida"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Alvenaria"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Taipa não revestida"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Madeira Aparelhada"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Taipa não revestida"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Material aproveitado"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Taipa não revestida"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Palha"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Taipa não revestida"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Outro"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Madeira aproveitada"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Alvenaria"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Madeira aproveitada"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Madeira Aparelhada"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Madeira aproveitada"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Taipa não revestida"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Madeira aproveitada"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Palha"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Madeira aproveitada"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Outro"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Outro"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Alvenaria"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Outro"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Madeira Aparelhada"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Outro"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Taipa não revestida"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "PAREDES",
+      "answer": "Outro"
+    },
+    "pair2": {
+      "question": "PAREDES",
+      "answer": "Material aproveitado"
+    },
+    "relation": "different"
+  }
+]

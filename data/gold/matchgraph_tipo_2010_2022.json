@@ -1,0 +1,49 @@
+{
+  "q1": {
+    "question": "TIPO",
+    "answers": [
+      "CASA",
+      "CASA DE VILA OU EM CONDOMÍNIO",
+      "APARTAMENTO",
+      "HABITAÇÃO EM: CASA DE CÔMODOS, CORTIÇO OU CABEÇA DE PORCO",
+      "OCA OU MALOCA"
+    ]
+  },
+  "q2": {
+    "question": "TIPO",
+    "answers": [
+      "CASA",
+      "CASA DE VILA OU EM CONDOMÍNIO",
+      "APARTAMENTO",
+      "HABITAÇÃO EM CASA DE CÔMODOS OU CORTIÇO",
+      "HABITAÇÃO INDÍGENA SEM PAREDES OU MALOCA"
+    ]
+  },
+  "edges": [
+    {
+      "c1_answer": "CASA",
+      "c2_answer": "CASA",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "CASA DE VILA OU EM CONDOMÍNIO",
+      "c2_answer": "CASA DE VILA OU EM CONDOMÍNIO",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "APARTAMENTO",
+      "c2_answer": "APARTAMENTO",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "HABITAÇÃO EM: CASA DE CÔMODOS, CORTIÇO OU CABEÇA DE PORCO",
+      "c2_answer": "HABITAÇÃO EM CASA DE CÔMODOS OU CORTIÇO",
+      "relation": "equal"
+    },
+    {
+      "c1_answer": "OCA OU MALOCA",
+      "c2_answer": "HABITAÇÃO INDÍGENA SEM PAREDES OU MALOCA",
+      "relation": "equal"
+    }
+  ]
+}

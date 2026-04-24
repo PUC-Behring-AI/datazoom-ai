@@ -1,0 +1,156 @@
+[
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Casa"
+    },
+    "pair2": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Isolada ou de condomínio (Casa)"
+    },
+    "relation": "superset"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Casa"
+    },
+    "pair2": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em conjunto residencial popular (Casa)"
+    },
+    "relation": "superset"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Casa"
+    },
+    "pair2": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em aglomerado subnormal (Casa)"
+    },
+    "relation": "superset"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Apartamento"
+    },
+    "pair2": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Isolado ou de condomínio (Apartamento)"
+    },
+    "relation": "superset"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Apartamento"
+    },
+    "pair2": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em conjunto residencial popular (Apartamento)"
+    },
+    "relation": "superset"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Apartamento"
+    },
+    "pair2": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em aglomerado subnormal (Apartamento)"
+    },
+    "relation": "superset"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Casa"
+    },
+    "pair2": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Isolado ou de condomínio (Apartamento)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Casa"
+    },
+    "pair2": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em conjunto residencial popular (Apartamento)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Casa"
+    },
+    "pair2": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em aglomerado subnormal (Apartamento)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Casa"
+    },
+    "pair2": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Cômodo(s)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Apartamento"
+    },
+    "pair2": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Isolada ou de condomínio (Casa)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Apartamento"
+    },
+    "pair2": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em conjunto residencial popular (Casa)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Apartamento"
+    },
+    "pair2": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Em aglomerado subnormal (Casa)"
+    },
+    "relation": "different"
+  },
+  {
+    "pair1": {
+      "question": "TIPO",
+      "answer": "Apartamento"
+    },
+    "pair2": {
+      "question": "LOCALIZAÇÃO",
+      "answer": "Cômodo(s)"
+    },
+    "relation": "different"
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "q1": {
+    "question": "TIPO",
+    "answers": [
+      "Casa",
+      "Apartamento"
+    ]
+  },
+  "q2": {
+    "question": "LOCALIZAÇÃO",
+    "answers": [
+      "Isolada ou de condomínio (Casa)",
+      "Em conjunto residencial popular (Casa)",
+      "Em aglomerado subnormal (Casa)",
+      "Isolado ou de condomínio (Apartamento)",
+      "Em conjunto residencial popular (Apartamento)",
+      "Em aglomerado subnormal (Apartamento)",
+      "Cômodo(s)"
+    ]
+  },
+  "edges": [
+    {
+      "c1_answer": "Casa",
+      "c2_answer": "Isolada ou de condomínio (Casa)",
+      "relation": "superset"
+    },
+    {
+      "c1_answer": "Casa",
+      "c2_answer": "Em conjunto residencial popular (Casa)",
+      "relation": "superset"
+    },
+    {
+      "c1_answer": "Casa",
+      "c2_answer": "Em aglomerado subnormal (Casa)",
+      "relation": "superset"
+    },
+    {
+      "c1_answer": "Apartamento",
+      "c2_answer": "Isolado ou de condomínio (Apartamento)",
+      "relation": "superset"
+    },
+    {
+      "c1_answer": "Apartamento",
+      "c2_answer": "Em conjunto residencial popular (Apartamento)",
+      "relation": "superset"
+    },
+    {
+      "c1_answer": "Apartamento",
+      "c2_answer": "Em aglomerado subnormal (Apartamento)",
+      "relation": "superset"
+    }
+  ]
+}

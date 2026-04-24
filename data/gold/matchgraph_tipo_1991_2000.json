@@ -1,0 +1,59 @@
+{
+  "q1": {
+    "question": "LOCALIZAÇÃO",
+    "answers": [
+      "Isolada ou de condomínio (Casa)",
+      "Em conjunto residencial popular (Casa)",
+      "Em aglomerado subnormal (Casa)",
+      "Isolado ou de condomínio (Apartamento)",
+      "Em conjunto residencial popular (Apartamento)",
+      "Em aglomerado subnormal (Apartamento)",
+      "Cômodo(s)"
+    ]
+  },
+  "q2": {
+    "question": "TIPO",
+    "answers": [
+      "CASA",
+      "APARTAMENTO",
+      "CÔMODO"
+    ]
+  },
+  "edges": [
+    {
+      "c1_answer": "Isolada ou de condomínio (Casa)",
+      "c2_answer": "CASA",
+      "relation": "subset"
+    },
+    {
+      "c1_answer": "Em conjunto residencial popular (Casa)",
+      "c2_answer": "CASA",
+      "relation": "subset"
+    },
+    {
+      "c1_answer": "Em aglomerado subnormal (Casa)",
+      "c2_answer": "CASA",
+      "relation": "subset"
+    },
+    {
+      "c1_answer": "Isolado ou de condomínio (Apartamento)",
+      "c2_answer": "APARTAMENTO",
+      "relation": "subset"
+    },
+    {
+      "c1_answer": "Em conjunto residencial popular (Apartamento)",
+      "c2_answer": "APARTAMENTO",
+      "relation": "subset"
+    },
+    {
+      "c1_answer": "Em aglomerado subnormal (Apartamento)",
+      "c2_answer": "APARTAMENTO",
+      "relation": "subset"
+    },
+    {
+      "c1_answer": "Cômodo(s)",
+      "c2_answer": "CÔMODO",
+      "relation": "equal"
+    }
+  ]
+}
