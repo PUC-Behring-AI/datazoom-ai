@@ -497,7 +497,7 @@ class BooleanClassification(Classification[TInput]):
                 f'failed to parse (yes/no) label from: {text}')
         out = m.group(1).lower()
         label = Label(self._tr_text_to_label[self.language].get(out, out))
-        assert label in self.labels
+        assert label in self.labels, (label, self.labels)
         return label
 
     @override

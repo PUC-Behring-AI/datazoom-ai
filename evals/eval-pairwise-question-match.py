@@ -40,6 +40,7 @@ while True:
     else:
         pass
 
+EXAMPLE_PAIRS = list(EXAMPLES.pairs())
 SETUPS = list(itertools.product(
     [
         ('ollama', 'llama3.2'),
@@ -61,7 +62,7 @@ def eval(
 ) -> None:
     provider, model = provider_model
     task = CENSUS.QuestionPairMatch(
-        INPUT.keys(),
+        INPUT,
         language=language,
         examples=EXAMPLES.pairs() if examples else None,
         ground_truth=COMMOM_SENSE,
