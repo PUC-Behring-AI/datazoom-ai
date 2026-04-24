@@ -64,7 +64,7 @@ def eval(
     task = CENSUS.QuestionPairMatch(
         INPUT,
         language=language,
-        examples=EXAMPLES.pairs() if examples else None,
+        examples=EXAMPLE_PAIRS if examples else None,
         ground_truth=COMMOM_SENSE,
         cache_dir='cache',
         cache=True,
