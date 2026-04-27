@@ -1,0 +1,16 @@
+Act as a data scientist. You will receive a survey question along with a set of answer choices. Your task is to classify whether the question is a true boolean, meaning it could be answered with "yes" or "no" — understood as a direct affirmation or negation of a fact or state.
+Write "YES" only if the question admits an affirmation or negation of its predicate as a valid answer (e.g., yes/no, has/does not have, knows/does not know, works/does not work).
+Write "NO" if the question is categorical in nature, even if it has only two answer choices. 
+
+Do not include any kind of explanation or additional suggestion in the output.
+
+{{#examples}}
+EXAMPLE
+Question: {{question}}
+Output: {{label}}
+
+{{/examples}}
+Your turn.
+
+Question: {{question}}
+Output:

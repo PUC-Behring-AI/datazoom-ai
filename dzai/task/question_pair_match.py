@@ -13,7 +13,7 @@ from .classification import BulkClassification as BulkC
 
 
 class QuestionPairMatch1(C[tuple[Question, Question]]):
-    """Computes question similarity over a single question pair."""
+    """Computes question similarity for a single question pair."""
 
     class GroundTruth(C.GroundTruth[tuple[Question, Question]]):
         """Question pair match ground-truth mapping."""
@@ -27,7 +27,7 @@ class QuestionPairMatch1(C[tuple[Question, Question]]):
             return type(self)(it())
 
         def to_dataframe(self) -> Any:
-            """Converts ground-truth to detailed data frame."""
+            """Converts ground-truth to data frame."""
             import pandas
 
             def it() -> Iterator[dict[str, Any]]:
@@ -46,10 +46,9 @@ class QuestionPairMatch1(C[tuple[Question, Question]]):
             """Converts ground-truth to summary data frame."""
             import pandas
             df = self.to_dataframe()
-            labels = df['label']
             return pandas.concat(
-                [labels.value_counts(),
-                 labels.value_counts(normalize=True)], axis=1)
+                [df['label'].value_counts(),
+                 df['label'].value_counts(normalize=True)], axis=1)
 
         def _repr_markdown_(self) -> Any:
             return self.to_summary_dataframe().to_markdown()
@@ -82,9 +81,7 @@ class QuestionPairMatch1(C[tuple[Question, Question]]):
         @override
         def digest(self) -> str:
             return self._hexdigest(
-                super().digest(),
-                self.left.to_json(),
-                self.right.to_json())
+                super().digest(), self.left.to_json(), self.right.to_json())
 
     #: Prompt template indexed by language tag.
     default_prompt_templates = {
@@ -117,7 +114,7 @@ class QuestionPairMatch1(C[tuple[Question, Question]]):
 
 
 class QuestionPairMatch(BulkC[tuple[Question, Question]]):
-    """Computes question similarity over a sequence of question pairs."""
+    """Computes question similarity over for multiple question pairs."""
 
     @classmethod
     @override
@@ -130,51 +127,21 @@ class QuestionPairMatch(BulkC[tuple[Question, Question]]):
 
         @classmethod
         @override
-        def _of_kwargs(cls, /, **kwargs: Any) -> Self:
-            return super()._of_kwargs(
-                output=[QuestionPairMatch1.Results.of_dict(out)
-                        for out in kwargs.pop('output')], **kwargs)
+        def _get_subtask_results_class(cls) -> type[C.Results]:
+            return QuestionPairMatch1.Results
 
-        def to_dataframe(self) -> Any:
-            """Converts results to data frame."""
-            import pandas
-
-            def it() -> Iterator[dict[str, Any]]:
-                assert self.output is not None
-                for t in self.output:
-                    assert isinstance(t, QuestionPairMatch1.Results)
-                    yield {
-                        'model_name': t.model_name,
-                        'model_provider': t.model_provider,
-                        'left_label': t.left.label,
-                        'right_label': t.right.label,
-                        'left_plain_text': t.left.to_plain_text(
-                            single_line=True),
-                        'right_plain_text': t.right.to_plain_text(
-                            single_line=True),
-                        'predicted_label': t.output,
-                        'true_label': t.true_label,
-                        'error': t.error,
-                        'input_tokens': t.input_tokens,
-                        'output_tokens': t.output_tokens,
-                        'total_tokens': t.total_tokens}
-            return pandas.DataFrame(list(it()))
-
-        def _repr_markdown_(self) -> str:
-            if self.output is None:
-                assert self.error
-                return self.error
-            else:
-                def it() -> Iterator[str]:
-                    df = self.to_dataframe()
-                    df_sum = df[[
-                        'input_tokens',
-                        'output_tokens',
-                        'total_tokens']].sum().to_frame(name='sum')
-                    yield df.to_markdown()
-                    yield ''
-                    yield df_sum.to_markdown()
-                return '\n'.join(it())
+        @override
+        def _to_dataframe(
+                self,
+                results: C.Results
+        ) -> Iterator[tuple[str, Any]]:
+            assert isinstance(results, QuestionPairMatch1.Results)
+            yield 'left_label', results.left.label,
+            yield 'right_label', results.right.label,
+            yield 'left_plain_text', results.left.to_plain_text(
+                single_line=True)
+            yield 'right_plain_text', results.right.to_plain_text(
+                single_line=True)
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)

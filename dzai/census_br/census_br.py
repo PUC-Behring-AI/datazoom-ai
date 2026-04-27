@@ -17,6 +17,8 @@ import pandas
 from ..model import Itemization, Question, Variable
 from ..task import QuestionPairMatch as QPM
 from ..task import QuestionPairMatch1 as QPM1
+from ..task import QuestionYesNo as QYN
+from ..task import QuestionYesNo1 as QYN1
 from ..typing import (
     Any,
     Callable,
@@ -252,7 +254,7 @@ class CensusBR:
         return set(self.variables_by_year[2022])
 
     class QuestionPairMatch1(QPM1):
-        """Census BR single question pair match."""
+        """Census BR single question pair match task."""
 
         class GroundTruth(QPM1.GroundTruth):
             """Census BR single question pair match ground-truth mapping."""
@@ -294,11 +296,11 @@ class CensusBR:
             if fallback_label is None:
                 return gt
             else:
-                return cls._path_ground_truth_with_fallback_label(
+                return cls._patch_ground_truth_with_fallback_label(
                     gt, fallback_label, fallback_label_years)
 
         @classmethod
-        def _path_ground_truth_with_fallback_label(
+        def _patch_ground_truth_with_fallback_label(
                 cls,
                 gt: CensusBR.QuestionPairMatch1.GroundTruth,
                 fallback_label: QPM1.TLabel,
@@ -318,7 +320,7 @@ class CensusBR:
             return type(gt)(it())
 
     class QuestionPairMatch(QPM):
-        """Census BR question pair match."""
+        """Census BR question pair match task."""
 
         @classmethod
         @override
@@ -327,3 +329,74 @@ class CensusBR:
 
     class PairwiseQuestionMatch(QuestionPairMatch):
         """Census BR pairwise question match."""
+
+    class QuestionYesNo1(QYN1):
+        """Census BR single question yes/no task."""
+
+        class GroundTruth(QYN1.GroundTruth):
+            """Census BR single question yes/no ground-truth mapping."""
+
+            @classmethod
+            def _load_ground_truth_csv(
+                    cls,
+                    path: pathlib.Path
+            ) -> CensusBR.QuestionYesNo1.GroundTruth:
+                import csv
+                seen = set()
+                census = CensusBR()
+                with open(path, 'r', encoding='utf-8') as fp:
+                    def it() -> Iterator[
+                            CensusBR.QuestionYesNo1.GroundTruthPair]:
+                        for t in csv.DictReader(fp):
+                            pair = cls._get_ground_truth_pair_class()(
+                                census.Q(t['question']),
+                                QPM1.Label(t['label']))
+                            if pair in seen:
+                                _logger.warn(
+                                    f'duplicated entry in {path}: {t}')
+                            else:
+                                yield pair
+                                seen.add(pair)
+                    return cls(it())  # type: ignore
+
+        @classmethod
+        def common_sense_ground_truth(
+                cls,
+                fallback_label: QYN1.TLabel | None = None,
+                fallback_label_years: Iterable[int] = (2000, 2010)
+        ) -> CensusBR.QuestionYesNo1.GroundTruth:
+            """The "common-sense" ground-truth."""
+            gt = cls.GroundTruth._load_ground_truth_csv(
+                _DATA_DIR_GOLD / 'question-yes-no-common-sense.csv')
+            if fallback_label is None:
+                return gt
+            else:
+                return cls._patch_ground_truth_with_fallback_label(
+                    gt, fallback_label, fallback_label_years)
+
+        @classmethod
+        def _patch_ground_truth_with_fallback_label(
+                cls,
+                gt: CensusBR.QuestionYesNo1.GroundTruth,
+                fallback_label: QYN1.TLabel,
+                fallback_years: Iterable[int]
+        ) -> CensusBR.QuestionYesNo1.GroundTruth:
+            def it() -> Iterator[
+                    CensusBR.QuestionYesNo1.GroundTruthPair]:
+                census = CensusBR()
+                questions_it = itertools.chain(
+                    *(census.questions_by_year[y] for y in fallback_years))
+                for question in questions_it:
+                    if question not in gt:
+                        yield gt._get_ground_truth_pair_class()(
+                            question, QYN1.Label(fallback_label))
+                yield from gt.pairs()
+            return type(gt)(it())
+
+    class QuestionYesNo(QYN):
+        """Census BR question yes/no task."""
+
+        @classmethod
+        @override
+        def _get_subtask_class(cls) -> type[QYN1]:
+            return CensusBR.QuestionYesNo1

@@ -512,12 +512,16 @@ class BulkClassification(
     @classmethod
     @abc.abstractmethod
     def _get_subtask_class(cls) -> type[Classification]:
-        """Gets the class of subtasks."""
         raise NotImplementedError
 
     @dataclasses.dataclass
     class Results(Task.Results[Sequence[Classification.Results]]):
         """LLM-backed bulk classification task results."""
+
+        @classmethod
+        @abc.abstractmethod
+        def _get_subtask_results_class(cls) -> type[Classification.Results]:
+            raise NotImplementedError
 
         #: Whether to assume a boolean classification.
         labels: tuple[Classification.Label, ...]
@@ -529,6 +533,8 @@ class BulkClassification(
         @override
         def _of_kwargs(cls, /, **kwargs: Any) -> Self:
             return super()._of_kwargs(
+                output=[cls._get_subtask_results_class().of_dict(out)
+                        for out in kwargs.pop('output')],
                 labels=tuple(kwargs.pop('labels')),
                 has_ground_truth=bool(kwargs.pop('has_ground_truth')),
                 **kwargs)
@@ -541,6 +547,50 @@ class BulkClassification(
             t['labels'] = self.labels
             t['has_ground_truth'] = self.has_ground_truth
             return t
+
+        def to_dataframe(self) -> Any:
+            """Converts results to data frame."""
+            import pandas
+
+            def it() -> Iterator[dict[str, Any]]:
+                # FIXME: simplify this
+                assert self.output is not None
+                for t in self.output:
+                    def it2() -> Iterator[tuple[str, Any]]:
+                        assert isinstance(t, Classification.Results)
+                        yield 'model_name', t.model_name
+                        yield 'model_provider', t.model_provider
+                        yield from self._to_dataframe(t)
+                        yield 'predicted_label', t.output
+                        yield 'true_label', t.true_label
+                        yield 'error', t.error
+                        yield 'input_tokens', t.input_tokens
+                        yield 'output_tokens', t.output_tokens
+                        yield 'total_tokens', t.total_tokens
+                    yield dict(it2())
+            return pandas.DataFrame(list(it()))
+
+        def _to_dataframe(
+                self,
+                results: Classification.Results
+        ) -> Iterator[tuple[str, Any]]:
+            return iter([])
+
+        def _repr_markdown_(self) -> str:
+            if self.output is None:
+                assert self.error
+                return self.error
+            else:
+                def it() -> Iterator[str]:
+                    df = self.to_dataframe()
+                    df_sum = df[[
+                        'input_tokens',
+                        'output_tokens',
+                        'total_tokens']].sum().to_frame(name='sum')
+                    yield df.to_markdown()
+                    yield ''
+                    yield df_sum.to_markdown()
+                return '\n'.join(it())
 
         @override
         def digest(self) -> str:

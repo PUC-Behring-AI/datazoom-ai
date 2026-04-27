@@ -8,9 +8,12 @@ from .question_pair_match import (
     QuestionPairMatch,
     QuestionPairMatch1,
 )
+from .question_yes_no import QuestionYesNo, QuestionYesNo1
 
 __all__ = (
     'PairwiseQuestionMatch',
     'QuestionPairMatch',
     'QuestionPairMatch1',
+    'QuestionYesNo',
+    'QuestionYesNo1',
 )

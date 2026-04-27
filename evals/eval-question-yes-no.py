@@ -2,21 +2,26 @@
 # Copyright (C) 2026 PUC-Rio/PUC-Behring Institute for AI
 # SPDX-License-Identifier: Apache-2.0
 
+from __future__ import annotations
+
 import itertools
 import pathlib
-import random
 import re
 import sys
 
 from dzai.census_br import CensusBR
 
+if len(sys.argv) != 2:
+    print(f'usage: {sys.argv[0]} <input-size>', file=sys.stderr)
+    sys.exit(1)
+
 CENSUS = CensusBR()
-COMMOM_SENSE = CENSUS.QuestionPairMatch1.common_sense_ground_truth(
+COMMOM_SENSE = CENSUS.QuestionYesNo1.common_sense_ground_truth(
     fallback_label='no')
 
 while True:
     print('== INPUT ==')
-    INPUT = COMMOM_SENSE.shrink(200)
+    INPUT = COMMOM_SENSE.shrink(int(sys.argv[1]))
     print(INPUT.to_dataframe())
     print(INPUT.to_summary_dataframe())
     print()
@@ -51,7 +56,7 @@ SETUPS = list(itertools.product(
     ['pt', 'en'],
     [True, False]))
 
-OUTDIR = pathlib.Path('runs')
+OUTDIR = pathlib.Path('eval-question-yes-no.runs')
 OUTDIR.mkdir(parents=True, exist_ok=True)
 
 
@@ -61,7 +66,7 @@ def eval(
         examples: bool
 ) -> None:
     provider, model = provider_model
-    task = CENSUS.QuestionPairMatch(
+    task = CENSUS.QuestionYesNo(
         INPUT,
         language=language,
         examples=EXAMPLE_PAIRS if examples else None,
@@ -73,7 +78,7 @@ def eval(
         temperature=0.,
         seed=0)
     results = task.run()
-    assert isinstance(results, CENSUS.PairwiseQuestionMatch.Results)
+    assert isinstance(results, CENSUS.QuestionYesNo.Results)
     print(results.classification_report())
     filename = pathlib.Path(
         f'{provider}-{model}-{language}-{"ex" if examples else "noex"}.json')
