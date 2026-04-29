@@ -7,13 +7,23 @@ import os
 
 from .__version__ import __description__, __title__, __version__  # noqa: F401
 from .model import Itemization, Question, Variable
-from .task import QuestionMatch, QuestionPairMatch, QuestionTheme
+from .task import (
+    PairwiseQuestionMatch,
+    QuestionPairMatch,
+    QuestionPairMatch1,
+    QuestionTheme,
+    QuestionYesNo,
+    QuestionYesNo1,
+)
 
 __all__ = (
     'Itemization',
+    'PairwiseQuestionMatch',
     'Question',
-    'QuestionMatch',
     'QuestionPairMatch',
+    'QuestionPairMatch1',
+    'QuestionYesNo',
+    'QuestionYesNo1',
     'QuestionTheme',
     'Variable',
 )

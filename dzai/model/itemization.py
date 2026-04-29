@@ -43,7 +43,7 @@ class Itemization(Object):
             return ''.join(it())
 
         def _repr_markdown_(self) -> str:
-            return self.to_markdown(quoted=True, heading=0)
+            return self.to_markdown(quoted=False, heading=0)
 
     #: Concrete subclasses.
     _itemization_classes: ClassVar[list[type[Itemization]]] = []
@@ -91,7 +91,7 @@ class Itemization(Object):
         t['items'] = [x.to_dict() for x in self.items]
         return t
 
-    def to_plain_txt(self, single_line: bool = False) -> str:
+    def to_plain_text(self, single_line: bool = False) -> str:
         """Converts itemization to plain text representation."""
         return (' ' if single_line else '\n').join(itertools.chain(
             (self.text,), ('* ' + item.text for item in self.items)))
@@ -202,4 +202,4 @@ class Itemization(Object):
         return ''.join(it())
 
     def _repr_markdown_(self) -> str:
-        return self.to_markdown(quoted=True, heading=0)
+        return self.to_markdown(quoted=False, heading=0)

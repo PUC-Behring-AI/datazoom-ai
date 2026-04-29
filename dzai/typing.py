@@ -3,12 +3,23 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable, Iterator, Sequence, Set
+from collections.abc import (
+    Callable,
+    Container,
+    Hashable,
+    Iterable,
+    Iterator,
+    Mapping,
+    Sequence,
+    Set,
+)
 from typing import cast, ClassVar, Final
 
 from typing_extensions import (
     Any,
+    Generic,
     Literal,
+    NewType,
     override,
     Self,
     TypeAlias,
@@ -21,10 +32,15 @@ __all__ = (
     'Callable',
     'cast',
     'ClassVar',
+    'Container',
     'Final',
+    'Generic',
+    'Hashable',
     'Iterable',
     'Iterator',
     'Literal',
+    'Mapping',
+    'NewType',
     'override',
     'Self',
     'Sequence',

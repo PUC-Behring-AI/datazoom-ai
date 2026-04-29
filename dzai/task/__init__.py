@@ -3,12 +3,19 @@
 
 from __future__ import annotations
 
-from .question_match import QuestionMatch
-from .question_pair_match import QuestionPairMatch
+from .question_pair_match import (
+    PairwiseQuestionMatch,
+    QuestionPairMatch,
+    QuestionPairMatch1,
+)
+from .question_yes_no import QuestionYesNo, QuestionYesNo1
 from .question_theme import QuestionTheme
 
 __all__ = (
-    'QuestionMatch',
+    'PairwiseQuestionMatch',
     'QuestionPairMatch',
+    'QuestionPairMatch1',
+    'QuestionYesNo',
+    'QuestionYesNo1',
     'QuestionTheme',
 )

@@ -398,10 +398,10 @@ gen-setup-py:
 	$P 'import itertools' >>${SETUP_PY}
 	$P 'import re' >>${SETUP_PY}
 	$P 'import setuptools' >>${SETUP_PY}
-	$P "with open('${PACKAGE}/__version__.py') as fp:" >>${SETUP_PY}
+	$P "with open('${PACKAGE}/__version__.py', 'r', encoding='utf-8') as fp:" >>${SETUP_PY}
 	$P '    text = fp.read()' >>${SETUP_PY}
 	$P "    VERSION, = re.findall(r\"__version__\s*=\s*'(.*)'\", text)" >>${SETUP_PY}
-	$P "with open('README.md') as fp:" >>${SETUP_PY}
+	$P "with open('README.md', 'r', encoding='utf-8') as fp:" >>${SETUP_PY}
 	$P '    README = fp.read()' >>${SETUP_PY}
 	$P 'setuptools.setup(' >>${SETUP_PY}
 	$P "    name='${NAME}'," >>${SETUP_PY}
