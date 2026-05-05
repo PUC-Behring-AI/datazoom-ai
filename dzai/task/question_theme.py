@@ -8,31 +8,39 @@ import itertools
 import re
 
 from ..model import Question
-from ..typing import Any, cast, Iterator, Iterable, override, Self, TypedDict
+from ..typing import Any, cast, Iterator, Iterable, override, Self, Sequence
 from .classification import Classification as C
 from .classification import BulkClassification as BulkC
 
-class QuestionTheme1(C[tuple[Question, list[str]]]):
+class QuestionTheme1(C[Question]):
     """Tests in which of the provided themes a question is better sorted into."""
 
-    #: The input with the question to classify and the themes.
-    input: tuple[Question, list[str]]
+    #: The input with the question to classify.
+    input: Question
+
+    # The themes.
+    themes: list[str]
+
+    # The labels.
+    labels = ()
 
     # The translation of the themes
     translation: list[str]
 
     def __init__(
             self,
-            input: tuple[Question, list[str]],
+            input: Question,
+            themes: list[str],
             translation: list[str] | None = None,
             **kwargs: Any
     ) -> None:
         super().__init__(input=input, **kwargs)
+        self.themes = themes
         self.translation = translation if translation else []
-        self.labels = tuple(input[1]) # type:ignore
+        self.labels = tuple(themes) # type:ignore
         self.regex = r'\b(' + '|'.join(itertools.chain(self.labels, self.translation)) + r')\b'
 
-    class GroundTruth(C.GroundTruth[tuple[Question, list[str]]]):
+    class GroundTruth(C.GroundTruth[Question]):
         """Question theme ground-truth mapping."""
 
         def to_dataframe(self) -> Any:
@@ -40,12 +48,11 @@ class QuestionTheme1(C[tuple[Question, list[str]]]):
             import pandas
 
             def it() -> Iterator[dict[str, Any]]:
-                for (question, themes), label in self.items():
+                for question, label in self.items():
                     yield {
                         'question_label': question.label,
                         'question_plain_text': question.to_plain_text(
                             single_line=True),
-                        'themes': str(themes),
                         'label': label}
             return pandas.DataFrame(list(it()))
 
@@ -116,28 +123,39 @@ class QuestionTheme1(C[tuple[Question, list[str]]]):
     @override
     def _generate_llm_input(self) -> str:
         return self.prompt_template.format(
-            question=self.input[0].to_plain_text(single_line=True),
-            themes=[theme.lower() for theme in self.input[1]],
+            question=self.input.to_plain_text(single_line=True),
+            themes=[theme.lower() for theme in self.themes],
             examples=[self._generate_llm_input_format_example(ex)
                       for ex in self.examples])
 
     def _generate_llm_input_format_example(
             self,
-            example: C.GroundTruthPair[tuple[Question, list[str]]]
+            example: C.GroundTruthPair[Question]
     ) -> dict[str, str]:
-        (question, themes), label = example.input, example.label
+        question, label = example.input, example.label
         return {'question': question.to_plain_text(single_line=True),
-                'themes': str(themes),
+                'themes': str(self.themes),
                 'label': self._text_to_label(label).upper()}
 
     @override
     def _make_results(self, **kwargs: Any) -> C.Results:
         return super()._make_results(
-            question=self.input[0], themes=self.input[1], **kwargs)
+            question=self.input, themes=self.themes, **kwargs)
 
 
-class QuestionTheme(BulkC[tuple[Question, list[str]]]):
+class QuestionTheme(BulkC[Question]):
     """Computes question theme for multiple questions."""
+
+    themes: tuple[C.Label,...]
+
+    def __init__(
+            self,
+            input: Sequence[Question],
+            themes: Sequence[C.TLabel],
+            **kwargs: Any
+    ) -> None:
+        super().__init__(input=input, **kwargs)
+        self.themes = tuple(map(C.as_label, themes))
 
     @classmethod
     @override
@@ -146,7 +164,7 @@ class QuestionTheme(BulkC[tuple[Question, list[str]]]):
 
     @dataclasses.dataclass
     class Results(BulkC.Results):
-        """Question yes/no results."""
+        """Question theme results."""
 
         @classmethod
         @override
@@ -163,3 +181,14 @@ class QuestionTheme(BulkC[tuple[Question, list[str]]]):
             yield 'question_plain_text', results.question.to_plain_text(
                 single_line=True)
             yield 'themes', str(results.themes)
+
+    def _make_subtask(
+        self,
+        input: Question,
+        **kwargs: Any
+        ) -> C[Question]:
+            return super()._make_subtask(input=input, themes=self.themes, **kwargs)
+
+    def _post_run(self, results: BulkC.Results) -> BulkC.Results: # type:ignore
+        results.labels = self.themes
+        return results
