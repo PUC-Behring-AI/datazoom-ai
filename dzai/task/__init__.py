@@ -15,8 +15,8 @@ __all__ = (
     'PairwiseQuestionMatch',
     'QuestionPairMatch',
     'QuestionPairMatch1',
-    'QuestionYesNo',
-    'QuestionYesNo1',
     'QuestionTheme',
     'QuestionTheme1',
+    'QuestionYesNo',
+    'QuestionYesNo1',
 )
