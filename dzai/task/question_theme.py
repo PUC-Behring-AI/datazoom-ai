@@ -8,13 +8,14 @@ import itertools
 import re
 
 from ..model import Question
-from ..typing import Any, cast, Iterator, Iterable, override, Self, Sequence
-from .classification import Classification as C
+from ..typing import Any, Iterator, override, Self, Sequence
 from .classification import BulkClassification as BulkC
+from .classification import Classification as C
+from .task import Task
+
 
 class QuestionTheme1(C[Question]):
-    """Tests in which of the provided themes a question is better sorted into."""
-
+    """Tests which of the provided themes a question is better sorted into."""
     #: The input with the question to classify.
     input: Question
 
@@ -37,8 +38,9 @@ class QuestionTheme1(C[Question]):
         super().__init__(input=input, **kwargs)
         self.themes = themes
         self.translation = translation if translation else []
-        self.labels = tuple(themes) # type:ignore
-        self.regex = r'\b(' + '|'.join(itertools.chain(self.labels, self.translation)) + r')\b'
+        self.labels = tuple(themes)  # type: ignore
+        self.regex = r'\b(' + '|'.join(itertools.chain(
+            self.labels, self.translation)) + r')\b'
 
     class GroundTruth(C.GroundTruth[Question]):
         """Question theme ground-truth mapping."""
@@ -108,7 +110,6 @@ class QuestionTheme1(C[Question]):
 
     def _text_to_label(self, text: str) -> str:
         _re_prediction: re.Pattern = re.compile(self.regex, re.IGNORECASE)
-        
         m = _re_prediction.search(text.strip())
         if m is None:
             raise ValueError(
@@ -146,7 +147,7 @@ class QuestionTheme1(C[Question]):
 class QuestionTheme(BulkC[Question]):
     """Computes question theme for multiple questions."""
 
-    themes: tuple[C.Label,...]
+    themes: tuple[C.Label, ...]
 
     def __init__(
             self,
@@ -183,12 +184,17 @@ class QuestionTheme(BulkC[Question]):
             yield 'themes', str(results.themes)
 
     def _make_subtask(
-        self,
-        input: Question,
-        **kwargs: Any
-        ) -> C[Question]:
-            return super()._make_subtask(input=input, themes=self.themes, **kwargs)
+            self,
+            input: Question,
+            **kwargs: Any
+    ) -> C[Question]:
+        return super()._make_subtask(input=input, themes=self.themes, **kwargs)
 
-    def _post_run(self, results: BulkC.Results) -> BulkC.Results: # type:ignore
+    @override
+    def _post_run(
+            self,
+            results: Task.Results[Sequence[C.Results]]
+    ) -> Task.Results[Sequence[C.Results]]:
+        assert isinstance(results, BulkC.Results)
         results.labels = self.themes
         return results
