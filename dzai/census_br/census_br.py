@@ -17,6 +17,8 @@ import pandas
 from ..model import Itemization, Question, Variable
 from ..task import QuestionPairMatch as QPM
 from ..task import QuestionPairMatch1 as QPM1
+from ..task import QuestionTheme as QT
+from ..task import QuestionTheme1 as QT1
 from ..task import QuestionYesNo as QYN
 from ..task import QuestionYesNo1 as QYN1
 from ..typing import (
@@ -330,6 +332,78 @@ class CensusBR:
     class PairwiseQuestionMatch(QuestionPairMatch):
         """Census BR pairwise question match."""
 
+    class QuestionTheme1(QT1):
+        """Census BR single question theme task."""
+
+        class GroundTruth(QT1.GroundTruth):
+            """Census BR single question theme ground-truth mapping."""
+
+            @classmethod
+            def _load_ground_truth_csv(
+                    cls,
+                    path: pathlib.Path
+            ) -> CensusBR.QuestionTheme1.GroundTruth:
+                import csv
+                seen = set()
+                census = CensusBR()
+                with open(path, 'r', encoding='utf-8') as fp:
+                    def it() -> Iterator[
+                            CensusBR.QuestionTheme1.GroundTruthPair]:
+                        for t in csv.DictReader(fp):
+                            pair = cls._get_ground_truth_pair_class()(
+                                census.Q(t['question']),
+                                QT1.Label(t['label']))
+                            if pair in seen:
+                                _logger.warn(
+                                    f'duplicated entry in {path}: {t}')
+                            else:
+                                yield pair
+                                seen.add(pair)
+                    return cls(it())  # type: ignore
+
+        @classmethod
+        def common_sense_ground_truth(
+                cls,
+                fallback_label: QT1.TLabel | None = None,
+                fallback_label_years: Iterable[int] = (
+                    1970, 1980, 1991, 2000, 2010, 2022)
+        ) -> CensusBR.QuestionTheme1.GroundTruth:
+            """The "common-sense" ground-truth."""
+            gt = cls.GroundTruth._load_ground_truth_csv(
+                _DATA_DIR_GOLD / 'question-theme-common-sense.csv')
+            if fallback_label is None:
+                return gt
+            else:
+                return cls._patch_ground_truth_with_fallback_label(
+                    gt, fallback_label, fallback_label_years)
+
+        @classmethod
+        def _patch_ground_truth_with_fallback_label(
+                cls,
+                gt: CensusBR.QuestionTheme1.GroundTruth,
+                fallback_label: QT1.TLabel,
+                fallback_years: Iterable[int]
+        ) -> CensusBR.QuestionTheme1.GroundTruth:
+            def it() -> Iterator[
+                    CensusBR.QuestionTheme1.GroundTruthPair]:
+                census = CensusBR()
+                questions_it = itertools.chain(
+                    *(census.questions_by_year[y] for y in fallback_years))
+                for question in questions_it:
+                    if question not in gt:
+                        yield gt._get_ground_truth_pair_class()(
+                            question, QT1.Label(fallback_label))
+                yield from gt.pairs()
+            return type(gt)(it())
+
+    class QuestionTheme(QT):
+        """Census BR question theme task."""
+
+        @classmethod
+        @override
+        def _get_subtask_class(cls) -> type[QT1]:
+            return CensusBR.QuestionTheme1
+
     class QuestionYesNo1(QYN1):
         """Census BR single question yes/no task."""
 
@@ -350,7 +424,7 @@ class CensusBR:
                         for t in csv.DictReader(fp):
                             pair = cls._get_ground_truth_pair_class()(
                                 census.Q(t['question']),
-                                QPM1.Label(t['label']))
+                                QYN1.Label(t['label']))
                             if pair in seen:
                                 _logger.warn(
                                     f'duplicated entry in {path}: {t}')

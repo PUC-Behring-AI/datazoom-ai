@@ -11,6 +11,8 @@ from .task import (
     PairwiseQuestionMatch,
     QuestionPairMatch,
     QuestionPairMatch1,
+    QuestionTheme,
+    QuestionTheme1,
     QuestionYesNo,
     QuestionYesNo1,
 )
@@ -21,6 +23,8 @@ __all__ = (
     'Question',
     'QuestionPairMatch',
     'QuestionPairMatch1',
+    'QuestionTheme',
+    'QuestionTheme1',
     'QuestionYesNo',
     'QuestionYesNo1',
     'Variable',
