@@ -664,7 +664,6 @@ class BulkClassification(
             from sklearn.metrics import precision_score  # type: ignore
             return precision_score(
                 self.true_indices, self.predicted_indices,
-                labels=self.labels,
                 pos_label=kwargs.pop('pos_label', 1),
                 zero_division=kwargs.pop('zero_division', 0.),
                 **kwargs)
@@ -674,7 +673,6 @@ class BulkClassification(
             from sklearn.metrics import recall_score  # type: ignore
             return recall_score(
                 self.true_indices, self.predicted_indices,
-                labels=self.labels,
                 pos_label=kwargs.pop('pos_label', 1),
                 zero_division=kwargs.pop('zero_division', 0.),
                 **kwargs)
@@ -686,7 +684,7 @@ class BulkClassification(
                 self.true_indices, self.predicted_indices,
                 pos_label=kwargs.pop('pos_label', 1),
                 zero_division=kwargs.pop('zero_division', 0.),
-                labels=self.labels, **kwargs)
+                **kwargs)
 
         def precision_recall_fscore_support(
                 self,
