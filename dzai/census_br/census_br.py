@@ -5,7 +5,9 @@ from __future__ import annotations
 
 import collections
 import dataclasses
+import functools
 import importlib
+import itertools
 import logging
 import pathlib
 import re
@@ -13,7 +15,12 @@ import re
 import pandas
 
 from ..model import Itemization, Question, Variable
-from ..task import QuestionMatch
+from ..task import QuestionPairMatch as QPM
+from ..task import QuestionPairMatch1 as QPM1
+from ..task import QuestionTheme as QT
+from ..task import QuestionTheme1 as QT1
+from ..task import QuestionYesNo as QYN
+from ..task import QuestionYesNo1 as QYN1
 from ..typing import (
     Any,
     Callable,
@@ -22,8 +29,8 @@ from ..typing import (
     Final,
     Iterable,
     Iterator,
+    override,
     Self,
-    Sequence,
     Set,
     TypeVar,
 )
@@ -35,6 +42,7 @@ T = TypeVar('T')
 
 with importlib.resources.path('dzai.census_br') as dir:  # pyright: ignore
     _DATA_DIR: Final[pathlib.Path] = dir / 'data'
+    _DATA_DIR_GOLD: Final[pathlib.Path] = _DATA_DIR / 'gold'
 
 
 @dataclasses.dataclass
@@ -44,6 +52,9 @@ class CensusBR:
     #: Singleton instance.
     _instance: ClassVar[CensusBR | None] = None
 
+    #: Flag that indicates whether singleton instance was initialized.
+    _instance_init_called: ClassVar[bool] = False
+
     def __new__(cls, *args: Any, **kwargs: Any) -> Self:
         if cls._instance is None:
             cls._instance = super().__new__(cls)
@@ -51,39 +62,44 @@ class CensusBR:
         return cast(Self, cls._instance)
 
     #: All questions.
-    questions: Sequence[Question]
+    questions: Set[Question]
 
     #: Questions by label.
     questions_by_label: dict[str, Question]
 
     #: Questions by year.
-    questions_by_year: dict[int, Sequence[Question]]
+    questions_by_year: dict[int, Set[Question]]
 
     #: All variables.
-    variables: Sequence[Question]
+    variables: Set[Variable]
 
     #: Variables by label.
     variables_by_label: dict[str, Variable]
 
     #: Variables by year.
-    variables_by_year: dict[int, Sequence[Variable]]
+    variables_by_year: dict[int, Set[Variable]]
 
     _re_split_label: ClassVar[re.Pattern] = re.compile(r'^(\d+)\.(.*)')
 
     def __init__(self) -> None:
-        self.questions = []
-        self.questions_by_label = dict()
-        self.questions_by_year = collections.defaultdict(list)
-        self.variables = []
-        self.variables_by_label = dict()
-        self.variables_by_year = collections.defaultdict(list)
+        if self._instance_init_called:
+            return              # nothing to do
+        self.questions = set()
+        self.questions_by_label = {}
+        self.questions_by_year = collections.defaultdict(set)
+        self.variables = set()
+        self.variables_by_label = {}
+        self.variables_by_year = collections.defaultdict(set)
+        num_qs, num_vs = 0, 0
         for obj in Itemization.of_markdown_dir(_DATA_DIR):
             if isinstance(obj, Question):
-                self.questions.append(obj)  # type: ignore
+                self.questions.add(obj)  # type: ignore
                 self.questions_by_label[obj.label] = obj
+                num_qs += 1
             elif isinstance(obj, Variable):
-                self.variables.append(obj)  # type: ignore
+                self.variables.add(obj)  # type: ignore
                 self.variables_by_label[obj.label] = obj
+                num_vs += 1
             else:
                 _logger.warn(
                     'unexpected itemization type: %s', type(obj))
@@ -95,81 +111,29 @@ class CensusBR:
             year = int(m.group(1))
             obj.metadata['year'] = int(year)
             if isinstance(obj, Question):
-                self.questions_by_year[year].append(obj)  # type: ignore
+                self.questions_by_year[year].add(obj)  # type: ignore
             elif isinstance(obj, Variable):
-                self.variables_by_year[year].append(obj)  # type: ignore
+                self.variables_by_year[year].add(obj)  # type: ignore
             else:
                 raise RuntimeError('should not get here')
+        _logger.debug(
+            'loaded %d questions, %d variables from %s',
+            num_qs, num_vs, _DATA_DIR)
+        type(self)._instance_init_called = True
 
-    def Q(self, label: str) -> Question:
-        """The question with the given label."""
-        return self.questions_by_label[label]
+    def __str__(self) -> str:
+        f: Callable[[float], str] = (lambda x: f'{x:.1f}')
 
-    @property
-    def Q1970(self) -> Sequence[Question]:
-        """The 1970 questions."""
-        return self.questions_by_year[1970]
+        def it() -> Iterator[str]:
+            stats, count, mean = self.to_summary_dataframes()
+            yield stats.to_string(index=False, float_format=f)
+            yield ''
+            yield count.to_string(float_format=f)
+            yield ''
+            yield mean.to_string(float_format=f)
+        return '\n'.join(it())
 
-    @property
-    def Q1980(self) -> Sequence[Question]:
-        """The 1980 questions."""
-        return self.questions_by_year[1980]
-
-    @property
-    def Q1991(self) -> Sequence[Question]:
-        """The 1991 questions."""
-        return self.questions_by_year[1991]
-
-    @property
-    def Q2000(self) -> Sequence[Question]:
-        """The 2000 questions."""
-        return self.questions_by_year[2000]
-
-    @property
-    def Q2010(self) -> Sequence[Question]:
-        """The 2010 questions."""
-        return self.questions_by_year[2010]
-
-    @property
-    def Q2022(self) -> Sequence[Question]:
-        """The 2022 questions."""
-        return self.questions_by_year[2022]
-
-    def V(self, label: str) -> Variable:
-        """The variable with the given label."""
-        return self.variables_by_label[label]
-
-    @property
-    def V1970(self) -> Sequence[Variable]:
-        """The 1970 variables."""
-        return self.variables_by_year[1970]
-
-    @property
-    def V1980(self) -> Sequence[Variable]:
-        """The 1980 variables."""
-        return self.variables_by_year[1980]
-
-    @property
-    def V1991(self) -> Sequence[Variable]:
-        """The 1991 variables."""
-        return self.variables_by_year[1991]
-
-    @property
-    def V2000(self) -> Sequence[Variable]:
-        """The 2000 variables."""
-        return self.variables_by_year[2000]
-
-    @property
-    def V2010(self) -> Sequence[Variable]:
-        """The 2010 variables."""
-        return self.variables_by_year[2010]
-
-    @property
-    def V2022(self) -> Sequence[Variable]:
-        """The 2022 variables."""
-        return self.variables_by_year[2022]
-
-    def _get_summary_dataframes(
+    def to_summary_dataframes(
             self
     ) -> tuple[pandas.DataFrame, pandas.DataFrame, pandas.DataFrame]:
         """Census BR summary dataframes."""
@@ -200,21 +164,9 @@ class CensusBR:
                 name='mean')
         return df, df_sum, df_mean
 
-    def __str__(self) -> str:
-        f = (lambda x: f'{x:.1f}')
-
-        def it() -> Iterator[str]:
-            stats, count, mean = self._get_summary_dataframes()
-            yield stats.to_string(index=False, float_format=f)
-            yield ''
-            yield count.to_string(float_format=f)
-            yield ''
-            yield mean.to_string(float_format=f)
-        return '\n'.join(it())
-
     def to_markdown(self) -> str:
         def it() -> Iterator[str]:
-            stats, count, mean = self._get_summary_dataframes()
+            stats, count, mean = self.to_summary_dataframes()
             yield stats.to_markdown(
                 index=False,
                 floatfmt=('.0f', '.0f', '.0f', '.1f', '.0f', '.0f', '.1f'))
@@ -227,74 +179,298 @@ class CensusBR:
     def _repr_markdown_(self) -> str:
         return self.to_markdown()
 
-    def print_summary(self) -> None:
-        """Prints Census BR summary."""
-        import pandas
+    def Q(self, label: str) -> Question:
+        """The question with the given label."""
+        return self.questions_by_label[label]
 
-        def it() -> Iterator[dict[str, int | float]]:
-            for year in self.questions_by_year:
-                qs = self.questions_by_year[year]
-                vs = self.variables_by_year[year]
-                num_qs = len(qs)
-                num_vs = len(vs)
-                num_as = sum(len(q.items) for q in qs)
-                num_ws = sum(len(v.items) for v in vs)
-                yield {
-                    'year': year,
-                    'questions': num_qs,
-                    'answers': num_as,
-                    'answers/question': num_as/num_qs,
-                    'variables': num_vs,
-                    'values': num_ws,
-                    'values/variable': (num_ws/num_vs
-                                        if num_vs > 0 else float('nan'))}
-        with pandas.option_context('display.float_format', '{:.1f}'.format):
-            df = pandas.DataFrame(list(it()))
-            print('== STATS ==')
-            print(df.to_string(index=False))
-            print()
-            print('-- COUNT --')
-            print(df[[
-                'questions', 'answers',
-                'variables', 'values']].sum().to_string())
-            print()
-            print('-- MEAN --')
-            print(df[
-                ['questions', 'answers', 'answers/question',
-                 'variables', 'values', 'values/variable']].mean().to_string())
+    def Qs(self, *labels: str) -> Iterator[Question]:
+        """The questions with the given labels."""
+        return map(self.Q, labels)
 
-    @classmethod
-    def _load_gold(cls, filename: str, f: Callable[[pathlib.Path], T]) -> T:
-        return f(_DATA_DIR / 'gold' / filename)
+    @functools.cached_property
+    def Q1970(self) -> Set[Question]:
+        """The 1970 questions."""
+        return set(self.questions_by_year[1970])
 
-    class QuestionMatch(QuestionMatch):
-        """Census BR question match."""
+    @functools.cached_property
+    def Q1980(self) -> Set[Question]:
+        """The 1980 questions."""
+        return set(self.questions_by_year[1980])
+
+    @functools.cached_property
+    def Q1991(self) -> Set[Question]:
+        """The 1991 questions."""
+        return set(self.questions_by_year[1991])
+
+    @functools.cached_property
+    def Q2000(self) -> Set[Question]:
+        """The 2000 questions."""
+        return set(self.questions_by_year[2000])
+
+    @functools.cached_property
+    def Q2010(self) -> Set[Question]:
+        """The 2010 questions."""
+        return set(self.questions_by_year[2010])
+
+    @functools.cached_property
+    def Q2022(self) -> Set[Question]:
+        """The 2022 questions."""
+        return set(self.questions_by_year[2022])
+
+    def V(self, label: str) -> Variable:
+        """The variable with the given label."""
+        return self.variables_by_label[label]
+
+    def Vs(self, *labels: str) -> Iterator[Variable]:
+        """The variables with the given labels."""
+        return map(self.V, labels)
+
+    @functools.cached_property
+    def V1970(self) -> Set[Variable]:
+        """The 1970 variables."""
+        return set(self.variables_by_year[1970])
+
+    @functools.cached_property
+    def V1980(self) -> Set[Variable]:
+        """The 1980 variables."""
+        return set(self.variables_by_year[1980])
+
+    @functools.cached_property
+    def V1991(self) -> Set[Variable]:
+        """The 1991 variables."""
+        return set(self.variables_by_year[1991])
+
+    @functools.cached_property
+    def V2000(self) -> Set[Variable]:
+        """The 2000 variables."""
+        return set(self.variables_by_year[2000])
+
+    @functools.cached_property
+    def V2010(self) -> Set[Variable]:
+        """The 2010 variables."""
+        return set(self.variables_by_year[2010])
+
+    @functools.cached_property
+    def V2022(self) -> Set[Variable]:
+        """The 2022 variables."""
+        return set(self.variables_by_year[2022])
+
+    class QuestionPairMatch1(QPM1):
+        """Census BR single question pair match task."""
+
+        class GroundTruth(QPM1.GroundTruth):
+            """Census BR single question pair match ground-truth mapping."""
+
+            @classmethod
+            def _load_ground_truth_csv(
+                    cls,
+                    path: pathlib.Path
+            ) -> CensusBR.QuestionPairMatch1.GroundTruth:
+                import csv
+                seen = set()
+                census = CensusBR()
+                with open(path, 'r', encoding='utf-8') as fp:
+                    def it() -> Iterator[
+                            CensusBR.QuestionPairMatch1.GroundTruthPair]:
+                        for t in csv.DictReader(fp):
+                            if t['left'] != '*' and t['right'] != '*':
+                                pair = cls._get_ground_truth_pair_class()(
+                                    (census.Q(t['left']),
+                                     census.Q(t['right'])),
+                                    QPM1.Label(t['label']))
+                                if pair in seen:
+                                    _logger.warn(
+                                        f'duplicated entry in {path}: {t}')
+                                else:
+                                    yield pair
+                                    seen.add(pair)
+                    return cls(it()).symmetric()  # type: ignore
 
         @classmethod
-        def load_gold_common_sense(cls) -> Set[Set[Question]]:
-            """Loads the 'common-sense' gold question match results."""
-            return frozenset(CensusBR._load_gold(
-                'question-pair-match-common-sense.csv',
-                cls._load_gold_csv))
-
-        @classmethod
-        def _load_gold_csv(
+        def common_sense_ground_truth(
                 cls,
-                path: pathlib.Path
-        ) -> Iterator[Set[Question]]:
-            import csv
-            cs = CensusBR()
-            with open(path, 'r', encoding='utf-8') as fp:
-                for left, right, comment in csv.reader(fp):
-                    if left and right:
-                        yield frozenset((cs.Q(left), cs.Q(right)))
+                fallback_label: QPM1.TLabel | None = None,
+                fallback_label_years: Iterable[int] = (1970, 1080, 1991)
+        ) -> CensusBR.QuestionPairMatch1.GroundTruth:
+            """The "common-sense" ground-truth."""
+            gt = cls.GroundTruth._load_ground_truth_csv(
+                _DATA_DIR_GOLD / 'question-pair-match-common-sense.csv')
+            if fallback_label is None:
+                return gt
+            else:
+                return cls._patch_ground_truth_with_fallback_label(
+                    gt, fallback_label, fallback_label_years)
 
-        def __init__(
-                self,
-                collections: Iterable[Iterable[Question]] | None,
-                **kwargs: Any
-        ) -> None:
-            if collections is None:
-                collections = CensusBR().questions_by_year.values()
-            assert collections is not None
-            super().__init__(collections, **kwargs)
+        @classmethod
+        def _patch_ground_truth_with_fallback_label(
+                cls,
+                gt: CensusBR.QuestionPairMatch1.GroundTruth,
+                fallback_label: QPM1.TLabel,
+                fallback_years: Iterable[int]
+        ) -> CensusBR.QuestionPairMatch1.GroundTruth:
+            def it() -> Iterator[
+                    CensusBR.QuestionPairMatch1.GroundTruthPair]:
+                census = CensusBR()
+                for x, y in itertools.combinations([
+                        census.questions_by_year[y]
+                        for y in fallback_years], 2):
+                    for pair in itertools.product(x, y):
+                        yield gt._get_ground_truth_pair_class()(
+                            pair, gt.get(pair, QPM1.Label(
+                                fallback_label)))
+                yield from gt.pairs()
+            return type(gt)(it())
+
+    class QuestionPairMatch(QPM):
+        """Census BR question pair match task."""
+
+        @classmethod
+        @override
+        def _get_subtask_class(cls) -> type[QPM1]:
+            return CensusBR.QuestionPairMatch1
+
+    class PairwiseQuestionMatch(QuestionPairMatch):
+        """Census BR pairwise question match."""
+
+    class QuestionTheme1(QT1):
+        """Census BR single question theme task."""
+
+        class GroundTruth(QT1.GroundTruth):
+            """Census BR single question theme ground-truth mapping."""
+
+            @classmethod
+            def _load_ground_truth_csv(
+                    cls,
+                    path: pathlib.Path
+            ) -> CensusBR.QuestionTheme1.GroundTruth:
+                import csv
+                seen = set()
+                census = CensusBR()
+                with open(path, 'r', encoding='utf-8') as fp:
+                    def it() -> Iterator[
+                            CensusBR.QuestionTheme1.GroundTruthPair]:
+                        for t in csv.DictReader(fp):
+                            pair = cls._get_ground_truth_pair_class()(
+                                census.Q(t['question']),
+                                QT1.Label(t['label']))
+                            if pair in seen:
+                                _logger.warn(
+                                    f'duplicated entry in {path}: {t}')
+                            else:
+                                yield pair
+                                seen.add(pair)
+                    return cls(it())  # type: ignore
+
+        @classmethod
+        def common_sense_ground_truth(
+                cls,
+                fallback_label: QT1.TLabel | None = None,
+                fallback_label_years: Iterable[int] = (
+                    1970, 1980, 1991, 2000, 2010, 2022)
+        ) -> CensusBR.QuestionTheme1.GroundTruth:
+            """The "common-sense" ground-truth."""
+            gt = cls.GroundTruth._load_ground_truth_csv(
+                _DATA_DIR_GOLD / 'question-theme-common-sense.csv')
+            if fallback_label is None:
+                return gt
+            else:
+                return cls._patch_ground_truth_with_fallback_label(
+                    gt, fallback_label, fallback_label_years)
+
+        @classmethod
+        def _patch_ground_truth_with_fallback_label(
+                cls,
+                gt: CensusBR.QuestionTheme1.GroundTruth,
+                fallback_label: QT1.TLabel,
+                fallback_years: Iterable[int]
+        ) -> CensusBR.QuestionTheme1.GroundTruth:
+            def it() -> Iterator[
+                    CensusBR.QuestionTheme1.GroundTruthPair]:
+                census = CensusBR()
+                questions_it = itertools.chain(
+                    *(census.questions_by_year[y] for y in fallback_years))
+                for question in questions_it:
+                    if question not in gt:
+                        yield gt._get_ground_truth_pair_class()(
+                            question, QT1.Label(fallback_label))
+                yield from gt.pairs()
+            return type(gt)(it())
+
+    class QuestionTheme(QT):
+        """Census BR question theme task."""
+
+        @classmethod
+        @override
+        def _get_subtask_class(cls) -> type[QT1]:
+            return CensusBR.QuestionTheme1
+
+    class QuestionYesNo1(QYN1):
+        """Census BR single question yes/no task."""
+
+        class GroundTruth(QYN1.GroundTruth):
+            """Census BR single question yes/no ground-truth mapping."""
+
+            @classmethod
+            def _load_ground_truth_csv(
+                    cls,
+                    path: pathlib.Path
+            ) -> CensusBR.QuestionYesNo1.GroundTruth:
+                import csv
+                seen = set()
+                census = CensusBR()
+                with open(path, 'r', encoding='utf-8') as fp:
+                    def it() -> Iterator[
+                            CensusBR.QuestionYesNo1.GroundTruthPair]:
+                        for t in csv.DictReader(fp):
+                            pair = cls._get_ground_truth_pair_class()(
+                                census.Q(t['question']),
+                                QYN1.Label(t['label']))
+                            if pair in seen:
+                                _logger.warn(
+                                    f'duplicated entry in {path}: {t}')
+                            else:
+                                yield pair
+                                seen.add(pair)
+                    return cls(it())  # type: ignore
+
+        @classmethod
+        def common_sense_ground_truth(
+                cls,
+                fallback_label: QYN1.TLabel | None = None,
+                fallback_label_years: Iterable[int] = (2000, 2010)
+        ) -> CensusBR.QuestionYesNo1.GroundTruth:
+            """The "common-sense" ground-truth."""
+            gt = cls.GroundTruth._load_ground_truth_csv(
+                _DATA_DIR_GOLD / 'question-yes-no-common-sense.csv')
+            if fallback_label is None:
+                return gt
+            else:
+                return cls._patch_ground_truth_with_fallback_label(
+                    gt, fallback_label, fallback_label_years)
+
+        @classmethod
+        def _patch_ground_truth_with_fallback_label(
+                cls,
+                gt: CensusBR.QuestionYesNo1.GroundTruth,
+                fallback_label: QYN1.TLabel,
+                fallback_years: Iterable[int]
+        ) -> CensusBR.QuestionYesNo1.GroundTruth:
+            def it() -> Iterator[
+                    CensusBR.QuestionYesNo1.GroundTruthPair]:
+                census = CensusBR()
+                questions_it = itertools.chain(
+                    *(census.questions_by_year[y] for y in fallback_years))
+                for question in questions_it:
+                    if question not in gt:
+                        yield gt._get_ground_truth_pair_class()(
+                            question, QYN1.Label(fallback_label))
+                yield from gt.pairs()
+            return type(gt)(it())
+
+    class QuestionYesNo(QYN):
+        """Census BR question yes/no task."""
+
+        @classmethod
+        @override
+        def _get_subtask_class(cls) -> type[QYN1]:
+            return CensusBR.QuestionYesNo1

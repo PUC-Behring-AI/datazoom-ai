@@ -6,14 +6,11 @@ from __future__ import annotations
 import dataclasses
 import itertools
 import json
-import logging
 import pathlib
 
-from ..typing import Any, Final, Iterator, Self, TypeAlias
+from ..typing import Any, Iterator, Self, TypeAlias
 
 _MD: TypeAlias = str | dict[str, Any] | list[dict[str, Any]]
-
-_logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
 @dataclasses.dataclass
@@ -33,6 +30,18 @@ class Object:
     #: Attached metadata.
     metadata: dict[str, Any] = dataclasses.field(
         default_factory=dict, compare=False)
+
+    @classmethod
+    def check(cls, value: Any) -> Self:
+        """Coerces value to object."""
+        if isinstance(value, cls):
+            return value
+        elif isinstance(value, dict):
+            return cls.of_dict(value)
+        elif isinstance(value, str):
+            return cls.of_json(value)
+        else:
+            raise TypeError(f'bad {cls.__name__}: {value}')
 
     @classmethod
     def of_dict(cls, t: dict[str, Any]) -> Self:
@@ -135,7 +144,6 @@ class Object:
     @classmethod
     def of_markdown_file(cls, path: pathlib.Path | str) -> Iterator[Self]:
         """Reads model objects from Markdown file."""
-        _logger.debug('parsing Markdown file: %s', str(path))
         with open(path, 'r', encoding='utf-8') as fp:
             try:
                 for obj in cls.of_markdown(fp.read()):

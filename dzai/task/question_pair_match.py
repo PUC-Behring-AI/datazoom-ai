@@ -3,79 +3,168 @@
 
 from __future__ import annotations
 
+import dataclasses
+import itertools
+
 from ..model import Question
-from ..typing import Any, cast, Iterable, override, TypedDict
-from .llm_classification_task import BooleanClassificationTask
-from .llm_task import LLM_Task
+from ..typing import Any, Iterable, Iterator, override, Self
+from .classification import BooleanClassification as C
+from .classification import BulkClassification as BulkC
 
 
-class QuestionPairMatch(BooleanClassificationTask):
-    """Tests whether two questions are similar (yes/no)."""
+class QuestionPairMatch1(C[tuple[Question, Question]]):
+    """Computes question similarity for a single question pair."""
 
-    default_prompt = {
-        'pt': LLM_Task._load_prompt('question-pair-match-pt.mustache'),
-        'en': LLM_Task._load_prompt('question-pair-match-en.mustache'),
-    }
+    class GroundTruth(C.GroundTruth[tuple[Question, Question]]):
+        """Question pair match ground-truth mapping."""
 
-    #: Left question.
-    left: Question
+        def symmetric(self) -> QuestionPairMatch1.GroundTruth:
+            """Extends ground-truth with converse question pairs."""
+            def it() -> Iterator[C.GroundTruthPair[tuple[Question, Question]]]:
+                for t in self.pairs():
+                    yield t
+                    yield type(t)((t.input[1], t.input[0]), t.label)
+            return type(self)(it())
 
-    #: Right question.
-    right: Question
+        def to_dataframe(self) -> Any:
+            """Converts ground-truth to data frame."""
+            import pandas
 
-    class Example(TypedDict):
-        left: Question
-        right: Question
-        prediction: str
+            def it() -> Iterator[dict[str, Any]]:
+                for (left, right), label in self.items():
+                    yield {
+                        'left_label': left.label,
+                        'right_label': right.label,
+                        'left_plain_text': left.to_plain_text(
+                            single_line=True),
+                        'right_plain_text': right.to_plain_text(
+                            single_line=True),
+                        'label': label}
+            return pandas.DataFrame(list(it()))
 
-    #: Examples.
-    examples: list[Example]
+        def to_summary_dataframe(self) -> Any:
+            """Converts ground-truth to summary data frame."""
+            import pandas
+            df = self.to_dataframe()
+            return pandas.concat(
+                [df['label'].value_counts(),
+                 df['label'].value_counts(normalize=True)], axis=1)
 
-    def __init__(
-            self,
-            left: Question,
-            right: Question,
-            examples: Iterable[Example] | None = None,
-            **kwargs: Any
-    ) -> None:
-        super().__init__(**kwargs)
-        self.left = left
-        self.right = right
-        self.examples = list(examples or [])
+        def _repr_markdown_(self) -> Any:
+            return self.to_summary_dataframe().to_markdown()
 
-    @override
-    def _read_input(self) -> str:
-        return self.prompt.format(
-            left=self.left.to_plain_txt(True),
-            right=self.right.to_plain_txt(True),
-            examples=[self._read_input_format_example(ex)
-                      for ex in self.examples])
-
-    def _read_input_format_example(self, t: Example) -> dict[str, str]:
-        return {
-            'left': t['left'].to_plain_txt(True),
-            'right': t['right'].to_plain_txt(True),
-            'prediction': self._prediction_to_text(t['prediction']).upper()}
-
-    class Results(BooleanClassificationTask.Results):
+    @dataclasses.dataclass(kw_only=True)
+    class Results(C.Results):
         """Question pair match results."""
 
         #: Left question.
-        left: dict[str, Any]
+        left: Question
 
         #: Right question.
-        right: dict[str, Any]
+        right: Question
+
+        @classmethod
+        @override
+        def _of_kwargs(cls, /, **kwargs: Any) -> Self:
+            return super()._of_kwargs(
+                left=Question.of_dict(kwargs.pop('left')),
+                right=Question.of_dict(kwargs.pop('right')),
+                **kwargs)
+
+        @override
+        def to_dict(self) -> dict[str, Any]:
+            t = super().to_dict()
+            t['left'] = self.left.to_dict()
+            t['right'] = self.right.to_dict()
+            return t
+
+        @override
+        def digest(self) -> str:
+            return self._hexdigest(
+                super().digest(), self.left.to_json(), self.right.to_json())
+
+    #: Prompt template indexed by language tag.
+    default_prompt_templates = {
+        'pt': C._load_default_prompt_template(
+            'question-pair-match-pt.mustache'),
+        'en': C._load_default_prompt_template(
+            'question-pair-match-en.mustache')}
 
     @override
-    def run(self) -> Results:
-        try:
-            results = cast(QuestionPairMatch.Results, super().run())
-            return self._run_patch_results(results)
-        except self.RunError as err:
-            self._run_patch_results(err.results)  # type: ignore
-            raise err
+    def _generate_llm_input(self) -> str:
+        return self.prompt_template.format(
+            left=self.input[0].to_plain_text(single_line=True),
+            right=self.input[1].to_plain_text(single_line=True),
+            examples=[self._generate_llm_input_format_example(ex)
+                      for ex in self.examples])
 
-    def _run_patch_results(self, t: Results) -> Results:
-        t['left'] = self.left.to_dict()
-        t['right'] = self.right.to_dict()
-        return t
+    def _generate_llm_input_format_example(
+            self,
+            example: C.GroundTruthPair[tuple[Question, Question]]
+    ) -> dict[str, str]:
+        (left, right), label = example.input, example.label
+        return {'left': left.to_plain_text(single_line=True),
+                'right': right.to_plain_text(single_line=True),
+                'label': self._label_to_text(label).upper()}
+
+    @override
+    def _make_results(self, **kwargs: Any) -> C.Results:
+        return super()._make_results(
+            left=self.input[0], right=self.input[1], **kwargs)
+
+
+class QuestionPairMatch(BulkC[tuple[Question, Question]]):
+    """Computes question similarity over for multiple question pairs."""
+
+    @classmethod
+    @override
+    def _get_subtask_class(cls) -> type[C]:
+        return QuestionPairMatch1
+
+    @dataclasses.dataclass
+    class Results(BulkC.Results):
+        """Question pair match task results."""
+
+        @classmethod
+        @override
+        def _get_subtask_results_class(cls) -> type[C.Results]:
+            return QuestionPairMatch1.Results
+
+        @override
+        def _to_dataframe(
+                self,
+                results: C.Results
+        ) -> Iterator[tuple[str, Any]]:
+            assert isinstance(results, QuestionPairMatch1.Results)
+            yield 'left_label', results.left.label,
+            yield 'right_label', results.right.label,
+            yield 'left_plain_text', results.left.to_plain_text(
+                single_line=True)
+            yield 'right_plain_text', results.right.to_plain_text(
+                single_line=True)
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        if self.ground_truth is not None:
+            # Make sure that the converse pairs are defined in ground-truth.
+            assert isinstance(
+                self.ground_truth, QuestionPairMatch1.GroundTruth)
+            self.ground_truth = self.ground_truth.symmetric()
+
+
+class PairwiseQuestionMatch(QuestionPairMatch):
+    """Computes pairwise question similarity over collections of questions."""
+
+    def __init__(
+            self,
+            input: Iterable[Iterable[Question]],
+            **kwargs: Any
+    ) -> None:
+        super().__init__(list(self._iterate_pairs(input)), **kwargs)
+
+    def _iterate_pairs(
+            self,
+            input: Iterable[Iterable[Question]]
+    ) -> Iterator[tuple[Question, Question]]:
+        for (X, Y) in itertools.combinations(input, 2):
+            yield from itertools.product(X, Y)

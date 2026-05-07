@@ -10,6 +10,4 @@ exclude_lines =
     pragma: no cover
     raise AssertionError
     raise NotImplementedError
-    raise \w+\._should_not_get_here
-    raise ShouldNotGetHere
 

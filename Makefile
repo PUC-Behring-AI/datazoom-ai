@@ -34,6 +34,10 @@ perl_usage=\
 usage:
 	@perl -wnle '${perl_usage}' ${MAKEFILE_LIST}
 
+PACKAGE?= $(shell ${PYTHON} -c 'import ${NAME}; print(${NAME}.__title__)')
+VERSION?= $(shell ${PYTHON} -c 'import ${NAME}; print(${NAME}.__version__)')
+DESCRIPTION?= $(shell ${PYTHON} -c 'import ${NAME}; print(${NAME}.__description__)')
+
 CHECK_COPYRIGHT?= yes
 CHECK_COPYRIGHT_EXTRA?= Makefile
 CHECK_COPYRIGHT_IGNORE?= setup.py
@@ -94,6 +98,7 @@ SED?= sed
 SETUP_PY?= setup.py
 SETUP_PY_CLASSIFIERS?= []
 SETUP_PY_ENTRY_POINTS?= {}
+SETUP_PY_EXTRAS_REQUIRE?= {}
 SETUP_PY_EXTRAS_REQUIRE_?= {'all': ${SETUP_PY_EXTRAS_REQUIRE_ALL}, 'dev': ${SETUP_PY_EXTRAS_REQUIRE_DEV}, 'tests': ${SETUP_PY_EXTRAS_REQUIRE_TESTS}, **${SETUP_PY_EXTRAS_REQUIRE}}
 SETUP_PY_EXTRAS_REQUIRE_ALL= [*${SETUP_PY_EXTRAS_REQUIRE_TESTS}, *itertools.chain(*${SETUP_PY_EXTRAS_REQUIRE}.values())]
 SETUP_PY_EXTRAS_REQUIRE_DEV?= ['build', 'twine', *${SETUP_PY_EXTRAS_REQUIRE_ALL}]
