@@ -3,7 +3,7 @@ left,right,label,comment
 1970.d2,1980.2.1,yes,dom. espécie
 1970.d3,1980.2.1,yes,dom. situação
 1970.d4,1980.2.9,yes,dom. condição
-1970.d5,*,no,dom. alguel
+1970.d5,*,no,dom. aluguel
 1970.d6,*,no,dom. tempo de residência
 1970.d7,1980.2.6,yes,dom. água
 1970.d8,1980.2.7,yes,dom. esgoto
@@ -33,6 +33,9 @@ left,right,label,comment
 1970.p28,1980.4.41,yes,pes. tempo procura trabalho
 
 1970.d2,1991.2.1,yes,dom. espécie
+1970.d3,1991.2.1,yes,dom. situação
+1970.d5,*,no,dom. aluguel
+1970.d6,*,no,dom. tempo de residência
 1970.d7,1991.2.5,yes,dom. água
 1970.d8,1991.2.6,yes,dom. esgoto
 1970.d4,1991.2.8,yes,dom. condição
@@ -48,13 +51,21 @@ left,right,label,comment
 1970.p2,1991.3.1,yes,pes. sexo
 1970.p3,*,no,pes. presença
 1970.p4,1991.3.3,yes,pes. parentesco/relação chefe família
+1970.p7,*,no,pes. religião
+1970.p8,*,no,pes. nacionalidade
 1970.d1,1991.3.4,yes,dom./pes. família
+1970.p11,*,no,pes. tempo residência estado
+1970.p12,*,no,pes. tempo residência cidade
 1970.p14,1991.3.20,yes,pes. sit. res. anterior.
 1970.p15,1991.3.23,yes,pes. alfabetizado
+1970.p16,*,no,pes. se freq. escola
 1970.p17.1,1991.3.27,yes,pes. última série
 1970.p17.2,1991.3.28,yes,pes. último grau
 1970.p22,1991.3.58,yes,pes. ocupação principal
 1970.p25,1991.3.49,yes,pes. posição ocupação
+1970.p26,*,no,pes. ocupação última semana
+1970.p27,*,no,pes. horas de ocupação última semana
+1970.p28,*,no,pes. tempo procura trabalho
 1970.p19,1991.3.32,yes,pes. natureza união
 1970.p19,1991.3.33,yes,pes. situação conjugal
 
@@ -96,3 +107,167 @@ left,right,label,comment
 1980.4.35,1991.3.53,yes,pes. previdência
 1980.4.43,1991.3.32,yes,pes. natureza união
 1980.4.43,1991.3.33,yes,pes. situação conjugal
+1980.4.10,*,no,pes. tempo residência estado
+1980.4.11,*,no,pes. nacionalidade
+1980.4.16,*,no,pes. tempo residência cidade
+1980.4.17,*,no,pes. tempo residência estado
+1980.4.30,*,no,pes. horas ocupação principal última semana
+1980.4.31,*,no,pes. horas ocupação todos os trabalhos última semana
+1980.4.36,*,no,pes. atividade ultima semana
+1980.4.40,*,no,pes. posição ocupação última semana
+
+1991.2.1,2000.2.01,yes,dom. espécie
+1991.2.2,2000.2.02,yes,dom. tipo
+1991.2.3,*,no,dom. paredes
+1991.2.4,*,no,dom. cobertura
+1991.2.5,2000.2.07,yes,dom. água
+1991.2.6,2000.2.11,yes,dom. esgoto
+1991.2.7,2000.2.10,yes,dom. instalação sanitária
+1991.2.8,2000.2.05,yes,dom. condição
+1991.2.10,*,no,dom. combustível para cozinhar
+1991.2.12,*,no,dom. numero de cômodos
+1991.2.13,*,no,dom. número de banheiros
+1991.2.14,2000.2.12,yes,dom. lixo
+1991.2.16,*,no,dom. filtro de água
+1991.2.17,2000.2.19,yes,dom. telefone
+1991.2.18,*,no,dom. automóvel próprio
+1991.2.19,*,no,dom. automóvel trabalho
+1991.2.20,2000.2.14,yes,dom. radio
+1991.2.21,2000.2.13,yes,dom. luz
+1991.2.22,*,no,dom. geladeira
+1991.2.23,*,no,dom. televisão preto e branco
+1991.2.24,*,no,dom. televisão colorida
+1991.2.25,*,no,dom. freezer
+1991.2.26,2000.2.17,yes,dom. lavadora de roupas
+1991.2.27,*,no,dom. aspirador
+1991.3.1,2000.4.01,yes,pes. sexo
+1991.3.2,2000.4.02,yes,pes. condição domicílio
+1991.3.3,2000.4.03,yes,pes. condição família
+1991.3.4,*,no,pes. tipo família
+1991.3.9,2000.4.08,yes,pes. raça
+1991.3.11,*,no,pes. deficiência
+1991.3.12,*,no,pes. neste município zonas
+1991.3.14,2000.4.17,yes,pes. nasceu município
+1991.3.20,*,no,pes. situação de residência anterior
+1991.3.22,*,no,pes. situação de residência anterior mês ref
+1991.3.23,2000.4.28,yes,pes. saber ler e escrever
+1991.3.24,2000.4.31,yes,pes. série atual
+1991.3.25,*,no,pes. grau
+1991.3.26,*,no,pes. curso não seriado
+1991.3.27,2000.4.33,yes,pes. ultima serie concluida
+1991.3.28,2000.4.32,yes,pes. ultimo grau concluido
+1991.3.30,2000.4.36,yes,pes. vive com conjuge
+1991.3.32,2000.4.37,yes,pes. natureza união
+1991.3.33,2000.4.38,yes,pes. estado civil
+1991.3.45,*,no,pes. trabalhou 12 meses
+1991.3.49,*,no,pes. posição ocupação 12 meses
+1991.3.50,*,no,pes. tem carteira assinada
+1991.3.53,*,no,pes. previdência
+
+1991.2.1,2010.1.08,yes,dom. espécie
+1991.2.2,2010.1.09,yes,dom. tipo
+1991.2.3,2010.2.02,yes,dom. paredes
+1991.2.4,*,no,dom. cobertura
+1991.2.5,2010.2.08,yes,dom. água
+1991.2.6,2010.2.07,yes,dom. esgoto
+1991.2.7,2010.2.06,yes,dom. instalação sanitária
+1991.2.8,2010.2.01,yes,dom. condição
+1991.2.10,*,no,dom. combustível para cozinhar
+1991.2.12,*,no,dom. numero de cômodos
+1991.2.13,*,no,dom. número de banheiros
+1991.2.14,2010.2.10,yes,dom. lixo
+1991.2.16,*,no,dom. filtro de água
+1991.2.17,2010.2.18,yes,dom. telefone
+1991.2.18,2010.2.22,yes,dom. automóvel próprio
+1991.2.19,*,no,dom. automóvel trabalho
+1991.2.20,2010.2.13,yes,dom. radio
+1991.2.21,*,no,dom. luz
+1991.2.22,2010.2.16,yes,dom. geladeira
+1991.2.23,*,no,dom. televisão preto e branco
+1991.2.24,*,no,dom. televisão colorida
+1991.2.25,*,no,dom. freezer
+1991.2.26,2010.2.15,yes,dom. lavadora de roupas
+1991.2.27,*,no,dom. aspirador
+1991.3.1,2010.6.01,yes,pes. sexo
+1991.3.2,2010.5.02,yes,pes. condição domicílio
+1991.3.3,*,no,pes. condição família
+1991.3.4,*,no,pes. tipo família
+1991.3.9,2010.6.06,yes,pes. raça
+1991.3.11,*,no,pes. deficiência
+1991.3.12,*,no,pes. neste município zonas
+1991.3.14,2010.6.18,yes,pes. nasceu município
+1991.3.20,*,no,pes. situação de residência anterior
+1991.3.22,*,no,pes. situação de residência anterior mês ref
+1991.3.23,2010.6.27,yes,pes. saber ler e escrever
+1991.3.24,2010.6.30,yes,pes. série atual
+1991.3.25,*,no,pes. grau
+1991.3.26,*,no,pes. curso não seriado
+1991.3.27,*,no,pes. ultima serie concluida
+1991.3.28,2010.6.33,yes,pes. ultimo grau concluido
+1991.3.30,2010.6.37,yes,pes. vive com conjuge
+1991.3.32,2010.6.39,yes,pes. natureza união
+1991.3.33,2010.6.40,yes,pes. estado civil
+1991.3.45,*,no,pes. trabalhou 12 meses
+1991.3.49,*,no,pes. posição ocupação
+1991.3.50,*,no,pes. tem carteira assinada
+1991.3.53,*,no,pes. previdência
+
+2000.2.01,2010.1.08,yes,dom. espécie
+2000.2.02,2010.1.09,yes,dom. tipo
+2000.2.05,2010.2.01,yes,dom. condição
+2000.2.06,*,no,dom. condição do terreno
+2000.2.07,2010.2.08,yes,dom. água
+2000.2.08,2010.2.09,yes,dom. canalização
+2000.2.10,2010.2.06,yes,dom. instalação sanitária
+2000.2.11,2010.2.07,yes,dom. esgoto
+2000.2.12,2010.2.10,yes,dom. lixo
+2000.2.13,2010.2.11,yes,dom. luz
+2000.2.14,2010.2.13,yes,dom. radio
+2000.2.15,*,no,dom. geladeira ou freezer
+2000.2.16,*,no,dom. videocassete
+2000.2.17,2010.2.15,yes,dom. lavadora de roupas
+2000.2.18,*,no,dom. microondas
+2000.2.19,2010.2.18,yes,dom. telefone
+2000.2.20,2010.2.19,yes,dom. microcomputador
+2000.4.01,2010.6.01,yes,pes. sexo
+2000.4.02,2010.5.02,yes,pes. condição domicílio
+2000.4.03,*,no,pes. condição família
+2000.4.08,2010.6.06,yes,pes. raça
+2000.4.10,2010.6.17,yes,pes. deficiência mental/intelectual
+2000.4.11,2010.6.14,yes,pes. deficiência visual
+2000.4.12,2010.6.15,yes,pes. deficiência auditiva
+2000.4.13,2010.6.16,yes,pes. deficiência motora
+2000.4.14,*,no,pes. deficiência física (paralisia/amputação)
+2000.4.15,*,no,pes. sempre morou neste município
+2000.4.17,2010.6.18,yes,pes. nasceu município
+2000.4.18,2010.6.19,yes,pes. nasceu estado
+2000.4.19,2010.6.20,yes,pes. nacionalidade
+2000.4.24,*,no,pes. residência 5 anos antes
+2000.4.28,2010.6.27,yes,pes. saber ler e escrever
+2000.4.29,2010.6.28,yes,pes. frequenta escola
+2000.4.30,2010.6.29,yes,pes. curso que frequenta
+2000.4.31,2010.6.30,yes,pes. série atual ensino fundamental
+2000.4.32,2010.6.33,yes,pes. último grau concluído
+2000.4.33,*,no,pes. última série concluída
+2000.4.34,2010.6.34,yes,pes. concluiu o curso
+2000.4.36,2010.6.37,yes,pes. vive com cônjuge
+2000.4.37,2010.6.39,yes,pes. natureza união
+2000.4.38,2010.6.40,yes,pes. estado civil
+2000.4.39,2010.6.41,yes,pes. trabalhou remunerado semana ref
+2000.4.40,2010.6.42,yes,pes. tinha emprego mas estava afastado
+2000.4.41,2010.6.43,yes,pes. ajudou sem remuneração membro domicílio
+2000.4.42,*,no,pes. ajudou sem remuneração em agricultura
+2000.4.43,2010.6.44,yes,pes. trabalhou em cultivo para sustento
+2000.4.44,2010.6.45,yes,pes. número de trabalhos
+2000.4.47,2010.6.48,yes,pes. posição na ocupação
+2000.4.48,*,no,pes. RJFP ou militar
+2000.4.49,2010.6.49,yes,pes. número de empregados
+2000.4.50,2010.6.50,yes,pes. previdência
+2000.4.55,2010.6.54,yes,pes. procurou trabalho
+2000.4.56,2010.6.56,yes,pes. aposentado por previdência
+2000.4.64,2010.6.65,yes,pes. sexo último filho
+
+
+
+
+
