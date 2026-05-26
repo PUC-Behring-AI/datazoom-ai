@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from .answer_pair_match import AnswerPairMatch1
 from .question_pair_match import (
     PairwiseQuestionMatch,
     QuestionPairMatch,
@@ -13,6 +14,7 @@ from .question_yes_no import QuestionYesNo, QuestionYesNo1
 from .question_yes_no_strict import QuestionYesNoStrict, QuestionYesNoStrict1
 
 __all__ = (
+    'AnswerPairMatch1',
     'PairwiseQuestionMatch',
     'QuestionPairMatch',
     'QuestionPairMatch1',

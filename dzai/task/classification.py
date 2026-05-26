@@ -167,7 +167,6 @@ class Classification(Task[TInput, Label]):
                                 f'not enough pairs with label: {label}')
                         yield from random.sample(population, size)
             res = list(map(self._get_ground_truth_pair_class().check, it()))
-            print(len(res))
             random.shuffle(res)
             return type(self)(res)
 
@@ -342,7 +341,7 @@ class Classification(Task[TInput, Label]):
     def __init__(
             self,
             input: TInput,
-            examples: Iterable[tuple[TInput, TLabel]] | None = None,
+            examples: TGroundTruth[TInput] | None = None,
             true_label: TLabel | None = None,
             language: str | None = None,
             prompt_template: PromptTemplate | str | None = None,
@@ -363,9 +362,11 @@ class Classification(Task[TInput, Label]):
 
     def _check_examples(
             self,
-            examples: Iterable[TGroundTruthPair[TInput]] | None,
+            examples: TGroundTruth[TInput] | None,
             skip_biased: bool | None,
     ) -> Sequence[GroundTruthPair[TInput]]:
+        if isinstance(examples, Mapping):
+            examples = examples.items()  # pyright: ignore
         if skip_biased is False:
             return list(examples or [])  # type: ignore
         else:
