@@ -47,29 +47,38 @@ class AnswerPairMatch1(C[tuple[Question.Answer, Question.Answer]]):
                     yield type(t)((t.input[1], t.input[0]), label)
             return type(self)(it())
 
-        # def to_dataframe(self) -> Any:
-        #     """Converts ground-truth to data frame."""
-        #     import pandas
-        #     def it() -> Iterator[dict[str, Any]]:
-        #         for (left, right), label in self.items():
-        #             yield {
-        #                 'left_label': left.label,
-        #                 'right_label': right.label,
-        #                 'left_text': left.text,
-        #                 'right_text': right.text,
-        #                 'label': label}
-        #     return pandas.DataFrame(list(it()))
+        def to_dataframe(self) -> Any:
+            """Converts ground-truth to data frame."""
+            import pandas
 
-        # def to_summary_dataframe(self) -> Any:
-        #     """Converts ground-truth to summary data frame."""
-        #     import pandas
-        #     df = self.to_dataframe()
-        #     return pandas.concat(
-        #         [df['label'].value_counts(),
-        #          df['label'].value_counts(normalize=True)], axis=1)
+            def it() -> Iterator[dict[str, Any]]:
+                for (l, r), label in self.items():
+                    assert l.question is not None
+                    assert r.question is not None
+                    yield {
+                        'left_question_label': l.question.label,
+                        'left_question_plain_text':
+                        l.question.to_plain_text(single_line=True),
+                        'left_answer_label': l.label,
+                        'left_answer_text': l.text,
+                        'right_question_label': r.question.label,
+                        'right_question_plain_text':
+                        r.question.to_plain_text(single_line=True),
+                        'right_answer_label': r.label,
+                        'right_answer_text': r.text,
+                        'label': label}
+            return pandas.DataFrame(list(it()))
 
-        # def _repr_markdown_(self) -> Any:
-        #     return self.to_summary_dataframe().to_markdown()
+        def to_summary_dataframe(self) -> Any:
+            """Converts ground-truth to summary data frame."""
+            import pandas
+            df = self.to_dataframe()
+            return pandas.concat(
+                [df['label'].value_counts(),
+                 df['label'].value_counts(normalize=True)], axis=1)
+
+        def _repr_markdown_(self) -> Any:
+            return self.to_summary_dataframe().to_markdown()
 
     @dataclasses.dataclass(kw_only=True)
     class Results(C.Results):
