@@ -1,4 +1,4 @@
-Aja como um cientista de dados.  Você receberá dois pares pergunta-resposta da forma [P1, R1] e [P2, R2].  Você deve determinar o relacionamento entre as respostas R1 e R2.  Há quatro opções possíveis:
+Aja como um cientista de dados.  Você receberá dois pares pergunta-resposta da forma (P1, R1) e (P2, R2).  Você deve determinar o relacionamento entre as respostas R1 e R2.  Há quatro opções possíveis:
 
 1. R1 = R2, se as repostas R1 e R2 possuem o mesmo significado; ou
 2. R1 ⊆ R2, se a resposta R1 está contida na (é um subtipo da) resposta R2; ou
@@ -7,11 +7,19 @@ Aja como um cientista de dados.  Você receberá dois pares pergunta-resposta da
 
 {{#examples}}
 EXEMPLO
-Entrada: ["{{left_question}}", "{{left_answer}}"] e ["{{right_question}}", "{{right_answer}}"]
+P1: "{{left_question}}"
+R1: "{{left_answer}}"
+P2: "{{right_question}}"
+R2: "{{right_answer}}"
 Saída: {{label}}
 
 {{/examples}}
 Sua vez.
 
-Entrada: ["{{left_question}}", "{{left_answer}}"] e ["{{right_question}}", "{{right_answer}}"]
-Saída: {{label}}
+Você deve responder com exatamente um dos símbolos "=", "⊆", "⊇", ou "≠" para indicar o relactionamento entre R1 e R2.  Não inclua nenhuma informação adictional ou explicação na saída.
+
+P1: "{{left_question}}"
+R1: "{{left_answer}}"
+P2: "{{right_question}}"
+R2: "{{right_answer}}"
+Saída:

@@ -149,7 +149,7 @@ class AnswerPairMatch1(C[tuple[Question.Answer, Question.Answer]]):
 
     @override
     def _parse_llm_output(self, text: str) -> C.Label:
-        return super()._parse_llm_output(text.strip())
+        return super()._parse_llm_output(text.strip('\'" \t\n'))
 
     @override
     def _make_results(self, **kwargs: Any) -> C.Results:
