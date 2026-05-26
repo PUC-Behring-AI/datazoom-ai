@@ -1,0 +1,7 @@
+left,right,label,comment
+1980.2.3(2),1991.2.3(1),=,Alvenaria = Alvenaria
+1980.2.3(4),1991.2.3(2),=,Madeira preparada = Madeira aparelhada
+1980.2.3(6),1991.2.3(3),=,Taipa não revestida = Taipa não revestida
+1980.2.3(7),1991.2.3(4),⊆,Madeira aproveitada = Material aproveitado
+1980.2.3(0),1991.2.3(5),⊇,Outro ⊇ Palha
+1980.2.3(0),1991.2.3(6),=,Outro = Outro

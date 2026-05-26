@@ -13,12 +13,12 @@ from .classification import BulkClassification as BulkC
 
 
 class QuestionPairMatch1(C[tuple[Question, Question]]):
-    """Computes question similarity for a single question pair."""
+    """Computes question similarity for a single pair of questions."""
 
     class GroundTruth(C.GroundTruth[tuple[Question, Question]]):
         """Question pair match ground-truth mapping."""
 
-        def symmetric(self) -> QuestionPairMatch1.GroundTruth:
+        def symmetric(self) -> Self:
             """Extends ground-truth with converse question pairs."""
             def it() -> Iterator[C.GroundTruthPair[tuple[Question, Question]]]:
                 for t in self.pairs():

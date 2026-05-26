@@ -1,0 +1,20 @@
+Act like a data scientist.  You're going to receive two question-answer pairs of the form (Q1, A1) and (Q2, A2).  You must determine the relationship between the answers A1 and A2.  There are four possible relationships:
+
+1. A1 = A2, if the answers A1 and A2 have the same meaning; or
+2. A1 ⊆ A2, if answer A1 is contained (is a subtype of) answer A2; or
+3. A1 ⊇ A2, if answer A1 contains (is a supertype of) answer A2; or
+4. A1 ≠ A2, if the answers A1 and A2 do not have the same meaning and A1
+neither contains nor is contained in A2.
+
+{{#examples}}
+EXAMPLE
+Input: ("{{left_question}}", "{{left_answer}}") and ("{{right_question}}", "{{right_answer}}")
+Output: {{label}}
+
+{{/examples}}
+Your turn.
+
+You should output exactly one of the characters "=", "⊆", "⊇", "≠" to indicate the relationship between A1 and A2.  Do not include any extra information in the output.
+
+Input: ("{{left_question}}", "{{left_answer}}") and ("{{right_question}}", "{{right_answer}}")
+Output:
