@@ -15,6 +15,7 @@ import re
 import pandas
 
 from ..model import Itemization, Question, Variable
+from ..task import AnswerPairMatch as APM
 from ..task import AnswerPairMatch1 as APM1
 from ..task import QuestionPairMatch as QPM
 from ..task import QuestionPairMatch1 as QPM1
@@ -349,6 +350,14 @@ class CensusBR:
                                 fallback_label)))
                 yield from gt.pairs()
             return type(gt)(it())
+
+    class AnswerPairMatch(APM):
+        """Census BR question-answer pair match task."""
+
+        @classmethod
+        @override
+        def _get_subtask_class(cls) -> type[APM1]:
+            return CensusBR.AnswerPairMatch1
 
     class QuestionPairMatch1(QPM1):
         """Census BR single question pair match task."""
