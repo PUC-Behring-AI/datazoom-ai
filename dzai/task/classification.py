@@ -528,7 +528,7 @@ class BulkClassification(
         def _get_subtask_results_class(cls) -> type[Classification.Results]:
             raise NotImplementedError
 
-        #: Whether to assume a boolean classification.
+        #: The classification labels.
         labels: tuple[Classification.Label, ...]
 
         #: Whether ground-truth is available.
@@ -671,6 +671,9 @@ class BulkClassification(
                 self.true_indices, self.predicted_indices,
                 pos_label=kwargs.pop('pos_label', 1),
                 zero_division=kwargs.pop('zero_division', 0.),
+                average=kwargs.pop(
+                    'average',
+                    'binary' if len(self.labels) == 2 else 'weighted'),
                 **kwargs)
 
         def recall_score(self, **kwargs: Any) -> float:
@@ -680,6 +683,9 @@ class BulkClassification(
                 self.true_indices, self.predicted_indices,
                 pos_label=kwargs.pop('pos_label', 1),
                 zero_division=kwargs.pop('zero_division', 0.),
+                average=kwargs.pop(
+                    'average',
+                    'binary' if len(self.labels) == 2 else 'weighted'),
                 **kwargs)
 
         def f1_score(self, **kwargs: Any) -> float:
@@ -689,6 +695,9 @@ class BulkClassification(
                 self.true_indices, self.predicted_indices,
                 pos_label=kwargs.pop('pos_label', 1),
                 zero_division=kwargs.pop('zero_division', 0.),
+                average=kwargs.pop(
+                    'average',
+                    'binary' if len(self.labels) == 2 else 'weighted'),
                 **kwargs)
 
         def precision_recall_fscore_support(
@@ -703,8 +712,10 @@ class BulkClassification(
                 self.true_indices,
                 self.predicted_indices,
                 pos_label=kwargs.pop('pos_label', 1),
-                average=kwargs.pop('average', 'binary'),
                 zero_division=kwargs.pop('zero_division', 0.),
+                average=kwargs.pop(
+                    'average',
+                    'binary' if len(self.labels) == 2 else 'weighted'),
                 **kwargs)
 
         def classification_report(self, **kwargs: Any) -> str | dict[str, Any]:

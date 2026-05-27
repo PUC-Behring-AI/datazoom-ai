@@ -7,6 +7,7 @@ import dataclasses
 
 from ..model import Question
 from ..typing import Any, ClassVar, Iterator, override, Self
+from .classification import BulkClassification as BulkC
 from .classification import Classification as C
 
 
@@ -164,3 +165,54 @@ class AnswerPairMatch1(C[tuple[Question.Answer, Question.Answer]]):
     def _make_results(self, **kwargs: Any) -> C.Results:
         return super()._make_results(
             left=self.input[0], right=self.input[1], **kwargs)
+
+
+class AnswerPairMatch(BulkC[tuple[Question.Answer, Question.Answer]]):
+    """Computes question-answer similarity over for multiple answer pairs."""
+
+    @classmethod
+    @override
+    def _get_subtask_class(cls) -> type[C]:
+        return AnswerPairMatch1
+
+    @dataclasses.dataclass
+    class Results(BulkC.Results):
+        """Answer pair match task results."""
+
+        @classmethod
+        @override
+        def _get_subtask_results_class(cls) -> type[C.Results]:
+            return AnswerPairMatch1.Results
+
+        @override
+        def _to_dataframe(
+                self,
+                results: C.Results
+        ) -> Iterator[tuple[str, Any]]:
+            assert isinstance(results, AnswerPairMatch1.Results)
+            assert results.left.question is not None
+            assert results.right.question is not None
+            yield ('left_question_label',
+                   results.left.question.label)
+            yield ('left_question_plain_text',
+                   results.left.question.to_plain_text(single_line=True))
+            yield ('left_answer_label',
+                   results.left.label)
+            yield ('left_answer_text',
+                   results.left.text)
+            yield ('right_question_label',
+                   results.right.question.label)
+            yield ('right_question_plain_text',
+                   results.right.question.to_plain_text(single_line=True))
+            yield ('right_answer_label',
+                   results.right.label)
+            yield ('right_answer_text',
+                   results.right.text)
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        if self.ground_truth is not None:
+            # Make sure that the converse pairs are defined in ground-truth.
+            assert isinstance(
+                self.ground_truth, AnswerPairMatch1.GroundTruth)
+            self.ground_truth = self.ground_truth.symmetric()
