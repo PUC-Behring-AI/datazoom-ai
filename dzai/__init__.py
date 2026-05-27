@@ -8,6 +8,8 @@ import os
 from .__version__ import __description__, __title__, __version__  # noqa: F401
 from .model import Itemization, Question, Variable
 from .task import (
+    AnswerPairMatch,
+    AnswerPairMatch1,
     PairwiseQuestionMatch,
     QuestionPairMatch,
     QuestionPairMatch1,
@@ -18,6 +20,8 @@ from .task import (
 )
 
 __all__ = (
+    'AnswerPairMatch',
+    'AnswerPairMatch1',
     'Itemization',
     'PairwiseQuestionMatch',
     'Question',
