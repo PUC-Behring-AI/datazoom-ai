@@ -393,7 +393,9 @@ class CensusBR:
         def common_sense_ground_truth(
                 cls,
                 fallback_label: QPM1.TLabel | None = None,
-                fallback_label_years: Iterable[int] = (1970, 1080, 1991)
+                fallback_label_years: Iterable[int] = (
+                    1970, 1980, 1991, 2000, 2010, 2022
+                )
         ) -> CensusBR.QuestionPairMatch1.GroundTruth:
             """The "common-sense" ground-truth."""
             gt = cls.GroundTruth._load_ground_truth_csv(
