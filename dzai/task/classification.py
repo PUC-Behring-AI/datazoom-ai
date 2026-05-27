@@ -461,6 +461,8 @@ class Classification(Task[TInput, Label]):
         else:
             assert predicted_label in self.labels
             results.output = predicted_label  # type: ignore
+        assert (results.output is None
+                or results.output in self.labels), results.output
         assert results.output is not None or results.error is not None
         return results
 
