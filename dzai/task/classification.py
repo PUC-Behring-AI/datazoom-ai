@@ -480,11 +480,11 @@ class BooleanClassification(Classification[TInput]):
         re.compile(r'(yes|no|sim|não)', re.IGNORECASE)
 
     _tr_text_to_label: ClassVar[dict[str, dict[str, Label]]] =\
-        {'en': {},
+        {'en': {'yes': YES, 'no': NO},
          'pt': {'sim': YES, 'não': NO}}
 
     _tr_label_to_text: ClassVar[dict[str, dict[Label, str]]] =\
-        {'en': {},
+        {'en': {YES: 'yes', NO: 'no'},
          'pt': {YES: 'sim', NO: 'não'}}
 
     def _label_to_text(self, label: Label) -> str:
@@ -496,7 +496,11 @@ class BooleanClassification(Classification[TInput]):
             raise ValueError(
                 f'failed to parse (yes/no) label from: {text}')
         out = m.group(1).lower()
-        label = Label(self._tr_text_to_label[self.language].get(out, out))
+        try:
+            label = Label(self._tr_text_to_label[self.language][out])
+        except KeyError:
+            raise ValueError(
+                f'failed to parse {self.language} label from: {text}')
         assert label in self.labels, (label, self.labels)
         return label
 
