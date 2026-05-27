@@ -5,7 +5,9 @@ from __future__ import annotations
 
 import abc
 import dataclasses
+import itertools
 import logging
+import pathlib
 import random
 import re
 
@@ -832,3 +834,46 @@ class BulkClassification(
                 results.error = str(err)  # last error message
                 results.output.append(err.results)  # type: ignore
         return results
+
+    @classmethod
+    def evaluate(
+            cls,
+            input: Sequence[TInput],
+            provider_model: Iterable[tuple[str, str]],
+            languages: Iterable[str] | None = None,
+            examples: Classification.TGroundTruth[  # pyright: ignore
+                TInput] | None = None,
+            ground_truth: Classification.TGroundTruth[  # pyright: ignore
+                TInput] | None = None,
+            output_dir: pathlib.Path | None = None,
+            **kwargs: Any
+    ) -> None:
+        """Evaluates bulk classification task using different setups."""
+        setups = itertools.product(
+            provider_model,
+            languages or ['en'],
+            [True, False] if examples else [False])
+        for (provider, model), language, use_examples in setups:
+            task = cls(
+                input,
+                provider=provider,
+                model=model,
+                language=language,
+                examples=examples if use_examples else None,
+                ground_truth=ground_truth,
+                cache_dir=kwargs.pop('cache_dir', 'cache'),
+                cache=kwargs.pop('cache', True),
+                temperature=kwargs.pop('temperature', 0.),
+                seed=kwargs.pop('seed', 0),
+                **kwargs)
+            results = task.run()
+            assert isinstance(results, cls.Results)
+            filename = pathlib.Path(
+                f'{provider}-{model}-{language}-'
+                f'{"ex" if use_examples else "noex"}.json')
+            output_dir = pathlib.Path(output_dir or '.')
+            output_dir.mkdir(parents=True, exist_ok=True)
+            path = output_dir / filename
+            with open(path, 'w', encoding='utf-8') as fp:
+                fp.write(results.to_json(indent=2))
+                fp.write('\n')
