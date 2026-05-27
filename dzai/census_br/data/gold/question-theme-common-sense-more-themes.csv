@@ -1,0 +1,155 @@
+question,label
+2010.1.08,identificação do domicílio
+2010.1.09,identificação do domicílio
+2010.2.01,características do domicílio
+2010.2.02,características do domicílio
+2010.2.06,características do domicílio
+2010.2.07,características do domicílio
+2010.2.08,características do domicílio
+2010.2.09,características do domicílio
+2010.2.10,características do domicílio
+2010.2.11,características do domicílio
+2010.2.12,características do domicílio
+2010.2.13,características do domicílio
+2010.2.14,características do domicílio
+2010.2.15,características do domicílio
+2010.2.16,características do domicílio
+2010.2.17,características do domicílio
+2010.2.18,características do domicílio
+2010.2.19,características do domicílio
+2010.2.20,características do domicílio
+2010.2.21,características do domicílio
+2010.2.22,características do domicílio
+2010.3.01,migração interna e internacional
+2010.4.02,informações sobre moradores
+2010.5.02,informações sobre moradores
+2010.5.05,prestação das informações
+2010.6.01,informações sobre moradores
+2010.6.04,núcleo familiar
+2010.6.06,identificação étnico-racial
+2010.6.07,identificação étnico-racial
+2010.6.09,identificação étnico-racial
+2010.6.13,informações sobre moradores
+2010.6.14,pessoas com deficiência
+2010.6.15,pessoas com deficiência
+2010.6.16,pessoas com deficiência
+2010.6.17,pessoas com deficiência
+2010.6.18,migração interna e internacional
+2010.6.19,migração interna e internacional
+2010.6.20,migração interna e internacional
+2010.6.22,migração interna e internacional
+2010.6.25,migração interna e internacional
+2010.6.26,migração interna e internacional
+2010.6.27,educação
+2010.6.28,educação
+2010.6.29,educação
+2010.6.30,educação
+2010.6.31,educação
+2010.6.32,educação
+2010.6.33,educação
+2010.6.34,educação
+2010.6.35,educação
+2010.6.36,deslocamento para estudo
+2010.6.37,nupcialidade
+2010.6.39,nupcialidade
+2010.6.40,nupcialidade
+2010.6.41,trabalho e rendimento
+2010.6.42,trabalho e rendimento
+2010.6.43,trabalho e rendimento
+2010.6.44,trabalho e rendimento
+2010.6.45,trabalho e rendimento
+2010.6.48,trabalho e rendimento
+2010.6.49,trabalho e rendimento
+2010.6.50,trabalho e rendimento
+2010.6.51,trabalho e rendimento
+2010.6.52,trabalho e rendimento
+2010.6.54,trabalho e rendimento
+2010.6.55,trabalho e rendimento
+2010.6.56,trabalho e rendimento
+2010.6.57,trabalho e rendimento
+2010.6.58,trabalho e rendimento
+2010.6.59,trabalho e rendimento
+2010.6.60,deslocamento para trabalho
+2010.6.61,deslocamento para trabalho
+2010.6.62,deslocamento para trabalho
+2010.6.63,fecundidade
+2010.6.64,fecundidade
+2010.6.65,fecundidade
+2010.6.67,fecundidade
+2010.6.68,fecundidade
+2010.6.69,fecundidade
+2010.6.70,prestação das informações
+2010.7.01,mortalidade
+2022.1.11,identificação do domicílio
+2022.1.12,identificação do domicílio
+2022.2.04,informações sobre moradores
+2022.2.06,informações sobre moradores
+2022.3.01,características do domicílio
+2022.3.02,características do domicílio
+2022.3.05,características do domicílio
+2022.3.06,características do domicílio
+2022.3.07,características do domicílio
+2022.3.09,características do domicílio
+2022.3.10,características do domicílio
+2022.3.11,características do domicílio
+2022.3.12,características do domicílio
+2022.3.13,características do domicílio
+2022.3.14,características do domicílio
+2022.3.15,características do domicílio
+2022.4.01,identificação étnico-racial
+2022.4.02,identificação étnico-racial
+2022.4.04,identificação étnico-racial
+2022.4.05,identificação étnico-racial
+2022.4.06,identificação étnico-racial
+2022.5.01,registro civil
+2022.6.01,nupcialidade
+2022.6.03,nupcialidade
+2022.6.05,nupcialidade
+2022.7.01,núcleo familiar
+2022.7.02,núcleo familiar
+2022.10.01,pessoas com deficiência
+2022.10.02,pessoas com deficiência
+2022.10.03,pessoas com deficiência
+2022.10.04,pessoas com deficiência
+2022.10.05,pessoas com deficiência
+2022.11.01,migração interna e internacional
+2022.11.02,migração interna e internacional
+2022.11.03,migração interna e internacional
+2022.11.06,migração interna e internacional
+2022.11.07,migração interna e internacional
+2022.12.01,educação
+2022.12.02,educação
+2022.12.03,educação
+2022.12.04,educação
+2022.12.05,educação
+2022.12.06,educação
+2022.12.07,educação
+2022.12.08,educação
+2022.12.09,educação
+2022.12.10,educação
+2022.12.11,educação
+2022.13.01,deslocamento para estudo
+2022.14.01.1,trabalho e rendimento
+2022.14.01.2,trabalho e rendimento
+2022.14.01.3,trabalho e rendimento
+2022.14.01.4,trabalho e rendimento
+2022.14.01.5,trabalho e rendimento
+2022.14.01.6,trabalho e rendimento
+2022.14.02,trabalho e rendimento
+2022.14.05,trabalho e rendimento
+2022.14.06,trabalho e rendimento
+2022.14.07,trabalho e rendimento
+2022.14.08,trabalho e rendimento
+2022.14.09,trabalho e rendimento
+2022.14.10,trabalho e rendimento
+2022.14.11,trabalho e rendimento
+2022.14.12,trabalho e rendimento
+2022.14.13,trabalho e rendimento
+2022.15.01,deslocamento para trabalho
+2022.15.02,deslocamento para trabalho
+2022.15.04,deslocamento para trabalho
+2022.16.01,mortalidade
+2022.16.04,mortalidade
+2022.16.05,mortalidade
+2022.17.01,autismo
+2022.18.01,prestação das informações
