@@ -23,6 +23,8 @@ from ..task import QuestionTheme as QT
 from ..task import QuestionTheme1 as QT1
 from ..task import QuestionYesNo as QYN
 from ..task import QuestionYesNo1 as QYN1
+from ..task import QuestionYesNoStrict as QYNS
+from ..task import QuestionYesNoStrict1 as QYNS1
 from ..typing import (
     Any,
     Callable,
@@ -659,3 +661,78 @@ class CensusBR:
         @override
         def _get_subtask_class(cls) -> type[QYN1]:
             return CensusBR.QuestionYesNo1
+
+    class QuestionYesNoStrict1(
+            QYNS1,
+            task_name='census-br:question-yes-no-strict1'):
+        """Census BR: Strict yes/no test."""
+
+        class GroundTruth(QYNS1.GroundTruth):
+            """Census BR single question yes/no strict ground-truth mapping."""
+
+            @classmethod
+            def _load_ground_truth_csv(
+                    cls,
+                    path: pathlib.Path
+            ) -> CensusBR.QuestionYesNoStrict1.GroundTruth:
+                import csv
+                seen = set()
+                census = CensusBR()
+                with open(path, 'r', encoding='utf-8') as fp:
+                    def it() -> Iterator[
+                            CensusBR.QuestionYesNoStrict1.GroundTruthPair]:
+                        for t in csv.DictReader(fp):
+                            pair = cls._get_ground_truth_pair_class()(
+                                census.Q(t['question']),
+                                QYNS1.Label(t['label']))
+                            if pair in seen:
+                                _logger.warn(
+                                    f'duplicated entry in {path}: {t}')
+                            else:
+                                yield pair
+                                seen.add(pair)
+                    return cls(it())  # type: ignore
+
+        @classmethod
+        def common_sense_ground_truth(
+                cls,
+                fallback_label: QYNS1.TLabel | None = None,
+                fallback_label_years: Iterable[int] = (
+                    1970, 1980, 1991, 2000, 2010, 2022)
+        ) -> CensusBR.QuestionYesNoStrict1.GroundTruth:
+            """The "common-sense" ground-truth."""
+            gt = cls.GroundTruth._load_ground_truth_csv(
+                _DATA_DIR_GOLD / 'question-yes-no-common-sense-basic.csv')
+            if fallback_label is None:
+                return gt
+            else:
+                return cls._patch_ground_truth_with_fallback_label(
+                    gt, fallback_label, fallback_label_years)
+
+        @classmethod
+        def _patch_ground_truth_with_fallback_label(
+                cls,
+                gt: CensusBR.QuestionYesNoStrict1.GroundTruth,
+                fallback_label: QYNS1.TLabel,
+                fallback_years: Iterable[int]
+        ) -> CensusBR.QuestionYesNoStrict1.GroundTruth:
+            def it() -> Iterator[
+                    CensusBR.QuestionYesNoStrict1.GroundTruthPair]:
+                census = CensusBR()
+                questions_it = itertools.chain(
+                    *(census.questions_by_year[y] for y in fallback_years))
+                for question in questions_it:
+                    if question not in gt:
+                        yield gt._get_ground_truth_pair_class()(
+                            question, QYNS1.Label(fallback_label))
+                yield from gt.pairs()
+            return type(gt)(it())
+
+    class QuestionYesNoStrict(
+            QYNS,
+            task_name='census-br:question-yes-no-strict'):
+        """Census BR: Strict yes/no test (bulk)."""
+        @classmethod
+        @override
+        def _get_subtask_class(cls) -> type[QYNS1]:
+            return CensusBR.QuestionYesNoStrict1
