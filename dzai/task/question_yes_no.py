@@ -11,8 +11,10 @@ from .classification import BooleanClassification as C
 from .classification import BulkClassification as BulkC
 
 
-class QuestionYesNo1(C[Question]):
-    """Tests whether a single question is of the "yes/no" kind."""
+class QuestionYesNo1(
+        C[Question],
+        task_name='question-yes-no-1'):
+    """Yes/no test."""
 
     class GroundTruth(C.GroundTruth[Question]):
         """Question yes/no ground-truth mapping."""
@@ -93,8 +95,10 @@ class QuestionYesNo1(C[Question]):
             question=self.input, **kwargs)
 
 
-class QuestionYesNo(BulkC[Question]):
-    """Computes question "yes/no" for multiple questions."""
+class QuestionYesNo(
+        BulkC[Question],
+        task_name='question-yes-no'):
+    """Yes/no test (bulk)."""
 
     @classmethod
     @override

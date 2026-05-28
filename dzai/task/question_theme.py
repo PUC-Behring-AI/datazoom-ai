@@ -14,18 +14,18 @@ from .classification import Classification as C
 from .task import Task
 
 
-class QuestionTheme1(C[Question]):
-    """Tests which of the provided themes a question is better sorted into."""
-    #: The input with the question to classify.
-    input: Question
+class QuestionTheme1(
+        C[Question],
+        task_name='question-theme-1'):
+    """Theme test."""
 
-    # The themes.
-    themes: list[str]
-
-    # The labels.
+    # This is overwritten in the constructor.
     labels = ()
 
-    # The translation of the themes
+    # Themes.
+    themes: list[str]
+
+    # Translation of the themes.
     translation: list[str]
 
     def __init__(
@@ -144,8 +144,10 @@ class QuestionTheme1(C[Question]):
             question=self.input, themes=self.themes, **kwargs)
 
 
-class QuestionTheme(BulkC[Question]):
-    """Computes question theme for multiple questions."""
+class QuestionTheme(
+        BulkC[Question],
+        task_name='question-theme'):
+    """Theme test (bulk)."""
 
     themes: tuple[C.Label, ...]
 

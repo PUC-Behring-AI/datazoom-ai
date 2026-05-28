@@ -11,6 +11,7 @@ from .question_pair_match import (
 )
 from .question_theme import QuestionTheme, QuestionTheme1
 from .question_yes_no import QuestionYesNo, QuestionYesNo1
+from .task import Task
 
 __all__ = (
     'AnswerPairMatch',
@@ -22,4 +23,5 @@ __all__ = (
     'QuestionTheme1',
     'QuestionYesNo',
     'QuestionYesNo1',
+    'Task',
 )
