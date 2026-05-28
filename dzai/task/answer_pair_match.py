@@ -36,7 +36,7 @@ class AnswerPairMatch1(
         """Answer pair match ground-truth mapping."""
 
         def symmetric(self) -> Self:
-            """Extends ground-truth with converse question pairs."""
+            """Extends ground-truth with converse answer pairs."""
             def it() -> Iterator[C.GroundTruthPair[
                     tuple[Question.Answer, Question.Answer]]]:
                 for t in self.pairs():
@@ -85,7 +85,7 @@ class AnswerPairMatch1(
 
     @dataclasses.dataclass(kw_only=True)
     class Results(C.Results):
-        """Question pair match results."""
+        """Answer pair match results."""
 
         #: Left answer.
         left: Question.Answer
