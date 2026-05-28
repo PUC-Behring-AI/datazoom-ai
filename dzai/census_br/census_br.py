@@ -286,11 +286,12 @@ class CensusBR:
         """The 2022 variables."""
         return set(self.variables_by_year[2022])
 
-    class AnswerPairMatch1(APM1):
-        """Census BR single question-answer pair match task. """
+    class AnswerPairMatch1(
+            APM1,
+            task_name='census-br:answer-pair-match1'):
+        """Census BR: Answer similarity. """
 
         class GroundTruth(APM1.GroundTruth):
-
             @classmethod
             def _load_ground_truth_csv(
                     cls,
@@ -352,19 +353,21 @@ class CensusBR:
                 yield from gt.pairs()
             return type(gt)(it())
 
-    class AnswerPairMatch(APM):
-        """Census BR question-answer pair match task."""
-
+    class AnswerPairMatch(
+            APM,
+            task_name='census-br:answer-pair-match'):
+        """Census BR: Answer similarity (bulk)."""
         @classmethod
         @override
         def _get_subtask_class(cls) -> type[APM1]:
             return CensusBR.AnswerPairMatch1
 
-    class QuestionPairMatch1(QPM1):
-        """Census BR single question pair match task."""
+    class QuestionPairMatch1(
+            QPM1,
+            task_name='census-br:question-pair-match1'):
+        """Census BR: Question similarity."""
 
         class GroundTruth(QPM1.GroundTruth):
-
             @classmethod
             def _load_ground_truth_csv(
                     cls,
@@ -427,22 +430,26 @@ class CensusBR:
                 yield from gt.pairs()
             return type(gt)(it())
 
-    class QuestionPairMatch(QPM):
-        """Census BR question pair match task."""
-
+    class QuestionPairMatch(
+            QPM,
+            task_name='census-br:question-pair-match'):
+        """Census BR: Question similarity (bulk)."""
         @classmethod
         @override
         def _get_subtask_class(cls) -> type[QPM1]:
             return CensusBR.QuestionPairMatch1
 
-    class PairwiseQuestionMatch(QuestionPairMatch):
-        """Census BR pairwise question match."""
+    class PairwiseQuestionMatch(
+            QuestionPairMatch,
+            task_name='census-br:pairwise-question-match'):
+        """Census BR: Question similarity (collection, bulk)."""
 
-    class QuestionTheme1(QT1):
-        """Census BR single question theme task."""
+    class QuestionTheme1(
+            QT1,
+            task_name='census-br:question-theme-1'):
+        """Census BR: Theme test."""
 
         class GroundTruth(QT1.GroundTruth):
-
             @classmethod
             def _load_ground_truth_csv(
                     cls,
@@ -501,20 +508,21 @@ class CensusBR:
                 yield from gt.pairs()
             return type(gt)(it())
 
-    class QuestionTheme(QT):
-        """Census BR question theme task."""
-
+    class QuestionTheme(
+            QT,
+            task_name='census-br:question-theme'):
+        """Census BR: Theme test (bulk)."""
         @classmethod
         @override
         def _get_subtask_class(cls) -> type[QT1]:
             return CensusBR.QuestionTheme1
 
-    class QuestionThemeMoreThemes1(QT1):
-        """Census BR single question theme task."""
+    class QuestionThemeMoreThemes1(
+            QT1,
+            task_name='census-br:question-theme-more-themes1'):
+        """Census BR: Theme test (more themes)."""
 
         class GroundTruth(QT1.GroundTruth):
-            """Census BR single question theme ground-truth mapping."""
-
             @classmethod
             def _load_ground_truth_csv(
                     cls,
@@ -572,19 +580,21 @@ class CensusBR:
                 yield from gt.pairs()
             return type(gt)(it())
 
-    class QuestionThemeMoreThemes(QT):
-        """Census BR question theme task."""
-
+    class QuestionThemeMoreThemes(
+            QT,
+            task_name='census-br:question-theme-more-themes'):
+        """Census BR: Theme test (more themes, bulk)."""
         @classmethod
         @override
         def _get_subtask_class(cls) -> type[QT1]:
             return CensusBR.QuestionThemeMoreThemes1
 
-    class QuestionYesNo1(QYN1):
-        """Census BR single question yes/no task."""
+    class QuestionYesNo1(
+            QYN1,
+            task_name='census-br:question-yes-no1'):
+        """Census BR: Yes/no test."""
 
         class GroundTruth(QYN1.GroundTruth):
-
             @classmethod
             def _load_ground_truth_csv(
                     cls,
@@ -643,16 +653,19 @@ class CensusBR:
                 yield from gt.pairs()
             return type(gt)(it())
 
-    class QuestionYesNo(QYN):
-        """Census BR question yes/no task."""
-
+    class QuestionYesNo(
+            QYN,
+            task_name='census-br:question-yes-no'):
+        """Census BR: Yes/no test (bulk)."""
         @classmethod
         @override
         def _get_subtask_class(cls) -> type[QYN1]:
             return CensusBR.QuestionYesNo1
 
-    class QuestionYesNoStrict1(QYNS1):
-        """Census BR single question yes/no strict task."""
+    class QuestionYesNoStrict1(
+            QYNS1,
+            task_name='census-br:question-yes-no-strict1'):
+        """Census BR: Strict yes/no test."""
 
         class GroundTruth(QYNS1.GroundTruth):
             """Census BR single question yes/no strict ground-truth mapping."""
@@ -715,9 +728,10 @@ class CensusBR:
                 yield from gt.pairs()
             return type(gt)(it())
 
-    class QuestionYesNoStrict(QYNS):
-        """Census BR question yes/no strict task."""
-
+    class QuestionYesNoStrict(
+            QYNS,
+            task_name='census-br:question-yes-no-strict'):
+        """Census BR: Strict yes/no test (bulk)."""
         @classmethod
         @override
         def _get_subtask_class(cls) -> type[QYNS1]:

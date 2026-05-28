@@ -11,7 +11,7 @@ import logging
 import os
 import pathlib
 
-from ..typing import Any, Final, Generic, Self, TypeVar
+from ..typing import Any, ClassVar, Final, Generic, Mapping, Self, TypeVar
 
 T = TypeVar('T')
 TInput = TypeVar('TInput')
@@ -22,6 +22,28 @@ _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 class Task(Generic[TInput, TOutput]):
     """Base class for tasks."""
+
+    #: The task registry.
+    registry: ClassVar[Mapping[str, type[Task]]] = {}
+
+    #: The name of this task plugin.
+    task_name: ClassVar[str]
+
+    #: The description of this task plugin.
+    task_description: ClassVar[str]
+
+    @classmethod
+    def __init_subclass__(
+            cls,
+            task_name: str,
+            task_description: str | None = None,
+            **kwargs: Any
+    ) -> None:
+        super().__init_subclass__(**kwargs)
+        cls.task_name = task_name
+        cls.task_description = task_description or cls.__doc__ or task_name
+        assert cls.task_name not in cls.registry
+        cls.registry[cls.task_name] = cls  # type: ignore
 
     @dataclasses.dataclass
     class Results(Generic[T]):

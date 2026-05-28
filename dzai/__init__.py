@@ -17,6 +17,7 @@ from .task import (
     QuestionTheme1,
     QuestionYesNo,
     QuestionYesNo1,
+    Task,
 )
 
 __all__ = (
@@ -31,6 +32,7 @@ __all__ = (
     'QuestionTheme1',
     'QuestionYesNo',
     'QuestionYesNo1',
+    'Task',
     'Variable',
 )
 

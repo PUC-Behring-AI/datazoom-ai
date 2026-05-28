@@ -11,8 +11,10 @@ from .classification import BulkClassification as BulkC
 from .classification import Classification as C
 
 
-class AnswerPairMatch1(C[tuple[Question.Answer, Question.Answer]]):
-    """Computes question similarity for a single pair of answers."""
+class AnswerPairMatch1(
+        C[tuple[Question.Answer, Question.Answer]],
+        task_name='answer-pair-match1'):
+    """Answer similarity."""
 
     #: The "subset" label.
     SUB: ClassVar[C.Label] = C.as_label('⊆')
@@ -167,8 +169,10 @@ class AnswerPairMatch1(C[tuple[Question.Answer, Question.Answer]]):
             left=self.input[0], right=self.input[1], **kwargs)
 
 
-class AnswerPairMatch(BulkC[tuple[Question.Answer, Question.Answer]]):
-    """Computes question-answer similarity over for multiple answer pairs."""
+class AnswerPairMatch(
+        BulkC[tuple[Question.Answer, Question.Answer]],
+        task_name='answer-pair-match'):
+    """Answer similarity (bulk)."""
 
     @classmethod
     @override

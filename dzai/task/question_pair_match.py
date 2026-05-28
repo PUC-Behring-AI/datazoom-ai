@@ -12,8 +12,10 @@ from .classification import BooleanClassification as C
 from .classification import BulkClassification as BulkC
 
 
-class QuestionPairMatch1(C[tuple[Question, Question]]):
-    """Computes question similarity for a single pair of questions."""
+class QuestionPairMatch1(
+        C[tuple[Question, Question]],
+        task_name='question-pair-match1'):
+    """Question similarity."""
 
     class GroundTruth(C.GroundTruth[tuple[Question, Question]]):
         """Question pair match ground-truth mapping."""
@@ -113,8 +115,10 @@ class QuestionPairMatch1(C[tuple[Question, Question]]):
             left=self.input[0], right=self.input[1], **kwargs)
 
 
-class QuestionPairMatch(BulkC[tuple[Question, Question]]):
-    """Computes question similarity over for multiple question pairs."""
+class QuestionPairMatch(
+        BulkC[tuple[Question, Question]],
+        task_name='question-pair-match'):
+    """Question similarity (bulk)."""
 
     @classmethod
     @override
@@ -152,8 +156,10 @@ class QuestionPairMatch(BulkC[tuple[Question, Question]]):
             self.ground_truth = self.ground_truth.symmetric()
 
 
-class PairwiseQuestionMatch(QuestionPairMatch):
-    """Computes pairwise question similarity over collections of questions."""
+class PairwiseQuestionMatch(
+        QuestionPairMatch,
+        task_name='pairwise-question-match'):
+    """Question similarity (collection, bulk)."""
 
     def __init__(
             self,

@@ -46,8 +46,10 @@ Label = NewType('Label', str)
 TLabel: TypeAlias = Label | str
 
 
-class Classification(Task[TInput, Label]):
-    """LLM-backed classification task."""
+class Classification(
+        Task[TInput, Label],
+        task_name='.classification'):
+    """LLM-backed classification."""
 
     #: Type alias for classification labels.
     Label: TypeAlias = Label
@@ -469,8 +471,10 @@ class Classification(Task[TInput, Label]):
         return results
 
 
-class BooleanClassification(Classification[TInput]):
-    """LLM-backed boolean (yes/no) classification task."""
+class BooleanClassification(
+        Classification[TInput],
+        task_name='.boolean-classification'):
+    """LLM-backed boolean (yes/no) classification."""
 
     #: The "yes" label.
     YES: ClassVar[Classification.Label] = Label('yes')
@@ -515,8 +519,9 @@ class BooleanClassification(Classification[TInput]):
 
 
 class BulkClassification(
-        Task[Sequence[TInput], Sequence[Classification.Results]]):
-    """LLM-backed bulk classification task."""
+        Task[Sequence[TInput], Sequence[Classification.Results]],
+        task_name='.bulk-classification'):
+    """LLM-backed bulk classification."""
 
     @classmethod
     @abc.abstractmethod

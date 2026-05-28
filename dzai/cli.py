@@ -4,18 +4,17 @@
 from __future__ import annotations
 
 import logging
+import os
 import pathlib
 import pprint
+import sys
 
-try:
-    import click
-except ImportError as err:
-    raise ImportError(
-        f'{__name__} requires click https://pypi.org/project/click/'
-    ) from err
+import click
+import tabulate
 
 from . import __description__, __version__
-from .typing import Final
+from .task import Task
+from .typing import Final, Sequence
 
 logging.basicConfig()
 _logger: Final[logging.Logger] = logging.getLogger('dzai')
@@ -24,11 +23,39 @@ _logger.setLevel(logging.INFO)
 
 @click.group(help=__description__ + '.')
 @click.version_option(version=__version__)
-def cli() -> None:
+@click.option(
+    '--module',
+    '-m',
+    metavar='MOD',
+    multiple=True,
+    help='Load module MOD.')
+def cli(module: Sequence[str] = ()) -> None:
+    if module:
+        import importlib
+        sys.path.append(os.getcwd())
+        for mod in module:
+            importlib.import_module(mod)
+
+
+@cli.group(help='Task commands.')
+def task() -> None:
     pass
 
 
-@cli.command(help='Parse questions or variables in Markdown.')
+@task.command(help='List available tasks.')
+def list() -> None:
+    click.echo(tabulate.tabulate(
+        [(cls.task_name, cls.task_description)
+         for cls in Task.registry.values()],
+        headers=('task', 'description')))
+
+
+@cli.group(help='Markdown commands.')
+def markdown() -> None:
+    pass
+
+
+@markdown.command(help='Parse questions or variables in Markdown.')
 @click.argument(
     'path',
     type=pathlib.Path,
