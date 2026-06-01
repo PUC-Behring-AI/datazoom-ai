@@ -11,9 +11,7 @@ import pathlib
 import random
 import re
 
-from langchain_core.language_models import BaseChatModel
-from langchain_core.prompts import PromptTemplate
-
+from ..langchain import base_chat_model_of_spec, BaseChatModel, PromptTemplate
 from ..typing import (
     Any,
     Callable,
@@ -316,32 +314,6 @@ class Classification(
             return PromptTemplate.from_file(
                 dir / filename, template_format=format)
 
-    @classmethod
-    def _make_llm(
-            cls,
-            llm: BaseChatModel | None,
-            **kwargs: Any
-    ) -> BaseChatModel:
-        if llm is not None:
-            return llm
-        else:
-            provider = kwargs.pop('provider', 'ollama')
-            if provider == 'ollama':
-                from langchain_ollama import ChatOllama
-                model = kwargs.pop('model', 'llama3.2')
-                return ChatOllama(model=model, **kwargs)
-            elif provider == 'openai':
-                import getpass
-                import os
-
-                from langchain_openai import ChatOpenAI
-                if 'OPENAI_API_KEY' not in os.environ:
-                    os.environ['OPENAI_API_KEY'] = getpass.getpass(
-                        'Enter your OpenAI API key: ')
-                return ChatOpenAI(**kwargs)
-            else:
-                raise ValueError(f'bad provider: {provider}')
-
     def __init__(
             self,
             input: TInput,
@@ -362,7 +334,7 @@ class Classification(
         # These conflict with LangChain parameters:
         kwargs.pop('cache', None)
         kwargs.pop('cache_dir', None)
-        self._llm = self._make_llm(llm, **kwargs)
+        self._llm = base_chat_model_of_spec(llm, **kwargs)
 
     def _check_examples(
             self,

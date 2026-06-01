@@ -13,8 +13,9 @@ import click
 import tabulate
 
 from . import __description__, __version__
+from .model import Question
 from .task import Task
-from .typing import Final, Sequence
+from .typing import Any, Final, override, Sequence
 
 logging.basicConfig()
 _logger: Final[logging.Logger] = logging.getLogger('dzai')
@@ -24,12 +25,17 @@ _logger.setLevel(logging.INFO)
 @click.group(help=__description__ + '.')
 @click.version_option(version=__version__)
 @click.option(
-    '--module',
-    '-m',
+    '-d', '--debug',
+    is_flag=True,
+    help='Enable debugging.')
+@click.option(
+    '-m', '--module',
     metavar='MOD',
     multiple=True,
     help='Load module MOD.')
-def cli(module: Sequence[str] = ()) -> None:
+def cli(debug: bool, module: Sequence[str] = ()) -> None:
+    if debug:
+        logging.getLogger('dzai').setLevel(logging.DEBUG)
     if module:
         import importlib
         sys.path.append(os.getcwd())
@@ -37,18 +43,9 @@ def cli(module: Sequence[str] = ()) -> None:
             importlib.import_module(mod)
 
 
-@cli.group(help='Task commands.')
-def task() -> None:
-    pass
-
-
-@task.command(help='List available tasks.')
-def list() -> None:
-    click.echo(tabulate.tabulate(
-        [(cls.task_name, cls.task_description)
-         for cls in Task.registry.values()],
-        headers=('task', 'description')))
-
+# --
+# Markdown
+# --
 
 @cli.group(help='Markdown commands.')
 def markdown() -> None:
@@ -87,6 +84,141 @@ def parse(path: tuple[pathlib.Path, ...], itemization_type: str) -> None:
                 pprint.pprint(entry)
             except ValueError as err:
                 _logger.error(err)
+
+
+# --
+# Task
+# --
+
+@cli.group(help='Task commands.')
+def task() -> None:
+    pass
+
+
+@task.command(help='List available tasks.')
+def list() -> None:
+    click.echo(tabulate.tabulate(
+        [(cls.task_name, cls.task_description)
+         for cls in Task.registry.values()],
+        headers=('task', 'description')))
+
+
+class ModelParamType(click.ParamType):
+    name: str = 'model'
+
+    @override
+    def convert(
+            self,
+            value: Any,
+            param: click.Parameter | None,
+            ctx: click.Context | None
+    ) -> tuple[str, str]:
+        try:
+            provider, model = str.split(value, '-', maxsplit=1)
+            return provider, model
+        except ValueError:
+            raise ValueError(f'bad model: {value}')
+
+
+class QuestionParamType(click.ParamType):
+    name: str = 'question'
+
+    @override
+    def convert(
+            self,
+            value: Any,
+            param: click.Parameter | None,
+            ctx: click.Context | None
+    ) -> Question:
+        try:
+            return next(Question.of_markdown_file(value))
+        except ValueError:
+            raise ValueError(f'bad question: {value}')
+
+
+arg_question = click.argument(
+    'question',
+    metavar='QUESTION',
+    type=QuestionParamType())
+
+opt_language = click.option(
+    '--language',
+    type=click.Choice(['en', 'pt']),
+    default='en',
+    show_default=True,
+    help='Language.')
+
+opt_model = click.option(
+    '--model',
+    'provider_model',
+    type=ModelParamType(),
+    default='ollama-llama3.2',
+    show_default=True,
+    help='LLM provider and model.')
+
+opt_output = click.option(
+    '-o', '--output',
+    type=pathlib.Path,
+    required=False,
+    metavar='PATH',
+    help='Write results as JSON to PATH.')
+
+opt_seed = click.option(
+    '--seed',
+    type=int,
+    default=0,
+    show_default=True,
+    help='LLM seed.')
+
+opt_temperature = click.option(
+    '--temperature',
+    type=float,
+    default=0.,
+    show_default=True,
+    help='LLM temperature.')
+
+opt_theme = click.option(
+    '--theme',
+    type=str,
+    multiple=True,
+    help='Classification theme.')
+
+
+@task.command(help='Run question theme task.')
+@arg_question
+@opt_language
+@opt_model
+@opt_output
+@opt_seed
+@opt_temperature
+@opt_theme
+def question_theme1(
+        question: Question,
+        output: pathlib.Path | None,
+        theme: Sequence[str],
+        **kwargs: Any
+) -> None:
+    if not theme:
+        raise click.BadParameter('--theme is missing')
+    else:
+        from .task import QuestionTheme1
+        _do_run(QuestionTheme1(question, theme, **kwargs), output)
+
+
+def _do_run(
+        task: Task,
+        output: pathlib.Path | None
+) -> None:
+    results = task.run()
+    if output:
+        if str(output) == '-':
+            click.echo(results.to_json(indent=2))
+        else:
+            with open(output, 'wt', encoding='utf-8') as fp:
+                fp.write(results.to_json(indent=2))
+                fp.write('\n')
+    else:
+        click.echo(results.output)
 
 
 if __name__ == '__main__':

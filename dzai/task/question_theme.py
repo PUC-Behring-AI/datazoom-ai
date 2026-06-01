@@ -4,8 +4,6 @@
 from __future__ import annotations
 
 import dataclasses
-import itertools
-import re
 
 from ..model import Question
 from ..typing import Any, Iterator, override, Self, Sequence
@@ -16,31 +14,26 @@ from .task import Task
 
 class QuestionTheme1(
         C[Question],
-        task_name='question-theme-1'):
+        task_name='question-theme1'):
     """Theme test."""
 
     # This is overwritten in the constructor.
     labels = ()
 
     # Themes.
-    themes: list[str]
-
-    # Translation of the themes.
-    translation: list[str]
+    themes: tuple[str, ...]
 
     def __init__(
             self,
             input: Question,
-            themes: list[str],
-            translation: list[str] | None = None,
+            themes: Sequence[str],
             **kwargs: Any
     ) -> None:
         super().__init__(input=input, **kwargs)
-        self.themes = themes
-        self.translation = translation if translation else []
-        self.labels = tuple(themes)  # type: ignore
-        self.regex = r'\b(' + '|'.join(itertools.chain(
-            self.labels, self.translation)) + r')\b'
+        if not themes:
+            raise ValueError('themes must not be empty')
+        self.themes = tuple(themes)
+        self.labels = self.themes  # type: ignore
 
     class GroundTruth(C.GroundTruth[Question]):
         """Question theme ground-truth mapping."""
@@ -99,8 +92,7 @@ class QuestionTheme1(
             return self._hexdigest(
                 super().digest(),
                 self.question.to_json(),
-                self.themes
-            )
+                self.themes)
 
     default_prompt_templates = {
         'pt': C._load_default_prompt_template(
@@ -109,13 +101,11 @@ class QuestionTheme1(
             'question-theme-en.mustache')}
 
     def _text_to_label(self, text: str) -> str:
-        _re_prediction: re.Pattern = re.compile(self.regex, re.IGNORECASE)
-        m = _re_prediction.search(text.strip())
-        if m is None:
-            raise ValueError(
-                f'failed to parse prediction from: {text}')
-        out = m.group(1).lower()
-        return out
+        predicted_label = text.strip().lower()
+        for label in self.themes:
+            if predicted_label == label.lower():
+                return label
+        raise ValueError(f'failed to parse label from: {text}')
 
     @override
     def _parse_llm_output(self, text: str) -> C.Label:
@@ -125,7 +115,7 @@ class QuestionTheme1(
     def _generate_llm_input(self) -> str:
         return self.prompt_template.format(
             question=self.input.to_plain_text(single_line=True),
-            themes=[theme.lower() for theme in self.themes],
+            themes=', '.join(self.themes),
             examples=[self._generate_llm_input_format_example(ex)
                       for ex in self.examples])
 
@@ -136,7 +126,7 @@ class QuestionTheme1(
         question, label = example.input, example.label
         return {'question': question.to_plain_text(single_line=True),
                 'themes': str(self.themes),
-                'label': self._text_to_label(label).upper()}
+                'label': self._text_to_label(label)}
 
     @override
     def _make_results(self, **kwargs: Any) -> C.Results:
