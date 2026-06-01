@@ -25,3 +25,285 @@ left,right,label,comment
 1991.2.3(6),2010.2.02(8),=,Outro = OUTRO MATERIAL
 1991.2.3(6),2010.2.02(4),⊇,Outro ⊇ TAIPA REVESTIDA
 1991.2.3(6),2010.2.02(9),⊇,Outro ⊇ SEM PAREDE
+
+1980.2.6(1),1991.2.5(1),=,Rede geral [Com canalização interna] = Rede geral [Com canalização interna]
+1980.2.6(3),1991.2.5(2),=,Poço ou nascente [Com canalização interna] = Poço ou nascente [Com canalização interna]
+1980.2.6(5),1991.2.5(3),=,Outra forma [Com canalização interna] = Outra forma [Com canalização interna]
+1980.2.6(6),1991.2.5(4),=,Rede geral [Sem canalização interna] = Rede geral [Sem canalização interna]
+1980.2.6(7),1991.2.5(5),=,Poço ou nascente [Sem canalização interna] = Poço ou nascente [Sem canalização interna]
+1980.2.6(0),1991.2.5(6),=,Outra forma [Sem canalização interna] = Outra forma [Sem canalização interna]
+
+1980.2.6(1),2010.2.08(1),⊆,Rede geral [Com canalização interna] ⊆ REDE GERAL DE DISTRIBUIÇÃO
+1980.2.6(3),2010.2.08(2),⊇,Poço ou nascente [Com canalização interna] ⊇ POÇO OU NASCENTE NA PROPRIEDADE
+1980.2.6(3),2010.2.08(9),⊇,Poço ou nascente [Com canalização interna] ⊇ POÇO OU NASCENTE NA ALDEIA
+1980.2.6(5),2010.2.08(5),⊇,Outra forma [Com canalização interna] ⊇ ÁGUA DA CHUVA ARMAZENADA EM CISTERNA
+1980.2.6(5),2010.2.08(6),⊇,Outra forma [Com canalização interna] ⊇ ÁGUA DA CHUVA ARMAZENADA DE OUTRA FORMA
+1980.2.6(5),2010.2.08(8),⊆,Outra forma [Com canalização interna] ⊆ OUTRA
+1980.2.6(6),2010.2.08(1),⊆,Rede geral [Sem canalização interna] ⊆ REDE GERAL DE DISTRIBUIÇÃO
+1980.2.6(7),2010.2.08(3),⊇,Poço ou nascente [Sem canalização interna] ⊇ POÇO OU NASCENTE FORA DA PROPRIEDADE
+1980.2.6(7),2010.2.08(10),⊇,Poço ou nascente [Sem canalização interna] ⊇ POÇO OU NASCENTE FORA DA ALDEIA
+1980.2.6(0),2010.2.08(4),⊇,Outra forma [Sem canalização interna] ⊇ CARRO-PIPA
+1980.2.6(0),2010.2.08(7),⊇,Outra forma [Sem canalização interna] ⊇ RIOS, AÇUDES, LAGOS E IGARAPÉS
+1980.2.6(0),2010.2.08(8),⊆,Outra forma [Sem canalização interna] ⊆ OUTRA
+
+1991.2.5(1),2010.2.08(1),⊆,Rede geral [Com canalização interna] ⊆ REDE GERAL DE DISTRIBUIÇÃO
+1991.2.5(2),2010.2.08(2),⊇,Poço ou nascente [Com canalização interna] ⊇ POÇO OU NASCENTE NA PROPRIEDADE
+1991.2.5(2),2010.2.08(9),⊇,Poço ou nascente [Com canalização interna] ⊇ POÇO OU NASCENTE NA ALDEIA
+1991.2.5(3),2010.2.08(5),⊇,Outra forma [Com canalização interna] ⊇ ÁGUA DA CHUVA ARMAZENADA EM CISTERNA
+1991.2.5(3),2010.2.08(6),⊇,Outra forma [Com canalização interna] ⊇ ÁGUA DA CHUVA ARMAZENADA DE OUTRA FORMA
+1991.2.5(3),2010.2.08(8),⊆,Outra forma [Com canalização interna] ⊆ OUTRA
+1991.2.5(4),2010.2.08(1),⊆,Rede geral [Sem canalização interna] ⊆ REDE GERAL DE DISTRIBUIÇÃO
+1991.2.5(5),2010.2.08(3),⊇,Poço ou nascente [Sem canalização interna] ⊇ POÇO OU NASCENTE FORA DA PROPRIEDADE
+1991.2.5(5),2010.2.08(10),⊇,Poço ou nascente [Sem canalização interna] ⊇ POÇO OU NASCENTE FORA DA ALDEIA
+1991.2.5(6),2010.2.08(4),⊇,Outra forma [Sem canalização interna] ⊇ CARRO-PIPA
+1991.2.5(6),2010.2.08(7),⊇,Outra forma [Sem canalização interna] ⊇ RIOS, AÇUDES, LAGOS E IGARAPÉS
+1991.2.5(6),2010.2.08(8),⊆,Outra forma [Sem canalização interna] ⊆ OUTRA
+
+1980.2.20(8),1991.2.18(0),=,Não tem = Não tem
+1980.2.20(1),1991.2.18(1),⊇,Tem ⊇ 1 carro
+1980.2.20(1),1991.2.18(2),⊇,Tem ⊇ 2 carros
+1980.2.20(1),1991.2.18(3),⊇,Tem ⊇ 3 ou mais carros
+
+1980.2.20(8),1991.2.19(0),=,Não tem = Não tem
+1980.2.20(1),1991.2.19(1),⊇,Tem ⊇ Próprio
+1980.2.20(1),1991.2.19(2),⊇,Tem ⊇ Cedido
+
+1980.2.20(1),2010.2.22(1),=,Tem = SIM
+1980.2.20(8),2010.2.22(2),=,Não tem = NÃO
+
+2010.2.22(2),1991.2.18(0),=,NÃO = Não tem
+2010.2.22(1),1991.2.18(1),⊇,SIM ⊇ 1 carro
+2010.2.22(1),1991.2.18(2),⊇,SIM ⊇ 2 carros
+2010.2.22(1),1991.2.18(3),⊇,SIM ⊇ 3 ou mais carros
+
+1980.2.5(1),1991.2.4(1),=,Laje de concreto = Laje de concreto
+1980.2.5(2),1991.2.4(2),=,Telha de barro = Telha de barro
+1980.2.5(3),1991.2.4(3),=,Telha de cimento-amianto = Telha de cimento-amianto
+1980.2.5(4),1991.2.4(4),=,Zinco = Zinco
+1980.2.5(5),1991.2.4(5),⊇,Madeira ⊇ Madeira aparelhada
+1980.2.5(6),1991.2.4(6),=,Palha = Palha
+1980.2.5(7),1991.2.4(7),=,Material aproveitado = Material aproveitado
+1980.2.5(0),1991.2.4(8),=,Outro = Outro
+
+1980.2.9(1),1991.2.8(1),⊆,Já acabou de pagar [Próprio] ⊆ A construção e o terreno [Próprio]
+1980.2.9(1),1991.2.8(2),⊆,Já acabou de pagar [Próprio] ⊆ Só a construção [Próprio]
+1980.2.9(3),1991.2.8(1),⊆,Não acabou de pagar [Próprio] ⊆ A construção e o terreno [Próprio]
+1980.2.9(3),1991.2.8(2),⊆,Não acabou de pagar [Próprio] ⊆ Só a construção [Próprio]
+1980.2.9(5),1991.2.8(3),=,Alugado = Alugado
+1980.2.9(6),1991.2.8(4),=,Empregador [Cedido por] = Por empregador [Cedido]
+1980.2.9(7),1991.2.8(5),=,Particular [Cedido por] = Por particular [Cedido]
+1980.2.9(0),1991.2.8(6),=,Outra = Outra
+
+1980.2.9(1),2010.2.01(1),=,Já acabou de pagar [Próprio] ⊆ PRÓPRIO DE ALGUM MORADOR - JÁ PAGO
+1980.2.9(3),2010.2.01(2),=,Não acabou de pagar [Próprio] ⊆ PRÓPRIO DE ALGUM MORADOR - AINDA PAGANDO
+1980.2.9(5),2010.2.01(3),=,Alugado = ALUGADO
+1980.2.9(6),2010.2.01(4),=,Empregador [Cedido por] = CEDIDO POR EMPREGADOR
+1980.2.9(7),2010.2.01(5),=,Particular [Cedido por] = CEDIDO DE OUTRA FORMA
+1980.2.9(0),2010.2.01(6),=,Outra = OUTRA CONDIÇÃO
+
+2010.2.01(1),1991.2.8(1),⊆,PRÓPRIO DE ALGUM MORADOR - JÁ PAGO ⊆ A construção e o terreno [Próprio]
+2010.2.01(1),1991.2.8(2),⊆,PRÓPRIO DE ALGUM MORADOR - JÁ PAGO ⊆ Só a construção [Próprio]
+2010.2.01(2),1991.2.8(1),⊆,PRÓPRIO DE ALGUM MORADOR - AINDA PAGANDO ⊆ A construção e o terreno [Próprio]
+2010.2.01(2),1991.2.8(2),⊆,PRÓPRIO DE ALGUM MORADOR - AINDA PAGANDO ⊆ Só a construção [Próprio]
+2010.2.01(3),1991.2.8(3),=,ALUGADO = Alugado
+2010.2.01(4),1991.2.8(4),=,CEDIDO POR EMPREGADOR = Por empregador [Cedido]
+2010.2.01(5),1991.2.8(5),=,CEDIDO DE OUTRA FORMA = Por particular [Cedido]
+2010.2.01(6),1991.2.8(6),=,OUTRA CONDIÇÃO = Outra
+
+1980.2.7(8),1991.2.6(0),=,Não tem = Não tem
+1980.2.7(2),1991.2.6(1),=,Rede geral = Rede geral
+1980.2.7(4),1991.2.6(2),⊇,Fossa séptica ⊇ Ligada à rede pluvial [Fossa séptica]
+1980.2.7(4),1991.2.6(3),⊇,Fossa séptica ⊇ Sem escoadouro [Fossa séptica]
+1980.2.7(6),1991.2.6(4),=,Fossa rudimentar = Fossa rudimentar
+1980.2.7(0),1991.2.6(5),⊇,Outro ⊇ Vala negra
+1980.2.7(0),1991.2.6(6),=,Outro = Outro
+
+1980.2.7(2),2010.2.07(1),=,Rede geral = REDE GERAL DE ESGOTO OU PLUVIAL
+1980.2.7(4),2010.2.07(2),=,Fossa séptica = FOSSA SÉPTICA
+1980.2.7(6),2010.2.07(3),=,Fossa rudimentar = FOSSA RUDIMENTAR
+1980.2.7(0),2010.2.07(4),=,Outro ⊇ VALA
+1980.2.7(0),2010.2.07(5),⊇,Outro ⊇ RIO, LAGO OU MAR
+1980.2.7(0),2010.2.07(6),=,Outro = OUTRO
+
+2010.2.07(1),1991.2.6(1),=,REDE GERAL DE ESGOTO OU PLUVIAL = Rede geral
+2010.2.07(2),1991.2.6(2),⊇,FOSSA SÉPTICA ⊇ Ligada à rede pluvial [Fossa séptica]
+2010.2.07(2),1991.2.6(3),⊇,FOSSA SÉPTICA ⊇ Sem escoadouro [Fossa séptica]
+2010.2.07(3),1991.2.6(4),=,FOSSA RUDIMENTAR = Fossa rudimentar
+2010.2.07(4),1991.2.6(5),=,VALA = Vala negra
+2010.2.07(5),1991.2.6(6),⊆,RIO, LAGO OU MAR ⊆ Outro
+2010.2.07(6),1991.2.6(6),=,OUTRO = Outro
+
+1991.2.1(1),1980.2.1(1),=,Permanente [Particular] = Permanente [Particular]
+1991.2.1(2),1980.2.1(3),=,Improvisado [Particular] = Improvisado [Particular]
+1991.2.1(3),1980.2.1(5),⊇,Coletivo ⊇ Permanente [Coletivo]
+1991.2.1(3),1980.2.1(7),⊇,Coletivo ⊇ Improvisado [Coletivo]
+
+2010.1.08(1),1980.2.1(1),=,DOMICÍLIO PARTICULAR PERMANENTE OCUPADO = Permanente [Particular]
+2010.1.08(5),1980.2.1(3),=,DOMICÍLIO PARTICULAR IMPROVISADO OCUPADO = Improvisado [Particular]
+2010.1.08(6),1980.2.1(5),⊇,DOMICÍLIO COLETIVO COM MORADOR ⊇ Permanente [Coletivo]
+2010.1.08(6),1980.2.1(7),⊇,DOMICÍLIO COLETIVO COM MORADOR ⊇ Improvisado [Coletivo]
+
+2010.1.08(1),1991.2.1(1),=,DOMICÍLIO PARTICULAR PERMANENTE OCUPADO = Permanente [Particular]
+2010.1.08(5),1991.2.1(2),=,DOMICÍLIO PARTICULAR IMPROVISADO OCUPADO = Improvisado [Particular]
+2010.1.08(6),1991.2.1(3),=,DOMICÍLIO COLETIVO COM MORADOR = Coletivo
+
+1980.2.14(8),1991.2.10(0),=,Não tem = Não tem fogão ou fogareiro
+1980.2.14(1),1991.2.10(1),⊇,A gás ⊇ Gás canalizado
+1980.2.14(1),1991.2.10(2),⊇,A gás ⊇ Só gás de botijão
+1980.2.14(3),1991.2.10(3),=,A lenha = Só lenha
+1980.2.14(1),1991.2.10(4),⊇,A gás ⊇ Gás de botijão e lenha
+1980.2.14(3),1991.2.10(4),⊇,A lenha ⊇ Gás de botijão e lenha
+1980.2.14(5),1991.2.10(5),=,A carvão = Carvão
+1980.2.14(6),1991.2.10(6),⊇,A óleo ou querosene ⊇ Outro
+1980.2.14(7),1991.2.10(6),⊇,Elétrico ⊇ Outro
+
+1980.2.18(8),1991.2.22(0),=,Não tem = Não tem
+1980.2.18(1),1991.2.22(1),⊇,Tem ⊇ 1 porta
+1980.2.18(1),1991.2.22(2),⊇,Tem ⊇ Mais de 1 porta
+
+1980.2.18(1),2010.2.16(1),=,Tem = SIM
+1980.2.18(8),2010.2.16(2),=,Não tem = NÃO
+
+2010.2.16(2),1991.2.22(0),=,NÃO = Não tem
+2010.2.16(1),1991.2.22(1),⊇,SIM ⊇ 1 porta
+2010.2.16(1),1991.2.22(2),⊇,SIM ⊇ Mais de 1 porta
+
+1980.2.8(1),1991.2.7(1),=,Só do domicílio = Só do domicílio
+1980.2.8(3),1991.2.7(2),=,Comum a mais de um = Comum a mais de um
+1980.2.8(8),1991.2.7(0),=,Não tem = Não tem
+
+1980.2.8(1),2010.2.06(1),⊆,Só do domicílio ⊆ SIM
+1980.2.8(3),2010.2.06(1),⊆,Comum a mais de um ⊆ SIM
+1980.2.8(8),2010.2.06(2),=,Não tem = NÃO
+
+2010.2.06(1),1991.2.7(1),⊇,SIM ⊇ Só do domicílio
+2010.2.06(1),1991.2.7(2),⊇,SIM ⊇ Comum a mais de um
+2010.2.06(2),1991.2.7(0),=,NÃO = Não tem
+
+1991.2.26(0),2010.2.15(2),=,Não tem = NÃO
+1991.2.26(1),2010.2.15(1),=,Tem = SIM
+
+1991.2.14(1),2010.2.10(1),=,Diretamente [Coletado] = COLETADO DIRETAMENTE POR SERVIÇO DE LIMPEZA
+1991.2.14(2),2010.2.10(2),=,Indiretamente [Coletado] = COLOCADO EM CAÇAMBA DE SERVIÇO DE LIMPEZA
+1991.2.14(3),2010.2.10(3),=,Queimado = QUEIMADO (Na propriedade)
+1991.2.14(4),2010.2.10(4),=,Enterrado = ENTERRADO (Na propriedade)
+1991.2.14(5),2010.2.10(5),=,Terreno baldio [Jogado] = JOGADO EM TERRENO BALDIO OU LOGRADOURO
+1991.2.14(6),2010.2.10(6),=,Rio, lago ou mar [Jogado] = JOGADO EM RIO, LAGO OU MAR
+1991.2.14(7),2010.2.10(7),=,Outro = TEM OUTRO DESTINO
+
+1980.2.16(2),1991.2.21(1),=,Tem — Com medidor = Com medidor [Elétrica]
+1980.2.16(4),1991.2.21(2),=,Tem — Sem medidor = Sem medidor [Elétrica]
+
+1980.2.16(2),2010.2.11(1),⊆,Tem — Com medidor ⊆ SIM, DE COMPANHIA DISTRIBUIDORA
+1980.2.16(2),2010.2.11(2),⊆,Tem — Com medidor ⊆ SIM, DE OUTRAS FONTES
+1980.2.16(4),2010.2.11(1),⊆,Tem — Sem medidor ⊆ SIM, DE COMPANHIA DISTRIBUIDORA
+1980.2.16(4),2010.2.11(2),⊆,Tem — Sem medidor ⊆ SIM, DE OUTRAS FONTES
+1980.2.16(8),2010.2.11(3),=,Não Tem = NÃO EXISTE ENERGIA ELÉTRICA
+
+1991.2.21(1),2010.2.11(1),⊆,Com medidor [Elétrica] ⊆ SIM, DE COMPANHIA DISTRIBUIDORA
+1991.2.21(1),2010.2.11(2),⊆,Com medidor [Elétrica] ⊆ SIM, DE OUTRAS FONTES
+1991.2.21(2),2010.2.11(1),⊆,Sem medidor [Elétrica] ⊆ SIM, DE COMPANHIA DISTRIBUIDORA
+1991.2.21(2),2010.2.11(2),⊆,Sem medidor [Elétrica] ⊆ SIM, DE OUTRAS FONTES
+
+1980.2.17(1),1991.2.20(1),=,Tem = Tem
+1980.2.17(8),1991.2.20(0),=,Não tem = Não tem
+
+2010.2.13(1),1991.2.20(1),=,SIM = Tem
+2010.2.13(2),1991.2.20(0),=,NÃO = Não tem
+
+1980.2.17(1),2010.2.13(1),=,Tem = SIM
+1980.2.17(8),2010.2.13(2),=,Não tem = NÃO
+
+1980.2.15(8),1991.2.17(0),=,Não tem = Não tem
+1980.2.15(1),1991.2.17(1),⊇,Tem ⊇ 1 linha
+1980.2.15(1),1991.2.17(2),⊇,Tem ⊇ 2 ou mais linhas
+
+1980.2.15(1),2010.2.18(1),=,Tem = SIM
+1980.2.15(8),2010.2.18(2),=,Não tem = NÃO
+
+2010.2.18(2),1991.2.17(0),=,NÃO = Não tem
+2010.2.18(1),1991.2.17(1),⊇,SIM ⊇ 1 linha
+2010.2.18(1),1991.2.17(2),⊇,SIM ⊇ 2 ou mais linhas
+
+1980.2.19(1),1991.2.23(0),⊇,A Cores ⊇ Não tem
+1980.2.19(3),1991.2.23(1),⊆,A Cores e Preto e branco ⊆ Tem
+1980.2.19(5),1991.2.23(1),=,Preto e Branco = Tem
+1980.2.19(8),1991.2.23(0),=,Não tem = Não tem
+
+1980.2.19(1),1991.2.24(1),⊇,A Cores ⊇ 1 aparelho
+1980.2.19(1),1991.2.24(2),⊇,A Cores ⊇ 2 aparelhos
+1980.2.19(1),1991.2.24(3),⊇,A Cores ⊇ 3 ou mais aparelhos
+1980.2.19(3),1991.2.24(1),⊇,A Cores e Preto e branco ⊇ 1 aparelho
+1980.2.19(3),1991.2.24(2),⊇,A Cores e Preto e branco ⊇ 2 aparelhos
+1980.2.19(3),1991.2.24(3),⊇,A Cores e Preto e branco ⊇ 3 ou mais aparelhos
+1980.2.19(5),1991.2.24(0),=,Preto e Branco ⊇ Não tem
+1980.2.19(8),1991.2.24(0),=,Não tem = Não tem
+
+1980.2.19(1),2010.2.14(1),⊇,A Cores ⊇ SIM
+1980.2.19(3),2010.2.14(1),⊇,A Cores e Preto e branco ⊆ SIM
+1980.2.19(5),2010.2.14(1),⊇,Preto e Branco ⊇ SIM
+1980.2.19(8),2010.2.14(2),=,Não tem = NÃO
+
+1980.2.2(1),1991.2.2(1),⊇,Casa ⊇ Isolada ou de condomínio [Casa]
+1980.2.2(1),1991.2.2(2),⊇,Casa ⊇ Em conjunto residencial popular [Casa]
+1980.2.2(1),1991.2.2(3),⊇,Casa ⊇ Em aglomerado subnormal [Casa]
+1980.2.2(3),1991.2.2(4),⊇,Apartamento ⊇ Isolado ou de condomínio [Apartamento]
+1980.2.2(3),1991.2.2(5),⊇,Apartamento ⊇ Em conjunto residencial popular [Apartamento]
+1980.2.2(3),1991.2.2(6),⊇,Apartamento ⊇ Em aglomerado subnormal [Apartamento]
+
+1980.2.2(1),2010.1.02(11),=,Casa = CASA
+1980.2.2(1),2010.1.02(12),⊇,Casa ⊇ CASA DE VILA OU EM CONDOMÍNIO
+1980.2.2(3),2010.1.02(13),=,Apartamento = APARTAMENTO
+
+2010.1.02(11),1991.2.2(1),⊇,CASA ⊇ Isolada ou de condomínio [Casa]
+2010.1.02(11),1991.2.2(2),⊇,CASA ⊇ Em conjunto residencial popular [Casa]
+2010.1.02(11),1991.2.2(3),⊇,CASA ⊇ Em aglomerado subnormal [Casa]
+2010.1.02(13),1991.2.2(4),⊇,APARTAMENTO ⊇ Isolado ou de condomínio [Apartamento]
+2010.1.02(13),1991.2.2(5),⊇,APARTAMENTO ⊇ Em conjunto residencial popular [Apartamento]
+2010.1.02(13),1991.2.2(6),⊇,APARTAMENTO ⊇ Em aglomerado subnormal [Apartamento]
+
+1980.4.19(2),1991.3.23(1),=,Sim = Sabe ler e escrever
+1980.4.19(4),1991.3.23(2),⊆,Não - já soube ⊆ Não sabe
+1980.4.19(6),1991.3.23(2),⊆,Não - nunca soube ⊆ Não sabe
+
+1980.4.19(2),2010.6.27(1),=,Sim = SIM
+1980.4.19(4),2010.6.27(2),⊆,Não - já soube ⊆ NÃO
+1980.4.19(6),2010.6.27(2),⊆,Não - nunca soube ⊆ NÃO
+
+2010.6.27(1),1991.3.23(1),=,SIM = Sabe ler e escrever
+2010.6.27(2),1991.3.23(2),=,NÃO = Não sabe
+
+1980.4.23(0),1991.3.27(0),=,Nenhuma = Nenhuma
+1980.4.23(1),1991.3.27(1),=,1ª série = 1ª série
+1980.4.23(2),1991.3.27(2),=,2ª série = 2ª série
+1980.4.23(3),1991.3.27(3),=,3ª série = 3ª série
+1980.4.23(4),1991.3.27(4),=,4ª série = 4ª série
+1980.4.23(5),1991.3.27(5),=,5ª série = 5ª série
+1980.4.23(6),1991.3.27(6),=,6ª série = 6ª série
+1980.4.23(7),1991.3.27(7),=,7ª série = 7ª série
+1980.4.23(8),1991.3.27(8),=,8ª série = 8ª série
+
+1980.4.24(0),1991.3.28(0),=,Nenhum = Nenhum
+1980.4.24(1),1991.3.28(1),=,Curso de alfabetização de adultos = Curso de alfabetização de adultos
+1980.4.24(2),1991.3.28(2),=,Primário = Primário ou elementar
+1980.4.24(3),1991.3.28(3),=,Médio 1º ciclo = Ginasial ou médio 1º ciclo
+1980.4.24(4),1991.3.28(4),=,1º grau = 1º grau
+1980.4.24(5),1991.3.28(5),=,2º grau = 2º grau
+1980.4.24(6),1991.3.28(6),=,Médio 2º ciclo = Colegial ou médio 2º ciclo
+1980.4.24(7),1991.3.28(7),⊆,Licenciatura plena ou Bacharelado [Superior] ⊆ Superior
+1980.4.24(8),1991.3.28(7),⊆,Licenciatura curta ou Carreira curta [Superior] ⊆ Superior
+1980.4.24(9),1991.3.28(8),=,Mestrado ou Doutorado = Mestrado ou Doutorado
+
+1980.4.24(1),2010.6.33(02),=,Curso de alfabetização de adultos = ALFABETIZAÇÃO DE JOVENS E ADULTOS
+1980.4.24(2),2010.6.33(03),=,Primário = ANTIGO PRIMÁRIO (ELEMENTAR)
+1980.4.24(3),2010.6.33(04),=,Médio 1º ciclo = ANTIGO GINÁSIO (MÉDIO 1º CICLO)
+1980.4.24(4),2010.6.33(05),=,1º grau ⊇ REGULAR DO ENSINO FUNDAMENTAL OU 1º GRAU (da 1ª A 3ª série/do 1º ao 4º ano)
+1980.4.24(4),2010.6.33(06),=,1º grau ⊇ REGULAR DO ENSINO FUNDAMENTAL OU 1º GRAU (4ª série/5º ano)
+1980.4.24(4),2010.6.33(07),=,1º grau ⊇ REGULAR DO ENSINO FUNDAMENTAL OU 1º GRAU (da 5ª a 8º série/do 6º ao9º ano)
+1980.4.24(4),2010.6.33(08),=,1º grau ⊇ SUPLETIVO DO ENSINO FUNDAMENTAL OU DO 1º GRAU
+1980.4.24(5),2010.6.33(10),=,2º grau ⊇ EGULAR OU SUPLETIVO DO ENSINO MÉDIO OU DO 2º GRAU
+1980.4.24(6),2010.6.33(09),=,Médio 2º ciclo = ANTIGO CIENTÍFICO, CLÁSSICO, ETC.. (MÉDIO 2º CICLO)
+1980.4.24(7),2010.6.33(11),=,Licenciatura plena ou Bacharelado [Superior] = SUPERIOR DE GRADUAÇÃO
+1980.4.24(8),2010.6.33(12),=,Licenciatura curta ou Carreira curta [Superior] = ESPECIALIZAÇÃO DE NÍVEL SUPERIOR (MÍNIMO DE 360 HORAS)
+1980.4.24(9),2010.6.33(13),⊇,Mestrado ou Doutorado ⊇ MESTRADO
+1980.4.24(9),2010.6.33(14),⊇,Mestrado ou Doutorado ⊇ DOUTORADO
