@@ -146,7 +146,8 @@ class QuestionTheme1(
 
 class QuestionTheme(
         BulkC[Question],
-        task_name='question-theme'):
+        task_name='question-theme',
+        subtask_class=QuestionTheme1):
     """Theme test (bulk)."""
 
     themes: tuple[C.Label, ...]
@@ -160,19 +161,11 @@ class QuestionTheme(
         super().__init__(input=input, **kwargs)
         self.themes = tuple(map(C.as_label, themes))
 
-    @classmethod
-    @override
-    def _get_subtask_class(cls) -> type[C]:
-        return QuestionTheme1
-
-    @dataclasses.dataclass
-    class Results(BulkC.Results):
+    @dataclasses.dataclass(kw_only=True)
+    class Results(
+            BulkC.Results,
+            subtask_results_class=QuestionTheme1.Results):
         """Question theme results."""
-
-        @classmethod
-        @override
-        def _get_subtask_results_class(cls) -> type[C.Results]:
-            return QuestionTheme1.Results
 
         @override
         def _to_dataframe(

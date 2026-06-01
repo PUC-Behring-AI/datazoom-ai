@@ -97,22 +97,15 @@ class QuestionYesNo1(
 
 class QuestionYesNo(
         BulkC[Question],
-        task_name='question-yes-no'):
+        task_name='question-yes-no',
+        subtask_class=QuestionYesNo1):
     """Yes/no test (bulk)."""
 
-    @classmethod
-    @override
-    def _get_subtask_class(cls) -> type[C]:
-        return QuestionYesNo1
-
-    @dataclasses.dataclass
-    class Results(BulkC.Results):
+    @dataclasses.dataclass(kw_only=True)
+    class Results(
+            BulkC.Results,
+            subtask_results_class=QuestionYesNo1.Results):
         """Question yes/no results."""
-
-        @classmethod
-        @override
-        def _get_subtask_results_class(cls) -> type[C.Results]:
-            return QuestionYesNo1.Results
 
         @override
         def _to_dataframe(

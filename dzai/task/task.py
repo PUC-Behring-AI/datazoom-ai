@@ -45,7 +45,7 @@ class Task(Generic[TInput, TOutput]):
         assert cls.task_name not in cls.registry
         cls.registry[cls.task_name] = cls  # type: ignore
 
-    @dataclasses.dataclass
+    @dataclasses.dataclass(kw_only=True)
     class Results(Generic[T]):
         """Task results."""
 
