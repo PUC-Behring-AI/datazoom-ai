@@ -17,24 +17,24 @@ if len(sys.argv) != 2:
 
 CENSUS = CensusBR()
 COMMON_SENSE = CENSUS.AnswerPairMatch1.common_sense_ground_truth(
-    fallback_label='≠',
-    fallback_label_years=(1980, 1991))
+    fallback_label='ne',
+    fallback_label_years=(1980, 1991, 2010))
 
 N = round(int(sys.argv[1])/len(CENSUS.AnswerPairMatch1.labels))
 while True:
     print('== INPUT ==')
     INPUT = COMMON_SENSE.sample({
-        '=': N,
-        '⊆': N,
-        '⊇': N,
-        '≠': N
+        'eq': N,
+        'sub': N,
+        'sup': N,
+        'ne': N
     })
     print(INPUT.to_dataframe())
     print(INPUT.to_summary_dataframe())
     print()
     print('== EXAMPLES ==')
     EXAMPLES = COMMON_SENSE.sample(
-        {'=': 1, '⊆': 1, '⊇': 1, '≠': 1}, exclude=INPUT.__contains__)
+        {'eq': 1, 'sub': 1, 'sup': 1, 'ne': 1}, exclude=INPUT.__contains__)
     print(EXAMPLES.to_dataframe())
     print(EXAMPLES.to_summary_dataframe())
     print()
@@ -52,12 +52,12 @@ while True:
     else:
         pass
 
-# EXAMPLE_PAIRS = list(EXAMPLES.pairs())
+EXAMPLE_PAIRS = list(EXAMPLES.pairs())
 PROVIDER_MODEL = [
-    # ('ollama', 'llama3.2'),
+    ('ollama', 'llama3.2'),
     ('openai', 'gpt-5.4'),
-    # ('openai', 'gpt-5.2'),
-    # ('openai', 'gpt-5.4-mini'),
+    ('openai', 'gpt-5.2'),
+    ('openai', 'gpt-5.4-mini'),
 ]
 LANGUAGES = ['pt', 'en']
 OUTDIR = pathlib.Path('eval-answer-pair-match.runs')

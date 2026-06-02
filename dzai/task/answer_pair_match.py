@@ -17,16 +17,16 @@ class AnswerPairMatch1(
     """Answer similarity."""
 
     #: The "subset" label.
-    SUB: ClassVar[C.Label] = C.as_label('⊆')
+    SUB: ClassVar[C.Label] = C.as_label('sub')
 
     #: The "superset" label.
-    SUP: ClassVar[C.Label] = C.as_label('⊇')
+    SUP: ClassVar[C.Label] = C.as_label('sup')
 
     #: The "equal" label.
-    EQ: ClassVar[C.Label] = C.as_label('=')
+    EQ: ClassVar[C.Label] = C.as_label('eq')
 
     #: The "not equal" label.
-    NE: ClassVar[C.Label] = C.as_label('≠')
+    NE: ClassVar[C.Label] = C.as_label('ne')
 
     #: Classification labels.
     labels = (SUB, SUP, EQ, NE)
