@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import dataclasses
 
+import pandas
+
 from ..model import Question
 from ..typing import Any, Iterator, override, Self
 from .classification import BooleanClassification as C
@@ -19,10 +21,8 @@ class QuestionYesNo1(
     class GroundTruth(C.GroundTruth[Question]):
         """Question yes/no ground-truth mapping."""
 
-        def to_dataframe(self) -> Any:
-            """Converts ground-truth to data frame."""
-            import pandas
-
+        @override
+        def to_dataframe(self) -> pandas.DataFrame:
             def it() -> Iterator[dict[str, Any]]:
                 for question, label in self.items():
                     yield {
@@ -31,17 +31,6 @@ class QuestionYesNo1(
                             single_line=True),
                         'label': label}
             return pandas.DataFrame(list(it()))
-
-        def to_summary_dataframe(self) -> Any:
-            """Converts ground-truth to summary data frame."""
-            import pandas
-            df = self.to_dataframe()
-            return pandas.concat(
-                [df['label'].value_counts(),
-                 df['label'].value_counts(normalize=True)], axis=1)
-
-        def _repr_markdown_(self) -> Any:
-            return self.to_summary_dataframe().to_markdown()
 
     @dataclasses.dataclass(kw_only=True)
     class Results(C.Results):

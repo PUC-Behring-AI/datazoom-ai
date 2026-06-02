@@ -188,7 +188,7 @@ class Itemization(Object):
                 yield '\n'
                 if quoted:
                     yield '> '
-                yield f'* ({item.label}) {item.text}'
+                yield f'* ({item.label or ""}) {item.text}'
                 for cmt in item.comments:
                     yield f' [^{len(footnotes) + 1}]'
                     footnotes.append(cmt)

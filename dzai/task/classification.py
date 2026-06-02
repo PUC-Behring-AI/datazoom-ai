@@ -6,6 +6,7 @@ from __future__ import annotations
 import abc
 import copy
 import dataclasses
+import functools
 import importlib
 import itertools
 import logging
@@ -32,6 +33,7 @@ from ..typing import (
     Self,
     Sequence,
     TypeAlias,
+    TypedDict,
     TypeVar,
 )
 from .task import Task
@@ -99,18 +101,32 @@ class Classification(
     class GroundTruth(Mapping[T, Label]):
         """Mapping of inputs to labels."""
 
-        #: The type of entries (pairs) in ground truth.
+        class Spec(TypedDict):
+            """Ground-truth registry specification."""
+            task: type[Classification]
+            name: str
+            path: pathlib.Path
+
+        #: The type of entries (pairs) in ground-truth.
         ground_truth_pair_class: ClassVar[type[  # pyright: ignore
             Classification.GroundTruthPair[T]]]
 
         @classmethod
         def __init_subclass__(
                 cls,
+                register: Iterable[Spec] | None = None,
                 ground_truth_pair_class: type[
                     Classification.GroundTruthPair[T]] | None = None,
                 **kwargs: Any
         ) -> None:
             super().__init_subclass__(**kwargs)
+            if register is not None:
+                for spec in register:
+                    assert isinstance(spec['task'], type)
+                    assert issubclass(spec['task'], Classification)
+                    spec['task'].ground_truth_registry[    # type: ignore
+                        spec['name']] = functools.partial(
+                            cls.of_csv_file, spec['path'])
             if ground_truth_pair_class is None:
                 ground_truth_pair_class = getattr(
                     cls, 'ground_truth_pair_class',
@@ -143,7 +159,7 @@ class Classification(
         def __init__(
                 self,
                 items: Iterable[
-                    Classification.TGroundTruthPair[T]],  # pyright: ignore
+                    Classification.TGroundTruthPair[T]]  # pyright: ignore
         ) -> None:
             self._map = {gt.input: gt.label for gt in map(  # type: ignore
                 self.ground_truth_pair_class.check, items)}
@@ -172,6 +188,14 @@ class Classification(
             return map(
                 self.ground_truth_pair_class.check,
                 self._map.items())  # type: ignore
+
+        def extend(
+                self,
+                items: Iterable[
+                    Classification.TGroundTruthPair[T]]  # pyright: ignore
+        ) -> Self:
+            """Extends ground-truth with items."""
+            return type(self)(itertools.chain(self.pairs(), items))
 
         @classmethod
         def of_csv_file(
@@ -356,22 +380,26 @@ class Classification(
     #: Classification labels (must be set in subclass).
     labels: ClassVar[tuple[Label, ...]]
 
+    #: Ground-truth registry.
+    ground_truth_registry: Mapping[
+        str, Callable[..., Classification.GroundTruth[TInput]]]
+
     @classmethod
     def __init_subclass__(
             cls,
             task_name: str,
             task_description: str | None = None,
-            labels: Sequence[Label] | None = None,
             default_prompt_templates: dict[
                 str, PromptTemplate] | None = None,
+            labels: Sequence[Label] | None = None,
+            ground_truth_registry: dict[str, Callable[
+                [], Classification.GroundTruth[TInput]]] | None = None,
             **kwargs: Any
     ) -> None:
         super().__init_subclass__(
             task_name=task_name,
             task_description=task_description,
             **kwargs)
-        if labels is not None:
-            cls.labels = tuple(labels)
         if default_prompt_templates:
             cls.default_prompt_templates = copy.copy(
                 default_prompt_templates)
@@ -388,6 +416,22 @@ class Classification(
                     cls.default_prompt_templates[m.group(1)] =\
                         PromptTemplate.from_file(
                             path, template_format='mustache')
+        if labels is not None:
+            cls.labels = tuple(labels)
+        if ground_truth_registry is not None:
+            cls.ground_truth_registry = copy.copy(ground_truth_registry)
+        else:
+            cls.ground_truth_registry = {}
+
+    @classmethod
+    def load_ground_truth(
+            cls,
+            name: str,
+            *args: Any,
+            **kwargs: Any
+    ) -> GroundTruth[TInput]:
+        """Loads registered ground-truth."""
+        return cls.ground_truth_registry[name](*args, **kwargs)
 
     #: Examples.
     examples: Sequence[GroundTruthPair[TInput]]
