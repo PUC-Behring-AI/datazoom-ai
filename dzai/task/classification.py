@@ -13,6 +13,8 @@ import pathlib
 import random
 import re
 
+import pandas
+
 from ..langchain import base_chat_model_of_spec, BaseChatModel, PromptTemplate
 from ..typing import (
     Any,
@@ -75,11 +77,21 @@ class Classification(
                 except Exception:
                     raise TypeError(f'bad {cls.__name__}: {value}')
 
+        @classmethod
+        def normalize_input(cls, input: T) -> T:
+            """Normalize input."""
+            return input
+
         #: Input.
         input: T
 
         #: True label.
         label: Label
+
+        def __post_init__(self) -> None:
+            object.__setattr__(
+                self, 'input', self.normalize_input(
+                    self.input))  # type: ignore
 
     #: Type alias for ground-truth coercible values.
     TGroundTruthPair: TypeAlias = GroundTruthPair[T] | tuple[T, TLabel]
@@ -87,12 +99,26 @@ class Classification(
     class GroundTruth(Mapping[T, Label]):
         """Mapping of inputs to labels."""
 
+        #: The type of entries (pairs) in ground truth.
+        ground_truth_pair_class: ClassVar[type[  # pyright: ignore
+            Classification.GroundTruthPair[T]]]
+
         @classmethod
-        def _get_ground_truth_pair_class(
-                cls
-        ) -> type[Classification.GroundTruthPair[T]]:
-            """Gets the class of ground-truth pairs."""
-            return Classification.GroundTruthPair
+        def __init_subclass__(
+                cls,
+                ground_truth_pair_class: type[
+                    Classification.GroundTruthPair[T]] | None = None,
+                **kwargs: Any
+        ) -> None:
+            super().__init_subclass__(**kwargs)
+            if ground_truth_pair_class is None:
+                ground_truth_pair_class = getattr(
+                    cls, 'ground_truth_pair_class',
+                    Classification.GroundTruthPair)
+            assert isinstance(ground_truth_pair_class, type)
+            assert issubclass(
+                ground_truth_pair_class, Classification.GroundTruthPair)
+            cls.ground_truth_pair_class = ground_truth_pair_class
 
         @classmethod
         def check(cls, value: Any) -> Self:
@@ -102,10 +128,14 @@ class Classification(
             elif isinstance(value, Mapping):
                 value = value.items()
             try:
-                return cls(map(
-                    cls._get_ground_truth_pair_class().check, value))
+                return cls(map(cls.ground_truth_pair_class.check, value))
             except Exception:
                 raise TypeError(f'bad {cls.__name__}: {value}')
+
+        @classmethod
+        def normalize_input(cls, input: T) -> T:
+            """Normalize input."""
+            return cls.ground_truth_pair_class.normalize_input(input)
 
         #: The underlying map.
         _map: dict[T, Label]
@@ -116,10 +146,13 @@ class Classification(
                     Classification.TGroundTruthPair[T]],  # pyright: ignore
         ) -> None:
             self._map = {gt.input: gt.label for gt in map(  # type: ignore
-                self._get_ground_truth_pair_class().check, items)}
+                self.ground_truth_pair_class.check, items)}
+
+        def __contains__(self, k: Any) -> bool:
+            return self.normalize_input(k) in self._map
 
         def __getitem__(self, k: T) -> Label:
-            return self._map[k]
+            return self._map[self.normalize_input(k)]
 
         def __iter__(self) -> Iterator[T]:
             return iter(self._map)
@@ -137,8 +170,42 @@ class Classification(
         def pairs(self) -> Iterator[Classification.GroundTruthPair[T]]:
             """Iterate over all ground-truth pairs in ground-truth map."""
             return map(
-                self._get_ground_truth_pair_class().check,
+                self.ground_truth_pair_class.check,
                 self._map.items())  # type: ignore
+
+        @classmethod
+        def of_csv_file(
+                cls,
+                path: pathlib.Path | str,
+                convert: Callable[
+                    [tuple[Any, ...]],
+                    Classification.TGroundTruthPair[T]] = (  # pyright: ignore
+                        lambda x: x),
+                **kwargs: Any
+        ) -> Self:
+            """Reads ground-truth object from CSV file."""
+            import csv
+            with open(path, 'rt', encoding='utf-8', newline='') as fp:
+                has_header = csv.Sniffer().has_header(fp.read(1024))
+                fp.seek(0)
+                if has_header:
+                    fp.readline()  # skip header
+                return cls(map(convert, filter(  # type: ignore
+                    bool, csv.reader(fp, **kwargs))))
+
+        def to_dataframe(self) -> pandas.DataFrame:
+            """Converts ground-truth to data frame."""
+            raise NotImplementedError
+
+        def to_summary_dataframe(self) -> pandas.DataFrame:
+            """Converts ground-truth to summary data frame."""
+            df = self.to_dataframe()
+            return pandas.concat(
+                [df['label'].value_counts(),
+                 df['label'].value_counts(normalize=True)], axis=1)
+
+        def _repr_markdown_(self) -> Any:
+            return self.to_summary_dataframe().to_markdown()
 
         def label_counts(self) -> dict[Label, int]:
             """Gets the total counts of distinct labels."""
@@ -170,7 +237,7 @@ class Classification(
                             raise ValueError(
                                 f'not enough pairs with label: {label}')
                         yield from random.sample(population, size)
-            res = list(map(self._get_ground_truth_pair_class().check, it()))
+            res = list(map(self.ground_truth_pair_class.check, it()))
             random.shuffle(res)
             return type(self)(res)
 
@@ -906,3 +973,7 @@ class BulkClassification(
             with open(path, 'w', encoding='utf-8') as fp:
                 fp.write(results.to_json(indent=2))
                 fp.write('\n')
+
+
+Classification.GroundTruth.ground_truth_pair_class = (  # type: ignore
+    Classification.GroundTruthPair)

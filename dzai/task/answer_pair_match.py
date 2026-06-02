@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import dataclasses
 
+import pandas
+
 from ..model import Question
 from ..typing import Any, ClassVar, Iterator, override, Self
 from .classification import BulkClassification as BulkC
@@ -31,29 +33,25 @@ class AnswerPairMatch1(
     #: Classification labels.
     labels = (SUB, SUP, EQ, NE)
 
-    class GroundTruth(C.GroundTruth[
+    @dataclasses.dataclass(frozen=True)
+    class GroundTruthPair(C.GroundTruthPair[
             tuple[Question.Answer, Question.Answer]]):
-        """Answer pair match ground-truth mapping."""
 
-        def symmetric(self) -> Self:
-            """Extends ground-truth with converse answer pairs."""
-            def it() -> Iterator[C.GroundTruthPair[
-                    tuple[Question.Answer, Question.Answer]]]:
-                for t in self.pairs():
-                    yield t
-                    if t.label == AnswerPairMatch1.SUB:
-                        label: C.Label = AnswerPairMatch1.SUP
-                    elif t.label == AnswerPairMatch1.SUP:
-                        label = AnswerPairMatch1.SUB
-                    else:
-                        label = t.label
-                    yield type(t)((t.input[1], t.input[0]), label)
-            return type(self)(it())
+        @classmethod
+        @override
+        def normalize_input(
+                cls,
+                input: tuple[Question.Answer, Question.Answer]
+        ) -> tuple[Question.Answer, Question.Answer]:
+            return tuple(sorted(input))  # type: ignore
 
-        def to_dataframe(self) -> Any:
-            """Converts ground-truth to data frame."""
-            import pandas
+    class GroundTruth(
+            C.GroundTruth[
+                tuple[Question.Answer, Question.Answer]],
+            ground_truth_pair_class=GroundTruthPair):
 
+        @override
+        def to_dataframe(self) -> pandas.DataFrame:
             def it() -> Iterator[dict[str, Any]]:
                 for (l, r), label in self.items():
                     assert l.question is not None
@@ -71,17 +69,6 @@ class AnswerPairMatch1(
                         'right_answer_text': r.text,
                         'label': label}
             return pandas.DataFrame(list(it()))
-
-        def to_summary_dataframe(self) -> Any:
-            """Converts ground-truth to summary data frame."""
-            import pandas
-            df = self.to_dataframe()
-            return pandas.concat(
-                [df['label'].value_counts(),
-                 df['label'].value_counts(normalize=True)], axis=1)
-
-        def _repr_markdown_(self) -> Any:
-            return self.to_summary_dataframe().to_markdown()
 
     @dataclasses.dataclass(kw_only=True)
     class Results(C.Results):
@@ -200,11 +187,3 @@ class AnswerPairMatch(
                    results.right.label)
             yield ('right_answer_text',
                    results.right.text)
-
-    def __init__(self, *args: Any, **kwargs: Any) -> None:
-        super().__init__(*args, **kwargs)
-        if self.ground_truth is not None:
-            # Make sure that the converse pairs are defined in ground-truth.
-            assert isinstance(
-                self.ground_truth, AnswerPairMatch1.GroundTruth)
-            self.ground_truth = self.ground_truth.symmetric()

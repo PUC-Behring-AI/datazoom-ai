@@ -296,25 +296,9 @@ class CensusBR:
                     cls,
                     path: pathlib.Path
             ) -> CensusBR.AnswerPairMatch1.GroundTruth:
-                import csv
-                seen = set()
                 census = CensusBR()
-                with open(path, 'r', encoding='utf-8') as fp:
-                    def it() -> Iterator[
-                            CensusBR.AnswerPairMatch1.GroundTruthPair]:
-                        for t in csv.DictReader(fp):
-                            if t['left'] != '*' and t['right'] != '*':
-                                pair = cls._get_ground_truth_pair_class()(
-                                    (census.A(t['left']),
-                                     census.A(t['right'])),
-                                    APM1.Label(t['label']))
-                                if pair in seen:
-                                    _logger.warn(
-                                        f'duplicated entry in {path}: {t}')
-                                else:
-                                    yield pair
-                                    seen.add(pair)
-                    return cls(it()).symmetric()  # type: ignore
+                return CensusBR.AnswerPairMatch1.GroundTruth.of_csv_file(
+                    path, lambda t: ((census.A(t[0]), census.A(t[1])), t[2]))
 
         @classmethod
         def common_sense_ground_truth(
@@ -346,10 +330,10 @@ class CensusBR:
                         census.answers_by_year[y]
                         for y in fallback_years], 2):
                     for pair in itertools.product(x, y):
-                        yield gt._get_ground_truth_pair_class()(
+                        yield gt.ground_truth_pair_class(  # type: ignore
                             pair, gt.get(pair, QPM1.Label(
                                 fallback_label)))
-                yield from gt.pairs()
+                yield from gt.pairs()  # type: ignore
             return type(gt)(it())
 
     class AnswerPairMatch(
@@ -377,7 +361,7 @@ class CensusBR:
                             CensusBR.QuestionPairMatch1.GroundTruthPair]:
                         for t in csv.DictReader(fp):
                             if t['left'] != '*' and t['right'] != '*':
-                                pair = cls._get_ground_truth_pair_class()(
+                                pair = cls.ground_truth_pair_class(
                                     (census.Q(t['left']),
                                      census.Q(t['right'])),
                                     QPM1.Label(t['label']))
@@ -385,9 +369,9 @@ class CensusBR:
                                     _logger.warn(
                                         f'duplicated entry in {path}: {t}')
                                 else:
-                                    yield pair
+                                    yield pair  # type: ignore
                                     seen.add(pair)
-                    return cls(it()).symmetric()  # type: ignore
+                    return cls(it())  # type: ignore
 
         @classmethod
         def common_sense_ground_truth(
@@ -420,10 +404,10 @@ class CensusBR:
                         census.questions_by_year[y]
                         for y in fallback_years], 2):
                     for pair in itertools.product(x, y):
-                        yield gt._get_ground_truth_pair_class()(
+                        yield gt.ground_truth_pair_class(  # type: ignore
                             pair, gt.get(pair, QPM1.Label(
                                 fallback_label)))
-                yield from gt.pairs()
+                yield from gt.pairs()  # type: ignore
             return type(gt)(it())
 
     class QuestionPairMatch(
@@ -455,7 +439,7 @@ class CensusBR:
                     def it() -> Iterator[
                             CensusBR.QuestionTheme1.GroundTruthPair]:
                         for t in csv.DictReader(fp):
-                            pair = cls._get_ground_truth_pair_class()(
+                            pair = cls.ground_truth_pair_class(
                                 census.Q(t['question']),
                                 QT1.Label(t['label']))
                             if pair in seen:
@@ -496,7 +480,7 @@ class CensusBR:
                     *(census.questions_by_year[y] for y in fallback_years))
                 for question in questions_it:
                     if question not in gt:
-                        yield gt._get_ground_truth_pair_class()(
+                        yield gt.ground_truth_pair_class(
                             question, QT1.Label(fallback_label))
                 yield from gt.pairs()
             return type(gt)(it())
@@ -525,7 +509,7 @@ class CensusBR:
                     def it() -> Iterator[
                             CensusBR.QuestionThemeMoreThemes1.GroundTruthPair]:
                         for t in csv.DictReader(fp):
-                            pair = cls._get_ground_truth_pair_class()(
+                            pair = cls.ground_truth_pair_class(
                                 census.Q(t['question']),
                                 QT1.Label(t['label']))
                             if pair in seen:
@@ -565,7 +549,7 @@ class CensusBR:
                     *(census.questions_by_year[y] for y in fallback_years))
                 for question in questions_it:
                     if question not in gt:
-                        yield gt._get_ground_truth_pair_class()(
+                        yield gt.ground_truth_pair_class(
                             question, QT1.Label(fallback_label))
                 yield from gt.pairs()
             return type(gt)(it())
@@ -594,7 +578,7 @@ class CensusBR:
                     def it() -> Iterator[
                             CensusBR.QuestionYesNo1.GroundTruthPair]:
                         for t in csv.DictReader(fp):
-                            pair = cls._get_ground_truth_pair_class()(
+                            pair = cls.ground_truth_pair_class(
                                 census.Q(t['question']),
                                 QYN1.Label(t['label']))
                             if pair in seen:
@@ -635,7 +619,7 @@ class CensusBR:
                     *(census.questions_by_year[y] for y in fallback_years))
                 for question in questions_it:
                     if question not in gt:
-                        yield gt._get_ground_truth_pair_class()(
+                        yield gt.ground_truth_pair_class(
                             question, QYN1.Label(fallback_label))
                 yield from gt.pairs()
             return type(gt)(it())
@@ -666,7 +650,7 @@ class CensusBR:
                     def it() -> Iterator[
                             CensusBR.QuestionYesNoStrict1.GroundTruthPair]:
                         for t in csv.DictReader(fp):
-                            pair = cls._get_ground_truth_pair_class()(
+                            pair = cls.ground_truth_pair_class(
                                 census.Q(t['question']),
                                 QYNS1.Label(t['label']))
                             if pair in seen:
@@ -707,7 +691,7 @@ class CensusBR:
                     *(census.questions_by_year[y] for y in fallback_years))
                 for question in questions_it:
                     if question not in gt:
-                        yield gt._get_ground_truth_pair_class()(
+                        yield gt.ground_truth_pair_class(
                             question, QYNS1.Label(fallback_label))
                 yield from gt.pairs()
             return type(gt)(it())
