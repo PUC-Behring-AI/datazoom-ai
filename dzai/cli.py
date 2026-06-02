@@ -142,7 +142,7 @@ arg_question = click.argument(
     type=QuestionParamType())
 
 arg_question_pair = click.argument(
-    'question',
+    'question_pair',
     metavar='QUESTION',
     nargs=2,
     type=QuestionParamType())
@@ -190,7 +190,6 @@ opt_theme = click.option(
     help='Classification theme.')
 
 
-
 @task.command(help='Runs question pair match task.')
 @arg_question_pair
 @opt_language
@@ -199,13 +198,12 @@ opt_theme = click.option(
 @opt_seed
 @opt_temperature
 def question_pair_match1(
-        question: Question,
+        question_pair: tuple[Question, Question],
         output: pathlib.Path | None,
         **kwargs: Any
 ) -> None:
     from .task import QuestionPairMatch1
-    _do_run(QuestionPairMatch1(question, **kwargs), output)
-
+    _do_run(QuestionPairMatch1(question_pair, **kwargs), output)
 
 
 @task.command(help='Run question theme task.')
@@ -245,7 +243,6 @@ def question_yes_no1(
     _do_run(QuestionYesNoStrict1(question, **kwargs), output)
 
 
-
 def _do_run(
         task: Task,
         output: pathlib.Path | None
@@ -260,7 +257,6 @@ def _do_run(
                 fp.write('\n')
     else:
         click.echo(results.output)
-
 
 
 if __name__ == '__main__':
