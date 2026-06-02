@@ -13,7 +13,10 @@ from .classification import BulkClassification as BulkC
 
 class QuestionYesNo1(
         C[Question],
-        task_name='question-yes-no-1'):
+        task_name='question-yes-no-1',
+        default_prompt_templates={
+            'pt': 'question-yes-no-pt.mustache',
+            'en': 'question-yes-no-en.mustache'}):
     """Yes/no test."""
 
     class GroundTruth(C.GroundTruth[Question]):
@@ -67,12 +70,6 @@ class QuestionYesNo1(
         def digest(self) -> str:
             return self._hexdigest(
                 super().digest(), self.question.to_json())
-
-    default_prompt_templates = {
-        'pt': C._load_default_prompt_template(
-            'question-yes-no-pt.mustache'),
-        'en': C._load_default_prompt_template(
-            'question-yes-no-en.mustache')}
 
     @override
     def _generate_llm_input(self) -> str:

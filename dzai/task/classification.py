@@ -287,6 +287,26 @@ class Classification(
     #: Classification labels (must be set in subclass).
     labels: ClassVar[tuple[Label, ...]]
 
+    @classmethod
+    def __init_subclass__(
+            cls,
+            task_name: str,
+            task_description: str | None = None,
+            labels: Sequence[Label] | None = None,
+            default_prompt_templates: dict[str, str] | None = None,
+            **kwargs: Any
+    ) -> None:
+        super().__init_subclass__(
+            task_name=task_name,
+            task_description=task_description,
+            **kwargs)
+        if labels is not None:
+            cls.labels = tuple(labels)
+        if default_prompt_templates:
+            cls.default_prompt_templates = {
+                k: cls._load_default_prompt_template(v)
+                for k, v in default_prompt_templates.items()}
+
     #: Examples.
     examples: Sequence[GroundTruthPair[TInput]]
 

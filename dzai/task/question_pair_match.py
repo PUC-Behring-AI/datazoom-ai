@@ -14,7 +14,10 @@ from .classification import BulkClassification as BulkC
 
 class QuestionPairMatch1(
         C[tuple[Question, Question]],
-        task_name='question-pair-match1'):
+        task_name='question-pair-match1',
+        default_prompt_templates={
+            'pt': 'question-pair-match-pt.mustache',
+            'en': 'question-pair-match-en.mustache'}):
     """Question pair match."""
 
     class GroundTruth(C.GroundTruth[tuple[Question, Question]]):
@@ -84,13 +87,6 @@ class QuestionPairMatch1(
         def digest(self) -> str:
             return self._hexdigest(
                 super().digest(), self.left.to_json(), self.right.to_json())
-
-    #: Prompt template indexed by language tag.
-    default_prompt_templates = {
-        'pt': C._load_default_prompt_template(
-            'question-pair-match-pt.mustache'),
-        'en': C._load_default_prompt_template(
-            'question-pair-match-en.mustache')}
 
     @override
     def _generate_llm_input(self) -> str:

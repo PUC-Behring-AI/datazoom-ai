@@ -14,7 +14,10 @@ from .task import Task
 
 class QuestionTheme1(
         C[Question],
-        task_name='question-theme1'):
+        task_name='question-theme1',
+        default_prompt_templates={
+        'pt': 'question-theme-pt.mustache',
+        'en': 'question-theme-en.mustache'}):
     """Theme test."""
 
     # This is overwritten in the constructor.
@@ -93,12 +96,6 @@ class QuestionTheme1(
                 super().digest(),
                 self.question.to_json(),
                 self.themes)
-
-    default_prompt_templates = {
-        'pt': C._load_default_prompt_template(
-            'question-theme-pt.mustache'),
-        'en': C._load_default_prompt_template(
-            'question-theme-en.mustache')}
 
     def _text_to_label(self, text: str) -> str:
         predicted_label = text.strip().lower()
