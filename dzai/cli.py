@@ -112,10 +112,10 @@ class ModelParamType(click.ParamType):
             value: Any,
             param: click.Parameter | None,
             ctx: click.Context | None
-    ) -> tuple[str, str]:
+    ) -> tuple[str, str | None]:
+        from .langchain import _parse_provider_model
         try:
-            provider, model = str.split(value, '-', maxsplit=1)
-            return provider, model
+            return _parse_provider_model(value)
         except ValueError:
             raise ValueError(f'bad model: {value}')
 
@@ -149,10 +149,10 @@ opt_language = click.option(
     help='Language.')
 
 opt_model = click.option(
-    '--model',
+    '--llm',
     'provider_model',
     type=ModelParamType(),
-    default='ollama-llama3.2',
+    default=None,
     show_default=True,
     help='LLM provider and model.')
 

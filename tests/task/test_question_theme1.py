@@ -20,8 +20,6 @@ class Test(unittest.TestCase):
             examples=None,
             language='pt',
             true_label='domicílio',
-            provider='ollama',
-            model='llama3.2',
             temperature=0.,
             seed=0)
         res = task.run()
@@ -35,8 +33,6 @@ class Test(unittest.TestCase):
         self.assertEqual(res.true_label, 'domicílio')
         self.assertIsInstance(res.message_model_dump, dict)
         self.assertIsNotNone(res.message_text)
-        self.assertEqual(res.model_provider, 'ollama')
-        self.assertEqual(res.model_name, 'llama3.2')
         self.assertGreaterEqual(res.input_tokens, 0)
         self.assertGreaterEqual(res.output_tokens, 0)
         self.assertGreaterEqual(res.total_tokens, 0)

@@ -27,8 +27,6 @@ class Test(unittest.TestCase):
                 ((a3, a4), '='),
             ],
             examples=examples,
-            provider='ollama',
-            model='llama3.2',
             temperature=0.,
             seed=0)
         self.assertEqual(task.input, [(a1, a2), (a3, a4)])
