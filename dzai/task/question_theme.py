@@ -14,10 +14,7 @@ from .task import Task
 
 class QuestionTheme1(
         C[Question],
-        task_name='question-theme1',
-        default_prompt_templates={
-        'pt': 'question-theme-pt.mustache',
-        'en': 'question-theme-en.mustache'}):
+        task_name='question-theme1'):
     """Theme test."""
 
     # This is overwritten in the constructor.

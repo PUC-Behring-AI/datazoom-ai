@@ -205,6 +205,22 @@ def question_theme1(
         _do_run(QuestionTheme1(question, theme, **kwargs), output)
 
 
+@task.command(help='Runs question yes/no task.')
+@arg_question
+@opt_language
+@opt_model
+@opt_output
+@opt_seed
+@opt_temperature
+def question_yes_no1(
+        question: Question,
+        output: pathlib.Path | None,
+        **kwargs: Any
+) -> None:
+    from .task import QuestionYesNoStrict1
+    _do_run(QuestionYesNoStrict1(question, **kwargs), output)
+
+
 def _do_run(
         task: Task,
         output: pathlib.Path | None

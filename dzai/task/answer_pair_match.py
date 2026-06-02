@@ -124,13 +124,6 @@ class AnswerPairMatch1(
                 self.right.question.to_json(),
                 self.right.to_json())
 
-    #: Prompt template indexed by language tag.
-    default_prompt_templates = {
-        'pt': C._load_default_prompt_template(
-            'answer-pair-match-pt.mustache'),
-        'en': C._load_default_prompt_template(
-            'answer-pair-match-en.mustache')}
-
     @override
     def _generate_llm_input(self) -> str:
         left, right = self.input
