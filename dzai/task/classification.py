@@ -177,21 +177,21 @@ class Classification(
         def of_csv_file(
                 cls,
                 path: pathlib.Path | str,
-                convert: Callable[
-                    [tuple[Any, ...]],
-                    Classification.TGroundTruthPair[T]] = (  # pyright: ignore
-                        lambda x: x),
                 **kwargs: Any
         ) -> Self:
             """Reads ground-truth object from CSV file."""
             import csv
             with open(path, 'rt', encoding='utf-8', newline='') as fp:
-                has_header = csv.Sniffer().has_header(fp.read(1024))
-                fp.seek(0)
-                if has_header:
-                    fp.readline()  # skip header
-                return cls(map(convert, filter(  # type: ignore
+                fp.readline()  # skip header
+                return cls(map(cls.of_csv_file_convert, filter(  # type: ignore
                     bool, csv.reader(fp, **kwargs))))
+
+        @classmethod
+        def of_csv_file_convert(
+                cls,
+                row: tuple[Any, ...]
+        ) -> Classification.TGroundTruthPair[T]:  # pyright: ignore
+            raise NotImplementedError
 
         def to_dataframe(self) -> pandas.DataFrame:
             """Converts ground-truth to data frame."""
@@ -586,14 +586,14 @@ class BulkClassification(
     """LLM-backed bulk classification."""
 
     # The class of the subtask to be run in bulk.
-    subtask_class: ClassVar[type[Classification]]
+    subtask_class: ClassVar[type[Classification[TInput]]]  # pyright: ignore
 
     @classmethod
     def __init_subclass__(
             cls,
             task_name: str,
             task_description: str | None = None,
-            subtask_class: type[Task] | None = None,
+            subtask_class: type[Classification[TInput]] | None = None,
             **kwargs: Any
     ) -> None:
         super().__init_subclass__(

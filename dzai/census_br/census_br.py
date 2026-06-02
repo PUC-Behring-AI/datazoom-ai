@@ -296,9 +296,17 @@ class CensusBR:
                     cls,
                     path: pathlib.Path
             ) -> CensusBR.AnswerPairMatch1.GroundTruth:
+                return cls.of_csv_file(path)
+
+            @classmethod
+            def of_csv_file_convert(
+                    cls,
+                    row: tuple[Any, ...]
+            ) -> APM1.TGroundTruthPair[  # pyright: ignore
+                    tuple[Question.Answer, Question.Answer]]:
                 census = CensusBR()
-                return CensusBR.AnswerPairMatch1.GroundTruth.of_csv_file(
-                    path, lambda t: ((census.A(t[0]), census.A(t[1])), t[2]))
+                return ((census.A(row[0]), census.A(row[1])),
+                        APM1.Label(row[2]))
 
         @classmethod
         def common_sense_ground_truth(
@@ -353,25 +361,17 @@ class CensusBR:
                     cls,
                     path: pathlib.Path
             ) -> CensusBR.QuestionPairMatch1.GroundTruth:
-                import csv
-                seen = set()
+                return CensusBR.QuestionPairMatch1.GroundTruth.of_csv_file(
+                    path)
+
+            @classmethod
+            def of_csv_file_convert(
+                    cls,
+                    row: tuple[Any, ...]
+            ) -> QPM1.TGroundTruthPair[  # pyright: ignore
+                    tuple[Question, Question]]:
                 census = CensusBR()
-                with open(path, 'r', encoding='utf-8') as fp:
-                    def it() -> Iterator[
-                            CensusBR.QuestionPairMatch1.GroundTruthPair]:
-                        for t in csv.DictReader(fp):
-                            if t['left'] != '*' and t['right'] != '*':
-                                pair = cls.ground_truth_pair_class(
-                                    (census.Q(t['left']),
-                                     census.Q(t['right'])),
-                                    QPM1.Label(t['label']))
-                                if pair in seen:
-                                    _logger.warn(
-                                        f'duplicated entry in {path}: {t}')
-                                else:
-                                    yield pair  # type: ignore
-                                    seen.add(pair)
-                    return cls(it())  # type: ignore
+                return (census.Q(row[0]), census.Q(row[1])), row[2]
 
         @classmethod
         def common_sense_ground_truth(
@@ -432,23 +432,14 @@ class CensusBR:
                     cls,
                     path: pathlib.Path
             ) -> CensusBR.QuestionTheme1.GroundTruth:
-                import csv
-                seen = set()
-                census = CensusBR()
-                with open(path, 'r', encoding='utf-8') as fp:
-                    def it() -> Iterator[
-                            CensusBR.QuestionTheme1.GroundTruthPair]:
-                        for t in csv.DictReader(fp):
-                            pair = cls.ground_truth_pair_class(
-                                census.Q(t['question']),
-                                QT1.Label(t['label']))
-                            if pair in seen:
-                                _logger.warn(
-                                    f'duplicated entry in {path}: {t}')
-                            else:
-                                yield pair
-                                seen.add(pair)
-                    return cls(it())  # type: ignore
+                return cls.of_csv_file(path)
+
+            @classmethod
+            def of_csv_file_convert(
+                    cls,
+                    row: tuple[Any, ...]
+            ) -> QT1.TGroundTruthPair[Question]:  # pyright: ignore
+                return CensusBR().Q(row[0]), row[1]
 
         @classmethod
         def common_sense_ground_truth(
