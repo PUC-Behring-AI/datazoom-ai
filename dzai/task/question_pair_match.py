@@ -14,10 +14,7 @@ from .classification import BulkClassification as BulkC
 
 class QuestionPairMatch1(
         C[tuple[Question, Question]],
-        task_name='question-pair-match1',
-        default_prompt_templates={
-            'pt': 'question-pair-match-pt.mustache',
-            'en': 'question-pair-match-en.mustache'}):
+        task_name='question-pair-match1'):
     """Question pair match."""
 
     class GroundTruth(C.GroundTruth[tuple[Question, Question]]):

@@ -8,10 +8,7 @@ from .question_yes_no import QuestionYesNo, QuestionYesNo1
 
 class QuestionYesNoStrict1(
         QuestionYesNo1,
-        task_name='question-yes-no-strict1',
-        default_prompt_templates={
-            'pt': 'question-yes-no-strict-pt.mustache',
-            'en': 'question-yes-no-strict-en.mustache'}):
+        task_name='question-yes-no-strict1'):
     """Strict yes/no test."""
 
 

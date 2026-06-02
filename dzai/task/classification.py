@@ -4,7 +4,9 @@
 from __future__ import annotations
 
 import abc
+import copy
 import dataclasses
+import importlib
 import itertools
 import logging
 import pathlib
@@ -293,7 +295,8 @@ class Classification(
             task_name: str,
             task_description: str | None = None,
             labels: Sequence[Label] | None = None,
-            default_prompt_templates: dict[str, str] | None = None,
+            default_prompt_templates: dict[
+                str, PromptTemplate] | None = None,
             **kwargs: Any
     ) -> None:
         super().__init_subclass__(
@@ -303,9 +306,21 @@ class Classification(
         if labels is not None:
             cls.labels = tuple(labels)
         if default_prompt_templates:
-            cls.default_prompt_templates = {
-                k: cls._load_default_prompt_template(v)
-                for k, v in default_prompt_templates.items()}
+            cls.default_prompt_templates = copy.copy(
+                default_prompt_templates)
+        else:
+            cls.default_prompt_templates = {}
+            with importlib.resources.path(  # type: ignore
+                    'dzai.task.prompts') as dir:
+                pat = re.compile(re.escape(cls.task_name) + r'-(\w+)$')
+                for path in dir.glob(cls.task_name + '*.mustache'):
+                    assert path.suffix == '.mustache', path.suffix
+                    m = pat.match(path.stem)
+                    if m is None:
+                        continue
+                    cls.default_prompt_templates[m.group(1)] =\
+                        PromptTemplate.from_file(
+                            path, template_format='mustache')
 
     #: Examples.
     examples: Sequence[GroundTruthPair[TInput]]
@@ -321,18 +336,6 @@ class Classification(
 
     #: The underlying language model.
     _llm: BaseChatModel
-
-    @classmethod
-    def _load_default_prompt_template(
-            cls,
-            filename: str,
-            format: str = 'mustache'
-    ) -> PromptTemplate:
-        import importlib
-        with importlib.resources.path(  # pyright: ignore
-                'dzai.task.prompts') as dir:
-            return PromptTemplate.from_file(
-                dir / filename, template_format=format)
 
     def __init__(
             self,

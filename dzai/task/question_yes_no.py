@@ -13,10 +13,7 @@ from .classification import BulkClassification as BulkC
 
 class QuestionYesNo1(
         C[Question],
-        task_name='question-yes-no-1',
-        default_prompt_templates={
-            'pt': 'question-yes-no-pt.mustache',
-            'en': 'question-yes-no-en.mustache'}):
+        task_name='question-yes-no1'):
     """Yes/no test."""
 
     class GroundTruth(C.GroundTruth[Question]):
