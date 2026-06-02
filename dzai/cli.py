@@ -43,9 +43,9 @@ def cli(debug: bool, module: Sequence[str] = ()) -> None:
             importlib.import_module(mod)
 
 
-# --
+# ---
 # Markdown
-# --
+# ---
 
 @cli.group(help='Markdown commands.')
 def markdown() -> None:
@@ -86,9 +86,9 @@ def parse(path: tuple[pathlib.Path, ...], itemization_type: str) -> None:
                 _logger.error(err)
 
 
-# --
+# ---
 # Task
-# --
+# ---
 
 @cli.group(help='Task commands.')
 def task() -> None:
