@@ -15,7 +15,10 @@ import tabulate
 from . import __description__, __version__
 from .model import Question
 from .task import Task
-from .typing import Any, Final, override, Sequence
+from .task.classification import Classification
+from .typing import Any, Final, override, Sequence, TypeVar
+
+T = TypeVar('T')
 
 logging.basicConfig()
 _logger: Final[logging.Logger] = logging.getLogger('dzai')
@@ -115,14 +118,6 @@ def task() -> None:
     pass
 
 
-@task.command(help='List available tasks.')
-def list() -> None:
-    click.echo(tabulate.tabulate(
-        [(cls.task_name, cls.task_description)
-         for cls in Task.registry.values()],
-        headers=('task', 'description')))
-
-
 class ModelParamType(click.ParamType):
     name: str = 'model'
 
@@ -167,6 +162,23 @@ arg_question_pair = click.argument(
     nargs=2,
     type=QuestionParamType())
 
+arg_task = click.argument(
+    'task',
+    metavar='TASK',
+    type=click.Choice(list(Task.registry.keys())))
+
+opt_ground_truth = click.option(
+    '--ground-truth',
+    type=str,
+    required=False,
+    help='Ground-truth.')
+
+opt_ground_truth_fallback_label = click.option(
+    '--ground-truth-fallback-label',
+    type=str,
+    required=False,
+    help='Ground-truth fallback label.')
+
 opt_language = click.option(
     '--language',
     type=click.Choice(['en', 'pt']),
@@ -196,6 +208,12 @@ opt_seed = click.option(
     show_default=True,
     help='LLM seed.')
 
+opt_true_label = click.option(
+    '--true-label',
+    type=str,
+    required=False,
+    help='True label.')
+
 opt_temperature = click.option(
     '--temperature',
     type=float,
@@ -210,30 +228,54 @@ opt_theme = click.option(
     help='Classification theme.')
 
 
+@task.command(help='Dump task information.')
+@arg_task
+def dump(task: str) -> None:
+    import pprint
+    cls = Task.registry[task]
+    for k, v in cls.dump():
+        click.echo(f'* {k}: {pprint.pformat(v)}')
+
+
+@task.command(help='List available tasks.')
+def list() -> None:
+    click.echo(tabulate.tabulate(
+        [(cls.task_name, cls.task_description)
+         for cls in Task.registry.values()],
+        headers=('task', 'description')))
+
+
 @task.command(help='Runs question pair match task.')
 @arg_question_pair
+@opt_ground_truth
+@opt_ground_truth_fallback_label
 @opt_language
 @opt_model
 @opt_output
 @opt_seed
 @opt_temperature
+@opt_true_label
 def question_pair_match1(
         question_pair: tuple[Question, Question],
         output: pathlib.Path | None,
         **kwargs: Any
 ) -> None:
     from .task import QuestionPairMatch1
-    _do_run(QuestionPairMatch1(question_pair, **kwargs), output)
+    _do_run(_make_classification_task(
+        QuestionPairMatch1, question_pair, **kwargs), output)
 
 
 @task.command(help='Run question theme task.')
 @arg_question
+@opt_ground_truth
+@opt_ground_truth_fallback_label
 @opt_language
 @opt_model
 @opt_output
 @opt_seed
 @opt_temperature
 @opt_theme
+@opt_true_label
 def question_theme1(
         question: Question,
         output: pathlib.Path | None,
@@ -244,23 +286,57 @@ def question_theme1(
         raise click.BadParameter('--theme is missing')
     else:
         from .task import QuestionTheme1
-        _do_run(QuestionTheme1(question, theme, **kwargs), output)
+        _do_run(_make_classification_task(
+            QuestionTheme1, question, theme, **kwargs), output)
 
 
 @task.command(help='Runs question yes/no task.')
 @arg_question
+@opt_ground_truth
+@opt_ground_truth_fallback_label
 @opt_language
 @opt_model
 @opt_output
 @opt_seed
+@opt_true_label
 @opt_temperature
 def question_yes_no1(
-        question: Question,
         output: pathlib.Path | None,
+        question: Question,
         **kwargs: Any
 ) -> None:
     from .task import QuestionYesNoStrict1
-    _do_run(QuestionYesNoStrict1(question, **kwargs), output)
+    _do_run(_make_classification_task(
+        QuestionYesNoStrict1, question, **kwargs), output)
+
+
+def _make_classification_task(
+        cls: type[Classification[T]],
+        input: T,
+        *args: Any,
+        **kwargs: Any
+) -> Classification[T]:
+    ground_truth = kwargs.pop('ground_truth', None)
+    ground_truth_fallback_label = kwargs.pop(
+        'ground_truth_fallback_label', None)
+    if ground_truth:
+        gt: Classification.GroundTruth[T] = _load_ground_truth(
+            cls, ground_truth, ground_truth_fallback_label)
+        true_label = gt.get(input, None)
+        kwargs['true_label'] = true_label
+    return cls(input, *args, **kwargs)
+
+
+def _load_ground_truth(
+        cls: type[Classification[T]],
+        ground_truth: str,
+        ground_truth_fallback_label: str | None
+) -> Classification.GroundTruth[T]:
+    if ground_truth not in cls.ground_truth_registry:  # pyright: ignore
+        raise click.BadParameter(
+            f'bad --ground-truth: {ground_truth}')
+    return cls.ground_truth_registry[ground_truth](  # pyright: ignore
+        fallback_label=ground_truth_fallback_label)
 
 
 def _do_run(
@@ -276,7 +352,12 @@ def _do_run(
                 fp.write(results.to_json(indent=2))
                 fp.write('\n')
     else:
-        click.echo(results.output)
+        if (isinstance(results, Classification.Results)
+                and results.true_label is not None):
+            click.echo(
+                f'{results.output}  [expected: {results.true_label}]')
+        else:
+            click.echo(results.output)
 
 
 if __name__ == '__main__':

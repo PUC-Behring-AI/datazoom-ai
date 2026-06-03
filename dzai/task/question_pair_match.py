@@ -113,7 +113,6 @@ class QuestionPairMatch(
     class Results(
             BulkC.Results,
             subtask_results_class=QuestionPairMatch1.Results):
-        """Question pair match task results."""
 
         @override
         def _to_dataframe(

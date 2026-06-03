@@ -288,27 +288,23 @@ class CensusBR:
                 / 'common-sense-answer-pair-match1.csv'}]):
 
         @classmethod
-        def of_csv_file(
+        def _of_csv_file_patch_fallback_label(  # pyright: ignore
                 cls,
-                path: pathlib.Path | str,
-                **kwargs: Any
+                ground_truth: Self,
+                fallback_label: str
         ) -> Self:
-            fallback_label = kwargs.pop('fallback_label', None)
-            gt = super().of_csv_file(path, **kwargs)
-            if not fallback_label:
-                return gt
-            else:
-                def it() -> Iterator[tuple[Question.Answer, Question.Answer]]:
-                    census = CensusBR()
-                    for A, B in itertools.combinations([
-                        census.answers_by_year[y]
-                            for y in census.answers_by_year.keys()], 2):
-                        yield from itertools.product(A, B)
-                return type(gt)(map(
-                    lambda t: (t, fallback_label), it())).extend(gt.pairs())
+            def it() -> Iterator[tuple[Question.Answer, Question.Answer]]:
+                census = CensusBR()
+                for A, B in itertools.combinations([
+                    census.answers_by_year[y]
+                        for y in census.answers_by_year.keys()], 2):
+                    yield from itertools.product(A, B)
+            return type(ground_truth)(map(
+                lambda t: (t, fallback_label), it())).extend(
+                    ground_truth.pairs())
 
         @classmethod
-        def of_csv_file_convert(
+        def _of_csv_file_convert(
                 cls,
                 row: tuple[Any, ...]
         ) -> APM1.TGroundTruthPair[  # pyright: ignore
@@ -325,27 +321,23 @@ class CensusBR:
                 / 'common-sense-question-pair-match1.csv'}]):
 
         @classmethod
-        def of_csv_file(
+        def _of_csv_file_patch_fallback_label(  # pyright: ignore
                 cls,
-                path: pathlib.Path | str,
-                **kwargs: Any
+                ground_truth: Self,
+                fallback_label: str
         ) -> Self:
-            fallback_label = kwargs.pop('fallback_label', None)
-            gt = super().of_csv_file(path, **kwargs)
-            if not fallback_label:
-                return gt
-            else:
-                def it() -> Iterator[tuple[Question, Question]]:
-                    census = CensusBR()
-                    for A, B in itertools.combinations([
-                        census.questions_by_year[y]
-                            for y in census.questions_by_year.keys()], 2):
-                        yield from itertools.product(A, B)
-                return type(gt)(map(
-                    lambda t: (t, fallback_label), it())).extend(gt.pairs())
+            def it() -> Iterator[tuple[Question, Question]]:
+                census = CensusBR()
+                for A, B in itertools.combinations([
+                    census.questions_by_year[y]
+                        for y in census.questions_by_year.keys()], 2):
+                    yield from itertools.product(A, B)
+            return type(ground_truth)(map(
+                lambda t: (t, fallback_label), it())).extend(
+                    ground_truth.pairs())
 
         @classmethod
-        def of_csv_file_convert(
+        def _of_csv_file_convert(
                 cls,
                 row: tuple[Any, ...]
         ) -> QPM1.TGroundTruthPair[  # pyright: ignore
@@ -366,26 +358,21 @@ class CensusBR:
                  / 'common-sense-question-theme1-more-themes.csv'}]):
 
         @classmethod
-        def of_csv_file(
-                cls,
-                path: pathlib.Path | str,
-                **kwargs: Any
-        ) -> Self:
-            fallback_label = kwargs.pop('fallback_label', None)
-            gt = super().of_csv_file(path, **kwargs)
-            if not fallback_label:
-                return gt
-            else:
-                return type(gt)(map(
-                    lambda t: (t, fallback_label),
-                    CensusBR().questions)).extend(gt.pairs())
-
-        @classmethod
-        def of_csv_file_convert(
+        def _of_csv_file_convert(
                 cls,
                 row: tuple[Any, ...]
         ) -> QT1.TGroundTruthPair[Question]:  # pyright: ignore
             return CensusBR().Q(row[0]), row[1]
+
+        @classmethod
+        def _of_csv_file_patch_fallback_label(  # pyright: ignore
+                cls,
+                ground_truth: Self,
+                fallback_label: str
+        ) -> Self:
+            return type(ground_truth)(map(
+                lambda t: (t, fallback_label),
+                CensusBR().questions)).extend(ground_truth.pairs())
 
     class QYN1_GroundTruth(
             QYN1.GroundTruth,
@@ -396,29 +383,24 @@ class CensusBR:
                 / 'common-sense-question-yes-no1.csv'}]):
 
         @classmethod
-        def of_csv_file(
-                cls,
-                path: pathlib.Path | str,
-                **kwargs: Any
-        ) -> Self:
-            fallback_label = kwargs.pop('fallback_label', None)
-            gt = super().of_csv_file(path, **kwargs)
-            if not fallback_label:
-                return gt
-            else:
-                return type(gt)(map(
-                    lambda t: (t, fallback_label),
-                    CensusBR().questions)).extend(gt.pairs())
-
-        @classmethod
-        def of_csv_file_convert(
+        def _of_csv_file_convert(
                 cls,
                 row: tuple[Any, ...]
         ) -> QYN1.TGroundTruthPair[Question]:  # pyright: ignore
             return CensusBR().Q(row[0]), row[1]
 
+        @classmethod
+        def _of_csv_file_patch_fallback_label(  # pyright: ignore
+                cls,
+                ground_truth: Self,
+                fallback_label: str
+        ) -> Self:
+            return type(ground_truth)(map(
+                lambda t: (t, fallback_label),
+                CensusBR().questions)).extend(ground_truth.pairs())
+
     class QYNS1_GroundTruth(
-            QYNS1.GroundTruth,
+            QYN1_GroundTruth,
             register=[{
                 'task': QYNS1,
                 'name': 'census-br:common-sense',
@@ -426,8 +408,18 @@ class CensusBR:
                 / 'common-sense-question-yes-no1-strict.csv'}]):
 
         @classmethod
-        def of_csv_file_convert(
+        def _of_csv_file_convert(
                 cls,
                 row: tuple[Any, ...]
         ) -> QYNS1.TGroundTruthPair[Question]:  # pyright: ignore
             return CensusBR().Q(row[0]), row[1]
+
+        @classmethod
+        def _of_csv_file_patch_fallback_label(  # pyright: ignore
+                cls,
+                ground_truth: Self,
+                fallback_label: str
+        ) -> Self:
+            return type(ground_truth)(map(
+                lambda t: (t, fallback_label),
+                CensusBR().questions)).extend(ground_truth.pairs())
