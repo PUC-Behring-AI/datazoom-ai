@@ -1,0 +1,43 @@
+:root {
+    --font: sans-serif;
+    --fg-color: #000;
+    --bg-color: #fff;
+    --em-color: #f00;
+    --link-color1: #0000EE;
+    --link-color2: #551A8B;
+    --box-color: #000;
+    --table-color1: #FFF;
+    --table-color2: #CCC;
+    --alert: #f00;
+}
+html {
+    background-color: var(--bg-color);
+    color: var(--fg-color);
+    font-family: var(--font);
+}
+main, footer {
+    margin: auto;
+    max-width: 40em;
+}
+fieldset {
+    background-color: var(--bg-color);;
+    border: var(--box-color) 1px solid;
+    color: var(--fg-color);;
+    margin: 1em;
+    padding: 1em;
+}
+legend {
+    background-color: var(--bg-color);
+    border: var(--box-color) 1px solid;
+    padding: .3em;
+}
+nav {
+    position: fixed;
+    @media (max-width: 67em) {
+        align-items: center;
+        display: flex;
+        justify-content: center;
+        position: static;
+        width: 100%;
+    }
+}
