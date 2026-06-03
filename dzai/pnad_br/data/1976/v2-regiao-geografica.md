@@ -1,0 +1,8 @@
+# Variable 1976.V2. REGIÃO GEOGRAFICA
+* (1) REGIÃO I – RJ
+* (2) REGIÃO II – SP
+* (3) REGIÃO III – PR, SC E RS
+* (4) REGIÃO IV – MG E ES
+* (5) REGIÃO V - MA, PI, CE, N, PR, AL, SE E BA
+* (6) REGIÃO VI – DF
+* (7) REGIÃO VII - RO, AC, AM, RR, PA, MT E GO

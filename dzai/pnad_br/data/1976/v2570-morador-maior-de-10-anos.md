@@ -1,0 +1,3 @@
+# Variable 1976.V2570. MORADOR MAIOR DE 10 ANOS
+* (0) NÃO
+* (1) SIM

@@ -1,0 +1,5 @@
+# Variable 1976.V2312. TEM OUTRAS RENDAS
+* () MENOR DE 10 ANOS
+* (1) TEM
+* (2) NÃO TÊM
+* (9) SEM DECLARAÇÃO

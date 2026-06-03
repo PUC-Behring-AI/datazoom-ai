@@ -1,0 +1,3 @@
+# Variable 1976.V2004. SITUAÇÃO DO DOMICILIO
+* (1) URBANA
+* (2) RURAL

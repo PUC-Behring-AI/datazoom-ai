@@ -1,0 +1,4 @@
+# Variable 1976.V2637. SEXO DO CHEFE
+* () NÃO APLICAVEL
+* (1) HOMEM
+* (2) MULHER
