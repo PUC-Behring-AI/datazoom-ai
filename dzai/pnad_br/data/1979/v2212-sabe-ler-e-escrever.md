@@ -1,0 +1,6 @@
+# Variable 1979.V2212. SABE LER E ESCREVER?
+* () NÃO APLICAVEL
+* (1) SIM
+* (2) JÁ SOUBE
+* (3) NÃO APRENDEU
+* (9) SEM DECLARAÇÃO
