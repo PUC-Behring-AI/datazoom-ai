@@ -1,0 +1,3 @@
+# Variable 1981.V6843. OUTRA FORMA DE PAGAMENTO?
+* (0) SIM
+* () NAO

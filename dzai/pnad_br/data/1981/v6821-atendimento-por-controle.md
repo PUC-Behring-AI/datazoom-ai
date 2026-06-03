@@ -1,0 +1,3 @@
+# Variable 1981.V6821. ATENDIMENTO POR CONTROLE?
+* (3) SIM
+* () NAO

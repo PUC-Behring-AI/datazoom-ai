@@ -1,0 +1,4 @@
+# Variable 1981.V6501. TEM CEGUEIRA?
+* (1) SIM
+* (9) SEM DECLARACAO
+* () NAO

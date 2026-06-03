@@ -1,0 +1,3 @@
+# Variable 1981.V6924. DOMICILIO COM GASTO DENTARIO?
+* (1) SIM
+* () NÃO

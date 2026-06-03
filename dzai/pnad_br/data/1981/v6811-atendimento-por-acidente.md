@@ -1,0 +1,3 @@
+# Variable 1981.V6811. ATENDIMENTO POR ACIDENTE?
+* (2) SIM
+* () NAO

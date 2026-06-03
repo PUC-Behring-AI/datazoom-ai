@@ -1,0 +1,8 @@
+# Variable 1981.V820. GRUPOS DE IDADE - SAUDE
+* (0) MENOS DE 1 ANO
+* (1) 1 ANO
+* (2) 2 ANOS
+* (3) 3 ANOS
+* (4) 4 ANOS
+* (5) 5 ANOS
+* () MAIOR DE 5 ANOS
