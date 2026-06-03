@@ -11,7 +11,16 @@ import logging
 import os
 import pathlib
 
-from ..typing import Any, ClassVar, Final, Generic, Mapping, Self, TypeVar
+from ..typing import (
+    Any,
+    ClassVar,
+    Final,
+    Generic,
+    Iterator,
+    Mapping,
+    Self,
+    TypeVar,
+)
 
 T = TypeVar('T')
 TInput = TypeVar('TInput')
@@ -22,28 +31,6 @@ _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 class Task(Generic[TInput, TOutput]):
     """Base class for tasks."""
-
-    #: The task registry.
-    registry: ClassVar[Mapping[str, type[Task]]] = {}
-
-    #: The name of this task plugin.
-    task_name: ClassVar[str]
-
-    #: The description of this task plugin.
-    task_description: ClassVar[str]
-
-    @classmethod
-    def __init_subclass__(
-            cls,
-            task_name: str,
-            task_description: str | None = None,
-            **kwargs: Any
-    ) -> None:
-        super().__init_subclass__(**kwargs)
-        cls.task_name = task_name
-        cls.task_description = task_description or cls.__doc__ or task_name
-        assert cls.task_name not in cls.registry
-        cls.registry[cls.task_name] = cls  # type: ignore
 
     @dataclasses.dataclass(kw_only=True)
     class Results(Generic[T]):
@@ -98,6 +85,37 @@ class Task(Generic[TInput, TOutput]):
         ) -> None:
             super().__init__(message)
             self.results = results
+
+    #: The task registry.
+    registry: ClassVar[Mapping[str, type[Task]]] = {}
+
+    #: The name of this task plugin.
+    task_name: ClassVar[str]
+
+    #: The description of this task plugin.
+    task_description: ClassVar[str]
+
+    @classmethod
+    def __init_subclass__(
+            cls,
+            task_name: str,
+            task_description: str | None = None,
+            **kwargs: Any
+    ) -> None:
+        super().__init_subclass__(**kwargs)
+        cls.task_name = task_name
+        cls.task_description = task_description or cls.__doc__ or task_name
+        assert cls.task_name not in cls.registry
+        cls.registry[cls.task_name] = cls  # type: ignore
+
+    @classmethod
+    def dump(cls) -> Iterator[tuple[str, Any]]:
+        """Dumps task information."""
+        yield 'class', cls.__name__
+        yield 'super', [
+            x.task_name for x in cls.__mro__[1:-3]]  # type: ignore
+        yield 'task_name', cls.task_name
+        yield 'task_description', cls.task_description
 
     #: Task input.
     input: TInput

@@ -19,7 +19,6 @@ class QuestionYesNo1(
     """Yes/no test."""
 
     class GroundTruth(C.GroundTruth[Question]):
-        """Question yes/no ground-truth mapping."""
 
         @override
         def to_dataframe(self) -> pandas.DataFrame:
@@ -34,7 +33,6 @@ class QuestionYesNo1(
 
     @dataclasses.dataclass(kw_only=True)
     class Results(C.Results):
-        """Question yes/no results."""
 
         #: Question.
         question: Question
@@ -88,7 +86,6 @@ class QuestionYesNo(
     class Results(
             BulkC.Results,
             subtask_results_class=QuestionYesNo1.Results):
-        """Question yes/no results."""
 
         @override
         def _to_dataframe(

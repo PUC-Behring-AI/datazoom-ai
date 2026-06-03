@@ -52,7 +52,6 @@ class QuestionTheme1(
 
     @dataclasses.dataclass(kw_only=True)
     class Results(C.Results):
-        """Question theme results."""
 
         #: Question.
         question: Question
@@ -137,7 +136,6 @@ class QuestionTheme(
     class Results(
             BulkC.Results,
             subtask_results_class=QuestionTheme1.Results):
-        """Question theme results."""
 
         @override
         def _to_dataframe(

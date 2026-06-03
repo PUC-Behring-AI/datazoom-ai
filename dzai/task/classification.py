@@ -201,17 +201,31 @@ class Classification(
         def of_csv_file(
                 cls,
                 path: pathlib.Path | str,
+                fallback_label: str | None = None,
                 **kwargs: Any
         ) -> Self:
             """Reads ground-truth object from CSV file."""
             import csv
             with open(path, 'rt', encoding='utf-8', newline='') as fp:
                 fp.readline()  # skip header
-                return cls(map(cls.of_csv_file_convert, filter(  # type: ignore
+                gt = cls(map(cls._of_csv_file_convert, filter(  # type: ignore
                     bool, csv.reader(fp, **kwargs))))
+                if fallback_label is not None:
+                    return cls._of_csv_file_patch_fallback_label(
+                        gt, fallback_label)
+                else:
+                    return gt
 
         @classmethod
-        def of_csv_file_convert(
+        def _of_csv_file_patch_fallback_label(
+                cls,
+                ground_truth: Self,
+                fallback_label: str
+        ) -> Self:
+            return ground_truth
+
+        @classmethod
+        def _of_csv_file_convert(
                 cls,
                 row: tuple[Any, ...]
         ) -> Classification.TGroundTruthPair[T]:  # pyright: ignore
@@ -424,6 +438,15 @@ class Classification(
             cls.ground_truth_registry = {}
 
     @classmethod
+    @override
+    def dump(cls) -> Iterator[tuple[str, Any]]:
+        yield from super().dump()
+        yield 'default_language', cls.default_language
+        yield 'default_prompt_templates', cls.default_prompt_templates
+        yield 'labels', cls.labels
+        yield 'ground_truth_registry', cls.ground_truth_registry
+
+    @classmethod
     def load_ground_truth(
             cls,
             name: str,
@@ -628,27 +651,6 @@ class BulkClassification(
         Task[Sequence[TInput], Sequence[Classification.Results]],
         task_name='.bulk-classification'):
     """LLM-backed bulk classification."""
-
-    # The class of the subtask to be run in bulk.
-    subtask_class: ClassVar[type[Classification[TInput]]]  # pyright: ignore
-
-    @classmethod
-    def __init_subclass__(
-            cls,
-            task_name: str,
-            task_description: str | None = None,
-            subtask_class: type[Classification[TInput]] | None = None,
-            **kwargs: Any
-    ) -> None:
-        super().__init_subclass__(
-            task_name=task_name,
-            task_description=task_description,
-            **kwargs)
-        if subtask_class is None:
-            subtask_class = getattr(cls, 'subtask_class')
-        assert isinstance(subtask_class, type)
-        assert issubclass(subtask_class, Classification)
-        cls.subtask_class = subtask_class
 
     @dataclasses.dataclass(kw_only=True)
     class Results(Task.Results[Sequence[Classification.Results]]):
@@ -883,6 +885,33 @@ class BulkClassification(
             return ConfusionMatrixDisplay.from_predictions(
                 self.true_labels, self.predicted_labels,
                 labels=self.labels, **kwargs)
+
+    # The class of the subtask to be run in bulk.
+    subtask_class: ClassVar[type[Classification[TInput]]]  # pyright: ignore
+
+    @classmethod
+    def __init_subclass__(
+            cls,
+            task_name: str,
+            task_description: str | None = None,
+            subtask_class: type[Classification[TInput]] | None = None,
+            **kwargs: Any
+    ) -> None:
+        super().__init_subclass__(
+            task_name=task_name,
+            task_description=task_description,
+            **kwargs)
+        if subtask_class is None:
+            subtask_class = getattr(cls, 'subtask_class')
+        assert isinstance(subtask_class, type)
+        assert issubclass(subtask_class, Classification)
+        cls.subtask_class = subtask_class
+
+    @classmethod
+    @override
+    def dump(cls) -> Iterator[tuple[str, Any]]:
+        yield from super().dump()
+        yield 'subtask_class', cls.subtask_class.task_name
 
     #: Ground-truth map.
     ground_truth: Classification.GroundTruth | None
