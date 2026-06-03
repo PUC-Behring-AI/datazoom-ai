@@ -28,8 +28,6 @@ class Test(unittest.TestCase):
                 ((q1, q4), 'yes'),
             ],
             examples=examples,
-            provider='ollama',
-            model='llama3.2',
             temperature=0.,
             seed=0)
         self.assertEqual(task.input, [(q1, q2), (q1, q3), (q1, q4)])

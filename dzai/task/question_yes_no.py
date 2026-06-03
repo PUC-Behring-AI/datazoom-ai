@@ -13,7 +13,10 @@ from .classification import BulkClassification as BulkC
 
 class QuestionYesNo1(
         C[Question],
-        task_name='question-yes-no-1'):
+        task_name='question-yes-no-1',
+        default_prompt_templates={
+            'pt': 'question-yes-no-pt.mustache',
+            'en': 'question-yes-no-en.mustache'}):
     """Yes/no test."""
 
     class GroundTruth(C.GroundTruth[Question]):
@@ -68,12 +71,6 @@ class QuestionYesNo1(
             return self._hexdigest(
                 super().digest(), self.question.to_json())
 
-    default_prompt_templates = {
-        'pt': C._load_default_prompt_template(
-            'question-yes-no-pt.mustache'),
-        'en': C._load_default_prompt_template(
-            'question-yes-no-en.mustache')}
-
     @override
     def _generate_llm_input(self) -> str:
         return self.prompt_template.format(
@@ -97,22 +94,15 @@ class QuestionYesNo1(
 
 class QuestionYesNo(
         BulkC[Question],
-        task_name='question-yes-no'):
+        task_name='question-yes-no',
+        subtask_class=QuestionYesNo1):
     """Yes/no test (bulk)."""
 
-    @classmethod
-    @override
-    def _get_subtask_class(cls) -> type[C]:
-        return QuestionYesNo1
-
-    @dataclasses.dataclass
-    class Results(BulkC.Results):
+    @dataclasses.dataclass(kw_only=True)
+    class Results(
+            BulkC.Results,
+            subtask_results_class=QuestionYesNo1.Results):
         """Question yes/no results."""
-
-        @classmethod
-        @override
-        def _get_subtask_results_class(cls) -> type[C.Results]:
-            return QuestionYesNo1.Results
 
         @override
         def _to_dataframe(

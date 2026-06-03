@@ -14,7 +14,7 @@ from .classification import Classification as C
 class AnswerPairMatch1(
         C[tuple[Question.Answer, Question.Answer]],
         task_name='answer-pair-match1'):
-    """Answer similarity."""
+    """Answer pair match."""
 
     #: The "subset" label.
     SUB: ClassVar[C.Label] = C.as_label('sub')
@@ -166,27 +166,22 @@ class AnswerPairMatch1(
     @override
     def _make_results(self, **kwargs: Any) -> C.Results:
         return super()._make_results(
-            left=self.input[0], right=self.input[1], **kwargs)
+            left=self.input[0],
+            right=self.input[1],
+            **kwargs)
 
 
 class AnswerPairMatch(
         BulkC[tuple[Question.Answer, Question.Answer]],
-        task_name='answer-pair-match'):
-    """Answer similarity (bulk)."""
+        task_name='answer-pair-match',
+        subtask_class=AnswerPairMatch1):
+    """Answer pair match (bulk)."""
 
-    @classmethod
-    @override
-    def _get_subtask_class(cls) -> type[C]:
-        return AnswerPairMatch1
-
-    @dataclasses.dataclass
-    class Results(BulkC.Results):
+    @dataclasses.dataclass(kw_only=True)
+    class Results(
+            BulkC.Results,
+            subtask_results_class=AnswerPairMatch1.Results):
         """Answer pair match task results."""
-
-        @classmethod
-        @override
-        def _get_subtask_results_class(cls) -> type[C.Results]:
-            return AnswerPairMatch1.Results
 
         @override
         def _to_dataframe(

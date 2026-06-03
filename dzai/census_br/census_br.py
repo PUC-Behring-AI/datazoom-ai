@@ -33,7 +33,6 @@ from ..typing import (
     Final,
     Iterable,
     Iterator,
-    override,
     Self,
     Set,
     TypeVar,
@@ -355,12 +354,9 @@ class CensusBR:
 
     class AnswerPairMatch(
             APM,
-            task_name='census-br:answer-pair-match'):
+            task_name='census-br:answer-pair-match',
+            subtask_class=AnswerPairMatch1):
         """Census BR: Answer similarity (bulk)."""
-        @classmethod
-        @override
-        def _get_subtask_class(cls) -> type[APM1]:
-            return CensusBR.AnswerPairMatch1
 
     class QuestionPairMatch1(
             QPM1,
@@ -432,12 +428,9 @@ class CensusBR:
 
     class QuestionPairMatch(
             QPM,
-            task_name='census-br:question-pair-match'):
+            task_name='census-br:question-pair-match',
+            subtask_class=QuestionPairMatch1):
         """Census BR: Question similarity (bulk)."""
-        @classmethod
-        @override
-        def _get_subtask_class(cls) -> type[QPM1]:
-            return CensusBR.QuestionPairMatch1
 
     class PairwiseQuestionMatch(
             QuestionPairMatch,
@@ -510,12 +503,9 @@ class CensusBR:
 
     class QuestionTheme(
             QT,
-            task_name='census-br:question-theme'):
+            task_name='census-br:question-theme',
+            subtask_class=QuestionTheme1):
         """Census BR: Theme test (bulk)."""
-        @classmethod
-        @override
-        def _get_subtask_class(cls) -> type[QT1]:
-            return CensusBR.QuestionTheme1
 
     class QuestionThemeMoreThemes1(
             QT1,
@@ -582,12 +572,9 @@ class CensusBR:
 
     class QuestionThemeMoreThemes(
             QT,
-            task_name='census-br:question-theme-more-themes'):
+            task_name='census-br:question-theme-more-themes',
+            subtask_class=QuestionThemeMoreThemes1):
         """Census BR: Theme test (more themes, bulk)."""
-        @classmethod
-        @override
-        def _get_subtask_class(cls) -> type[QT1]:
-            return CensusBR.QuestionThemeMoreThemes1
 
     class QuestionYesNo1(
             QYN1,
@@ -655,12 +642,9 @@ class CensusBR:
 
     class QuestionYesNo(
             QYN,
-            task_name='census-br:question-yes-no'):
+            task_name='census-br:question-yes-no',
+            subtask_class=QuestionYesNo1):
         """Census BR: Yes/no test (bulk)."""
-        @classmethod
-        @override
-        def _get_subtask_class(cls) -> type[QYN1]:
-            return CensusBR.QuestionYesNo1
 
     class QuestionYesNoStrict1(
             QYNS1,
@@ -730,9 +714,6 @@ class CensusBR:
 
     class QuestionYesNoStrict(
             QYNS,
-            task_name='census-br:question-yes-no-strict'):
+            task_name='census-br:question-yes-no-strict',
+            subtask_class=QuestionYesNoStrict1):
         """Census BR: Strict yes/no test (bulk)."""
-        @classmethod
-        @override
-        def _get_subtask_class(cls) -> type[QYNS1]:
-            return CensusBR.QuestionYesNoStrict1

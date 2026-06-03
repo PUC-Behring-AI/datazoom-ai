@@ -29,8 +29,6 @@ class Test(unittest.TestCase):
                 (q3, 'pessoa'),
             ],
             examples=examples,
-            provider='ollama',
-            model='llama3.2',
             temperature=0.,
             seed=0)
         self.assertEqual(task.input, [q1, q2, q3])

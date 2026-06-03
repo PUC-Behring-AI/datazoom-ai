@@ -14,8 +14,11 @@ from .classification import BulkClassification as BulkC
 
 class QuestionPairMatch1(
         C[tuple[Question, Question]],
-        task_name='question-pair-match1'):
-    """Question similarity."""
+        task_name='question-pair-match1',
+        default_prompt_templates={
+            'pt': 'question-pair-match-pt.mustache',
+            'en': 'question-pair-match-en.mustache'}):
+    """Question pair match."""
 
     class GroundTruth(C.GroundTruth[tuple[Question, Question]]):
         """Question pair match ground-truth mapping."""
@@ -85,13 +88,6 @@ class QuestionPairMatch1(
             return self._hexdigest(
                 super().digest(), self.left.to_json(), self.right.to_json())
 
-    #: Prompt template indexed by language tag.
-    default_prompt_templates = {
-        'pt': C._load_default_prompt_template(
-            'question-pair-match-pt.mustache'),
-        'en': C._load_default_prompt_template(
-            'question-pair-match-en.mustache')}
-
     @override
     def _generate_llm_input(self) -> str:
         return self.prompt_template.format(
@@ -117,22 +113,15 @@ class QuestionPairMatch1(
 
 class QuestionPairMatch(
         BulkC[tuple[Question, Question]],
-        task_name='question-pair-match'):
-    """Question similarity (bulk)."""
+        task_name='question-pair-match',
+        subtask_class=QuestionPairMatch1):
+    """Question pair match (bulk)."""
 
-    @classmethod
-    @override
-    def _get_subtask_class(cls) -> type[C]:
-        return QuestionPairMatch1
-
-    @dataclasses.dataclass
-    class Results(BulkC.Results):
+    @dataclasses.dataclass(kw_only=True)
+    class Results(
+            BulkC.Results,
+            subtask_results_class=QuestionPairMatch1.Results):
         """Question pair match task results."""
-
-        @classmethod
-        @override
-        def _get_subtask_results_class(cls) -> type[C.Results]:
-            return QuestionPairMatch1.Results
 
         @override
         def _to_dataframe(
@@ -159,7 +148,7 @@ class QuestionPairMatch(
 class PairwiseQuestionMatch(
         QuestionPairMatch,
         task_name='pairwise-question-match'):
-    """Question similarity (collection, bulk)."""
+    """Pairwise question match (bulk)."""
 
     def __init__(
             self,

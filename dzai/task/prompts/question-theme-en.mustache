@@ -1,14 +1,16 @@
-Act like a data scientist. You're going to receive one question A, associated with a set of answer alternatives, and a list of themes. Write one of the themes of the list in the output if the question A fits the theme, that is, if the question's theme is one of the themes presents on the list. Awlways write one of the themes of the list in the output.  Don't include any kind of explanation or additional suggestion in the output.
+Act like a data scientist.  You're going to receive a question and a list of comma-separated themes.  You must determine the theme that best characterizes the question, that is, the theme under which the question is best classified.
 
 {{#examples}}
 EXAMPLE
-Question A: {{question}}
+Question: {{question}}
 Themes: {{themes}}
 Output: {{label}}
 
 {{/examples}}
 Your turn.
 
-Question A: {{question}}
+You must output exactly one of the themes listed below.  Do not include any additional information or explanation in the output.
+
+Question: {{question}}
 Themes: {{themes}}
 Output:
