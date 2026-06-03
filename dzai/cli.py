@@ -44,6 +44,26 @@ def cli(debug: bool, module: Sequence[str] = ()) -> None:
 
 
 # ---
+# Flask
+# ---
+
+@cli.group(help='Flask application.')
+def flask() -> None:
+    pass
+
+
+@flask.command(help='Start application.')
+@click.option(
+    '-p', '--port', 'port',
+    type=int,
+    default=5050,
+    help='Server port.')
+def start(port: int) -> None:
+    from .flask import app
+    app.run(port=port, debug=True)
+
+
+# ---
 # Markdown
 # ---
 
