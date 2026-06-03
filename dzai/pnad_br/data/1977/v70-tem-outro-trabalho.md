@@ -1,0 +1,5 @@
+# Variable 1977.V70. TEM OUTRO TRABALHO?
+* () NÃO APLICAVEL
+* (1) SIM
+* (2) NÃO
+* (3) SEM DECLARAÇÃO
