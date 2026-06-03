@@ -1,0 +1,3 @@
+# Variable 1978.V2436. TRABALHOU NO MÊS DE MARÇO?
+* () NÃO APLICAVEL
+* (1) MARÇO

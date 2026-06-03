@@ -1,0 +1,3 @@
+# Variable 1978.V2438. TRABALHOU NO MÊS DE MAIO?
+* () NÃO APLICAVEL
+* (1) MAIO
