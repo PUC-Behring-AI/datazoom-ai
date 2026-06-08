@@ -27,10 +27,17 @@ def index() -> str:
     return flask.render_template('index.html')
 
 
+@app.route('/pnad')
+def pnad() -> str:
+    return flask.render_template('pnad.html')
+
+
 @app.route('/census-br')
 def census_br() -> str:
     census = CensusBR()
-    questions = '\n<hr/>'.join(
-        cast(str, mistune.html(q.to_markdown()))
+    questions = '\n'.join(
+        '<div class="census-section">'
+        + cast(str, mistune.html(q.to_markdown()))
+        + '<hr/></div>'
         for q in census.questions)
     return flask.render_template('census-br.html', questions=questions)

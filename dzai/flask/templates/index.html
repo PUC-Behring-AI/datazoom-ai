@@ -6,7 +6,24 @@
   <body>
     {% include 'nav.html' %}
     <main>
-      <h1>Welcome to Datazoom AI!</h1>
+      <div class="hero">
+        <h1>Datazoom AI</h1>
+        <p class="hero-subtitle">Explore microdados brasileiros do Censo e PNAD.</p>
+      </div>
+
+      <section class="feature-grid">
+        <a href="/census-br" class="feature-card">
+          <div class="feature-card-icon">📋</div>
+          <h2>Census BR</h2>
+          <p>Explore e busque questões do Censo demográfico brasileiro (1980–2022).</p>
+        </a>
+        <a href="/pnad" class="feature-card">
+          <div class="feature-card-icon">📊</div>
+          <h2>PNAD</h2>
+          <p>Explore e busque questões da Pesquisa Nacional por Amostra de Domicílios.</p>
+          <span class="badge">Em breve</span>
+        </a>
+      </section>
     </main>
   </body>
   {% include 'footer.html' %}
