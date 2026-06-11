@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    {% include 'header.html' %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix@2.0.1/dist/chartjs-chart-matrix.min.js"></script>
+    <script src="{{url_for('static', filename='evals.js')}}"></script>
+  </head>
+  <body>
+    {% include 'nav.html' %}
+    <main>
+      <h1>Evaluations</h1>
+      <p class="page-subtitle">Performance dos modelos LLM nas tarefas do Census BR.</p>
+
+      {# ── Current dir indicator (shown when a dir is already configured) ── #}
+      {% if evals_dir %}
+      <div class="eval-dir-indicator">
+        <span class="eval-run-dir">📁 {{ evals_dir }}</span>
+        <button type="button" id="eval-change-dir-btn" class="eval-remap-btn">
+          ⚙ Trocar pasta de avaliações
+        </button>
+      </div>
+      {% endif %}
+
+      {# ── Directory setup panel ──────────────────────────────────────────── #}
+      <div id="eval-setup-panel" class="eval-setup-panel" {% if evals_dir %}hidden{% endif %}>
+        <p class="eval-setup-label">
+          📁 Selecione a pasta que contém os diretórios de avaliação (<code>.runs</code>):
+        </p>
+        <div class="search-bar">
+          <input type="text" id="eval-dir-input"
+                 placeholder="Ex: /caminho/para/evals"
+                 value="{{ evals_dir }}"
+                 aria-label="Caminho para a pasta de avaliações"/>
+          <button type="button" id="eval-dir-btn">Confirmar</button>
+        </div>
+        <p id="eval-dir-error" class="eval-setup-error" hidden></p>
+      </div>
+
+      {# ── Filter buttons ─────────────────────────────────────────────────── #}
+      <div class="eval-filter-bar" {% if not evals_dir %}hidden{% endif %} id="eval-filter-bar">
+        <span class="eval-filter-label">Mostrar:</span>
+        {% for section in sections %}
+        <button
+          class="eval-filter-btn{% if not section.mapped %} eval-filter-btn--unmapped{% endif %}"
+          data-target="{{ section.id }}"
+          data-mapped="{{ 'true' if section.mapped else 'false' }}"
+          aria-pressed="false"
+          type="button"
+          title="{% if not section.mapped %}Clique para associar uma pasta .runs{% endif %}">
+          {{ section.name }}{% if not section.mapped %} <span class="eval-unmap-badge">…</span>{% endif %}
+        </button>
+        {% endfor %}
+      </div>
+
+      {# ── Map picker panel ───────────────────────────────────────────────── #}
+      <div id="eval-map-panel" class="eval-setup-panel" hidden>
+        <p class="eval-setup-label">
+          Associar <strong id="eval-map-name"></strong> a uma pasta <code>.runs</code>:
+        </p>
+        <div class="search-bar">
+          <select id="eval-map-select" class="eval-map-select">
+            <option value="" disabled selected>Selecione uma pasta…</option>
+            {% for d in runs_dirs %}
+            <option value="{{ d }}">{{ d }}</option>
+            {% endfor %}
+          </select>
+          <button type="button" id="eval-map-confirm">Confirmar</button>
+          <button type="button" id="eval-map-cancel" class="btn-secondary">Cancelar</button>
+        </div>
+        <p id="eval-map-error" class="eval-setup-error" hidden></p>
+      </div>
+
+      {# ── Sections ───────────────────────────────────────────────────────── #}
+      <div id="eval-sections">
+        {% for section in sections %}
+        <section class="eval-section" id="{{ section.id }}" hidden>
+          <h2>{{ section.name }}</h2>
+
+          {% if section.mapped %}
+
+          <div class="eval-section-header">
+            <button class="eval-remap-btn"
+                    data-target="{{ section.id }}"
+                    type="button"
+                    title="Trocar pasta .runs associada a esta avaliação">
+              ⚙ Trocar pasta .runs
+            </button>
+            <span class="eval-run-dir">{{ section.run_dir }}</span>
+          </div>
+
+          <div class="eval-metric-bar">
+            <span class="eval-filter-label">Métrica:</span>
+            <button class="eval-metric-btn" data-metric="f1"        aria-pressed="true"  type="button" style="--metric-color: #2563eb">F1</button>
+            <button class="eval-metric-btn" data-metric="accuracy"  aria-pressed="false" type="button" style="--metric-color: #059669">Accuracy</button>
+            <button class="eval-metric-btn" data-metric="precision" aria-pressed="false" type="button" style="--metric-color: #d97706">Precision</button>
+            <button class="eval-metric-btn" data-metric="recall"    aria-pressed="false" type="button" style="--metric-color: #7c3aed">Recall</button>
+          </div>
+
+          <div class="eval-chart-wrap">
+            <canvas id="chart-{{ loop.index }}" class="eval-chart"></canvas>
+          </div>
+
+          <details class="eval-table-details">
+            <summary>Mostrar tabela de dados</summary>
+            <div class="eval-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Provider</th>
+                    <th>Model</th>
+                    <th>Lang</th>
+                    <th>Examples</th>
+                    <th>Count</th>
+                    <th>Errors</th>
+                    <th>Accuracy</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>F1</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for e in section.entries %}
+                  <tr class="eval-run-row"
+                      data-dir="{{ section.run_dir }}"
+                      data-file="{{ e.provider }}-{{ e.model }}-{{ e.language }}-{{ 'ex' if e.examples else 'noex' }}"
+                      title="Clique para ver a matriz de confusão">
+                    <td>{{ e.provider }}</td>
+                    <td>{{ e.model }}</td>
+                    <td>{{ e.language }}</td>
+                    <td>{{ '✓' if e.examples else '–' }}</td>
+                    <td>{{ e.count }}</td>
+                    <td>{{ e.error_count }}</td>
+                    <td>{{ "%.3f"|format(e.accuracy) }}</td>
+                    <td>{{ "%.3f"|format(e.precision) }}</td>
+                    <td>{{ "%.3f"|format(e.recall) }}</td>
+                    <td><strong>{{ "%.3f"|format(e.f1) }}</strong></td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <div class="confusion-matrix-wrap" hidden>
+            <h3 class="confusion-matrix-title"></h3>
+            <p class="confusion-matrix-loading" hidden>Carregando…</p>
+            <p class="confusion-matrix-error" hidden></p>
+            <div class="confusion-matrix-container">
+              <canvas class="confusion-matrix-canvas"></canvas>
+            </div>
+          </div>
+
+          {% endif %}{# section.mapped #}
+        </section>
+        {% endfor %}
+      </div>
+
+    </main>
+  </body>
+  {% include 'footer.html' %}
+  <script>
+    initEvals(
+      {{ sections_json | safe }},
+      {{ evals_dir | tojson }},
+      {{ runs_dirs | tojson }}
+    );
+  </script>
+</html>

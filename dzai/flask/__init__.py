@@ -4,12 +4,13 @@
 from __future__ import annotations
 
 import os
+import pathlib
 
 import flask
-import mistune
 
-from ..census_br import CensusBR
-from ..typing import cast, Final
+from . import census_br as census_br_module
+from . import evals as evals_module
+from ..typing import Final
 
 #: The Flask application.
 app: Final[flask.Flask] = flask.Flask(__name__)
@@ -20,6 +21,18 @@ if not SECRET_KEY:
     SECRET_KEY = secrets.token_hex()
 app.config['SECRET_KEY'] = SECRET_KEY
 
+#: Directory containing census PDF documentation.
+_DOCS_DIR: Final[pathlib.Path] = (
+    pathlib.Path(__file__).parent.parent.parent / 'docs' / 'census_br')
+
+#: Map from census year to questionnaire PDF filename (only years that exist).
+_CENSUS_PDF: Final[dict[str, str]] = {
+    p.stem.split('-')[2]: p.name
+    for p in _DOCS_DIR.glob('Censo-demografico-*-Questionario-Amostra.pdf')
+} if _DOCS_DIR.exists() else {}
+
+
+# ── Simple routes ─────────────────────────────────────────────────────────────
 
 @app.route('/')
 @app.route('/index')
@@ -32,12 +45,7 @@ def pnad() -> str:
     return flask.render_template('pnad.html')
 
 
-@app.route('/census-br')
-def census_br() -> str:
-    census = CensusBR()
-    questions = '\n'.join(
-        '<div class="census-section">'
-        + cast(str, mistune.html(q.to_markdown()))
-        + '<hr/></div>'
-        for q in census.questions)
-    return flask.render_template('census-br.html', questions=questions)
+# ── Feature routes ────────────────────────────────────────────────────────────
+
+census_br_module.register_routes(app, _DOCS_DIR, _CENSUS_PDF)
+evals_module.register_routes(app)

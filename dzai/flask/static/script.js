@@ -1,7 +1,7 @@
 // Highlight the active nav link based on current URL path
 (function () {
     const path = window.location.pathname.replace(/\/$/, '') || '/';
-    document.querySelectorAll('nav a').forEach(function (link) {
+    document.querySelectorAll('.nav-sidebar a').forEach(function (link) {
         const href = link.getAttribute('href').replace(/\/$/, '') || '/';
         if (href === path) {
             link.classList.add('active');
