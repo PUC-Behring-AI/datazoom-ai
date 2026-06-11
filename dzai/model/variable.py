@@ -18,3 +18,19 @@ class Variable(Itemization, item_class='Value'):
     @dataclasses.dataclass
     class Value(Itemization.Item):
         """Value item."""
+
+        def __hash__(self) -> int:
+            if self.parent is not None:
+                return hash((self.parent, self.label))
+            else:
+                return hash(self.label)
+
+        @property
+        def variable(self) -> Variable | None:
+            """The parent variable (if any)"""
+            assert self.parent is None or isinstance(self.parent, Variable)
+            return self.parent
+
+        @variable.setter
+        def variable(self, variable: Variable | None) -> None:
+            self.parent = variable
