@@ -1,0 +1,4 @@
+# Variable 1981.V405. SAUDE – MORBIDADE
+* (1) SIM
+* (3) NAO
+* () NAO APLICAVEL

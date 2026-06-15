@@ -1,0 +1,8 @@
+# Variable 1976.V1410. FOGÃO
+* () NÃO APLICAVEL
+* (1) GAS OU ELETRICO
+* (2) OLEO OU QUEROZENE
+* (3) A CARVÃO
+* (4) A LENHA
+* (5) NÃO TÊM
+* (9) SEM DECLARAÇÃO

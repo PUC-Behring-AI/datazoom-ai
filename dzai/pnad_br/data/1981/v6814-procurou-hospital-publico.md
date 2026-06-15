@@ -1,0 +1,3 @@
+# Variable 1981.V6814. PROCUROU HOSPITAL PUBLICO?
+* (3) SIM
+* () NAO

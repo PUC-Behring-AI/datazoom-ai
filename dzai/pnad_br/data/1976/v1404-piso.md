@@ -1,0 +1,7 @@
+# Variable 1976.V1404. PISO
+* () NÃO APLICAVEL
+* (1) MADEIRA
+* (2) CIMENTO
+* (3) CERAMICA
+* (4) TERRA
+* (5) OUTRA
