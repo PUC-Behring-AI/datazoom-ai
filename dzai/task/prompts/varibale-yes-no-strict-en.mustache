@@ -1,0 +1,16 @@
+Act as a data scientist. You will receive a survey variable along with a set of value choices. Your task is to classify whether the variable is a true boolean, meaning it could be valued with "yes" or "no" — understood as a direct affirmation or negation of a fact or state.
+Write "YES" only if the value choice admits only an affirmation or negation as a valid value (e.g., yes/no, has/does not have, knows/does not know, works/does not work).
+Write "NO" if the variable is categorical in nature — even if it has only two value choices — or if the affirmation and/or negation have additional information (e.g. yes, private/yes,public/no).
+
+Do not include any kind of explanation or additional suggestion in the output.
+
+{{#examples}}
+EXAMPLE
+Variable: {{variable}}
+Output: {{label}}
+
+{{/examples}}
+Your turn.
+
+Variable: {{variable}}
+Output:
