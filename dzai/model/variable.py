@@ -15,6 +15,11 @@ class Variable(Itemization, item_class='Value'):
     def __hash__(self) -> int:
         return hash(self.label)
 
+    @property
+    def values(self) -> list[Variable.Value]:
+        """The child values."""
+        return self.items       # type: ignore
+
     @dataclasses.dataclass
     class Value(Itemization.Item):
         """Value item."""
