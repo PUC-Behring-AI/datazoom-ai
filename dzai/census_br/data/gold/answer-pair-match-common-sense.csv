@@ -1,27 +1,619 @@
 left,right,label,comment
-1980.2.3(2),1991.2.3(1),=,Alvenaria = Alvenaria
-1980.2.3(4),1991.2.3(2),=,Madeira preparada = Madeira aparelhada
-1980.2.3(6),1991.2.3(3),=,Taipa não revestida = Taipa não revestida
-1980.2.3(7),1991.2.3(4),⊆,Madeira aproveitada = Material aproveitado
-1980.2.3(0),1991.2.3(5),⊇,Outro ⊇ Palha
-1980.2.3(0),1991.2.3(6),=,Outro = Outro
+1980.2.3(2),1991.2.3(1),eq,Alvenaria = Alvenaria
+1980.2.3(4),1991.2.3(2),eq,Madeira preparada = Madeira aparelhada
+1980.2.3(6),1991.2.3(3),eq,Taipa não revestida = Taipa não revestida
+1980.2.3(7),1991.2.3(4),sub,Madeira aproveitada = Material aproveitado
+1980.2.3(0),1991.2.3(5),sup,Outro ⊇ Palha
+1980.2.3(0),1991.2.3(6),eq,Outro = Outro
 
-1980.2.3(2),2010.2.02(1),⊇,Alvenaria ⊇ ALVENARIA COM REVESTIMENTO
-1980.2.3(2),2010.2.02(2),⊇,Alvenaria ⊇ ALVENARIA SEM REVESTIMENTO
-1980.2.3(4),2010.2.02(3),=,Madeira preparada = MADEIRA APROPRIADA PARA CONSTRUÇÃO (APARELHADA)
-1980.2.3(6),2010.2.02(5),=,Taipa não revestida = TAIPA NÃO REVESTIDA
-1980.2.3(7),2010.2.02(6),=,Madeira aproveitada = MADEIRA APROVEITADA
-1980.2.3(0),2010.2.02(8),=,Outro = OUTRO MATERIAL
-1980.2.3(0),2010.2.02(4),⊇,Outro ⊇ TAIPA REVESTIDA
-1980.2.3(0),2010.2.02(7),⊇,Outro ⊇ PALHA
-1980.2.3(0),2010.2.02(9),⊇,Outro ⊇ SEM PAREDE
+1980.2.3(2),2010.2.02(1),sup,Alvenaria ⊇ ALVENARIA COM REVESTIMENTO
+1980.2.3(2),2010.2.02(2),sup,Alvenaria ⊇ ALVENARIA SEM REVESTIMENTO
+1980.2.3(4),2010.2.02(3),eq,Madeira preparada = MADEIRA APROPRIADA PARA CONSTRUÇÃO (APARELHADA)
+1980.2.3(6),2010.2.02(5),eq,Taipa não revestida = TAIPA NÃO REVESTIDA
+1980.2.3(7),2010.2.02(6),eq,Madeira aproveitada = MADEIRA APROVEITADA
+1980.2.3(0),2010.2.02(8),eq,Outro = OUTRO MATERIAL
+1980.2.3(0),2010.2.02(4),sup,Outro ⊇ TAIPA REVESTIDA
+1980.2.3(0),2010.2.02(7),sup,Outro ⊇ PALHA
+1980.2.3(0),2010.2.02(9),sup,Outro ⊇ SEM PAREDE
 
-1991.2.3(1),2010.2.02(1),⊇,Alvenaria ⊇ ALVENARIA COM REVESTIMENTO
-1991.2.3(1),2010.2.02(2),⊇,Alvenaria ⊇ ALVENARIA SEM REVESTIMENTO
-1991.2.3(2),2010.2.02(3),=,Madeira aparelhada = MADEIRA APROPRIADA PARA CONSTRUÇÃO (APARELHADA)
-1991.2.3(3),2010.2.02(5),=,Taipa não revestida = TAIPA NÃO REVESTIDA
-1991.2.3(4),2010.2.02(6),⊇,Material aproveitado ⊇ MADEIRA APROVEITADA
-1991.2.3(5),2010.2.02(7),=,Palha = PALHA
-1991.2.3(6),2010.2.02(8),=,Outro = OUTRO MATERIAL
-1991.2.3(6),2010.2.02(4),⊇,Outro ⊇ TAIPA REVESTIDA
-1991.2.3(6),2010.2.02(9),⊇,Outro ⊇ SEM PAREDE
+1991.2.3(1),2010.2.02(1),sup,Alvenaria ⊇ ALVENARIA COM REVESTIMENTO
+1991.2.3(1),2010.2.02(2),sup,Alvenaria ⊇ ALVENARIA SEM REVESTIMENTO
+1991.2.3(2),2010.2.02(3),eq,Madeira aparelhada = MADEIRA APROPRIADA PARA CONSTRUÇÃO (APARELHADA)
+1991.2.3(3),2010.2.02(5),eq,Taipa não revestida = TAIPA NÃO REVESTIDA
+1991.2.3(4),2010.2.02(6),sup,Material aproveitado ⊇ MADEIRA APROVEITADA
+1991.2.3(5),2010.2.02(7),eq,Palha = PALHA
+1991.2.3(6),2010.2.02(8),eq,Outro = OUTRO MATERIAL
+1991.2.3(6),2010.2.02(4),sup,Outro ⊇ TAIPA REVESTIDA
+1991.2.3(6),2010.2.02(9),sup,Outro ⊇ SEM PAREDE
+
+1980.2.6(1),1991.2.5(1),eq,Rede geral [Com canalização interna] = Rede geral [Com canalização interna]
+1980.2.6(3),1991.2.5(2),eq,Poço ou nascente [Com canalização interna] = Poço ou nascente [Com canalização interna]
+1980.2.6(5),1991.2.5(3),eq,Outra forma [Com canalização interna] = Outra forma [Com canalização interna]
+1980.2.6(6),1991.2.5(4),eq,Rede geral [Sem canalização interna] = Rede geral [Sem canalização interna]
+1980.2.6(7),1991.2.5(5),eq,Poço ou nascente [Sem canalização interna] = Poço ou nascente [Sem canalização interna]
+1980.2.6(0),1991.2.5(6),eq,Outra forma [Sem canalização interna] = Outra forma [Sem canalização interna]
+
+1980.2.6(1),2010.2.08(1),sub,Rede geral [Com canalização interna] ⊆ REDE GERAL DE DISTRIBUIÇÃO
+1980.2.6(3),2010.2.08(2),sup,Poço ou nascente [Com canalização interna] ⊇ POÇO OU NASCENTE NA PROPRIEDADE
+1980.2.6(3),2010.2.08(9),sup,Poço ou nascente [Com canalização interna] ⊇ POÇO OU NASCENTE NA ALDEIA
+1980.2.6(5),2010.2.08(5),sup,Outra forma [Com canalização interna] ⊇ ÁGUA DA CHUVA ARMAZENADA EM CISTERNA
+1980.2.6(5),2010.2.08(6),sup,Outra forma [Com canalização interna] ⊇ ÁGUA DA CHUVA ARMAZENADA DE OUTRA FORMA
+1980.2.6(5),2010.2.08(8),sub,Outra forma [Com canalização interna] ⊆ OUTRA
+1980.2.6(6),2010.2.08(1),sub,Rede geral [Sem canalização interna] ⊆ REDE GERAL DE DISTRIBUIÇÃO
+1980.2.6(7),2010.2.08(3),sup,Poço ou nascente [Sem canalização interna] ⊇ POÇO OU NASCENTE FORA DA PROPRIEDADE
+1980.2.6(7),2010.2.08(10),sup,Poço ou nascente [Sem canalização interna] ⊇ POÇO OU NASCENTE FORA DA ALDEIA
+1980.2.6(0),2010.2.08(4),sup,Outra forma [Sem canalização interna] ⊇ CARRO-PIPA
+1980.2.6(0),2010.2.08(7),sup,Outra forma [Sem canalização interna] ⊇ RIOS, AÇUDES, LAGOS E IGARAPÉS
+1980.2.6(0),2010.2.08(8),sub,Outra forma [Sem canalização interna] ⊆ OUTRA
+
+1991.2.5(1),2010.2.08(1),sub,Rede geral [Com canalização interna] ⊆ REDE GERAL DE DISTRIBUIÇÃO
+1991.2.5(2),2010.2.08(2),sup,Poço ou nascente [Com canalização interna] ⊇ POÇO OU NASCENTE NA PROPRIEDADE
+1991.2.5(2),2010.2.08(9),sup,Poço ou nascente [Com canalização interna] ⊇ POÇO OU NASCENTE NA ALDEIA
+1991.2.5(3),2010.2.08(5),sup,Outra forma [Com canalização interna] ⊇ ÁGUA DA CHUVA ARMAZENADA EM CISTERNA
+1991.2.5(3),2010.2.08(6),sup,Outra forma [Com canalização interna] ⊇ ÁGUA DA CHUVA ARMAZENADA DE OUTRA FORMA
+1991.2.5(3),2010.2.08(8),sub,Outra forma [Com canalização interna] ⊆ OUTRA
+1991.2.5(4),2010.2.08(1),sub,Rede geral [Sem canalização interna] ⊆ REDE GERAL DE DISTRIBUIÇÃO
+1991.2.5(5),2010.2.08(3),sup,Poço ou nascente [Sem canalização interna] ⊇ POÇO OU NASCENTE FORA DA PROPRIEDADE
+1991.2.5(5),2010.2.08(10),sup,Poço ou nascente [Sem canalização interna] ⊇ POÇO OU NASCENTE FORA DA ALDEIA
+1991.2.5(6),2010.2.08(4),sup,Outra forma [Sem canalização interna] ⊇ CARRO-PIPA
+1991.2.5(6),2010.2.08(7),sup,Outra forma [Sem canalização interna] ⊇ RIOS, AÇUDES, LAGOS E IGARAPÉS
+1991.2.5(6),2010.2.08(8),sub,Outra forma [Sem canalização interna] ⊆ OUTRA
+
+1980.2.20(8),1991.2.18(0),eq,Não tem = Não tem
+1980.2.20(1),1991.2.18(1),sup,Tem ⊇ 1 carro
+1980.2.20(1),1991.2.18(2),sup,Tem ⊇ 2 carros
+1980.2.20(1),1991.2.18(3),sup,Tem ⊇ 3 ou mais carros
+
+1980.2.20(8),1991.2.19(0),eq,Não tem = Não tem
+1980.2.20(1),1991.2.19(1),sup,Tem ⊇ Próprio
+1980.2.20(1),1991.2.19(2),sup,Tem ⊇ Cedido
+
+1980.2.20(1),2010.2.22(1),eq,Tem = SIM
+1980.2.20(8),2010.2.22(2),eq,Não tem = NÃO
+
+2010.2.22(2),1991.2.18(0),eq,NÃO = Não tem
+2010.2.22(1),1991.2.18(1),sup,SIM ⊇ 1 carro
+2010.2.22(1),1991.2.18(2),sup,SIM ⊇ 2 carros
+2010.2.22(1),1991.2.18(3),sup,SIM ⊇ 3 ou mais carros
+
+1980.2.5(1),1991.2.4(1),eq,Laje de concreto = Laje de concreto
+1980.2.5(2),1991.2.4(2),eq,Telha de barro = Telha de barro
+1980.2.5(3),1991.2.4(3),eq,Telha de cimento-amianto = Telha de cimento-amianto
+1980.2.5(4),1991.2.4(4),eq,Zinco = Zinco
+1980.2.5(5),1991.2.4(5),sup,Madeira ⊇ Madeira aparelhada
+1980.2.5(6),1991.2.4(6),eq,Palha = Palha
+1980.2.5(7),1991.2.4(7),eq,Material aproveitado = Material aproveitado
+1980.2.5(0),1991.2.4(8),eq,Outro = Outro
+
+1980.2.9(1),1991.2.8(1),sub,Já acabou de pagar [Próprio] ⊆ A construção e o terreno [Próprio]
+1980.2.9(1),1991.2.8(2),sub,Já acabou de pagar [Próprio] ⊆ Só a construção [Próprio]
+1980.2.9(3),1991.2.8(1),sub,Não acabou de pagar [Próprio] ⊆ A construção e o terreno [Próprio]
+1980.2.9(3),1991.2.8(2),sub,Não acabou de pagar [Próprio] ⊆ Só a construção [Próprio]
+1980.2.9(5),1991.2.8(3),eq,Alugado = Alugado
+1980.2.9(6),1991.2.8(4),eq,Empregador [Cedido por] = Por empregador [Cedido]
+1980.2.9(7),1991.2.8(5),eq,Particular [Cedido por] = Por particular [Cedido]
+1980.2.9(0),1991.2.8(6),eq,Outra = Outra
+
+1980.2.9(1),2010.2.01(1),eq,Já acabou de pagar [Próprio] ⊆ PRÓPRIO DE ALGUM MORADOR - JÁ PAGO
+1980.2.9(3),2010.2.01(2),eq,Não acabou de pagar [Próprio] ⊆ PRÓPRIO DE ALGUM MORADOR - AINDA PAGANDO
+1980.2.9(5),2010.2.01(3),eq,Alugado = ALUGADO
+1980.2.9(6),2010.2.01(4),eq,Empregador [Cedido por] = CEDIDO POR EMPREGADOR
+1980.2.9(7),2010.2.01(5),eq,Particular [Cedido por] = CEDIDO DE OUTRA FORMA
+1980.2.9(0),2010.2.01(6),eq,Outra = OUTRA CONDIÇÃO
+
+2010.2.01(1),1991.2.8(1),sub,PRÓPRIO DE ALGUM MORADOR - JÁ PAGO ⊆ A construção e o terreno [Próprio]
+2010.2.01(1),1991.2.8(2),sub,PRÓPRIO DE ALGUM MORADOR - JÁ PAGO ⊆ Só a construção [Próprio]
+2010.2.01(2),1991.2.8(1),sub,PRÓPRIO DE ALGUM MORADOR - AINDA PAGANDO ⊆ A construção e o terreno [Próprio]
+2010.2.01(2),1991.2.8(2),sub,PRÓPRIO DE ALGUM MORADOR - AINDA PAGANDO ⊆ Só a construção [Próprio]
+2010.2.01(3),1991.2.8(3),eq,ALUGADO = Alugado
+2010.2.01(4),1991.2.8(4),eq,CEDIDO POR EMPREGADOR = Por empregador [Cedido]
+2010.2.01(5),1991.2.8(5),eq,CEDIDO DE OUTRA FORMA = Por particular [Cedido]
+2010.2.01(6),1991.2.8(6),eq,OUTRA CONDIÇÃO = Outra
+
+1980.2.7(8),1991.2.6(0),eq,Não tem = Não tem
+1980.2.7(2),1991.2.6(1),eq,Rede geral = Rede geral
+1980.2.7(4),1991.2.6(2),sup,Fossa séptica ⊇ Ligada à rede pluvial [Fossa séptica]
+1980.2.7(4),1991.2.6(3),sup,Fossa séptica ⊇ Sem escoadouro [Fossa séptica]
+1980.2.7(6),1991.2.6(4),eq,Fossa rudimentar = Fossa rudimentar
+1980.2.7(0),1991.2.6(5),sup,Outro ⊇ Vala negra
+1980.2.7(0),1991.2.6(6),eq,Outro = Outro
+
+1980.2.7(2),2010.2.07(1),eq,Rede geral = REDE GERAL DE ESGOTO OU PLUVIAL
+1980.2.7(4),2010.2.07(2),eq,Fossa séptica = FOSSA SÉPTICA
+1980.2.7(6),2010.2.07(3),eq,Fossa rudimentar = FOSSA RUDIMENTAR
+1980.2.7(0),2010.2.07(4),eq,Outro ⊇ VALA
+1980.2.7(0),2010.2.07(5),sup,Outro ⊇ RIO, LAGO OU MAR
+1980.2.7(0),2010.2.07(6),eq,Outro = OUTRO
+
+2010.2.07(1),1991.2.6(1),eq,REDE GERAL DE ESGOTO OU PLUVIAL = Rede geral
+2010.2.07(2),1991.2.6(2),sup,FOSSA SÉPTICA ⊇ Ligada à rede pluvial [Fossa séptica]
+2010.2.07(2),1991.2.6(3),sup,FOSSA SÉPTICA ⊇ Sem escoadouro [Fossa séptica]
+2010.2.07(3),1991.2.6(4),eq,FOSSA RUDIMENTAR = Fossa rudimentar
+2010.2.07(4),1991.2.6(5),eq,VALA = Vala negra
+2010.2.07(5),1991.2.6(6),sub,RIO, LAGO OU MAR ⊆ Outro
+2010.2.07(6),1991.2.6(6),eq,OUTRO = Outro
+
+1991.2.1(1),1980.2.1(1),eq,Permanente [Particular] = Permanente [Particular]
+1991.2.1(2),1980.2.1(3),eq,Improvisado [Particular] = Improvisado [Particular]
+1991.2.1(3),1980.2.1(5),sup,Coletivo ⊇ Permanente [Coletivo]
+1991.2.1(3),1980.2.1(7),sup,Coletivo ⊇ Improvisado [Coletivo]
+
+2010.1.08(1),1980.2.1(1),eq,DOMICÍLIO PARTICULAR PERMANENTE OCUPADO = Permanente [Particular]
+2010.1.08(5),1980.2.1(3),eq,DOMICÍLIO PARTICULAR IMPROVISADO OCUPADO = Improvisado [Particular]
+2010.1.08(6),1980.2.1(5),sup,DOMICÍLIO COLETIVO COM MORADOR ⊇ Permanente [Coletivo]
+2010.1.08(6),1980.2.1(7),sup,DOMICÍLIO COLETIVO COM MORADOR ⊇ Improvisado [Coletivo]
+
+2010.1.08(1),1991.2.1(1),eq,DOMICÍLIO PARTICULAR PERMANENTE OCUPADO = Permanente [Particular]
+2010.1.08(5),1991.2.1(2),eq,DOMICÍLIO PARTICULAR IMPROVISADO OCUPADO = Improvisado [Particular]
+2010.1.08(6),1991.2.1(3),eq,DOMICÍLIO COLETIVO COM MORADOR = Coletivo
+
+1980.2.14(8),1991.2.10(0),eq,Não tem = Não tem fogão ou fogareiro
+1980.2.14(1),1991.2.10(1),sup,A gás ⊇ Gás canalizado
+1980.2.14(1),1991.2.10(2),sup,A gás ⊇ Só gás de botijão
+1980.2.14(3),1991.2.10(3),eq,A lenha = Só lenha
+1980.2.14(1),1991.2.10(4),sup,A gás ⊇ Gás de botijão e lenha
+1980.2.14(3),1991.2.10(4),sup,A lenha ⊇ Gás de botijão e lenha
+1980.2.14(5),1991.2.10(5),eq,A carvão = Carvão
+1980.2.14(6),1991.2.10(6),sup,A óleo ou querosene ⊇ Outro
+1980.2.14(7),1991.2.10(6),sup,Elétrico ⊇ Outro
+
+1980.2.18(8),1991.2.22(0),eq,Não tem = Não tem
+1980.2.18(1),1991.2.22(1),sup,Tem ⊇ 1 porta
+1980.2.18(1),1991.2.22(2),sup,Tem ⊇ Mais de 1 porta
+
+1980.2.18(1),2010.2.16(1),eq,Tem = SIM
+1980.2.18(8),2010.2.16(2),eq,Não tem = NÃO
+
+2010.2.16(2),1991.2.22(0),eq,NÃO = Não tem
+2010.2.16(1),1991.2.22(1),sup,SIM ⊇ 1 porta
+2010.2.16(1),1991.2.22(2),sup,SIM ⊇ Mais de 1 porta
+
+1980.2.8(1),1991.2.7(1),eq,Só do domicílio = Só do domicílio
+1980.2.8(3),1991.2.7(2),eq,Comum a mais de um = Comum a mais de um
+1980.2.8(8),1991.2.7(0),eq,Não tem = Não tem
+
+1980.2.8(1),2010.2.06(1),sub,Só do domicílio ⊆ SIM
+1980.2.8(3),2010.2.06(1),sub,Comum a mais de um ⊆ SIM
+1980.2.8(8),2010.2.06(2),eq,Não tem = NÃO
+
+2010.2.06(1),1991.2.7(1),sup,SIM ⊇ Só do domicílio
+2010.2.06(1),1991.2.7(2),sup,SIM ⊇ Comum a mais de um
+2010.2.06(2),1991.2.7(0),eq,NÃO = Não tem
+
+1991.2.26(0),2010.2.15(2),eq,Não tem = NÃO
+1991.2.26(1),2010.2.15(1),eq,Tem = SIM
+
+1991.2.14(1),2010.2.10(1),eq,Diretamente [Coletado] = COLETADO DIRETAMENTE POR SERVIÇO DE LIMPEZA
+1991.2.14(2),2010.2.10(2),eq,Indiretamente [Coletado] = COLOCADO EM CAÇAMBA DE SERVIÇO DE LIMPEZA
+1991.2.14(3),2010.2.10(3),eq,Queimado = QUEIMADO (Na propriedade)
+1991.2.14(4),2010.2.10(4),eq,Enterrado = ENTERRADO (Na propriedade)
+1991.2.14(5),2010.2.10(5),eq,Terreno baldio [Jogado] = JOGADO EM TERRENO BALDIO OU LOGRADOURO
+1991.2.14(6),2010.2.10(6),eq,Rio, lago ou mar [Jogado] = JOGADO EM RIO, LAGO OU MAR
+1991.2.14(7),2010.2.10(7),eq,Outro = TEM OUTRO DESTINO
+
+1980.2.16(2),1991.2.21(1),eq,Tem — Com medidor = Com medidor [Elétrica]
+1980.2.16(4),1991.2.21(2),eq,Tem — Sem medidor = Sem medidor [Elétrica]
+
+1980.2.16(2),2010.2.11(1),sub,Tem — Com medidor ⊆ SIM, DE COMPANHIA DISTRIBUIDORA
+1980.2.16(2),2010.2.11(2),sub,Tem — Com medidor ⊆ SIM, DE OUTRAS FONTES
+1980.2.16(4),2010.2.11(1),sub,Tem — Sem medidor ⊆ SIM, DE COMPANHIA DISTRIBUIDORA
+1980.2.16(4),2010.2.11(2),sub,Tem — Sem medidor ⊆ SIM, DE OUTRAS FONTES
+1980.2.16(8),2010.2.11(3),eq,Não Tem = NÃO EXISTE ENERGIA ELÉTRICA
+
+1991.2.21(1),2010.2.11(1),sub,Com medidor [Elétrica] ⊆ SIM, DE COMPANHIA DISTRIBUIDORA
+1991.2.21(1),2010.2.11(2),sub,Com medidor [Elétrica] ⊆ SIM, DE OUTRAS FONTES
+1991.2.21(2),2010.2.11(1),sub,Sem medidor [Elétrica] ⊆ SIM, DE COMPANHIA DISTRIBUIDORA
+1991.2.21(2),2010.2.11(2),sub,Sem medidor [Elétrica] ⊆ SIM, DE OUTRAS FONTES
+
+1980.2.17(1),1991.2.20(1),eq,Tem = Tem
+1980.2.17(8),1991.2.20(0),eq,Não tem = Não tem
+
+2010.2.13(1),1991.2.20(1),eq,SIM = Tem
+2010.2.13(2),1991.2.20(0),eq,NÃO = Não tem
+
+1980.2.17(1),2010.2.13(1),eq,Tem = SIM
+1980.2.17(8),2010.2.13(2),eq,Não tem = NÃO
+
+1980.2.15(8),1991.2.17(0),eq,Não tem = Não tem
+1980.2.15(1),1991.2.17(1),sup,Tem ⊇ 1 linha
+1980.2.15(1),1991.2.17(2),sup,Tem ⊇ 2 ou mais linhas
+
+1980.2.15(1),2010.2.18(1),eq,Tem = SIM
+1980.2.15(8),2010.2.18(2),eq,Não tem = NÃO
+
+2010.2.18(2),1991.2.17(0),eq,NÃO = Não tem
+2010.2.18(1),1991.2.17(1),sup,SIM ⊇ 1 linha
+2010.2.18(1),1991.2.17(2),sup,SIM ⊇ 2 ou mais linhas
+
+1980.2.19(1),1991.2.23(0),sup,A Cores ⊇ Não tem
+1980.2.19(3),1991.2.23(1),sub,A Cores e Preto e branco ⊆ Tem
+1980.2.19(5),1991.2.23(1),eq,Preto e Branco = Tem
+1980.2.19(8),1991.2.23(0),eq,Não tem = Não tem
+
+1980.2.19(1),1991.2.24(1),sup,A Cores ⊇ 1 aparelho
+1980.2.19(1),1991.2.24(2),sup,A Cores ⊇ 2 aparelhos
+1980.2.19(1),1991.2.24(3),sup,A Cores ⊇ 3 ou mais aparelhos
+1980.2.19(3),1991.2.24(1),sup,A Cores e Preto e branco ⊇ 1 aparelho
+1980.2.19(3),1991.2.24(2),sup,A Cores e Preto e branco ⊇ 2 aparelhos
+1980.2.19(3),1991.2.24(3),sup,A Cores e Preto e branco ⊇ 3 ou mais aparelhos
+1980.2.19(5),1991.2.24(0),eq,Preto e Branco ⊇ Não tem
+1980.2.19(8),1991.2.24(0),eq,Não tem = Não tem
+
+1980.2.19(1),2010.2.14(1),sup,A Cores ⊇ SIM
+1980.2.19(3),2010.2.14(1),sup,A Cores e Preto e branco ⊆ SIM
+1980.2.19(5),2010.2.14(1),sup,Preto e Branco ⊇ SIM
+1980.2.19(8),2010.2.14(2),eq,Não tem = NÃO
+
+1980.2.2(1),1991.2.2(1),sup,Casa ⊇ Isolada ou de condomínio [Casa]
+1980.2.2(1),1991.2.2(2),sup,Casa ⊇ Em conjunto residencial popular [Casa]
+1980.2.2(1),1991.2.2(3),sup,Casa ⊇ Em aglomerado subnormal [Casa]
+1980.2.2(3),1991.2.2(4),sup,Apartamento ⊇ Isolado ou de condomínio [Apartamento]
+1980.2.2(3),1991.2.2(5),sup,Apartamento ⊇ Em conjunto residencial popular [Apartamento]
+1980.2.2(3),1991.2.2(6),sup,Apartamento ⊇ Em aglomerado subnormal [Apartamento]
+
+1980.2.2(1),2010.1.09(11),eq,Casa = CASA
+1980.2.2(1),2010.1.09(12),sup,Casa ⊇ CASA DE VILA OU EM CONDOMÍNIO
+1980.2.2(3),2010.1.09(13),eq,Apartamento = APARTAMENTO
+
+2010.1.09(11),1991.2.2(1),sup,CASA ⊇ Isolada ou de condomínio [Casa]
+2010.1.09(11),1991.2.2(2),sup,CASA ⊇ Em conjunto residencial popular [Casa]
+2010.1.09(11),1991.2.2(3),sup,CASA ⊇ Em aglomerado subnormal [Casa]
+2010.1.09(13),1991.2.2(4),sup,APARTAMENTO ⊇ Isolado ou de condomínio [Apartamento]
+2010.1.09(13),1991.2.2(5),sup,APARTAMENTO ⊇ Em conjunto residencial popular [Apartamento]
+2010.1.09(13),1991.2.2(6),sup,APARTAMENTO ⊇ Em aglomerado subnormal [Apartamento]
+
+1980.4.19(2),1991.3.23(1),eq,Sim = Sabe ler e escrever
+1980.4.19(4),1991.3.23(2),sub,Não - já soube ⊆ Não sabe
+1980.4.19(6),1991.3.23(2),sub,Não - nunca soube ⊆ Não sabe
+
+1980.4.19(2),2010.6.27(1),eq,Sim = SIM
+1980.4.19(4),2010.6.27(2),sub,Não - já soube ⊆ NÃO
+1980.4.19(6),2010.6.27(2),sub,Não - nunca soube ⊆ NÃO
+
+2010.6.27(1),1991.3.23(1),eq,SIM = Sabe ler e escrever
+2010.6.27(2),1991.3.23(2),eq,NÃO = Não sabe
+
+1980.4.23(0),1991.3.27(0),eq,Nenhuma = Nenhuma
+1980.4.23(1),1991.3.27(1),eq,1ª série = 1ª série
+1980.4.23(2),1991.3.27(2),eq,2ª série = 2ª série
+1980.4.23(3),1991.3.27(3),eq,3ª série = 3ª série
+1980.4.23(4),1991.3.27(4),eq,4ª série = 4ª série
+1980.4.23(5),1991.3.27(5),eq,5ª série = 5ª série
+1980.4.23(6),1991.3.27(6),eq,6ª série = 6ª série
+1980.4.23(7),1991.3.27(7),eq,7ª série = 7ª série
+1980.4.23(8),1991.3.27(8),eq,8ª série = 8ª série
+
+1980.4.24(0),1991.3.28(0),eq,Nenhum = Nenhum
+1980.4.24(1),1991.3.28(1),eq,Curso de alfabetização de adultos = Curso de alfabetização de adultos
+1980.4.24(2),1991.3.28(2),eq,Primário = Primário ou elementar
+1980.4.24(3),1991.3.28(3),eq,Médio 1º ciclo = Ginasial ou médio 1º ciclo
+1980.4.24(4),1991.3.28(4),eq,1º grau = 1º grau
+1980.4.24(5),1991.3.28(5),eq,2º grau = 2º grau
+1980.4.24(6),1991.3.28(6),eq,Médio 2º ciclo = Colegial ou médio 2º ciclo
+1980.4.24(7),1991.3.28(7),sub,Licenciatura plena ou Bacharelado [Superior] ⊆ Superior
+1980.4.24(8),1991.3.28(7),sub,Licenciatura curta ou Carreira curta [Superior] ⊆ Superior
+1980.4.24(9),1991.3.28(8),eq,Mestrado ou Doutorado = Mestrado ou Doutorado
+
+1980.4.24(1),2010.6.33(02),eq,Curso de alfabetização de adultos = ALFABETIZAÇÃO DE JOVENS E ADULTOS
+1980.4.24(2),2010.6.33(03),eq,Primário = ANTIGO PRIMÁRIO (ELEMENTAR)
+1980.4.24(3),2010.6.33(04),eq,Médio 1º ciclo = ANTIGO GINÁSIO (MÉDIO 1º CICLO)
+1980.4.24(4),2010.6.33(05),eq,1º grau ⊇ REGULAR DO ENSINO FUNDAMENTAL OU 1º GRAU (da 1ª A 3ª série/do 1º ao 4º ano)
+1980.4.24(4),2010.6.33(06),eq,1º grau ⊇ REGULAR DO ENSINO FUNDAMENTAL OU 1º GRAU (4ª série/5º ano)
+1980.4.24(4),2010.6.33(07),eq,1º grau ⊇ REGULAR DO ENSINO FUNDAMENTAL OU 1º GRAU (da 5ª a 8º série/do 6º ao9º ano)
+1980.4.24(4),2010.6.33(08),eq,1º grau ⊇ SUPLETIVO DO ENSINO FUNDAMENTAL OU DO 1º GRAU
+1980.4.24(5),2010.6.33(10),eq,2º grau ⊇ EGULAR OU SUPLETIVO DO ENSINO MÉDIO OU DO 2º GRAU
+1980.4.24(6),2010.6.33(09),eq,Médio 2º ciclo = ANTIGO CIENTÍFICO, CLÁSSICO, ETC.. (MÉDIO 2º CICLO)
+1980.4.24(7),2010.6.33(11),eq,Licenciatura plena ou Bacharelado [Superior] = SUPERIOR DE GRADUAÇÃO
+1980.4.24(8),2010.6.33(12),eq,Licenciatura curta ou Carreira curta [Superior] = ESPECIALIZAÇÃO DE NÍVEL SUPERIOR (MÍNIMO DE 360 HORAS)
+1980.4.24(9),2010.6.33(13),sup,Mestrado ou Doutorado ⊇ MESTRADO
+1980.4.24(9),2010.6.33(14),sup,Mestrado ou Doutorado ⊇ DOUTORADO
+
+1980.4.43(1),1991.3.32(1),eq,Casamento civil e religioso = Casamento civil e religioso
+1980.4.43(2),1991.3.32(2),eq,Só casamento civil = Só casamento civil
+1980.4.43(3),1991.3.32(3),eq,Só casamento religioso = Só casamento religioso
+1980.4.43(4),1991.3.32(4),sup,Outra ⊇ União consensual
+
+1980.4.43(1),2010.6.39(1),eq,Casamento civil e religioso = Casamento civil e religioso
+1980.4.43(2),2010.6.39(2),eq,Só casamento civil = Só casamento civil
+1980.4.43(3),2010.6.39(3),eq,Só casamento religioso = Só casamento religioso
+1980.4.43(4),2010.6.39(4),sup,Outra ⊇ União consensual
+
+1991.3.32(1),2010.6.39(1),eq,Casamento civil e religioso = Casamento civil e religioso
+1991.3.32(2),2010.6.39(2),eq,Só casamento civil = Só casamento civil
+1991.3.32(3),2010.6.39(3),eq,Só casamento religioso = Só casamento religioso
+1991.3.32(4),2010.6.39(4),eq,União consensual = União consensual
+
+1980.4.1(1),1991.3.1(1),eq,Homem = Masculino
+1980.4.1(3),1991.3.1(2),eq,Mulher = Feminino
+
+1980.4.1(1),2010.6.01(1),eq,Homem = Masculino
+1980.4.1(3),2010.6.01(2),eq,Mulher = Feminino
+
+1991.3.1(1),2010.6.01(1),eq,Masculino = Masculino
+1991.3.1(2),2010.6.01(2),eq,Feminino = Feminino
+
+1980.4.43(0),1991.3.33(8),eq,Viúvo = Viúvo(a)
+1980.4.43(8),1991.3.33(7),eq,Divorciado = Divorciado(a)
+1980.4.43(7),1991.3.33(6),sub,Desquitado ⊆ Desquitado(a) ou separado(a) judicialmente
+1980.4.43(6),1991.3.33(5),eq,Separado = Separado(a) não judicialmente
+
+1980.4.43(5),2010.6.40(5),eq,Solteiro = Solteiro(a)
+1980.4.43(0),2010.6.40(4),eq,Viúvo = Viúvo(a)
+1980.4.43(8),2010.6.40(3),eq,Divorciado = Divorciado(a)
+1980.4.43(7),2010.6.40(2),sub,Desquitado ⊆ Desquitado(a) ou separado(a) judicialmente
+1980.4.43(6),2010.6.40(1),eq,Separado = Casado(a) [separado de fato]
+
+1991.3.33(8),2010.6.40(4),eq,Viúvo(a) = Viúvo(a)
+1991.3.33(7),2010.6.40(3),eq,Divorciado(a) = Divorciado(a)
+1991.3.33(6),2010.6.40(2),eq,Desquitado(a) ou separado(a) judicialmente = Desquitado(a) ou separado(a) judicialmente
+1991.3.33(5),2010.6.40(1),eq,Separado(a) não judicialmente = Casado(a) [separado de fato]
+
+1980.4.3(1),1991.3.2(1),eq,Chefe = Chefe
+1980.4.3(2),1991.3.2(2),eq,Cônjuge = Cônjuge
+1980.4.3(3),1991.3.2(3),sup,Filho [ou enteado] ⊇ Filho(a)
+1980.4.3(3),1991.3.2(4),sup,Filho [ou enteado] ⊇ Enteado(a)
+1980.4.3(4),1991.3.2(5),sup,Pais ou sogros ⊇ Pai ou mãe
+1980.4.3(4),1991.3.2(6),sup,Pais ou sogros ⊇ Sogro(a)
+1980.4.3(5),1991.3.2(7),sup,Genro/Neto/Irmão/Cunhado/Outro ⊇ Avô/bisavô
+1980.4.3(5),1991.3.2(8),sup,Genro/Neto/Irmão/Cunhado/Outro ⊇ Neto/bisneto
+1980.4.3(5),1991.3.2(10),sup,Genro/Neto/Irmão/Cunhado/Outro ⊇ Irmão ou irmã
+1980.4.3(5),1991.3.2(11),sup,Genro/Neto/Irmão/Cunhado/Outro ⊇ Cunhado(a)
+1980.4.3(5),1991.3.2(12),sup,Genro/Neto/Irmão/Cunhado/Outro ⊇ Outro parente
+1980.4.3(6),1991.3.2(13),eq,Agregado = Agregado(a)
+1980.4.3(7),1991.3.2(14),sup,Pensionista ou Hóspede ⊇ Pensionista
+1980.4.3(8),1991.3.2(15),eq,Empregado = Empregado(a) doméstico(a)
+1980.4.3(9),1991.3.2(16),eq,Parente do empregado = Parente do(a) empregado(a)
+1980.4.3(0),1991.3.2(20),eq,Individual = Individual
+
+1980.4.3(1),2010.5.02(1),eq,Chefe = Pessoa responsável
+1980.4.3(2),2010.5.02(2),sup,Cônjuge ⊇ Cônjuge de sexo diferente
+1980.4.3(2),2010.5.02(3),sup,Cônjuge ⊇ Cônjuge do mesmo sexo
+1980.4.3(3),2010.5.02(4),sup,Filho [ou enteado] ⊇ Filho do responsável e do cônjuge
+1980.4.3(3),2010.5.02(5),sup,Filho [ou enteado] ⊇ Filho somente do responsável
+1980.4.3(3),2010.5.02(6),sup,Filho [ou enteado] ⊇ Enteado(a)
+1980.4.3(4),2010.5.02(8),sup,Pais ou sogros ⊇ Pai/mãe/padrasto/madrasta
+1980.4.3(4),2010.5.02(9),sup,Pais ou sogros ⊇ Sogro(a)
+1980.4.3(5),2010.5.02(7),sup,Genro/Neto/Irmão/Cunhado/Outro ⊇ Genro ou nora
+1980.4.3(5),2010.5.02(10),sup,Genro/Neto/Irmão/Cunhado/Outro ⊇ Neto(a)
+1980.4.3(5),2010.5.02(11),sup,Genro/Neto/Irmão/Cunhado/Outro ⊇ Bisneto(a)
+1980.4.3(5),2010.5.02(12),sup,Genro/Neto/Irmão/Cunhado/Outro ⊇ Irmão ou irmã
+1980.4.3(5),2010.5.02(13),sup,Genro/Neto/Irmão/Cunhado/Outro ⊇ Avô ou avó
+1980.4.3(5),2010.5.02(14),sup,Genro/Neto/Irmão/Cunhado/Outro ⊇ Outro parente
+1980.4.3(6),2010.5.02(15),eq,Agregado = Agregado(a)
+1980.4.3(7),2010.5.02(17),sup,Pensionista ou Hóspede ⊇ Pensionista
+1980.4.3(8),2010.5.02(18),eq,Empregado = Empregado(a) doméstico(a)
+1980.4.3(9),2010.5.02(19),eq,Parente do empregado = Parente do(a) empregado(a)
+1980.4.3(0),2010.5.02(20),eq,Individual = Individual em domicílio coletivo
+
+1991.3.2(1),2010.5.02(1),eq,Chefe = Pessoa responsável
+1991.3.2(2),2010.5.02(2),sup,Cônjuge ⊇ Cônjuge de sexo diferente
+1991.3.2(2),2010.5.02(3),sup,Cônjuge ⊇ Cônjuge do mesmo sexo
+1991.3.2(3),2010.5.02(4),sup,Filho(a) ⊇ Filho do responsável e do cônjuge
+1991.3.2(3),2010.5.02(5),sup,Filho(a) ⊇ Filho somente do responsável
+1991.3.2(4),2010.5.02(6),eq,Enteado(a) = Enteado(a)
+1991.3.2(5),2010.5.02(8),sub,Pai ou mãe ⊆ Pai/mãe/padrasto/madrasta
+1991.3.2(6),2010.5.02(9),eq,Sogro(a) = Sogro(a)
+1991.3.2(7),2010.5.02(13),sup,Avô/bisavô ⊇ Avô ou avó
+1991.3.2(8),2010.5.02(10),sup,Neto/bisneto ⊇ Neto(a)
+1991.3.2(8),2010.5.02(11),sup,Neto/bisneto ⊇ Bisneto(a)
+1991.3.2(10),2010.5.02(12),eq,Irmão ou irmã = Irmão ou irmã
+1991.3.2(11),2010.5.02(14),sub,Cunhado(a) ⊆ Outro parente
+1991.3.2(12),2010.5.02(7),sup,Outro parente ⊇ Genro ou nora
+1991.3.2(13),2010.5.02(15),eq,Agregado(a) = Agregado(a)
+1991.3.2(14),2010.5.02(17),eq,Pensionista = Pensionista
+1991.3.2(15),2010.5.02(18),eq,Empregado(a) doméstico(a) = Empregado(a) doméstico(a)
+1991.3.2(16),2010.5.02(19),eq,Parente do(a) empregado(a) = Parente do(a) empregado(a)
+1991.3.2(20),2010.5.02(20),eq,Individual = Individual em domicílio coletivo
+
+1980.4.35(2),1991.3.53(1),sub,Federal ⊆ Sim
+1980.4.35(4),1991.3.53(1),sub,Estadual ⊆ Sim
+1980.4.35(5),1991.3.53(1),sub,Municipal ⊆ Sim
+1980.4.35(8),1991.3.53(3),eq,Não é = Não é
+
+1980.4.35(8),2010.6.50(3),eq,Não é = Não
+
+1991.3.53(1),2010.6.50(1),sup,Sim ⊇ Sim no trabalho principal
+1991.3.53(1),2010.6.50(2),sup,Sim ⊇ Sim em outro trabalho
+1991.3.53(3),2010.6.50(3),eq,Não é = Não
+
+1991.3.9(1),2010.6.06(1),eq,Branca = Branca
+1991.3.9(2),2010.6.06(2),eq,Preta = Preta
+1991.3.9(3),2010.6.06(3),eq,Amarela = Amarela
+1991.3.9(4),2010.6.06(4),eq,Parda = Parda
+1991.3.9(5),2010.6.06(5),eq,Indígena = Indígena
+
+1980.4.20(1),1991.3.24(1),eq,1ª série = 1ª série
+1980.4.20(2),1991.3.24(2),eq,2ª série = 2ª série
+1980.4.20(3),1991.3.24(3),eq,3ª série = 3ª série
+1980.4.20(4),1991.3.24(4),eq,4ª série = 4ª série
+1980.4.20(5),1991.3.24(5),eq,5ª série = 5ª série
+1980.4.20(6),1991.3.24(6),eq,6ª série = 6ª série
+1980.4.20(7),1991.3.24(7),eq,7ª série = 7ª série
+1980.4.20(8),1991.3.24(8),eq,8ª série = 8ª série
+1980.4.20(0),1991.3.24(0),eq,Nenhuma = Nenhuma
+
+1980.4.20(1),2010.6.30(02),eq,1ª série = Primeira série/Segundo ano
+1980.4.20(2),2010.6.30(03),eq,2ª série = Segunda série/Terceiro ano
+1980.4.20(3),2010.6.30(04),eq,3ª série = Terceira série/Quarto ano
+1980.4.20(4),2010.6.30(05),eq,4ª série = Quarta série/Quinto ano
+1980.4.20(5),2010.6.30(06),eq,5ª série = Quinta série/Sexto ano
+1980.4.20(6),2010.6.30(07),eq,6ª série = Sexta série/Sétimo ano
+1980.4.20(7),2010.6.30(08),eq,7ª série = Sétima série/Oitavo ano
+1980.4.20(8),2010.6.30(09),eq,8ª série = Oitava série/Nono ano
+1980.4.20(0),2010.6.30(10),eq,Nenhuma = Não seriado
+
+1991.3.24(1),2010.6.30(02),eq,1ª série = Primeira série/Segundo ano
+1991.3.24(2),2010.6.30(03),eq,2ª série = Segunda série/Terceiro ano
+1991.3.24(3),2010.6.30(04),eq,3ª série = Terceira série/Quarto ano
+1991.3.24(4),2010.6.30(05),eq,4ª série = Quarta série/Quinto ano
+1991.3.24(5),2010.6.30(06),eq,5ª série = Quinta série/Sexto ano
+1991.3.24(6),2010.6.30(07),eq,6ª série = Sexta série/Sétimo ano
+1991.3.24(7),2010.6.30(08),eq,7ª série = Sétima série/Oitavo ano
+1991.3.24(8),2010.6.30(09),eq,8ª série = Oitava série/Nono ano
+1991.3.24(0),2010.6.30(10),eq,Nenhuma = Não seriado
+
+1980.4.22(0),1991.3.26(0),eq,Nenhum = Nenhum
+1980.4.22(1),1991.3.26(1),eq,Pré-escolar = Pré-escolar
+1980.4.22(2),1991.3.26(2),eq,Alfabetização adultos = Alfabetização adultos
+1980.4.22(3),1991.3.26(3),sub,Supletivo 1º grau escola ⊆ Supletivo 1º grau não seriado
+1980.4.22(5),1991.3.26(3),sub,Supletivo 1º grau TV ⊆ Supletivo 1º grau não seriado
+1980.4.22(4),1991.3.26(4),sub,Supletivo 2º grau escola ⊆ Supletivo 2º grau não seriado
+1980.4.22(6),1991.3.26(4),sub,Supletivo 2º grau TV ⊆ Supletivo 2º grau não seriado
+1980.4.22(7),1991.3.26(5),eq,Vestibular = Pré-vestibular
+1980.4.22(8),1991.3.26(6),eq,Mestrado ou doutorado = Mestrado ou Doutorado
+
+1980.4.9(1),1991.3.11(1),sub,Nasceu cego ⊆ Cegueira
+1980.4.9(3),1991.3.11(1),sub,Cego por acidente ou doença ⊆ Cegueira
+1980.4.9(5),1991.3.11(2),sub,Surdo-mudo ⊆ Surdez
+1980.4.9(7),1991.3.11(4),sub,Paraplégico ⊆ Paralisia das pernas
+1980.4.9(8),1991.3.11(0),sup,Outro ou não tem ⊇ Nenhuma das enumeradas
+1980.4.9(8),1991.3.11(6),sup,Outro ou não tem ⊇ Falta de membro(s)
+1980.4.9(8),1991.3.11(7),sup,Outro ou não tem ⊇ Deficiência mental
+
+1980.4.9(1),2010.6.14(1),sub,Nasceu cego ⊆ Não consegue de modo algum
+1980.4.9(3),2010.6.14(1),sub,Cego por acidente ou doença ⊆ Não consegue de modo algum
+
+1980.4.9(5),2010.6.15(1),sub,Surdo-mudo ⊆ Não consegue de modo algum
+
+1980.4.9(7),2010.6.16(1),sub,Paraplégico ⊆ Não consegue de modo algum
+
+1991.3.11(1),2010.6.14(1),sub,Cegueira ⊆ Não consegue de modo algum
+
+1991.3.11(2),2010.6.15(1),sub,Surdez ⊆ Não consegue de modo algum
+
+1991.3.11(4),2010.6.16(1),sub,Paralisia das pernas ⊆ Não consegue de modo algum
+1991.3.11(5),2010.6.16(1),sub,Paralisia total ⊆ Não consegue de modo algum
+
+1991.3.11(7),2010.6.17(1),sub,Deficiência mental ⊆ Sim
+
+1980.4.13(1),1991.3.14(1),sup,Sim ⊇ Sim e sempre morou neste
+1980.4.13(1),1991.3.14(2),sup,Sim ⊇ Sim mas já morou em outro
+1980.4.13(8),1991.3.14(3),eq,Não = Não nasceu
+
+1980.4.13(1),2010.6.18(1),sup,Sim ⊇ Sim e sempre morou
+1980.4.13(1),2010.6.18(2),sup,Sim ⊇ Sim mas morou em outro município ou país estrangeiro
+1980.4.13(8),2010.6.18(3),eq,Não = Não
+
+1991.3.14(1),2010.6.18(1),eq,Sim e sempre morou neste = Sim e sempre morou
+1991.3.14(2),2010.6.18(2),eq,Sim mas já morou em outro = Sim mas morou em outro município ou país estrangeiro
+1991.3.14(3),2010.6.18(3),eq,Não nasceu = Não
+
+1980.4.4(1),1991.3.3(1),eq,Chefe = Chefe
+1980.4.4(2),1991.3.3(2),eq,Cônjuge = Cônjuge
+1980.4.4(3),1991.3.3(3),sup,Filho [ou enteado] ⊇ Filho(a)
+1980.4.4(3),1991.3.3(4),sup,Filho [ou enteado] ⊇ Enteado(a)
+1980.4.4(4),1991.3.3(5),sup,Pais ou sogros ⊇ Pai ou mãe
+1980.4.4(4),1991.3.3(6),sup,Pais ou sogros ⊇ Sogro(a)
+1980.4.4(5),1991.3.3(7),sup,Genro/Neto/Irmão/Cunhado/Outro ⊇ Avô/bisavô
+1980.4.4(5),1991.3.3(8),sup,Genro/Neto/Irmão/Cunhado/Outro ⊇ Neto/bisneto
+1980.4.4(5),1991.3.3(10),sup,Genro/Neto/Irmão/Cunhado/Outro ⊇ Irmão ou irmã
+1980.4.4(5),1991.3.3(11),sup,Genro/Neto/Irmão/Cunhado/Outro ⊇ Cunhado(a)
+1980.4.4(5),1991.3.3(12),sup,Genro/Neto/Irmão/Cunhado/Outro ⊇ Outro parente
+1980.4.4(6),1991.3.3(13),eq,Agregado = Agregado(a)
+1980.4.4(7),1991.3.3(14),sup,Pensionista ou Hóspede ⊇ Pensionista
+1980.4.4(8),1991.3.3(15),eq,Empregado = Empregado(a) doméstico(a)
+1980.4.4(0),1991.3.3(20),eq,Individual = Individual
+
+1980.4.5(0),1991.3.4(1),eq,Única = Única
+1980.4.5(4),1991.3.4(2),eq,Em coletivo = Domicílio coletivo
+1980.4.5(1),1991.3.4(3),eq,1ª Convivente = 1ª Convivente
+1980.4.5(2),1991.3.4(4),eq,2ª Convivente = 2ª Convivente
+1980.4.5(3),1991.3.4(5),eq,3ª Convivente = 3ª Convivente
+
+1980.4.25(1),1991.3.58(1),eq,Já trabalhou [Procurando] = Já trabalhou [Procurando]
+1980.4.25(2),1991.3.58(2),eq,Nunca trabalhou [Procurando] = Nunca trabalhou [Procurando]
+1980.4.25(3),1991.3.58(3),sup,Aposentado ⊇ Aposentado
+1980.4.25(3),1991.3.58(4),sup,Aposentado ⊇ Pensionista
+1980.4.25(4),1991.3.58(5),eq,Vive de renda = Vive de rendas
+1980.4.25(5),1991.3.58(6),eq,Detento = Detento
+1980.4.25(6),1991.3.58(8),eq,Doente ou inválido = Doente ou inválido
+1980.4.25(7),1991.3.58(7),eq,Estudante = Estudante
+1980.4.25(8),1991.3.58(9),eq,Afazeres domésticos = Afazeres domésticos
+1980.4.25(9),1991.3.58(0),eq,Sem ocupação = Sem ocupação
+
+1980.4.29(1),1991.3.49(1),sub,Volante com intermediário ⊆ Trabalhador agrícola volante
+1980.4.29(2),1991.3.49(1),sub,Volante sem intermediário ⊆ Trabalhador agrícola volante
+1980.4.29(3),1991.3.49(2),eq,Parceiro empregado = Parceiro/meeiro empregado
+1980.4.29(4),1991.3.49(3),eq,Parceiro conta própria = Parceiro/meeiro conta própria
+1980.4.29(5),1991.3.49(10),sub,Parceiro empregador ⊆ Empregador
+1980.4.29(6),1991.3.49(4),sup,Empregado ⊇ Trabalhador doméstico empregado
+1980.4.29(6),1991.3.49(6),sup,Empregado ⊇ Empregado setor privado
+1980.4.29(6),1991.3.49(7),sup,Empregado ⊇ Servidor público
+1980.4.29(6),1991.3.49(8),sup,Empregado ⊇ De empresa estatal
+1980.4.29(7),1991.3.49(5),sup,Conta própria ⊇ Trabalhador doméstico conta própria
+1980.4.29(7),1991.3.49(9),sup,Conta própria ⊇ Conta própria
+1980.4.29(8),1991.3.49(10),eq,Empregador = Empregador
+1980.4.29(0),1991.3.49(11),eq,Sem remuneração = Sem remuneração
+
+1980.4.29(6),2010.6.48(01),sup,Empregado ⊇ Empregado com carteira
+1980.4.29(6),2010.6.48(02),sup,Empregado ⊇ Militar
+1980.4.29(6),2010.6.48(03),sup,Empregado ⊇ Empregado regime jurídico
+1980.4.29(6),2010.6.48(04),sup,Empregado ⊇ Empregado sem carteira
+1980.4.29(7),2010.6.48(05),eq,Conta própria = Conta própria
+1980.4.29(8),2010.6.48(06),eq,Empregador = Empregador
+1980.4.29(0),2010.6.48(07),eq,Sem remuneração = Não remunerado
+
+1991.3.49(3),2010.6.48(05),sub,Parceiro/meeiro conta própria ⊆ Conta própria
+1991.3.49(5),2010.6.48(05),sub,Trabalhador doméstico conta própria ⊆ Conta própria
+1991.3.49(7),2010.6.48(02),sup,Servidor público ⊇ Militar
+1991.3.49(7),2010.6.48(03),sup,Servidor público ⊇ Empregado regime jurídico
+1991.3.49(9),2010.6.48(05),eq,Conta própria = Conta própria
+1991.3.49(10),2010.6.48(06),eq,Empregador = Empregador
+1991.3.49(11),2010.6.48(07),eq,Sem remuneração = Não remunerado
+
+1980.4.40(1),1991.3.49(1),sub,Volante com intermediário ⊆ Trabalhador agrícola volante
+1980.4.40(2),1991.3.49(1),sub,Volante sem intermediário ⊆ Trabalhador agrícola volante
+1980.4.40(3),1991.3.49(2),eq,Parceiro empregado = Parceiro/meeiro empregado
+1980.4.40(4),1991.3.49(3),eq,Parceiro conta própria = Parceiro/meeiro conta própria
+1980.4.40(5),1991.3.49(10),sub,Parceiro empregador ⊆ Empregador
+1980.4.40(6),1991.3.49(4),sup,Empregado ⊇ Trabalhador doméstico empregado
+1980.4.40(6),1991.3.49(6),sup,Empregado ⊇ Empregado setor privado
+1980.4.40(6),1991.3.49(7),sup,Empregado ⊇ Servidor público
+1980.4.40(6),1991.3.49(8),sup,Empregado ⊇ De empresa estatal
+1980.4.40(7),1991.3.49(5),sup,Conta própria ⊇ Trabalhador doméstico conta própria
+1980.4.40(7),1991.3.49(9),sup,Conta própria ⊇ Conta própria
+1980.4.40(8),1991.3.49(10),eq,Empregador = Empregador
+1980.4.40(0),1991.3.49(11),eq,Sem remuneração = Sem remuneração
+
+1980.4.40(6),2010.6.48(01),sup,Empregado ⊇ Empregado com carteira
+1980.4.40(6),2010.6.48(02),sup,Empregado ⊇ Militar
+1980.4.40(6),2010.6.48(03),sup,Empregado ⊇ Empregado regime jurídico
+1980.4.40(6),2010.6.48(04),sup,Empregado ⊇ Empregado sem carteira
+1980.4.40(7),2010.6.48(05),eq,Conta própria = Conta própria
+1980.4.40(8),2010.6.48(06),eq,Empregador = Empregador
+1980.4.40(0),2010.6.48(07),eq,Sem remuneração = Não remunerado
+
+1991.3.45(3),2010.6.41(2),sup,Não trabalhou [12 meses] ⊇ Não [semana de referência]
+
+1991.3.30(1),2010.6.37(1),sup,Vive ou viveu com cônjuge ⊇ Vive atualmente
+1991.3.30(1),2010.6.37(2),sup,Vive ou viveu com cônjuge ⊇ Não mas já viveu antes
+1991.3.30(2),2010.6.37(3),eq,Não [nunca viveu] = Nunca viveu
+
+1991.3.28(1),2010.6.33(02),eq,Alfabetização adultos = Alfabetização jovens e adultos
+1991.3.28(2),2010.6.33(03),eq,Primário/elementar = Antigo primário (elementar)
+1991.3.28(3),2010.6.33(04),eq,Ginasial/médio 1º ciclo = Antigo ginásio (médio 1º ciclo)
+1991.3.28(4),2010.6.33(05),sup,1º grau ⊇ 1º grau 1ª–3ª série
+1991.3.28(4),2010.6.33(06),sup,1º grau ⊇ 1º grau 4ª série
+1991.3.28(4),2010.6.33(07),sup,1º grau ⊇ 1º grau 5ª–8ª série
+1991.3.28(4),2010.6.33(08),sup,1º grau ⊇ Supletivo 1º grau
+1991.3.28(5),2010.6.33(10),eq,2º grau = Ensino médio/2º grau
+1991.3.28(6),2010.6.33(09),eq,Colegial/médio 2º ciclo = Antigo científico/clássico (médio 2º ciclo)
+1991.3.28(7),2010.6.33(11),sup,Superior ⊇ Superior de graduação
+1991.3.28(7),2010.6.33(12),sup,Superior ⊇ Especialização
+1991.3.28(8),2010.6.33(13),sup,Mestrado ou Doutorado ⊇ Mestrado
+1991.3.28(8),2010.6.33(14),sup,Mestrado ou Doutorado ⊇ Doutorado
+
+1980.4.14(1),1991.3.20(1),eq,Urbana = Zona urbana
+1980.4.14(3),1991.3.20(2),eq,Rural = Zona rural
+
+1980.4.21(0),1991.3.25(0),eq,Nenhum = Nenhum
+1980.4.21(3),1991.3.25(1),eq,1º grau = 1º grau
+1980.4.21(4),1991.3.25(2),eq,2º grau = 2º grau
+1980.4.21(6),1991.3.25(4),eq,Supletivo 1º grau = Supletivo 1º grau
+1980.4.21(7),1991.3.25(5),eq,Supletivo 2º grau = Supletivo 2º grau
+1980.4.21(8),1991.3.25(3),sub,Licenciatura plena/Bacharelado ⊆ Superior
+1980.4.21(9),1991.3.25(3),sub,Licenciatura curta ⊆ Superior
+
+1980.4.11(1),2010.6.20(1),eq,Brasileiro nato = Brasileiro nato
+1980.4.11(3),2010.6.20(2),eq,Naturalizado brasileiro = Naturalizado brasileiro
+1980.4.11(5),2010.6.20(3),eq,Estrangeiro = Estrangeiro
