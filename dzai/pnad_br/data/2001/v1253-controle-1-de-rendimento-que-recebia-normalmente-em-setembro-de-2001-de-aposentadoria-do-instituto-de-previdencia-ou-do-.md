@@ -1,0 +1,11 @@
+# Variable 2001.V1253. Controle_1 de rendimento que recebia normalmente, em setembro de 2001, de aposentadoria do Instituto de previdência ou do governo federal
+* (1) Até ½ salário
+* (2) Mais de ½ salário até 1 salário
+* (3) Mais de 1 até 2 salários
+* (4) Mais de 2 até 3 salários
+* (5) Mais de 3 até 5 salários
+* (6) Mais de 5 até 10 salários
+* (7) Mais de 10 até 20 salários
+* (8) Mais de 20 salários
+* (9) Sem declaração
+* () Não aplicável

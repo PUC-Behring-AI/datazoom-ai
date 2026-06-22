@@ -1,0 +1,4 @@
+# Variable 2012.V2027. Tem aparelho de DVD
+* (1) Sim
+* (3) Não
+* () Não aplicável

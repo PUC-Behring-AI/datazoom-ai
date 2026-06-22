@@ -1,0 +1,11 @@
+# Variable 2009.V4743. Faixa de rendimento mensal domiciliar per capita
+* (0) Sem rendimento
+* (1) Até ¼ salário mínimo
+* (2) Mais de ¼ até ½ salário mínimo
+* (3) Mais de ½ até 1 salário mínimo
+* (4) Mais de 1 até 2 salários mínimos
+* (5) Mais de 2 até 3 salários mínimos
+* (6) Mais de 3 até 5 salários mínimos
+* (7) Mais de 5 salários mínimos
+* (99) Sem declaração
+* () Não aplicável

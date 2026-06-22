@@ -1,0 +1,4 @@
+# Variable 2012.V0511. Morou em outro município na Unidade da Federação
+* (1) Sim
+* (3) Não
+* () Não aplicável
