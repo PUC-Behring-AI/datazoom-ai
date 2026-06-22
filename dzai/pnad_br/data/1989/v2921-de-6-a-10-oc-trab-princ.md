@@ -1,0 +1,3 @@
+# Variable 1989.V2921. DE 6 A 10 OC TRAB PRINC
+* (3) SIM
+* () NAO APLICAVEL

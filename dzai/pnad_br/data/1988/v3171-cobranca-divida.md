@@ -1,0 +1,5 @@
+# Variable 1988.V3171. COBRANCA DIVIDA
+* (1) SIM
+* (3) NAO
+* (9) IGNORADO
+* () NAO APLICAVEL

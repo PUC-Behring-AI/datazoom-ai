@@ -1,0 +1,3 @@
+# Variable 1988.V7302. TELEVISOR EM CORES
+* (11) TEM
+* () NAO TEM

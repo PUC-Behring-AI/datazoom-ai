@@ -1,0 +1,5 @@
+# Variable 1983.V514. TOMOU PROV 2 MESES
+* (2) SIM
+* (4) NAO
+* (9) SEM DECLARACAO
+* () MENOR 10 ANOS

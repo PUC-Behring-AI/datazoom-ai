@@ -1,0 +1,3 @@
+# Variable 1985.V5282. RECEBE ABONO PERM.
+* (3) SIM
+* () NÃO APLICAVEL

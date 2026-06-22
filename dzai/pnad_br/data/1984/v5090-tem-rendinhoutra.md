@@ -1,0 +1,3 @@
+# Variable 1984.V5090. TEM REN.DINH.OUTRA
+* (1) SIM
+* () NAO APLICAVEL

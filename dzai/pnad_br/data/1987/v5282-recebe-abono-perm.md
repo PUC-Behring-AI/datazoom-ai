@@ -1,0 +1,3 @@
+# Variable 1987.V5282. RECEBE ABONO PERM
+* (3) SIM
+* () NAO/MENOR 10 A

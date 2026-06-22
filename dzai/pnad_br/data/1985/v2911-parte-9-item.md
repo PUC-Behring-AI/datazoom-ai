@@ -1,0 +1,7 @@
+# Variable 1985.V2911. PARTE 9 ITEM
+* (1) DE 1 A 3 DIAS
+* (3) DE 4 A 7 DIAS
+* (5) 8 DIAS OU MAIS
+* (7) NÃO
+* (9) SEM DECLARAÇÃO
+* () NAO INFORMADO

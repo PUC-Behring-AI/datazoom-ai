@@ -1,0 +1,3 @@
+# Variable 1989.V3621. DE 6 A 10 OCUP ULT TRAB
+* (3) SIM
+* () NAO APLICAVEL

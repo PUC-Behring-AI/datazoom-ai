@@ -1,0 +1,3 @@
+# Variable 1988.V7292. MAQUINA DE LAVAR/SECAR
+* (10) TEM
+* () NAO TEM

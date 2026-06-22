@@ -1,0 +1,5 @@
+# Variable 1982.V6806. TURNO
+* (1) MANHA-TARDE
+* (3) NOITE
+* (9) DESCONHECE
+* () NÃO APLICAVEL

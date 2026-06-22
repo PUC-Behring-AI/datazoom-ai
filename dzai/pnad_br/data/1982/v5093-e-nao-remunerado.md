@@ -1,0 +1,3 @@
+# Variable 1982.V5093. E NÃO REMUNERADO
+* (7) SIM
+* () NÃO/MENOR 10 A

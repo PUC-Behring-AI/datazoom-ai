@@ -1,0 +1,5 @@
+# Variable 1984.V2319. PERDEU GEST. < 7 MESES
+* (1) SIM
+* (3) NAO
+* (9) IGNORADO
+* () NAO APLICAVEL

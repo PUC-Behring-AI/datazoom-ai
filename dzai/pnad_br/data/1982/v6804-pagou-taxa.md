@@ -1,0 +1,5 @@
+# Variable 1982.V6804. PAGOU TAXA
+* (1) SIM
+* (3) NAO
+* (9) DESCONHECE
+* () NÃO APLICAVEL

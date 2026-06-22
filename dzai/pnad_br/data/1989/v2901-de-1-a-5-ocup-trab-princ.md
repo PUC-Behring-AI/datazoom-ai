@@ -1,0 +1,3 @@
+# Variable 1989.V2901. DE 1 A 5 OCUP TRAB PRINC
+* (1) SIM
+* () NAO APLICAVEL

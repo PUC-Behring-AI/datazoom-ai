@@ -1,0 +1,4 @@
+# Variable 1983.V303. SEXO
+* (1) HOMEM
+* (3) MULHER
+* () NAO APLICAVEL

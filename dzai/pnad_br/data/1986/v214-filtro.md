@@ -1,0 +1,5 @@
+# Variable 1986.V214. FILTRO
+* (1) TEM
+* (3) NAO TEM
+* (9) SEM DECLARACAO
+* () NAO APLICAVEL

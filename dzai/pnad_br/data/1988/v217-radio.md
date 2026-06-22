@@ -1,0 +1,5 @@
+# Variable 1988.V217. RADIO
+* (1) TEM
+* (3) NAO TEM
+* (9) SEM DECLARACAO
+* () NAO APLICAVEL

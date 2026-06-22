@@ -1,0 +1,5 @@
+# Variable 1984.V2309. TEVE FILHO NASC. VIVO
+* (2) SIM
+* (4) NAO
+* (9) IGNORADO
+* () NAO APLICAVEL

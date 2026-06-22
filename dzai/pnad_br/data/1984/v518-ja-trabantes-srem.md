@@ -1,0 +1,5 @@
+# Variable 1984.V518. JA TRAB.ANTES S/REM.
+* (1) SIM
+* (3) NAO
+* (9) SEM DECLARACAO
+* () NAO APLICAVEL

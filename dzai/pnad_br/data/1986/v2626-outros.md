@@ -1,0 +1,5 @@
+# Variable 1986.V2626. OUTROS
+* (5) SIM
+* (6) NAO
+* (9) OMISSAO DADO
+* () NAO APLICAVEL

@@ -1,0 +1,5 @@
+# Variable 1985.V2705. VOLTA CASA
+* (1) SIM
+* (3) NÃO
+* (9) SEM DECLARAÇÃO
+* () NAO INFORMADO

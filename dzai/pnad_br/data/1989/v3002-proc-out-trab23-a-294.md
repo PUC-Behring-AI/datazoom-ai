@@ -1,0 +1,5 @@
+# Variable 1989.V3002. PROC OUT TRAB(23 A 29/4)
+* (1) SIM
+* (3) NAO
+* (9) IGNORADO
+* () NAO APLICAVEL

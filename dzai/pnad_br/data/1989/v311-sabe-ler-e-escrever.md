@@ -1,0 +1,5 @@
+# Variable 1989.V311. SABE LER E ESCREVER
+* (1) SIM
+* (3) NAO
+* (9) SEM DECLARACAO
+* () MENOR 5 ANOS

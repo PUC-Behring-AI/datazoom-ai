@@ -1,0 +1,5 @@
+# Variable 1987.V215. FOGAO
+* (2) TEM
+* (4) NAO TEM
+* (9) SEM DECLARACAO
+* () NAO APLICAVEL

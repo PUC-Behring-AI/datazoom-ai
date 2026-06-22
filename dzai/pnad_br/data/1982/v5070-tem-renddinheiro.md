@@ -1,0 +1,3 @@
+# Variable 1982.V5070. TEM REND.DINHEIRO
+* (2) SIM
+* () NÃO/MENOR 10 A

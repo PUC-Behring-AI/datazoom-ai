@@ -1,0 +1,10 @@
+# Variable 1985.V3102. ANOS COMEÇOU
+* (00) MENOS DE 1 ANO
+* (01) 1 ANO
+* (02) 2 ANOS
+* (03) 3 ANOS
+* (04) 4 ANOS
+* (05) 5 ANOS
+* (06) 6 ANOS
+* (99) SEM DECLARAÇÃO
+* () NAO INFORMADO

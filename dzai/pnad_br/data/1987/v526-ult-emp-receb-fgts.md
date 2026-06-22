@@ -1,0 +1,5 @@
+# Variable 1987.V526. ULT EMP RECEB FGTS
+* (1) SIM
+* (3) NAO
+* (9) SEM DECLARACAO
+* () MENOR 10 ANOS
