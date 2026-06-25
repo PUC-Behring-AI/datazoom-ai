@@ -1,1 +1,0 @@
-# Variable 1977.V2. UNIDADE DA FEDERAÇÃO
