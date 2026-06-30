@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import itertools
 import logging
 import os
 import pathlib
@@ -16,7 +17,16 @@ from . import __description__, __version__
 from .model import Question
 from .task import Task
 from .task.classification import BulkClassification, Classification
-from .typing import Any, Final, override, Sequence, TypeVar
+from .typing import (
+    Any,
+    Callable,
+    Final,
+    Iterable,
+    Iterator,
+    override,
+    Sequence,
+    TypeVar,
+)
 
 T = TypeVar('T')
 
@@ -239,6 +249,38 @@ def list_() -> None:
         headers=('task', 'description')))
 
 
+@task.command(help='Runs answer pair match task.')
+@arg_question
+@opt_ground_truth
+@opt_ground_truth_fallback_label
+@opt_language
+@opt_model
+@opt_output
+@opt_seed
+@opt_temperature
+def answer_pair_match(
+        question: Sequence[Question],
+        output: pathlib.Path | None,
+        **kwargs: Any
+) -> None:
+    from .task import AnswerPairMatch
+    if not question:
+        raise click.BadArgumentUsage('no question')
+    if len(question) % 2 != 0:
+        raise click.BadArgumentUsage(
+            f'odd number of questions: {len(question)}')
+    question_pairs = list(_iterate_question_pairs(question))
+    answers_pairs = list(itertools.chain(
+        *[itertools.product(p.items, q.items) for p, q in question_pairs]))
+    _do_run(
+        task=_make_bulk_classification_task(
+            AnswerPairMatch, answers_pairs, **kwargs),  # pyright: ignore
+        format_input=lambda t: (
+            f'{t[0].parent.label}({t[0].label})',  # type: ignore
+            f'{t[1].parent.label}({t[1].label})'),  # type: ignore
+        output=output)
+
+
 @task.command(help='Runs question pair match task.')
 @arg_question
 @opt_ground_truth
@@ -259,9 +301,13 @@ def question_pair_match(
     if len(question) % 2 != 0:
         raise click.BadArgumentUsage(
             f'odd number of questions: {len(question)}')
-    task = _make_bulk_classification_task(
-        QuestionPairMatch, list(_iterate_question_pairs(question)), **kwargs)
-    _do_run(task, output)
+    _do_run(
+        task=_make_bulk_classification_task(
+            QuestionPairMatch,
+            list(_iterate_question_pairs(question)),
+            **kwargs),
+        format_input=lambda t: (t[0].label, t[1].label),
+        output=output)
 
 
 def _iterate_question_pairs(
@@ -296,8 +342,11 @@ def question_theme(
         raise click.BadParameter('--theme is missing')
     else:
         from .task import QuestionTheme
-        _do_run(_make_bulk_classification_task(
-            QuestionTheme, question, theme, **kwargs), output)
+        _do_run(
+            task=_make_bulk_classification_task(
+                QuestionTheme, question, theme, **kwargs),
+            format_input=lambda q: (q.label,),
+            output=output)
 
 
 @task.command(name='question-yes/no', help='Runs question yes/no task.')
@@ -315,8 +364,11 @@ def question_yes_no(
         **kwargs: Any
 ) -> None:
     from .task import QuestionYesNoStrict
-    _do_run(_make_bulk_classification_task(
-        QuestionYesNoStrict, question, **kwargs), output)
+    _do_run(
+        task=_make_bulk_classification_task(
+            QuestionYesNoStrict, question, **kwargs),
+        format_input=lambda q: (q.label,),
+        output=output)
 
 
 def _make_bulk_classification_task(
@@ -350,8 +402,9 @@ def _load_ground_truth(
 
 
 def _do_run(
-        task: Task,
-        output: pathlib.Path | None,
+        task: BulkClassification[T],
+        format_input: Callable[[T], Iterable[str]] | None = None,
+        output: pathlib.Path | None = None
 ) -> None:
     results = task.run()
     if output:
@@ -362,12 +415,15 @@ def _do_run(
                 fp.write(results.to_json(indent=2))
                 fp.write('\n')
     elif isinstance(results, BulkClassification.Results):
-        assert results.output is not None
-        for res in results.output:
+        def it(i: int, res: Classification.Results) -> Iterator[str]:
+            if format_input is not None:
+                yield from format_input(task.input[i])
+            yield res.output if res.output is not None else '*error*'
             if res.true_label is not None:
-                click.echo(f'{res.output}  [expected: {res.true_label}]')
-            else:
-                click.echo(res.output)
+                yield f'expected:{res.true_label}'
+        assert results.output is not None
+        for i, res in enumerate(results.output):
+            click.echo('\t'.join(it(i, res)))
     else:
         raise RuntimeError('should not get here')
 
