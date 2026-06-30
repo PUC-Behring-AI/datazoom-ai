@@ -260,8 +260,20 @@ def question_pair_match(
         raise click.BadArgumentUsage(
             f'odd number of questions: {len(question)}')
     task = _make_bulk_classification_task(
-        QuestionPairMatch, list(zip(question, question[1:])), **kwargs)
+        QuestionPairMatch, list(_iterate_question_pairs(question)), **kwargs)
     _do_run(task, output)
+
+
+def _iterate_question_pairs(
+        question: Sequence[Question]
+) -> Iterator[tuple[Question, Question]]:
+    assert len(question) % 2 == 0
+    it = iter(question)
+    while True:
+        try:
+            yield next(it), next(it)
+        except StopIteration:
+            break
 
 
 @task.command(help='Run question theme task.')
