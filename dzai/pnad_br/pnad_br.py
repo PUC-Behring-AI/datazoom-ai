@@ -194,34 +194,29 @@ class PnadBR:
     # TODO: CHECK YEARS
 
     @functools.cached_property
-    def V1970(self) -> Set[Variable]:
-        """The 1970 variables."""
-        return set(self.variables_by_year[1970])
+    def V1976(self) -> Set[Variable]:
+        """The 1976 variables."""
+        return set(self.variables_by_year[1976])
 
     @functools.cached_property
-    def V1980(self) -> Set[Variable]:
-        """The 1980 variables."""
-        return set(self.variables_by_year[1980])
+    def V1977(self) -> Set[Variable]:
+        """The 1977 variables."""
+        return set(self.variables_by_year[1977])
 
     @functools.cached_property
-    def V1991(self) -> Set[Variable]:
-        """The 1991 variables."""
-        return set(self.variables_by_year[1991])
+    def V1978(self) -> Set[Variable]:
+        """The 1978 variables."""
+        return set(self.variables_by_year[1978])
 
     @functools.cached_property
-    def V2000(self) -> Set[Variable]:
-        """The 2000 variables."""
-        return set(self.variables_by_year[2000])
+    def V1979(self) -> Set[Variable]:
+        """The 1979 variables."""
+        return set(self.variables_by_year[1979])
 
     @functools.cached_property
-    def V2010(self) -> Set[Variable]:
-        """The 2010 variables."""
-        return set(self.variables_by_year[2010])
-
-    @functools.cached_property
-    def V2022(self) -> Set[Variable]:
-        """The 2022 variables."""
-        return set(self.variables_by_year[2022])
+    def V1981(self) -> Set[Variable]:
+        """The 1981 variables."""
+        return set(self.variables_by_year[1981])
 
     class ValuePairMatch1(
             WPM1,
@@ -259,7 +254,7 @@ class PnadBR:
                 cls,
                 fallback_label: WPM1.TLabel | None = None,
                 fallback_label_years: Iterable[int] = (
-                    1970, 1980, 1991, 2000, 2010, 2022)
+                    1976, 1977, 1978, 1979, 1981)
         ) -> PnadBR.ValuePairMatch1.GroundTruth:
             """The "common-sense" ground-truth."""
             gt = cls.GroundTruth._load_ground_truth_csv(
@@ -332,8 +327,7 @@ class PnadBR:
                 cls,
                 fallback_label: VPM1.TLabel | None = None,
                 fallback_label_years: Iterable[int] = (
-                    1970, 1980, 1991, 2000, 2010, 2022
-                )
+                    1976, 1977, 1978, 1979, 1981)
         ) -> PnadBR.VariablePairMatch1.GroundTruth:
             """The "common-sense" ground-truth."""
             gt = cls.GroundTruth._load_ground_truth_csv(
@@ -409,7 +403,7 @@ class PnadBR:
                 cls,
                 fallback_label: VT1.TLabel | None = None,
                 fallback_label_years: Iterable[int] = (
-                    1970, 1980, 1991, 2000, 2010, 2022)
+                    1976, 1977, 1978)
         ) -> PnadBR.VariableTheme1.GroundTruth:
             """The "common-sense" ground-truth."""
             gt = cls.GroundTruth._load_ground_truth_csv(
@@ -478,7 +472,8 @@ class PnadBR:
         def common_sense_ground_truth(
                 cls,
                 fallback_label: VT1.TLabel | None = None,
-                fallback_label_years: Iterable[int] = (2010, 2022)
+                fallback_label_years: Iterable[int] = (
+                    1976, 1977, 1978, 1979, 1981)
         ) -> PnadBR.VariableThemeMoreThemes1.GroundTruth:
             """The "common-sense" ground-truth."""
             gt = cls.GroundTruth._load_ground_truth_csv(
@@ -548,7 +543,7 @@ class PnadBR:
                 cls,
                 fallback_label: VYN1.TLabel | None = None,
                 fallback_label_years: Iterable[int] = (
-                    1970, 1980, 1991, 2000, 2010, 2022)
+                    1976, 1977, 1978)
         ) -> PnadBR.VariableYesNo1.GroundTruth:
             """The "common-sense" ground-truth."""
             gt = cls.GroundTruth._load_ground_truth_csv(
@@ -620,7 +615,7 @@ class PnadBR:
                 cls,
                 fallback_label: VYNS1.TLabel | None = None,
                 fallback_label_years: Iterable[int] = (
-                    1970, 1980, 1991, 2000, 2010, 2022)
+                    1976, 1977, 1978, 1979, 1981)
         ) -> PnadBR.VariableYesNoStrict1.GroundTruth:
             """The "common-sense" ground-truth."""
             gt = cls.GroundTruth._load_ground_truth_csv(
