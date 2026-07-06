@@ -1,0 +1,5 @@
+# Variable 1983.V2207. VAI PROCURAR TRA
+* (1) SIM
+* (3) NAO
+* (9) IGNORADO
+* () NAO APLICAVEL

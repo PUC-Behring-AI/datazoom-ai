@@ -1,0 +1,5 @@
+# Variable 1982.V6813. COMPROU LIVROS
+* (2) SIM
+* (4) NAO
+* (9) DESCONHECE
+* () NÃO APLICAVEL

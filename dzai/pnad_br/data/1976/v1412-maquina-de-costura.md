@@ -1,0 +1,5 @@
+# Variable 1976.V1412. MÁQUINA DE COSTURA
+* () NÃO APLICAVEL
+* (1) TEM
+* (2) NÃO TÊM
+* (9) SEM DECLARAÇÃO

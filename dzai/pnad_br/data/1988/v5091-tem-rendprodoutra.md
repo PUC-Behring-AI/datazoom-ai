@@ -1,0 +1,3 @@
+# Variable 1988.V5091. TEM REND.PROD.OUTRA
+* (3) SIM
+* () NAO/MENOR 10 A.

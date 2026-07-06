@@ -1,0 +1,3 @@
+# Variable 1976.V2699. CHEFE ATIVO NA SEMANA
+* (0) NÃO
+* (1) SIM

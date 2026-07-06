@@ -1,0 +1,5 @@
+# Variable 1982.V216. GELADEIRA
+* (1) TEM
+* (3) NÃO TEM
+* (9) SEM DECLARAÇÃO
+* () NÃO APLICAVEL

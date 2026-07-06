@@ -1,0 +1,3 @@
+# Variable 1982.V5281. RECEBE PENSÃO
+* (2) SIM
+* () NÃO/MENOR 10 A

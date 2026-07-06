@@ -1,0 +1,3 @@
+# Variable 1982.V5282. RECEBE ABONO PERM149
+* (3) SIM
+* () NÃO/MENOR 10 A

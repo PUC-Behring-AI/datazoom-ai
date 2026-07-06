@@ -1,0 +1,4 @@
+# Variable 1981.V6905. TEVE GASTOS COM SAUDE?
+* (2) SIM
+* (4) NAO
+* () NAO APLICAVEL

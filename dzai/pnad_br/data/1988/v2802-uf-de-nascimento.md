@@ -1,0 +1,30 @@
+# Variable 1988.V2802. UF DE NASCIMENTO
+* (01) RO
+* (02) AC
+* (03) AM
+* (04) RR
+* (05) PA
+* (06) AP
+* (07) MA
+* (08) PI
+* (09) CE
+* (10) RN
+* (11) PB
+* (12) PE
+* (13) AL
+* (14) RN
+* (15) SE
+* (16) BA
+* (17) MG
+* (18) ES
+* (19) RJ
+* (20) SP
+* (21) PR
+* (22) SC
+* (23) RS
+* (24) MS
+* (25) MT
+* (26) GO
+* (27) DF
+* (99) IGNORADO
+* () NAO APLICAVEL

@@ -1,0 +1,3 @@
+# Variable 1979.V1152. SITUAÇÃO DO DOMICÍLIO
+* (1) URBANO
+* (2) RURAL

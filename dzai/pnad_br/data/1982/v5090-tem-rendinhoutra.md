@@ -1,0 +1,3 @@
+# Variable 1982.V5090. TEM REN.DINH.OUTRA
+* (1) SIM
+* () NÃO/MENOR 10 A

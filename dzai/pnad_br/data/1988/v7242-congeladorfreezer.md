@@ -1,0 +1,3 @@
+# Variable 1988.V7242. CONGELADOR(FREEZER)
+* (05) TEM
+* () NAO TEM

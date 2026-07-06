@@ -1,0 +1,5 @@
+# Variable 1985.V2403. NASCIDO VIVO
+* (2) SIM
+* (4) NAO
+* (9) SEM DECLARAÇÃO
+* () NAO INFORMADO

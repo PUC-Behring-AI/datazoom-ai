@@ -1,0 +1,13 @@
+# Variable 2005.V0104. Tipo de entrevista
+* (1) Realizada [TIPO A]
+* (2) Fechada [TIPO A]
+* (3) Recusa [TIPO A]
+* (4) Outra [TIPO A]
+* (5) Em condições de ser habitada [TIPO B UNIDADE  VAGA]
+* (6) Uso ocasional [TIPO B UNIDADE  VAGA]
+* (7) Construção ou reforma [TIPO B UNIDADE  VAGA]
+* (8) Em ruínas [TIPO B UNIDADE  VAGA]
+* (9) Demolida [TIPO C UNIDADE INEXISTENTE]
+* (10) Não foi encontrada [TIPO C UNIDADE INEXISTENTE]
+* (11) Não residencial [TIPO C UNIDADE INEXISTENTE]
+* (12) Fora do setor [TIPO C UNIDADE INEXISTENTE]

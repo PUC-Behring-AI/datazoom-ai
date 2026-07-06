@@ -1,0 +1,3 @@
+# Variable 1985.V5283. RECEBE ALUGUEL
+* (4) SIM
+* () NÃO APLICAVEL

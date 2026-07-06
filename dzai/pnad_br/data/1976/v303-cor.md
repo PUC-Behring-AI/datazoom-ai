@@ -1,0 +1,6 @@
+# Variable 1976.V303. COR
+* (1) BRANCA
+* (2) PRETA
+* (3) AMARELA
+* (4) PARDA
+* (5) NÃO INFORMOU

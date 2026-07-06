@@ -1,0 +1,5 @@
+# Variable 1985.V3106. CRECHE PAGA
+* (2) SIM
+* (4) NÃO
+* (9) SEM DECLARAÇÃO
+* () NAO INFORMADO

@@ -1,0 +1,4 @@
+# Variable 1981.V408. SAUDE – PAGAMENTOS
+* (2) SIM
+* (4) NAO
+* () NAO APLICAVEL

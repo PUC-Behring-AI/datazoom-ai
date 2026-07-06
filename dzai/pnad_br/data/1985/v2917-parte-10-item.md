@@ -1,0 +1,5 @@
+# Variable 1985.V2917. PARTE 10 ITEM
+* (2) SIM
+* (4) NÃO
+* (9) SEM DECLARAÇÃO
+* () NAO INFORMADO

@@ -1,0 +1,5 @@
+# Variable 1988.V2702. CONTA EM BANCO
+* (1) SIM
+* (3) NAO
+* (9) IGNORADO
+* () NAO APLICAVEL

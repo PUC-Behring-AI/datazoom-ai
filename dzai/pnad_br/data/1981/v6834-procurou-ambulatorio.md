@@ -1,0 +1,3 @@
+# Variable 1981.V6834. PROCUROU AMBULATORIO?
+* (7) SIM
+* () NAO

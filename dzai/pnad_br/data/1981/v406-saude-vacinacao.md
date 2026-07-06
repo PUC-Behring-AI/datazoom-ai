@@ -1,0 +1,4 @@
+# Variable 1981.V406. SAUDE – VACINAÇÃO
+* (2) SIM
+* (4) NAO
+* () NAO APLICAVEL

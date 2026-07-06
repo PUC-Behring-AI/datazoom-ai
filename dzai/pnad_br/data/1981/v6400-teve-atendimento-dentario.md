@@ -1,0 +1,3 @@
+# Variable 1981.V6400. TEVE ATENDIMENTO DENTARIO?
+* (1) SIM
+* () NAO

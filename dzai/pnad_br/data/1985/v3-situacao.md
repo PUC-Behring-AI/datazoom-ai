@@ -1,0 +1,5 @@
+# Variable 1985.V3. SITUAÇÃO
+* (1) URBANA
+* (3) CONGL.URBANO
+* (5) RURAL
+* (7) CONGL.RURAL

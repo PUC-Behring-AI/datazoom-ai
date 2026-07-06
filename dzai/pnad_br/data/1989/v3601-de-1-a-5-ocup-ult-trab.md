@@ -1,0 +1,3 @@
+# Variable 1989.V3601. DE 1 A 5 OCUP ULT TRAB
+* (1) SIM
+* () NAO APLICAVEL

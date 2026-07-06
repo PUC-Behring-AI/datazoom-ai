@@ -1,0 +1,3 @@
+# Variable 1983.V5284. RECEBE OUTRAS
+* (5) SIM
+* () NAO/MENOR 10 A

@@ -1,0 +1,21 @@
+# Variable 1985.V2664. ANOS DEIXOU MÃE-F17
+* (00) MENOS DE 1 ANO
+* (01) 1 ANO
+* (02) 2 ANOS
+* (03) 3 ANOS
+* (04) 4 ANOS
+* (05) 5 ANOS
+* (06) 6 ANOS
+* (07) 7 ANOS
+* (08) 8 ANOS
+* (09) 9 ANOS
+* (10) 10 ANOS
+* (11) 11 ANOS
+* (12) 12 ANOS
+* (13) 13 ANOS
+* (14) 14 ANOS
+* (15) 15 ANOS
+* (16) 16 ANOS
+* (17) 17 ANOS
+* (99) SEM DECLARAÇÃO
+* () NAO INFORMADO

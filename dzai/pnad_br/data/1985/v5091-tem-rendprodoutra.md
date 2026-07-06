@@ -1,0 +1,3 @@
+# Variable 1985.V5091. TEM REND.PROD.OUTRA
+* (3) SIM
+* () NÃO APLICAVEL

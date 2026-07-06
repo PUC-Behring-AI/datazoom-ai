@@ -1,0 +1,5 @@
+# Variable 1982.V526. ULT.EMP.RECEB.FGTS
+* (1) SIM
+* (3) NÃO
+* (9) SEM DECLARAÇÃO
+* () MENOR 10 ANOS

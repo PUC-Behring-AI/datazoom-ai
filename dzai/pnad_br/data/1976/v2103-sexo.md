@@ -1,0 +1,3 @@
+# Variable 1976.V2103. SEXO
+* (1) HOMEM
+* (2) MULHER

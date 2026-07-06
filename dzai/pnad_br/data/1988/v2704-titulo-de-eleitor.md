@@ -1,0 +1,5 @@
+# Variable 1988.V2704. TITULO DE ELEITOR
+* (1) SIM
+* (3) NAO
+* (9) IGNORADO
+* () NAO APLICAVEL

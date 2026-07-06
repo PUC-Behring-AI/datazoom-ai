@@ -1,0 +1,5 @@
+# Variable 1982.V7112. ESCOLA PUBL. OU PART.
+* (2) SIM
+* (4) NAO
+* (9) DESCONHECE
+* () NÃO APLICAVEL

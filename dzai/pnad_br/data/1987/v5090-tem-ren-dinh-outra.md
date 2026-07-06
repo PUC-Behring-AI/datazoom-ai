@@ -1,0 +1,3 @@
+# Variable 1987.V5090. TEM REN DINH OUTRA
+* (1) SIM
+* () NAO/MENOR 10 A

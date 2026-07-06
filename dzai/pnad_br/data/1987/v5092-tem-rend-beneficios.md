@@ -1,0 +1,3 @@
+# Variable 1987.V5092. TEM REND BENEFICIOS
+* (5) SIM
+* () NAO/MENOR 10 A

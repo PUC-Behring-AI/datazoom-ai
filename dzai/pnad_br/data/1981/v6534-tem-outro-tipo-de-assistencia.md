@@ -1,0 +1,3 @@
+# Variable 1981.V6534. TEM OUTRO TIPO DE ASSISTENCIA?
+* (7) SIM
+* () NAO

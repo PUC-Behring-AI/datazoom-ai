@@ -1,0 +1,5 @@
+# Variable 1981.V215. FOGÃO
+* (2) TEM
+* (4) NAO TEM
+* (9) SEM DECLARACAO
+* () NAO APLICAVEL

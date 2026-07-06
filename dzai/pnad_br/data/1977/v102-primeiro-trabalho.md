@@ -1,0 +1,5 @@
+# Variable 1977.V102. PRIMEIRO TRABALHO?
+* () NÃO APLICAVEL
+* (1) SIM
+* (2) NÃO
+* (9) SEM DECLARAÇÃO

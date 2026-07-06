@@ -1,0 +1,4 @@
+# Variable 2012.V9093. Setor do emprego nesse trabalho secundário
+* (1) Privado
+* (3) Público
+* () Não aplicável

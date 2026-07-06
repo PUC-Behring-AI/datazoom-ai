@@ -1,0 +1,3 @@
+# Variable 1982.V5284. RECEBE OUTRAS
+* (5) SIM
+* () NÃO/MENOR 10 A

@@ -1,0 +1,4 @@
+# Variable 1981.V404. SAUDE – DEFICIENTES
+* (2) SIM
+* (4) NAO
+* () NAO APLICAVEL

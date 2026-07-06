@@ -1,0 +1,5 @@
+# Variable 1977.V31. SITUAÇÃO ANTERIOR
+* () NÃO APLICAVEL
+* (1) URBANA
+* (2) RURAL
+* (9) SEM DECLARAÇÃO

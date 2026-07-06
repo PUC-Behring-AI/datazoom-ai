@@ -1,0 +1,3 @@
+# Variable 1988.V7252. FERRO DE PASSAR ROUPA
+* (06) TEM
+* () NAO TEM

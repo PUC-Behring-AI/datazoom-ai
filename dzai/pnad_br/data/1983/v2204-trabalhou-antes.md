@@ -1,0 +1,5 @@
+# Variable 1983.V2204. TRABALHOU ANTES
+* (1) SIM
+* (3) NAO
+* (9) IGNORADO
+* () NAO APLICAVEL

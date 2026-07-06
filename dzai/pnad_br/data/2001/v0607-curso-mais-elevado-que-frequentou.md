@@ -1,0 +1,13 @@
+# Variable 2001.V0607. Curso mais elevado que freqüentou
+* (0) Ignorado
+* (1) Elementar (primário)
+* (2) Médio 1º ciclo (ginasial, etc)
+* (3) Médio 2º ciclo (científico, clássico, etc)
+* (4) 1º grau
+* (5) 2º grau
+* (6) Superior
+* (7) Mestrado ou doutorado
+* (8) Alfabetização de adultos
+* (9) Creche
+* (10) Pré-escolar
+* () Não aplicável

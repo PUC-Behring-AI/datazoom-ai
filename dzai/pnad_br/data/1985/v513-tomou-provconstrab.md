@@ -1,0 +1,5 @@
+# Variable 1985.V513. TOMOU PROV.CONS.TRAB
+* (1) SIM
+* (3) NÃO
+* (9) SEM DECLARAÇÃO
+* () NÃO APLICAVEL

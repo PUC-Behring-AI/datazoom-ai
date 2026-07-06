@@ -1,0 +1,3 @@
+# Variable 1976.V2804. A MÃE PERTENCE AO QUESTIONARIO?
+* (0) NÃO
+* (1) SIM

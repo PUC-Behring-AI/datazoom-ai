@@ -1,0 +1,3 @@
+# Variable 1982.V5071. TEM REND.PROD.MERC67
+* (4) SIM
+* () NÃO/MENOR 10 A

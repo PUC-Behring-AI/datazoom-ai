@@ -1,0 +1,3 @@
+# Variable 1984.V5284. RECEBE OUTRAS
+* (5) SIM
+* () NAO APLICAVEL
