@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import dataclasses
 
+import pandas
+
 from ..model import Variable
 from ..typing import Any, Iterator, override, Self, Sequence
 from .classification import BulkClassification as BulkC
@@ -14,10 +16,7 @@ from .task import Task
 
 class VariableTheme1(
         C[Variable],
-        task_name='variable-theme1',
-        default_prompt_templates={
-        'pt': 'variable-theme-pt.mustache',
-        'en': 'variable-theme-en.mustache'}):
+        task_name='variable-theme1'):
     """Theme test."""
 
     # This is overwritten in the constructor.
@@ -41,10 +40,8 @@ class VariableTheme1(
     class GroundTruth(C.GroundTruth[Variable]):
         """Variable theme ground-truth mapping."""
 
-        def to_dataframe(self) -> Any:
-            """Converts ground-truth to data frame."""
-            import pandas
-
+        @override
+        def to_dataframe(self) -> pandas.DataFrame:
             def it() -> Iterator[dict[str, Any]]:
                 for variable, label in self.items():
                     yield {
@@ -53,17 +50,6 @@ class VariableTheme1(
                             single_line=True),
                         'label': label}
             return pandas.DataFrame(list(it()))
-
-        def to_summary_dataframe(self) -> Any:
-            """Converts ground-truth to summary data frame."""
-            import pandas
-            df = self.to_dataframe()
-            return pandas.concat(
-                [df['label'].value_counts(),
-                 df['label'].value_counts(normalize=True)], axis=1)
-
-        def _repr_markdown_(self) -> Any:
-            return self.to_summary_dataframe().to_markdown()
 
     @dataclasses.dataclass(kw_only=True)
     class Results(C.Results):
@@ -128,7 +114,9 @@ class VariableTheme1(
     @override
     def _make_results(self, **kwargs: Any) -> C.Results:
         return super()._make_results(
-            variable=self.input, themes=self.themes, **kwargs)
+            variable=self.input,
+            themes=self.themes,
+            **kwargs)
 
 
 class VariableTheme(
@@ -152,7 +140,6 @@ class VariableTheme(
     class Results(
             BulkC.Results,
             subtask_results_class=VariableTheme1.Results):
-        """Variable theme results."""
 
         @override
         def _to_dataframe(

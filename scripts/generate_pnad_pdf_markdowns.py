@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Generate markdown files for PNAD-BR categorical variables from PDF dictionaries (1982-1990)."""
+# Copyright (C) 2026 PUC-Rio/PUC-Behring Institute for AI
+# SPDX-License-Identifier: Apache-2.0
+
+"""Generate markdown files for PNAD-BR categorical variables from PDF
+dictionaries (1982-1990)."""
 
 import os
 import re

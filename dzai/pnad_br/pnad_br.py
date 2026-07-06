@@ -15,15 +15,10 @@ import re
 import pandas
 
 from ..model import Itemization, Variable
-from ..task import ValuePairMatch as WPM
 from ..task import ValuePairMatch1 as WPM1
-from ..task import VariablePairMatch as VPM
 from ..task import VariablePairMatch1 as VPM1
-from ..task import VariableTheme as VT
 from ..task import VariableTheme1 as VT1
-from ..task import VariableYesNo as VYN
 from ..task import VariableYesNo1 as VYN1
-from ..task import VariableYesNoStrict as VYNS
 from ..task import VariableYesNoStrict1 as VYNS1
 from ..typing import (
     Any,
@@ -31,7 +26,6 @@ from ..typing import (
     cast,
     ClassVar,
     Final,
-    Iterable,
     Iterator,
     Self,
     Set,
@@ -49,11 +43,11 @@ with importlib.resources.path('dzai.pnad_br') as dir:  # pyright: ignore
 
 
 @dataclasses.dataclass
-class PnadBR:
-    """The Pnad BR dataset."""
+class PNAD_BR:
+    """The PNAD BR dataset."""
 
     #: Singleton instance.
-    _instance: ClassVar[PnadBR | None] = None
+    _instance: ClassVar[PNAD_BR | None] = None
 
     #: Flag that indicates whether singleton instance was initialized.
     _instance_init_called: ClassVar[bool] = False
@@ -140,7 +134,7 @@ class PnadBR:
     def to_summary_dataframes(
             self
     ) -> tuple[pandas.DataFrame, pandas.DataFrame, pandas.DataFrame]:
-        """Pnad BR summary dataframes."""
+        """PNAD BR summary dataframes."""
         def it() -> Iterator[dict[str, int | float]]:
             for year in self.variables_by_year:
                 vs = self.variables_by_year[year]
@@ -191,8 +185,6 @@ class PnadBR:
         """The values with the given labels."""
         return map(self.W, labels)
 
-    # TODO: CHECK YEARS
-
     @functools.cached_property
     def V1976(self) -> Set[Variable]:
         """The 1976 variables."""
@@ -218,435 +210,143 @@ class PnadBR:
         """The 1981 variables."""
         return set(self.variables_by_year[1981])
 
-    class ValuePairMatch1(
-            WPM1,
-            task_name='pnad-br:value-pair-match1'):
-        """Pnad BR: Value similarity. """
-
-        class GroundTruth(WPM1.GroundTruth):
-            @classmethod
-            def _load_ground_truth_csv(
-                    cls,
-                    path: pathlib.Path
-            ) -> PnadBR.ValuePairMatch1.GroundTruth:
-                import csv
-                seen = set()
-                pnad = PnadBR()
-                with open(path, 'r', encoding='utf-8') as fp:
-                    def it() -> Iterator[
-                            PnadBR.ValuePairMatch1.GroundTruthPair]:
-                        for t in csv.DictReader(fp):
-                            if t['left'] != '*' and t['right'] != '*':
-                                pair = cls._get_ground_truth_pair_class()(
-                                    (pnad.W(t['left']),
-                                     pnad.W(t['right'])),
-                                    WPM1.Label(t['label']))
-                                if pair in seen:
-                                    _logger.warn(
-                                        f'duplicated entry in {path}: {t}')
-                                else:
-                                    yield pair
-                                    seen.add(pair)
-                    return cls(it()).symmetric()  # type: ignore
+    class VPM1_GroundTruth(
+            VPM1.GroundTruth,
+            register=[{
+                'task': VPM1,
+                'name': 'pnad-br:common-sense',
+                'path': _DATA_DIR_GOLD
+                / 'common-sense-variable-pair-match1.csv'}]):
 
         @classmethod
-        def common_sense_ground_truth(
+        def _of_csv_file_patch_fallback_label(  # pyright: ignore
                 cls,
-                fallback_label: WPM1.TLabel | None = None,
-                fallback_label_years: Iterable[int] = (
-                    1976, 1977, 1978, 1979, 1981)
-        ) -> PnadBR.ValuePairMatch1.GroundTruth:
-            """The "common-sense" ground-truth."""
-            gt = cls.GroundTruth._load_ground_truth_csv(
-                _DATA_DIR_GOLD / 'value-pair-match-common-sense.csv')
-            if fallback_label is None:
-                return gt
-            else:
-                return cls._patch_ground_truth_with_fallback_label(
-                    gt, fallback_label, fallback_label_years)
+                ground_truth: Self,
+                fallback_label: str
+        ) -> Self:
+            def it() -> Iterator[tuple[Variable, Variable]]:
+                pnad = PNAD_BR()
+                for A, B in itertools.combinations([
+                    pnad.variables_by_year[y]
+                        for y in pnad.variables_by_year.keys()], 2):
+                    yield from itertools.product(A, B)
+            return type(ground_truth)(map(
+                lambda t: (t, fallback_label), it())).extend(
+                    ground_truth.pairs())
 
         @classmethod
-        def _patch_ground_truth_with_fallback_label(
+        def _of_csv_file_convert(
                 cls,
-                gt: PnadBR.ValuePairMatch1.GroundTruth,
-                fallback_label: WPM1.TLabel,
-                fallback_years: Iterable[int]
-        ) -> PnadBR.ValuePairMatch1.GroundTruth:
-            def it() -> Iterator[
-                    PnadBR.ValuePairMatch1.GroundTruthPair]:
-                pnad = PnadBR()
-                for x, y in itertools.combinations([
-                        pnad.values_by_year[y]
-                        for y in fallback_years], 2):
-                    for pair in itertools.product(x, y):
-                        yield gt._get_ground_truth_pair_class()(
-                            pair, gt.get(pair, VPM1.Label(
-                                fallback_label)))
-                yield from gt.pairs()
-            return type(gt)(it())
+                row: tuple[Any, ...]
+        ) -> VPM1.TGroundTruthPair[  # pyright: ignore
+                tuple[Variable, Variable]]:
+            pnad = PNAD_BR()
+            return (pnad.V(row[0]), pnad.V(row[1])), row[2]
 
-    class ValuePairMatch(
-            WPM,
-            task_name='pnad-br:value-pair-match',
-            subtask_class=ValuePairMatch1):
-        """Pnad BR: Value similarity (bulk)."""
-
-    class VariablePairMatch1(
-            VPM1,
-            task_name='pnad-br:variable-pair-match1'):
-        """Pnad BR: Variable similarity."""
-
-        class GroundTruth(VPM1.GroundTruth):
-            @classmethod
-            def _load_ground_truth_csv(
-                    cls,
-                    path: pathlib.Path
-            ) -> PnadBR.VariablePairMatch1.GroundTruth:
-                import csv
-                seen = set()
-                pnad = PnadBR()
-                with open(path, 'r', encoding='utf-8') as fp:
-                    def it() -> Iterator[
-                            PnadBR.VariablePairMatch1.GroundTruthPair]:
-                        for t in csv.DictReader(fp):
-                            if t['left'] != '*' and t['right'] != '*':
-                                pair = cls._get_ground_truth_pair_class()(
-                                    (pnad.V(t['left']),
-                                     pnad.V(t['right'])),
-                                    VPM1.Label(t['label']))
-                                if pair in seen:
-                                    _logger.warn(
-                                        f'duplicated entry in {path}: {t}')
-                                else:
-                                    yield pair
-                                    seen.add(pair)
-                    return cls(it()).symmetric()  # type: ignore
+    class WPM1_GroundTruth(
+            WPM1.GroundTruth,
+            register=[{
+                'task': WPM1,
+                'name': 'pnad-br:common-sense',
+                'path': _DATA_DIR_GOLD
+                / 'common-sense-value-pair-match1.csv'}]):
 
         @classmethod
-        def common_sense_ground_truth(
+        def _of_csv_file_patch_fallback_label(  # pyright: ignore
                 cls,
-                fallback_label: VPM1.TLabel | None = None,
-                fallback_label_years: Iterable[int] = (
-                    1976, 1977, 1978, 1979, 1981)
-        ) -> PnadBR.VariablePairMatch1.GroundTruth:
-            """The "common-sense" ground-truth."""
-            gt = cls.GroundTruth._load_ground_truth_csv(
-                _DATA_DIR_GOLD / 'variable-pair-match-common-sense.csv')
-            if fallback_label is None:
-                return gt
-            else:
-                return cls._patch_ground_truth_with_fallback_label(
-                    gt, fallback_label, fallback_label_years)
+                ground_truth: Self,
+                fallback_label: str
+        ) -> Self:
+            def it() -> Iterator[tuple[Variable.Value, Variable.Value]]:
+                pnad = PNAD_BR()
+                for A, B in itertools.combinations([
+                    pnad.values_by_year[y]
+                        for y in pnad.values_by_year.keys()], 2):
+                    yield from itertools.product(A, B)
+            return type(ground_truth)(map(
+                lambda t: (t, fallback_label), it())).extend(
+                    ground_truth.pairs())
 
         @classmethod
-        def _patch_ground_truth_with_fallback_label(
+        def _of_csv_file_convert(
                 cls,
-                gt: PnadBR.VariablePairMatch1.GroundTruth,
-                fallback_label: VPM1.TLabel,
-                fallback_years: Iterable[int]
-        ) -> PnadBR.VariablePairMatch1.GroundTruth:
-            def it() -> Iterator[
-                    PnadBR.VariablePairMatch1.GroundTruthPair]:
-                pnad = PnadBR()
-                for x, y in itertools.combinations([
-                        pnad.variables_by_year[y]
-                        for y in fallback_years], 2):
-                    for pair in itertools.product(x, y):
-                        yield gt._get_ground_truth_pair_class()(
-                            pair, gt.get(pair, VPM1.Label(
-                                fallback_label)))
-                yield from gt.pairs()
-            return type(gt)(it())
+                row: tuple[Any, ...]
+        ) -> WPM1.TGroundTruthPair[  # pyright: ignore
+                tuple[Variable.Value, Variable.Value]]:
+            pnad = PNAD_BR()
+            return (pnad.W(row[0]), pnad.W(row[1])), WPM1.Label(row[2])
 
-    class VariablePairMatch(
-            VPM,
-            task_name='pnad-br:variable-pair-match',
-            subtask_class=VariablePairMatch1):
-        """Pnad BR: Variable similarity (bulk)."""
-
-    class PairwiseVariableMatch(
-            VariablePairMatch,
-            task_name='pnad-br:pairwise-variable-match'):
-        """Pnad BR: Variable similarity (collection, bulk)."""
-
-    class VariableTheme1(
-            VT1,
-            task_name='pnad-br:variable-theme-1'):
-        """Pnad BR: Theme test."""
-
-        class GroundTruth(VT1.GroundTruth):
-            @classmethod
-            def _load_ground_truth_csv(
-                    cls,
-                    path: pathlib.Path
-            ) -> PnadBR.VariableTheme1.GroundTruth:
-                import csv
-                seen = set()
-                pnad = PnadBR()
-                with open(path, 'r', encoding='utf-8') as fp:
-                    def it() -> Iterator[
-                            PnadBR.VariableTheme1.GroundTruthPair]:
-                        for t in csv.DictReader(fp):
-                            pair = cls._get_ground_truth_pair_class()(
-                                pnad.V(t['variable']),
-                                VT1.Label(t['label']))
-                            if pair in seen:
-                                _logger.warn(
-                                    f'duplicated entry in {path}: {t}')
-                            else:
-                                yield pair
-                                seen.add(pair)
-                    return cls(it())  # type: ignore
+    class VT1_GroundTruth(
+            VT1.GroundTruth,
+            register=[
+                {'task': VT1,
+                 'name': 'pnad-br:common-sense',
+                 'path': _DATA_DIR_GOLD
+                 / 'common-sense-variable-theme1.csv'}]):
 
         @classmethod
-        def common_sense_ground_truth(
+        def _of_csv_file_convert(
                 cls,
-                fallback_label: VT1.TLabel | None = None,
-                fallback_label_years: Iterable[int] = (
-                    1976, 1977, 1978)
-        ) -> PnadBR.VariableTheme1.GroundTruth:
-            """The "common-sense" ground-truth."""
-            gt = cls.GroundTruth._load_ground_truth_csv(
-                _DATA_DIR_GOLD / 'variable-theme-common-sense.csv')
-            if fallback_label is None:
-                return gt
-            else:
-                return cls._patch_ground_truth_with_fallback_label(
-                    gt, fallback_label, fallback_label_years)
+                row: tuple[Any, ...]
+        ) -> VT1.TGroundTruthPair[Variable]:  # pyright: ignore
+            return PNAD_BR().V(row[0]), row[1]
 
         @classmethod
-        def _patch_ground_truth_with_fallback_label(
+        def _of_csv_file_patch_fallback_label(  # pyright: ignore
                 cls,
-                gt: PnadBR.VariableTheme1.GroundTruth,
-                fallback_label: VT1.TLabel,
-                fallback_years: Iterable[int]
-        ) -> PnadBR.VariableTheme1.GroundTruth:
-            def it() -> Iterator[
-                    PnadBR.VariableTheme1.GroundTruthPair]:
-                pnad = PnadBR()
-                variables_it = itertools.chain(
-                    *(pnad.variables_by_year[y] for y in fallback_years))
-                for variable in variables_it:
-                    if variable not in gt:
-                        yield gt._get_ground_truth_pair_class()(
-                            variable, VT1.Label(fallback_label))
-                yield from gt.pairs()
-            return type(gt)(it())
+                ground_truth: Self,
+                fallback_label: str
+        ) -> Self:
+            return type(ground_truth)(map(
+                lambda t: (t, fallback_label),
+                PNAD_BR().variables)).extend(ground_truth.pairs())
 
-    class VariableTheme(
-            VT,
-            task_name='pnad-br:variable-theme',
-            subtask_class=VariableTheme1):
-        """Pnad BR: Theme test (bulk)."""
-
-    class VariableThemeMoreThemes1(
-            VT1,
-            task_name='pnad-br:variable-theme-more-themes1'):
-        """Pnad BR: Theme test (more themes)."""
-
-        class GroundTruth(VT1.GroundTruth):
-            @classmethod
-            def _load_ground_truth_csv(
-                    cls,
-                    path: pathlib.Path
-            ) -> PnadBR.VariableThemeMoreThemes1.GroundTruth:
-                import csv
-                seen = set()
-                pnad = PnadBR()
-                with open(path, 'r', encoding='utf-8') as fp:
-                    def it() -> Iterator[
-                            PnadBR.VariableThemeMoreThemes1.GroundTruthPair]:
-                        for t in csv.DictReader(fp):
-                            pair = cls._get_ground_truth_pair_class()(
-                                pnad.V(t['variable']),
-                                VT1.Label(t['label']))
-                            if pair in seen:
-                                _logger.warn(
-                                    f'duplicated entry in {path}: {t}')
-                            else:
-                                yield pair
-                                seen.add(pair)
-                    return cls(it())  # type: ignore
+    class VYN1_GroundTruth(
+            VYN1.GroundTruth,
+            register=[{
+                'task': VYN1,
+                'name': 'pnad-br:common-sense',
+                'path': _DATA_DIR_GOLD
+                / 'common-sense-variable-yes-no1.csv'}]):
 
         @classmethod
-        def common_sense_ground_truth(
+        def _of_csv_file_convert(
                 cls,
-                fallback_label: VT1.TLabel | None = None,
-                fallback_label_years: Iterable[int] = (
-                    1976, 1977, 1978, 1979, 1981)
-        ) -> PnadBR.VariableThemeMoreThemes1.GroundTruth:
-            """The "common-sense" ground-truth."""
-            gt = cls.GroundTruth._load_ground_truth_csv(
-                _DATA_DIR_GOLD / 'variable-theme-common-sense-more-themes.csv')
-            if fallback_label is None:
-                return gt
-            else:
-                return cls._patch_ground_truth_with_fallback_label(
-                    gt, fallback_label, fallback_label_years)
+                row: tuple[Any, ...]
+        ) -> VYN1.TGroundTruthPair[Variable]:  # pyright: ignore
+            return PNAD_BR().V(row[0]), row[1]
 
         @classmethod
-        def _patch_ground_truth_with_fallback_label(
+        def _of_csv_file_patch_fallback_label(  # pyright: ignore
                 cls,
-                gt: PnadBR.VariableThemeMoreThemes1.GroundTruth,
-                fallback_label: VT1.TLabel,
-                fallback_years: Iterable[int]
-        ) -> PnadBR.VariableThemeMoreThemes1.GroundTruth:
-            def it() -> Iterator[
-                    PnadBR.VariableThemeMoreThemes1.GroundTruthPair]:
-                pnad = PnadBR()
-                variables_it = itertools.chain(
-                    *(pnad.variables_by_year[y] for y in fallback_years))
-                for variable in variables_it:
-                    if variable not in gt:
-                        yield gt._get_ground_truth_pair_class()(
-                            variable, VT1.Label(fallback_label))
-                yield from gt.pairs()
-            return type(gt)(it())
+                ground_truth: Self,
+                fallback_label: str
+        ) -> Self:
+            return type(ground_truth)(map(
+                lambda t: (t, fallback_label),
+                PNAD_BR().variables)).extend(ground_truth.pairs())
 
-    class VariableThemeMoreThemes(
-            VT,
-            task_name='pnad-br:variable-theme-more-themes',
-            subtask_class=VariableThemeMoreThemes1):
-        """Pnad BR: Theme test (more themes, bulk)."""
-
-    class VariableYesNo1(
-            VYN1,
-            task_name='pnad-br:variable-yes-no1'):
-        """Pnad BR: Yes/no test."""
-
-        class GroundTruth(VYN1.GroundTruth):
-            @classmethod
-            def _load_ground_truth_csv(
-                    cls,
-                    path: pathlib.Path
-            ) -> PnadBR.VariableYesNo1.GroundTruth:
-                import csv
-                seen = set()
-                pnad = PnadBR()
-                with open(path, 'r', encoding='utf-8') as fp:
-                    def it() -> Iterator[
-                            PnadBR.VariableYesNo1.GroundTruthPair]:
-                        for t in csv.DictReader(fp):
-                            pair = cls._get_ground_truth_pair_class()(
-                                pnad.V(t['variable']),
-                                VYN1.Label(t['label']))
-                            if pair in seen:
-                                _logger.warn(
-                                    f'duplicated entry in {path}: {t}')
-                            else:
-                                yield pair
-                                seen.add(pair)
-                    return cls(it())  # type: ignore
+    class VYNS1_GroundTruth(
+            VYN1_GroundTruth,
+            register=[{
+                'task': VYNS1,
+                'name': 'pnad-br:common-sense',
+                'path': _DATA_DIR_GOLD
+                / 'common-sense-variable-yes-no1-strict.csv'}]):
 
         @classmethod
-        def common_sense_ground_truth(
+        def _of_csv_file_convert(
                 cls,
-                fallback_label: VYN1.TLabel | None = None,
-                fallback_label_years: Iterable[int] = (
-                    1976, 1977, 1978)
-        ) -> PnadBR.VariableYesNo1.GroundTruth:
-            """The "common-sense" ground-truth."""
-            gt = cls.GroundTruth._load_ground_truth_csv(
-                _DATA_DIR_GOLD / 'variable-yes-no-common-sense.csv')
-            if fallback_label is None:
-                return gt
-            else:
-                return cls._patch_ground_truth_with_fallback_label(
-                    gt, fallback_label, fallback_label_years)
+                row: tuple[Any, ...]
+        ) -> VYNS1.TGroundTruthPair[Variable]:  # pyright: ignore
+            return PNAD_BR().V(row[0]), row[1]
 
         @classmethod
-        def _patch_ground_truth_with_fallback_label(
+        def _of_csv_file_patch_fallback_label(  # pyright: ignore
                 cls,
-                gt: PnadBR.VariableYesNo1.GroundTruth,
-                fallback_label: VYN1.TLabel,
-                fallback_years: Iterable[int]
-        ) -> PnadBR.VariableYesNo1.GroundTruth:
-            def it() -> Iterator[
-                    PnadBR.VariableYesNo1.GroundTruthPair]:
-                pnad = PnadBR()
-                variables_it = itertools.chain(
-                    *(pnad.variables_by_year[y] for y in fallback_years))
-                for variable in variables_it:
-                    if variable not in gt:
-                        yield gt._get_ground_truth_pair_class()(
-                            variable, VYN1.Label(fallback_label))
-                yield from gt.pairs()
-            return type(gt)(it())
-
-    class VariableYesNo(
-            VYN,
-            task_name='pnad-br:variable-yes-no',
-            subtask_class=VariableYesNo1):
-        """Pnad BR: Yes/no test (bulk)."""
-
-    class VariableYesNoStrict1(
-            VYNS1,
-            task_name='pnad-br:variable-yes-no-strict1'):
-        """Pnad BR: Strict yes/no test."""
-
-        class GroundTruth(VYNS1.GroundTruth):
-            """Pnad BR single variable yes/no strict ground-truth mapping."""
-
-            @classmethod
-            def _load_ground_truth_csv(
-                    cls,
-                    path: pathlib.Path
-            ) -> PnadBR.VariableYesNoStrict1.GroundTruth:
-                import csv
-                seen = set()
-                pnad = PnadBR()
-                with open(path, 'r', encoding='utf-8') as fp:
-                    def it() -> Iterator[
-                            PnadBR.VariableYesNoStrict1.GroundTruthPair]:
-                        for t in csv.DictReader(fp):
-                            pair = cls._get_ground_truth_pair_class()(
-                                pnad.V(t['variable']),
-                                VYNS1.Label(t['label']))
-                            if pair in seen:
-                                _logger.warn(
-                                    f'duplicated entry in {path}: {t}')
-                            else:
-                                yield pair
-                                seen.add(pair)
-                    return cls(it())  # type: ignore
-
-        @classmethod
-        def common_sense_ground_truth(
-                cls,
-                fallback_label: VYNS1.TLabel | None = None,
-                fallback_label_years: Iterable[int] = (
-                    1976, 1977, 1978, 1979, 1981)
-        ) -> PnadBR.VariableYesNoStrict1.GroundTruth:
-            """The "common-sense" ground-truth."""
-            gt = cls.GroundTruth._load_ground_truth_csv(
-                _DATA_DIR_GOLD / 'variable-yes-no-common-sense-basic.csv')
-            if fallback_label is None:
-                return gt
-            else:
-                return cls._patch_ground_truth_with_fallback_label(
-                    gt, fallback_label, fallback_label_years)
-
-        @classmethod
-        def _patch_ground_truth_with_fallback_label(
-                cls,
-                gt: PnadBR.VariableYesNoStrict1.GroundTruth,
-                fallback_label: VYNS1.TLabel,
-                fallback_years: Iterable[int]
-        ) -> PnadBR.VariableYesNoStrict1.GroundTruth:
-            def it() -> Iterator[
-                    PnadBR.VariableYesNoStrict1.GroundTruthPair]:
-                pnad = PnadBR()
-                variables_it = itertools.chain(
-                    *(pnad.variables_by_year[y] for y in fallback_years))
-                for variable in variables_it:
-                    if variable not in gt:
-                        yield gt._get_ground_truth_pair_class()(
-                            variable, VYNS1.Label(fallback_label))
-                yield from gt.pairs()
-            return type(gt)(it())
-
-    class VariableYesNoStrict(
-            VYNS,
-            task_name='pnad-br:variable-yes-no-strict',
-            subtask_class=VariableYesNoStrict1):
-        """Pnad BR: Strict yes/no test (bulk)."""
+                ground_truth: Self,
+                fallback_label: str
+        ) -> Self:
+            return type(ground_truth)(map(
+                lambda t: (t, fallback_label),
+                PNAD_BR().variables)).extend(ground_truth.pairs())

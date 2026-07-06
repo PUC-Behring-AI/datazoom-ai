@@ -8,10 +8,7 @@ from .variable_yes_no import VariableYesNo, VariableYesNo1
 
 class VariableYesNoStrict1(
         VariableYesNo1,
-        task_name='variable-yes-no-strict1',
-        default_prompt_templates={
-            'pt': 'variable-yes-no-strict-pt.mustache',
-            'en': 'variable-yes-no-strict-en.mustache'}):
+        task_name='variable-yes-no-strict1'):
     """Strict yes/no test."""
 
 

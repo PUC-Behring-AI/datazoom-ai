@@ -12,7 +12,7 @@ from .question_pair_match import (
 from .question_theme import QuestionTheme, QuestionTheme1
 from .question_yes_no import QuestionYesNo, QuestionYesNo1
 from .question_yes_no_strict import QuestionYesNoStrict, QuestionYesNoStrict1
-
+from .task import Task
 from .value_pair_match import ValuePairMatch, ValuePairMatch1
 from .variable_pair_match import (
     PairwiseVariableMatch,
@@ -22,7 +22,6 @@ from .variable_pair_match import (
 from .variable_theme import VariableTheme, VariableTheme1
 from .variable_yes_no import VariableYesNo, VariableYesNo1
 from .variable_yes_no_strict import VariableYesNoStrict, VariableYesNoStrict1
-from .task import Task
 
 __all__ = (
     'AnswerPairMatch',

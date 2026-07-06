@@ -35,7 +35,7 @@ class QuestionPairMatch1(
             ground_truth_pair_class=GroundTruthPair):
 
         @override
-        def to_dataframe(self) -> Any:
+        def to_dataframe(self) -> pandas.DataFrame:
             def it() -> Iterator[dict[str, Any]]:
                 for (left, right), label in self.items():
                     yield {

@@ -112,7 +112,9 @@ class QuestionTheme1(
     @override
     def _make_results(self, **kwargs: Any) -> C.Results:
         return super()._make_results(
-            question=self.input, themes=self.themes, **kwargs)
+            question=self.input,
+            themes=self.themes,
+            **kwargs)
 
 
 class QuestionTheme(

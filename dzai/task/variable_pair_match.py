@@ -6,6 +6,8 @@ from __future__ import annotations
 import dataclasses
 import itertools
 
+import pandas
+
 from ..model import Variable
 from ..typing import Any, Iterable, Iterator, override, Self
 from .classification import BooleanClassification as C
@@ -14,27 +16,26 @@ from .classification import BulkClassification as BulkC
 
 class VariablePairMatch1(
         C[tuple[Variable, Variable]],
-        task_name='variable-pair-match1',
-        default_prompt_templates={
-            'pt': 'variable-pair-match-pt.mustache',
-            'en': 'variable-pair-match-en.mustache'}):
+        task_name='variable-pair-match1'):
     """Variable pair match."""
 
-    class GroundTruth(C.GroundTruth[tuple[Variable, Variable]]):
-        """Variable pair match ground-truth mapping."""
+    @dataclasses.dataclass(frozen=True)
+    class GroundTruthPair(C.GroundTruthPair[tuple[Variable, Variable]]):
 
-        def symmetric(self) -> Self:
-            """Extends ground-truth with converse variable pairs."""
-            def it() -> Iterator[C.GroundTruthPair[tuple[Variable, Variable]]]:
-                for t in self.pairs():
-                    yield t
-                    yield type(t)((t.input[1], t.input[0]), t.label)
-            return type(self)(it())
+        @classmethod
+        @override
+        def normalize_input(
+                cls,
+                input: tuple[Variable, Variable]
+        ) -> tuple[Variable, Variable]:
+            return tuple(sorted(input))  # type: ignore
 
-        def to_dataframe(self) -> Any:
-            """Converts ground-truth to data frame."""
-            import pandas
+    class GroundTruth(
+            C.GroundTruth[tuple[Variable, Variable]],
+            ground_truth_pair_class=GroundTruthPair):
 
+        @override
+        def to_dataframe(self) -> pandas.DataFrame:
             def it() -> Iterator[dict[str, Any]]:
                 for (left, right), label in self.items():
                     yield {
@@ -46,17 +47,6 @@ class VariablePairMatch1(
                             single_line=True),
                         'label': label}
             return pandas.DataFrame(list(it()))
-
-        def to_summary_dataframe(self) -> Any:
-            """Converts ground-truth to summary data frame."""
-            import pandas
-            df = self.to_dataframe()
-            return pandas.concat(
-                [df['label'].value_counts(),
-                 df['label'].value_counts(normalize=True)], axis=1)
-
-        def _repr_markdown_(self) -> Any:
-            return self.to_summary_dataframe().to_markdown()
 
     @dataclasses.dataclass(kw_only=True)
     class Results(C.Results):
@@ -108,7 +98,9 @@ class VariablePairMatch1(
     @override
     def _make_results(self, **kwargs: Any) -> C.Results:
         return super()._make_results(
-            left=self.input[0], right=self.input[1], **kwargs)
+            left=self.input[0],
+            right=self.input[1],
+            **kwargs)
 
 
 class VariablePairMatch(
@@ -121,7 +113,6 @@ class VariablePairMatch(
     class Results(
             BulkC.Results,
             subtask_results_class=VariablePairMatch1.Results):
-        """Variable pair match task results."""
 
         @override
         def _to_dataframe(
@@ -135,14 +126,6 @@ class VariablePairMatch(
                 single_line=True)
             yield 'right_plain_text', results.right.to_plain_text(
                 single_line=True)
-
-    def __init__(self, *args: Any, **kwargs: Any) -> None:
-        super().__init__(*args, **kwargs)
-        if self.ground_truth is not None:
-            # Make sure that the converse pairs are defined in ground-truth.
-            assert isinstance(
-                self.ground_truth, VariablePairMatch1.GroundTruth)
-            self.ground_truth = self.ground_truth.symmetric()
 
 
 class PairwiseVariableMatch(

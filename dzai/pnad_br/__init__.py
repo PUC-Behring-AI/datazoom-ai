@@ -3,8 +3,8 @@
 
 from __future__ import annotations
 
-from .pnad_br import PnadBR
+from .pnad_br import PNAD_BR
 
 __all__ = (
-    'PnadBR',
+    'PNAD_BR',
 )
