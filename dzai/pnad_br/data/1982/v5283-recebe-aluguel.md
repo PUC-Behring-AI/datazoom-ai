@@ -1,0 +1,3 @@
+# Variable 1982.V5283. RECEBE ALUGUEL
+* (4) SIM
+* () NÃO/MENOR 10 A

@@ -12,3 +12,11 @@
 /Makefile_local.conf
 /venv*
 __pycache__
+docs/pnad_br/1976/PNAD-1976.docx
+docs/pnad_br/1976/~$AD-1976.docx
+docs/pnad_br/1977/PNAD - 1977.docx
+docs/pnad_br/1978/PNAD 1978.docx
+docs/pnad_br/1979/PNAD 1979.docx
+docs/pnad_br/1981/PNAD - 1981.docx
+scripts/generate_pnad_markdowns.py
+docs/pnad_br/1977/~$AD - 1977.docx

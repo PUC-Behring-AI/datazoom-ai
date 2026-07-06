@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import itertools
 import logging
 import os
 import pathlib
@@ -15,7 +16,19 @@ import tabulate
 from . import __description__, __version__
 from .model import Question
 from .task import Task
-from .typing import Any, Final, override, Sequence
+from .task.classification import BulkClassification, Classification
+from .typing import (
+    Any,
+    Callable,
+    Final,
+    Iterable,
+    Iterator,
+    override,
+    Sequence,
+    TypeVar,
+)
+
+T = TypeVar('T')
 
 logging.basicConfig()
 _logger: Final[logging.Logger] = logging.getLogger('dzai')
@@ -41,6 +54,26 @@ def cli(debug: bool, module: Sequence[str] = ()) -> None:
         sys.path.append(os.getcwd())
         for mod in module:
             importlib.import_module(mod)
+
+
+# ---
+# Flask
+# ---
+
+@cli.group(help='Flask application.')
+def flask() -> None:
+    pass
+
+
+@flask.command(help='Start application.')
+@click.option(
+    '-p', '--port', 'port',
+    type=int,
+    default=5050,
+    help='Server port.')
+def start(port: int) -> None:
+    from .flask import app
+    app.run(port=port, debug=True)
 
 
 # ---
@@ -95,14 +128,6 @@ def task() -> None:
     pass
 
 
-@task.command(help='List available tasks.')
-def list() -> None:
-    click.echo(tabulate.tabulate(
-        [(cls.task_name, cls.task_description)
-         for cls in Task.registry.values()],
-        headers=('task', 'description')))
-
-
 class ModelParamType(click.ParamType):
     name: str = 'model'
 
@@ -138,8 +163,48 @@ class QuestionParamType(click.ParamType):
 
 arg_question = click.argument(
     'question',
+    type=QuestionParamType(),
+    nargs=-1)
+
+arg_task = click.argument(
+    'task',
+    metavar='TASK',
+    type=click.Choice(list(Task.registry.keys())))
+
+opt_ground_truth = click.option(
+    '--ground-truth',
+    type=str,
+    required=False,
+    help='Ground-truth.')
+
+opt_ground_truth_fallback_label = click.option(
+    '--ground-truth-fallback-label',
+    type=str,
+    required=False,
+    help='Ground-truth fallback label.')
+
+arg_question_pair = click.argument(
+    'question_pair',
     metavar='QUESTION',
+    nargs=2,
     type=QuestionParamType())
+
+arg_task = click.argument(
+    'task',
+    metavar='TASK',
+    type=click.Choice(list(Task.registry.keys())))
+
+opt_ground_truth = click.option(
+    '--ground-truth',
+    type=str,
+    required=False,
+    help='Ground-truth.')
+
+opt_ground_truth_fallback_label = click.option(
+    '--ground-truth-fallback-label',
+    type=str,
+    required=False,
+    help='Ground-truth fallback label.')
 
 opt_language = click.option(
     '--language',
@@ -170,6 +235,12 @@ opt_seed = click.option(
     show_default=True,
     help='LLM seed.')
 
+opt_true_label = click.option(
+    '--true-label',
+    type=str,
+    required=False,
+    help='True label.')
+
 opt_temperature = click.option(
     '--temperature',
     type=float,
@@ -184,16 +255,108 @@ opt_theme = click.option(
     help='Classification theme.')
 
 
+@task.command(help='Dump task information.')
+@arg_task
+def dump(task: str) -> None:
+    import pprint
+    cls = Task.registry[task]
+    for k, v in cls.dump():
+        click.echo(f'* {k}: {pprint.pformat(v)}')
+
+
+@task.command(name='list', help='List available tasks.')
+def list_() -> None:
+    click.echo(tabulate.tabulate(
+        [(cls.task_name, cls.task_description)
+         for cls in Task.registry.values()],
+        headers=('task', 'description')))
+
+
+@task.command(help='Runs answer pair match task.')
+@arg_question
+@opt_ground_truth
+@opt_ground_truth_fallback_label
+@opt_language
+@opt_model
+@opt_output
+@opt_seed
+@opt_temperature
+def answer_pair_match(
+        question: Sequence[Question],
+        output: pathlib.Path | None,
+        **kwargs: Any
+) -> None:
+    from .task import AnswerPairMatch
+    if not question:
+        raise click.BadArgumentUsage('no question')
+    if len(question) % 2 != 0:
+        raise click.BadArgumentUsage(
+            f'odd number of questions: {len(question)}')
+    question_pairs = list(_iterate_question_pairs(question))
+    answers_pairs = list(itertools.chain(
+        *[itertools.product(p.items, q.items) for p, q in question_pairs]))
+    _do_run(
+        task=_make_bulk_classification_task(
+            AnswerPairMatch, answers_pairs, **kwargs),  # pyright: ignore
+        format_input=lambda t: (
+            f'{t[0].parent.label}({t[0].label})',  # type: ignore
+            f'{t[1].parent.label}({t[1].label})'),  # type: ignore
+        output=output)
+
+
+@task.command(help='Runs question pair match task.')
+@arg_question
+@opt_ground_truth
+@opt_ground_truth_fallback_label
+@opt_language
+@opt_model
+@opt_output
+@opt_seed
+@opt_temperature
+def question_pair_match(
+        question: Sequence[Question],
+        output: pathlib.Path | None,
+        **kwargs: Any
+) -> None:
+    from .task import QuestionPairMatch
+    if not question:
+        raise click.BadArgumentUsage('no question')
+    if len(question) % 2 != 0:
+        raise click.BadArgumentUsage(
+            f'odd number of questions: {len(question)}')
+    _do_run(
+        task=_make_bulk_classification_task(
+            QuestionPairMatch,
+            list(_iterate_question_pairs(question)),
+            **kwargs),
+        format_input=lambda t: (t[0].label, t[1].label),
+        output=output)
+
+
+def _iterate_question_pairs(
+        question: Sequence[Question]
+) -> Iterator[tuple[Question, Question]]:
+    assert len(question) % 2 == 0
+    it = iter(question)
+    while True:
+        try:
+            yield next(it), next(it)
+        except StopIteration:
+            break
+
+
 @task.command(help='Run question theme task.')
 @arg_question
+@opt_ground_truth
+@opt_ground_truth_fallback_label
 @opt_language
 @opt_model
 @opt_output
 @opt_seed
 @opt_temperature
 @opt_theme
-def question_theme1(
-        question: Question,
+def question_theme(
+        question: Sequence[Question],
         output: pathlib.Path | None,
         theme: Sequence[str],
         **kwargs: Any
@@ -201,13 +364,70 @@ def question_theme1(
     if not theme:
         raise click.BadParameter('--theme is missing')
     else:
-        from .task import QuestionTheme1
-        _do_run(QuestionTheme1(question, theme, **kwargs), output)
+        from .task import QuestionTheme
+        _do_run(
+            task=_make_bulk_classification_task(
+                QuestionTheme, question, theme, **kwargs),
+            format_input=lambda q: (q.label,),
+            output=output)
+
+
+@task.command(name='question-yes/no', help='Runs question yes/no task.')
+@arg_question
+@opt_ground_truth
+@opt_ground_truth_fallback_label
+@opt_language
+@opt_model
+@opt_output
+@opt_seed
+@opt_temperature
+def question_yes_no(
+        question: Sequence[Question],
+        output: pathlib.Path | None,
+        **kwargs: Any
+) -> None:
+    from .task import QuestionYesNoStrict
+    _do_run(
+        task=_make_bulk_classification_task(
+            QuestionYesNoStrict, question, **kwargs),
+        format_input=lambda q: (q.label,),
+        output=output)
+
+
+def _make_bulk_classification_task(
+        cls: type[BulkClassification[T]],
+        input: Sequence[T],
+        *args: Any,
+        **kwargs: Any
+) -> BulkClassification[T]:
+    ground_truth = kwargs.pop('ground_truth', None)
+    ground_truth_fallback_label = kwargs.pop(
+        'ground_truth_fallback_label', None)
+    if ground_truth:
+        gt: Classification.GroundTruth[T] = _load_ground_truth(
+            cls.subtask_class, ground_truth, ground_truth_fallback_label)
+        kwargs['ground_truth'] = gt
+    if ground_truth_fallback_label:
+        kwargs['ground_truth_fallback_label'] = ground_truth_fallback_label
+    return cls(input, *args, **kwargs)
+
+
+def _load_ground_truth(
+        cls: type[Classification[T]],
+        ground_truth: str,
+        ground_truth_fallback_label: str | None
+) -> Classification.GroundTruth[T]:
+    if ground_truth not in cls.ground_truth_registry:  # pyright: ignore
+        raise click.BadParameter(
+            f'bad --ground-truth: {ground_truth}')
+    return cls.ground_truth_registry[ground_truth](  # pyright: ignore
+        fallback_label=ground_truth_fallback_label)
 
 
 def _do_run(
-        task: Task,
-        output: pathlib.Path | None
+        task: BulkClassification[T],
+        format_input: Callable[[T], Iterable[str]] | None = None,
+        output: pathlib.Path | None = None
 ) -> None:
     results = task.run()
     if output:
@@ -217,8 +437,18 @@ def _do_run(
             with open(output, 'wt', encoding='utf-8') as fp:
                 fp.write(results.to_json(indent=2))
                 fp.write('\n')
+    elif isinstance(results, BulkClassification.Results):
+        def it(i: int, res: Classification.Results) -> Iterator[str]:
+            if format_input is not None:
+                yield from format_input(task.input[i])
+            yield res.output if res.output is not None else '*error*'
+            if res.true_label is not None:
+                yield f'expected:{res.true_label}'
+        assert results.output is not None
+        for i, res in enumerate(results.output):
+            click.echo('\t'.join(it(i, res)))
     else:
-        click.echo(results.output)
+        raise RuntimeError('should not get here')
 
 
 if __name__ == '__main__':

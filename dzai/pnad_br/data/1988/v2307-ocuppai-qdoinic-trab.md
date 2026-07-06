@@ -1,0 +1,6 @@
+# Variable 1988.V2307. OCUP.PAI QDO.INIC. TRAB
+* (1) SIM
+* (3) NAO
+* (5) NAO SABE
+* (9) IGNORADO
+* () NAO APLICAVEL

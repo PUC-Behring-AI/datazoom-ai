@@ -1,0 +1,5 @@
+# Variable 1986.V2423. CUPOM DE LEITE
+* (5) SIM
+* (6) NAO
+* (9) OMISSAO DADO
+* () NAO APLICAVEL

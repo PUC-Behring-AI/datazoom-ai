@@ -1,0 +1,3 @@
+# Variable 1983.V5071. TEM REND PROD MERC
+* (4) SIM
+* () NAO/MENOR 10 A

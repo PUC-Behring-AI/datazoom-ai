@@ -1,0 +1,3 @@
+# Variable 1988.V7282. GELADEIRA-2 PORTA
+* (09) TEM
+* () NAO TEM

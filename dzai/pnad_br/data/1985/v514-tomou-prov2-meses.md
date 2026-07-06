@@ -1,0 +1,5 @@
+# Variable 1985.V514. TOMOU PROV.2 MESES
+* (2) SIM
+* (4) NÃO
+* (9) SEM DECLARAÇÃO
+* () NÃO APLICAVEL

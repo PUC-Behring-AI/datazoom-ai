@@ -1,0 +1,5 @@
+# Variable 1985.V517. JA TRAB.ANTES C/REM.
+* (2) SIM
+* (4) NÃO
+* (9) SEM DECLARAÇÃO
+* () NÃO APLICAVEL

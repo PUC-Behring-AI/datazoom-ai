@@ -1,0 +1,3 @@
+# Variable 1985.V5070. TEM REND.DINHEIRO
+* (2) SIM
+* () NÃO APLICAVEL

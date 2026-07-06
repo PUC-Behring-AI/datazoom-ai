@@ -11,11 +11,11 @@ from ..typing import Any, cast, ClassVar, Iterator, override, Self
 from .object import Object
 
 
-@dataclasses.dataclass
+@dataclasses.dataclass(order=True)
 class Itemization(Object):
     """An itemization object together with its sequence of items."""
 
-    @dataclasses.dataclass
+    @dataclasses.dataclass(order=True)
     class Item(Object):
         """Item in an itemization."""
 
@@ -188,7 +188,7 @@ class Itemization(Object):
                 yield '\n'
                 if quoted:
                     yield '> '
-                yield f'* ({item.label}) {item.text}'
+                yield f'* ({item.label or ""}) {item.text}'
                 for cmt in item.comments:
                     yield f' [^{len(footnotes) + 1}]'
                     footnotes.append(cmt)

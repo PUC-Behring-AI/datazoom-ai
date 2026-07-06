@@ -1,0 +1,7 @@
+# Variable 1988.V413. DENS. MOR/COMODO CATEG.
+* (1) ATE 0.5
+* (2) MAIS 0.5 A 1.0
+* (3) MAIS 1.0 A 1.5
+* (4) MAIS 1.5 A 2.0
+* (5) MAIS DE 2.0
+* (6) SEM DECLARACAO

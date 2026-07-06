@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import dataclasses
 
+import pandas
+
 from ..model import Question
 from ..typing import Any, Iterator, override, Self
 from .classification import BooleanClassification as C
@@ -13,19 +15,13 @@ from .classification import BulkClassification as BulkC
 
 class QuestionYesNo1(
         C[Question],
-        task_name='question-yes-no-1',
-        default_prompt_templates={
-            'pt': 'question-yes-no-pt.mustache',
-            'en': 'question-yes-no-en.mustache'}):
+        task_name='question-yes-no1'):
     """Yes/no test."""
 
     class GroundTruth(C.GroundTruth[Question]):
-        """Question yes/no ground-truth mapping."""
 
-        def to_dataframe(self) -> Any:
-            """Converts ground-truth to data frame."""
-            import pandas
-
+        @override
+        def to_dataframe(self) -> pandas.DataFrame:
             def it() -> Iterator[dict[str, Any]]:
                 for question, label in self.items():
                     yield {
@@ -35,20 +31,8 @@ class QuestionYesNo1(
                         'label': label}
             return pandas.DataFrame(list(it()))
 
-        def to_summary_dataframe(self) -> Any:
-            """Converts ground-truth to summary data frame."""
-            import pandas
-            df = self.to_dataframe()
-            return pandas.concat(
-                [df['label'].value_counts(),
-                 df['label'].value_counts(normalize=True)], axis=1)
-
-        def _repr_markdown_(self) -> Any:
-            return self.to_summary_dataframe().to_markdown()
-
     @dataclasses.dataclass(kw_only=True)
     class Results(C.Results):
-        """Question yes/no results."""
 
         #: Question.
         question: Question
@@ -102,7 +86,6 @@ class QuestionYesNo(
     class Results(
             BulkC.Results,
             subtask_results_class=QuestionYesNo1.Results):
-        """Question yes/no results."""
 
         @override
         def _to_dataframe(

@@ -15,15 +15,10 @@ import re
 import pandas
 
 from ..model import Itemization, Question, Variable
-from ..task import AnswerPairMatch as APM
 from ..task import AnswerPairMatch1 as APM1
-from ..task import QuestionPairMatch as QPM
 from ..task import QuestionPairMatch1 as QPM1
-from ..task import QuestionTheme as QT
 from ..task import QuestionTheme1 as QT1
-from ..task import QuestionYesNo as QYN
 from ..task import QuestionYesNo1 as QYN1
-from ..task import QuestionYesNoStrict as QYNS
 from ..task import QuestionYesNoStrict1 as QYNS1
 from ..typing import (
     Any,
@@ -31,7 +26,6 @@ from ..typing import (
     cast,
     ClassVar,
     Final,
-    Iterable,
     Iterator,
     Self,
     Set,
@@ -285,435 +279,147 @@ class CensusBR:
         """The 2022 variables."""
         return set(self.variables_by_year[2022])
 
-    class AnswerPairMatch1(
-            APM1,
-            task_name='census-br:answer-pair-match1'):
-        """Census BR: Answer similarity. """
-
-        class GroundTruth(APM1.GroundTruth):
-            @classmethod
-            def _load_ground_truth_csv(
-                    cls,
-                    path: pathlib.Path
-            ) -> CensusBR.AnswerPairMatch1.GroundTruth:
-                import csv
-                seen = set()
-                census = CensusBR()
-                with open(path, 'r', encoding='utf-8') as fp:
-                    def it() -> Iterator[
-                            CensusBR.AnswerPairMatch1.GroundTruthPair]:
-                        for t in csv.DictReader(fp):
-                            if t['left'] != '*' and t['right'] != '*':
-                                pair = cls._get_ground_truth_pair_class()(
-                                    (census.A(t['left']),
-                                     census.A(t['right'])),
-                                    APM1.Label(t['label']))
-                                if pair in seen:
-                                    _logger.warn(
-                                        f'duplicated entry in {path}: {t}')
-                                else:
-                                    yield pair
-                                    seen.add(pair)
-                    return cls(it()).symmetric()  # type: ignore
+    class APM1_GroundTruth(
+            APM1.GroundTruth,
+            register=[{
+                'task': APM1,
+                'name': 'census-br:common-sense',
+                'path': _DATA_DIR_GOLD
+                / 'common-sense-answer-pair-match1.csv'}]):
 
         @classmethod
-        def common_sense_ground_truth(
+        def _of_csv_file_patch_fallback_label(  # pyright: ignore
                 cls,
-                fallback_label: APM1.TLabel | None = None,
-                fallback_label_years: Iterable[int] = (
-                    1970, 1980, 1991, 2000, 2010, 2022)
-        ) -> CensusBR.AnswerPairMatch1.GroundTruth:
-            """The "common-sense" ground-truth."""
-            gt = cls.GroundTruth._load_ground_truth_csv(
-                _DATA_DIR_GOLD / 'answer-pair-match-common-sense.csv')
-            if fallback_label is None:
-                return gt
-            else:
-                return cls._patch_ground_truth_with_fallback_label(
-                    gt, fallback_label, fallback_label_years)
+                ground_truth: Self,
+                fallback_label: str
+        ) -> Self:
+            def it() -> Iterator[tuple[Question.Answer, Question.Answer]]:
+                census = CensusBR()
+                for A, B in itertools.combinations([
+                    census.answers_by_year[y]
+                        for y in census.answers_by_year.keys()], 2):
+                    yield from itertools.product(A, B)
+            return type(ground_truth)(map(
+                lambda t: (t, fallback_label), it())).extend(
+                    ground_truth.pairs())
 
         @classmethod
-        def _patch_ground_truth_with_fallback_label(
+        def _of_csv_file_convert(
                 cls,
-                gt: CensusBR.AnswerPairMatch1.GroundTruth,
-                fallback_label: APM1.TLabel,
-                fallback_years: Iterable[int]
-        ) -> CensusBR.AnswerPairMatch1.GroundTruth:
-            def it() -> Iterator[
-                    CensusBR.AnswerPairMatch1.GroundTruthPair]:
-                census = CensusBR()
-                for x, y in itertools.combinations([
-                        census.answers_by_year[y]
-                        for y in fallback_years], 2):
-                    for pair in itertools.product(x, y):
-                        yield gt._get_ground_truth_pair_class()(
-                            pair, gt.get(pair, QPM1.Label(
-                                fallback_label)))
-                yield from gt.pairs()
-            return type(gt)(it())
+                row: tuple[Any, ...]
+        ) -> APM1.TGroundTruthPair[  # pyright: ignore
+                tuple[Question.Answer, Question.Answer]]:
+            census = CensusBR()
+            return (census.A(row[0]), census.A(row[1])), APM1.Label(row[2])
 
-    class AnswerPairMatch(
-            APM,
-            task_name='census-br:answer-pair-match',
-            subtask_class=AnswerPairMatch1):
-        """Census BR: Answer similarity (bulk)."""
-
-    class QuestionPairMatch1(
-            QPM1,
-            task_name='census-br:question-pair-match1'):
-        """Census BR: Question similarity."""
-
-        class GroundTruth(QPM1.GroundTruth):
-            @classmethod
-            def _load_ground_truth_csv(
-                    cls,
-                    path: pathlib.Path
-            ) -> CensusBR.QuestionPairMatch1.GroundTruth:
-                import csv
-                seen = set()
-                census = CensusBR()
-                with open(path, 'r', encoding='utf-8') as fp:
-                    def it() -> Iterator[
-                            CensusBR.QuestionPairMatch1.GroundTruthPair]:
-                        for t in csv.DictReader(fp):
-                            if t['left'] != '*' and t['right'] != '*':
-                                pair = cls._get_ground_truth_pair_class()(
-                                    (census.Q(t['left']),
-                                     census.Q(t['right'])),
-                                    QPM1.Label(t['label']))
-                                if pair in seen:
-                                    _logger.warn(
-                                        f'duplicated entry in {path}: {t}')
-                                else:
-                                    yield pair
-                                    seen.add(pair)
-                    return cls(it()).symmetric()  # type: ignore
+    class QPM1_GroundTruth(
+            QPM1.GroundTruth,
+            register=[{
+                'task': QPM1,
+                'name': 'census-br:common-sense',
+                'path': _DATA_DIR_GOLD
+                / 'common-sense-question-pair-match1.csv'}]):
 
         @classmethod
-        def common_sense_ground_truth(
+        def _of_csv_file_patch_fallback_label(  # pyright: ignore
                 cls,
-                fallback_label: QPM1.TLabel | None = None,
-                fallback_label_years: Iterable[int] = (
-                    1970, 1980, 1991, 2000, 2010, 2022
-                )
-        ) -> CensusBR.QuestionPairMatch1.GroundTruth:
-            """The "common-sense" ground-truth."""
-            gt = cls.GroundTruth._load_ground_truth_csv(
-                _DATA_DIR_GOLD / 'question-pair-match-common-sense.csv')
-            if fallback_label is None:
-                return gt
-            else:
-                return cls._patch_ground_truth_with_fallback_label(
-                    gt, fallback_label, fallback_label_years)
+                ground_truth: Self,
+                fallback_label: str
+        ) -> Self:
+            def it() -> Iterator[tuple[Question, Question]]:
+                census = CensusBR()
+                for A, B in itertools.combinations([
+                    census.questions_by_year[y]
+                        for y in census.questions_by_year.keys()], 2):
+                    yield from itertools.product(A, B)
+            return type(ground_truth)(map(
+                lambda t: (t, fallback_label), it())).extend(
+                    ground_truth.pairs())
 
         @classmethod
-        def _patch_ground_truth_with_fallback_label(
+        def _of_csv_file_convert(
                 cls,
-                gt: CensusBR.QuestionPairMatch1.GroundTruth,
-                fallback_label: QPM1.TLabel,
-                fallback_years: Iterable[int]
-        ) -> CensusBR.QuestionPairMatch1.GroundTruth:
-            def it() -> Iterator[
-                    CensusBR.QuestionPairMatch1.GroundTruthPair]:
-                census = CensusBR()
-                for x, y in itertools.combinations([
-                        census.questions_by_year[y]
-                        for y in fallback_years], 2):
-                    for pair in itertools.product(x, y):
-                        yield gt._get_ground_truth_pair_class()(
-                            pair, gt.get(pair, QPM1.Label(
-                                fallback_label)))
-                yield from gt.pairs()
-            return type(gt)(it())
+                row: tuple[Any, ...]
+        ) -> QPM1.TGroundTruthPair[  # pyright: ignore
+                tuple[Question, Question]]:
+            census = CensusBR()
+            return (census.Q(row[0]), census.Q(row[1])), row[2]
 
-    class QuestionPairMatch(
-            QPM,
-            task_name='census-br:question-pair-match',
-            subtask_class=QuestionPairMatch1):
-        """Census BR: Question similarity (bulk)."""
-
-    class PairwiseQuestionMatch(
-            QuestionPairMatch,
-            task_name='census-br:pairwise-question-match'):
-        """Census BR: Question similarity (collection, bulk)."""
-
-    class QuestionTheme1(
-            QT1,
-            task_name='census-br:question-theme-1'):
-        """Census BR: Theme test."""
-
-        class GroundTruth(QT1.GroundTruth):
-            @classmethod
-            def _load_ground_truth_csv(
-                    cls,
-                    path: pathlib.Path
-            ) -> CensusBR.QuestionTheme1.GroundTruth:
-                import csv
-                seen = set()
-                census = CensusBR()
-                with open(path, 'r', encoding='utf-8') as fp:
-                    def it() -> Iterator[
-                            CensusBR.QuestionTheme1.GroundTruthPair]:
-                        for t in csv.DictReader(fp):
-                            pair = cls._get_ground_truth_pair_class()(
-                                census.Q(t['question']),
-                                QT1.Label(t['label']))
-                            if pair in seen:
-                                _logger.warn(
-                                    f'duplicated entry in {path}: {t}')
-                            else:
-                                yield pair
-                                seen.add(pair)
-                    return cls(it())  # type: ignore
+    class QT1_GroundTruth(
+            QT1.GroundTruth,
+            register=[
+                {'task': QT1,
+                 'name': 'census-br:common-sense',
+                 'path': _DATA_DIR_GOLD
+                 / 'common-sense-question-theme1.csv'},
+                {'task': QT1,
+                 'name': 'census-br:common-sense-more-themes',
+                 'path': _DATA_DIR_GOLD
+                 / 'common-sense-question-theme1-more-themes.csv'}]):
 
         @classmethod
-        def common_sense_ground_truth(
+        def _of_csv_file_convert(
                 cls,
-                fallback_label: QT1.TLabel | None = None,
-                fallback_label_years: Iterable[int] = (
-                    1970, 1980, 1991, 2000, 2010, 2022)
-        ) -> CensusBR.QuestionTheme1.GroundTruth:
-            """The "common-sense" ground-truth."""
-            gt = cls.GroundTruth._load_ground_truth_csv(
-                _DATA_DIR_GOLD / 'question-theme-common-sense.csv')
-            if fallback_label is None:
-                return gt
-            else:
-                return cls._patch_ground_truth_with_fallback_label(
-                    gt, fallback_label, fallback_label_years)
+                row: tuple[Any, ...]
+        ) -> QT1.TGroundTruthPair[Question]:  # pyright: ignore
+            return CensusBR().Q(row[0]), row[1]
 
         @classmethod
-        def _patch_ground_truth_with_fallback_label(
+        def _of_csv_file_patch_fallback_label(  # pyright: ignore
                 cls,
-                gt: CensusBR.QuestionTheme1.GroundTruth,
-                fallback_label: QT1.TLabel,
-                fallback_years: Iterable[int]
-        ) -> CensusBR.QuestionTheme1.GroundTruth:
-            def it() -> Iterator[
-                    CensusBR.QuestionTheme1.GroundTruthPair]:
-                census = CensusBR()
-                questions_it = itertools.chain(
-                    *(census.questions_by_year[y] for y in fallback_years))
-                for question in questions_it:
-                    if question not in gt:
-                        yield gt._get_ground_truth_pair_class()(
-                            question, QT1.Label(fallback_label))
-                yield from gt.pairs()
-            return type(gt)(it())
+                ground_truth: Self,
+                fallback_label: str
+        ) -> Self:
+            return type(ground_truth)(map(
+                lambda t: (t, fallback_label),
+                CensusBR().questions)).extend(ground_truth.pairs())
 
-    class QuestionTheme(
-            QT,
-            task_name='census-br:question-theme',
-            subtask_class=QuestionTheme1):
-        """Census BR: Theme test (bulk)."""
-
-    class QuestionThemeMoreThemes1(
-            QT1,
-            task_name='census-br:question-theme-more-themes1'):
-        """Census BR: Theme test (more themes)."""
-
-        class GroundTruth(QT1.GroundTruth):
-            @classmethod
-            def _load_ground_truth_csv(
-                    cls,
-                    path: pathlib.Path
-            ) -> CensusBR.QuestionThemeMoreThemes1.GroundTruth:
-                import csv
-                seen = set()
-                census = CensusBR()
-                with open(path, 'r', encoding='utf-8') as fp:
-                    def it() -> Iterator[
-                            CensusBR.QuestionThemeMoreThemes1.GroundTruthPair]:
-                        for t in csv.DictReader(fp):
-                            pair = cls._get_ground_truth_pair_class()(
-                                census.Q(t['question']),
-                                QT1.Label(t['label']))
-                            if pair in seen:
-                                _logger.warn(
-                                    f'duplicated entry in {path}: {t}')
-                            else:
-                                yield pair
-                                seen.add(pair)
-                    return cls(it())  # type: ignore
+    class QYN1_GroundTruth(
+            QYN1.GroundTruth,
+            register=[{
+                'task': QYN1,
+                'name': 'census-br:common-sense',
+                'path': _DATA_DIR_GOLD
+                / 'common-sense-question-yes-no1.csv'}]):
 
         @classmethod
-        def common_sense_ground_truth(
+        def _of_csv_file_convert(
                 cls,
-                fallback_label: QT1.TLabel | None = None,
-                fallback_label_years: Iterable[int] = (2010, 2022)
-        ) -> CensusBR.QuestionThemeMoreThemes1.GroundTruth:
-            """The "common-sense" ground-truth."""
-            gt = cls.GroundTruth._load_ground_truth_csv(
-                _DATA_DIR_GOLD / 'question-theme-common-sense-more-themes.csv')
-            if fallback_label is None:
-                return gt
-            else:
-                return cls._patch_ground_truth_with_fallback_label(
-                    gt, fallback_label, fallback_label_years)
+                row: tuple[Any, ...]
+        ) -> QYN1.TGroundTruthPair[Question]:  # pyright: ignore
+            return CensusBR().Q(row[0]), row[1]
 
         @classmethod
-        def _patch_ground_truth_with_fallback_label(
+        def _of_csv_file_patch_fallback_label(  # pyright: ignore
                 cls,
-                gt: CensusBR.QuestionThemeMoreThemes1.GroundTruth,
-                fallback_label: QT1.TLabel,
-                fallback_years: Iterable[int]
-        ) -> CensusBR.QuestionThemeMoreThemes1.GroundTruth:
-            def it() -> Iterator[
-                    CensusBR.QuestionThemeMoreThemes1.GroundTruthPair]:
-                census = CensusBR()
-                questions_it = itertools.chain(
-                    *(census.questions_by_year[y] for y in fallback_years))
-                for question in questions_it:
-                    if question not in gt:
-                        yield gt._get_ground_truth_pair_class()(
-                            question, QT1.Label(fallback_label))
-                yield from gt.pairs()
-            return type(gt)(it())
+                ground_truth: Self,
+                fallback_label: str
+        ) -> Self:
+            return type(ground_truth)(map(
+                lambda t: (t, fallback_label),
+                CensusBR().questions)).extend(ground_truth.pairs())
 
-    class QuestionThemeMoreThemes(
-            QT,
-            task_name='census-br:question-theme-more-themes',
-            subtask_class=QuestionThemeMoreThemes1):
-        """Census BR: Theme test (more themes, bulk)."""
-
-    class QuestionYesNo1(
-            QYN1,
-            task_name='census-br:question-yes-no1'):
-        """Census BR: Yes/no test."""
-
-        class GroundTruth(QYN1.GroundTruth):
-            @classmethod
-            def _load_ground_truth_csv(
-                    cls,
-                    path: pathlib.Path
-            ) -> CensusBR.QuestionYesNo1.GroundTruth:
-                import csv
-                seen = set()
-                census = CensusBR()
-                with open(path, 'r', encoding='utf-8') as fp:
-                    def it() -> Iterator[
-                            CensusBR.QuestionYesNo1.GroundTruthPair]:
-                        for t in csv.DictReader(fp):
-                            pair = cls._get_ground_truth_pair_class()(
-                                census.Q(t['question']),
-                                QYN1.Label(t['label']))
-                            if pair in seen:
-                                _logger.warn(
-                                    f'duplicated entry in {path}: {t}')
-                            else:
-                                yield pair
-                                seen.add(pair)
-                    return cls(it())  # type: ignore
+    class QYNS1_GroundTruth(
+            QYN1_GroundTruth,
+            register=[{
+                'task': QYNS1,
+                'name': 'census-br:common-sense',
+                'path': _DATA_DIR_GOLD
+                / 'common-sense-question-yes-no1-strict.csv'}]):
 
         @classmethod
-        def common_sense_ground_truth(
+        def _of_csv_file_convert(
                 cls,
-                fallback_label: QYN1.TLabel | None = None,
-                fallback_label_years: Iterable[int] = (
-                    1970, 1980, 1991, 2000, 2010, 2022)
-        ) -> CensusBR.QuestionYesNo1.GroundTruth:
-            """The "common-sense" ground-truth."""
-            gt = cls.GroundTruth._load_ground_truth_csv(
-                _DATA_DIR_GOLD / 'question-yes-no-common-sense.csv')
-            if fallback_label is None:
-                return gt
-            else:
-                return cls._patch_ground_truth_with_fallback_label(
-                    gt, fallback_label, fallback_label_years)
+                row: tuple[Any, ...]
+        ) -> QYNS1.TGroundTruthPair[Question]:  # pyright: ignore
+            return CensusBR().Q(row[0]), row[1]
 
         @classmethod
-        def _patch_ground_truth_with_fallback_label(
+        def _of_csv_file_patch_fallback_label(  # pyright: ignore
                 cls,
-                gt: CensusBR.QuestionYesNo1.GroundTruth,
-                fallback_label: QYN1.TLabel,
-                fallback_years: Iterable[int]
-        ) -> CensusBR.QuestionYesNo1.GroundTruth:
-            def it() -> Iterator[
-                    CensusBR.QuestionYesNo1.GroundTruthPair]:
-                census = CensusBR()
-                questions_it = itertools.chain(
-                    *(census.questions_by_year[y] for y in fallback_years))
-                for question in questions_it:
-                    if question not in gt:
-                        yield gt._get_ground_truth_pair_class()(
-                            question, QYN1.Label(fallback_label))
-                yield from gt.pairs()
-            return type(gt)(it())
-
-    class QuestionYesNo(
-            QYN,
-            task_name='census-br:question-yes-no',
-            subtask_class=QuestionYesNo1):
-        """Census BR: Yes/no test (bulk)."""
-
-    class QuestionYesNoStrict1(
-            QYNS1,
-            task_name='census-br:question-yes-no-strict1'):
-        """Census BR: Strict yes/no test."""
-
-        class GroundTruth(QYNS1.GroundTruth):
-            """Census BR single question yes/no strict ground-truth mapping."""
-
-            @classmethod
-            def _load_ground_truth_csv(
-                    cls,
-                    path: pathlib.Path
-            ) -> CensusBR.QuestionYesNoStrict1.GroundTruth:
-                import csv
-                seen = set()
-                census = CensusBR()
-                with open(path, 'r', encoding='utf-8') as fp:
-                    def it() -> Iterator[
-                            CensusBR.QuestionYesNoStrict1.GroundTruthPair]:
-                        for t in csv.DictReader(fp):
-                            pair = cls._get_ground_truth_pair_class()(
-                                census.Q(t['question']),
-                                QYNS1.Label(t['label']))
-                            if pair in seen:
-                                _logger.warn(
-                                    f'duplicated entry in {path}: {t}')
-                            else:
-                                yield pair
-                                seen.add(pair)
-                    return cls(it())  # type: ignore
-
-        @classmethod
-        def common_sense_ground_truth(
-                cls,
-                fallback_label: QYNS1.TLabel | None = None,
-                fallback_label_years: Iterable[int] = (
-                    1970, 1980, 1991, 2000, 2010, 2022)
-        ) -> CensusBR.QuestionYesNoStrict1.GroundTruth:
-            """The "common-sense" ground-truth."""
-            gt = cls.GroundTruth._load_ground_truth_csv(
-                _DATA_DIR_GOLD / 'question-yes-no-common-sense-basic.csv')
-            if fallback_label is None:
-                return gt
-            else:
-                return cls._patch_ground_truth_with_fallback_label(
-                    gt, fallback_label, fallback_label_years)
-
-        @classmethod
-        def _patch_ground_truth_with_fallback_label(
-                cls,
-                gt: CensusBR.QuestionYesNoStrict1.GroundTruth,
-                fallback_label: QYNS1.TLabel,
-                fallback_years: Iterable[int]
-        ) -> CensusBR.QuestionYesNoStrict1.GroundTruth:
-            def it() -> Iterator[
-                    CensusBR.QuestionYesNoStrict1.GroundTruthPair]:
-                census = CensusBR()
-                questions_it = itertools.chain(
-                    *(census.questions_by_year[y] for y in fallback_years))
-                for question in questions_it:
-                    if question not in gt:
-                        yield gt._get_ground_truth_pair_class()(
-                            question, QYNS1.Label(fallback_label))
-                yield from gt.pairs()
-            return type(gt)(it())
-
-    class QuestionYesNoStrict(
-            QYNS,
-            task_name='census-br:question-yes-no-strict',
-            subtask_class=QuestionYesNoStrict1):
-        """Census BR: Strict yes/no test (bulk)."""
+                ground_truth: Self,
+                fallback_label: str
+        ) -> Self:
+            return type(ground_truth)(map(
+                lambda t: (t, fallback_label),
+                CensusBR().questions)).extend(ground_truth.pairs())

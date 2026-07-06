@@ -1,0 +1,3 @@
+# Variable 1988.V7232. CONDICIONADOR DE AR
+* (04) TEM
+* () NAO TEM

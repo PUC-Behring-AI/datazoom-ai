@@ -1,0 +1,5 @@
+# Variable 1985.V210. ILUMINAÇÃO ELETRICA
+* (1) TEM
+* (3) NÃO TEM
+* (9) SEM DECLARAÇÃO
+* () NÃO APLICAVEL

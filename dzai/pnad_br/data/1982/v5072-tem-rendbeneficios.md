@@ -1,0 +1,3 @@
+# Variable 1982.V5072. TEM REND.BENEFICIOS
+* (6) SIM
+* () NÃO/MENOR 10 A

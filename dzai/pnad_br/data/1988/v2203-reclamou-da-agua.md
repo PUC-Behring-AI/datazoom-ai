@@ -1,0 +1,5 @@
+# Variable 1988.V2203. RECLAMOU DA AGUA
+* (1) SIM
+* (3) NAO
+* (9) IGNORADO
+* () NAO APLICAVEL

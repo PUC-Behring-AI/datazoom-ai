@@ -1,0 +1,3 @@
+# Variable 1987.V5093. E NAO REMUNERADO
+* (7) SIM
+* () NAO/MENOR 10 A

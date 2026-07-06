@@ -1,0 +1,5 @@
+# Variable 1985.V502. TINHA OUTRO TRABALHO/SEM
+* (1) SIM
+* (3) NÃO
+* (9) IGNORADO
+* () NÃO APLICAVEL

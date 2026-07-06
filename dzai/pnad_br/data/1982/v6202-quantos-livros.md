@@ -1,0 +1,7 @@
+# Variable 1982.V6202. QUANTOS LIVROS
+* (2) ATE 10
+* (4) DE 11 A 25
+* (6) DE 26 A 50
+* (8) 51 OU MAIS
+* (9) DESCONHECE
+* () NÃO APLICAVEL

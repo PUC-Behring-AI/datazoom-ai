@@ -1,0 +1,10 @@
+# Variable 2006.V9077. Posição na ocupação nesse trabalho anterior
+* (1) Empregado
+* (2) Trabalhador doméstico
+* (3) Conta própria
+* (4) Empregador
+* (5) Trabalhador não-remunerado membro da unidade domiciliar
+* (6) Outro trabalhador não-remunerado
+* (7) Trabalhador na construção para o próprio uso
+* (9) Sem declaração
+* () Não-aplicável

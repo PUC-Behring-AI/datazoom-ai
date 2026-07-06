@@ -1,0 +1,3 @@
+# Variable 1985.V5071. TEM REND.PROD.MERC.
+* (4) SIM
+* () NÃO APLICAVEL

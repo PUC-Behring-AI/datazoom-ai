@@ -4,12 +4,17 @@
 from __future__ import annotations
 
 import abc
+import copy
 import dataclasses
+import functools
+import importlib
 import itertools
 import logging
 import pathlib
 import random
 import re
+
+import pandas
 
 from ..langchain import base_chat_model_of_spec, BaseChatModel, PromptTemplate
 from ..typing import (
@@ -28,6 +33,7 @@ from ..typing import (
     Self,
     Sequence,
     TypeAlias,
+    TypedDict,
     TypeVar,
 )
 from .task import Task
@@ -73,11 +79,21 @@ class Classification(
                 except Exception:
                     raise TypeError(f'bad {cls.__name__}: {value}')
 
+        @classmethod
+        def normalize_input(cls, input: T) -> T:
+            """Normalize input."""
+            return input
+
         #: Input.
         input: T
 
         #: True label.
         label: Label
+
+        def __post_init__(self) -> None:
+            object.__setattr__(
+                self, 'input', self.normalize_input(
+                    self.input))  # type: ignore
 
     #: Type alias for ground-truth coercible values.
     TGroundTruthPair: TypeAlias = GroundTruthPair[T] | tuple[T, TLabel]
@@ -85,12 +101,40 @@ class Classification(
     class GroundTruth(Mapping[T, Label]):
         """Mapping of inputs to labels."""
 
+        class Spec(TypedDict):
+            """Ground-truth registry specification."""
+            task: type[Classification]
+            name: str
+            path: pathlib.Path
+
+        #: The type of entries (pairs) in ground-truth.
+        ground_truth_pair_class: ClassVar[type[  # pyright: ignore
+            Classification.GroundTruthPair[T]]]
+
         @classmethod
-        def _get_ground_truth_pair_class(
-                cls
-        ) -> type[Classification.GroundTruthPair[T]]:
-            """Gets the class of ground-truth pairs."""
-            return Classification.GroundTruthPair
+        def __init_subclass__(
+                cls,
+                register: Iterable[Spec] | None = None,
+                ground_truth_pair_class: type[
+                    Classification.GroundTruthPair[T]] | None = None,
+                **kwargs: Any
+        ) -> None:
+            super().__init_subclass__(**kwargs)
+            if register is not None:
+                for spec in register:
+                    assert isinstance(spec['task'], type)
+                    assert issubclass(spec['task'], Classification)
+                    spec['task'].ground_truth_registry[    # type: ignore
+                        spec['name']] = functools.partial(
+                            cls.of_csv_file, spec['path'])
+            if ground_truth_pair_class is None:
+                ground_truth_pair_class = getattr(
+                    cls, 'ground_truth_pair_class',
+                    Classification.GroundTruthPair)
+            assert isinstance(ground_truth_pair_class, type)
+            assert issubclass(
+                ground_truth_pair_class, Classification.GroundTruthPair)
+            cls.ground_truth_pair_class = ground_truth_pair_class
 
         @classmethod
         def check(cls, value: Any) -> Self:
@@ -100,10 +144,14 @@ class Classification(
             elif isinstance(value, Mapping):
                 value = value.items()
             try:
-                return cls(map(
-                    cls._get_ground_truth_pair_class().check, value))
+                return cls(map(cls.ground_truth_pair_class.check, value))
             except Exception:
                 raise TypeError(f'bad {cls.__name__}: {value}')
+
+        @classmethod
+        def normalize_input(cls, input: T) -> T:
+            """Normalize input."""
+            return cls.ground_truth_pair_class.normalize_input(input)
 
         #: The underlying map.
         _map: dict[T, Label]
@@ -111,13 +159,16 @@ class Classification(
         def __init__(
                 self,
                 items: Iterable[
-                    Classification.TGroundTruthPair[T]],  # pyright: ignore
+                    Classification.TGroundTruthPair[T]]  # pyright: ignore
         ) -> None:
             self._map = {gt.input: gt.label for gt in map(  # type: ignore
-                self._get_ground_truth_pair_class().check, items)}
+                self.ground_truth_pair_class.check, items)}
+
+        def __contains__(self, k: Any) -> bool:
+            return self.normalize_input(k) in self._map
 
         def __getitem__(self, k: T) -> Label:
-            return self._map[k]
+            return self._map[self.normalize_input(k)]
 
         def __iter__(self) -> Iterator[T]:
             return iter(self._map)
@@ -135,8 +186,64 @@ class Classification(
         def pairs(self) -> Iterator[Classification.GroundTruthPair[T]]:
             """Iterate over all ground-truth pairs in ground-truth map."""
             return map(
-                self._get_ground_truth_pair_class().check,
+                self.ground_truth_pair_class.check,
                 self._map.items())  # type: ignore
+
+        def extend(
+                self,
+                items: Iterable[
+                    Classification.TGroundTruthPair[T]]  # pyright: ignore
+        ) -> Self:
+            """Extends ground-truth with items."""
+            return type(self)(itertools.chain(self.pairs(), items))
+
+        @classmethod
+        def of_csv_file(
+                cls,
+                path: pathlib.Path | str,
+                fallback_label: str | None = None,
+                **kwargs: Any
+        ) -> Self:
+            """Reads ground-truth object from CSV file."""
+            import csv
+            with open(path, 'rt', encoding='utf-8', newline='') as fp:
+                fp.readline()  # skip header
+                gt = cls(map(cls._of_csv_file_convert, filter(  # type: ignore
+                    bool, csv.reader(fp, **kwargs))))
+                if fallback_label is not None:
+                    return cls._of_csv_file_patch_fallback_label(
+                        gt, fallback_label)
+                else:
+                    return gt
+
+        @classmethod
+        def _of_csv_file_patch_fallback_label(
+                cls,
+                ground_truth: Self,
+                fallback_label: str
+        ) -> Self:
+            return ground_truth
+
+        @classmethod
+        def _of_csv_file_convert(
+                cls,
+                row: tuple[Any, ...]
+        ) -> Classification.TGroundTruthPair[T]:  # pyright: ignore
+            raise NotImplementedError
+
+        def to_dataframe(self) -> pandas.DataFrame:
+            """Converts ground-truth to data frame."""
+            raise NotImplementedError
+
+        def to_summary_dataframe(self) -> pandas.DataFrame:
+            """Converts ground-truth to summary data frame."""
+            df = self.to_dataframe()
+            return pandas.concat(
+                [df['label'].value_counts(),
+                 df['label'].value_counts(normalize=True)], axis=1)
+
+        def _repr_markdown_(self) -> Any:
+            return self.to_summary_dataframe().to_markdown()
 
         def label_counts(self) -> dict[Label, int]:
             """Gets the total counts of distinct labels."""
@@ -168,7 +275,7 @@ class Classification(
                             raise ValueError(
                                 f'not enough pairs with label: {label}')
                         yield from random.sample(population, size)
-            res = list(map(self._get_ground_truth_pair_class().check, it()))
+            res = list(map(self.ground_truth_pair_class.check, it()))
             random.shuffle(res)
             return type(self)(res)
 
@@ -287,25 +394,67 @@ class Classification(
     #: Classification labels (must be set in subclass).
     labels: ClassVar[tuple[Label, ...]]
 
+    #: Ground-truth registry.
+    ground_truth_registry: Mapping[
+        str, Callable[..., Classification.GroundTruth[TInput]]]
+
     @classmethod
     def __init_subclass__(
             cls,
             task_name: str,
             task_description: str | None = None,
+            default_prompt_templates: dict[
+                str, PromptTemplate] | None = None,
             labels: Sequence[Label] | None = None,
-            default_prompt_templates: dict[str, str] | None = None,
+            ground_truth_registry: dict[str, Callable[
+                [], Classification.GroundTruth[TInput]]] | None = None,
             **kwargs: Any
     ) -> None:
         super().__init_subclass__(
             task_name=task_name,
             task_description=task_description,
             **kwargs)
+        if default_prompt_templates:
+            cls.default_prompt_templates = copy.copy(
+                default_prompt_templates)
+        else:
+            cls.default_prompt_templates = {}
+            with importlib.resources.path(  # type: ignore
+                    'dzai.task.prompts') as dir:
+                pat = re.compile(re.escape(cls.task_name) + r'-(\w+)$')
+                for path in dir.glob(cls.task_name + '*.mustache'):
+                    assert path.suffix == '.mustache', path.suffix
+                    m = pat.match(path.stem)
+                    if m is None:
+                        continue
+                    cls.default_prompt_templates[m.group(1)] =\
+                        PromptTemplate.from_file(
+                            path, template_format='mustache')
         if labels is not None:
             cls.labels = tuple(labels)
-        if default_prompt_templates:
-            cls.default_prompt_templates = {
-                k: cls._load_default_prompt_template(v)
-                for k, v in default_prompt_templates.items()}
+        if ground_truth_registry is not None:
+            cls.ground_truth_registry = copy.copy(ground_truth_registry)
+        else:
+            cls.ground_truth_registry = {}
+
+    @classmethod
+    @override
+    def dump(cls) -> Iterator[tuple[str, Any]]:
+        yield from super().dump()
+        yield 'default_language', cls.default_language
+        yield 'default_prompt_templates', cls.default_prompt_templates
+        yield 'labels', cls.labels
+        yield 'ground_truth_registry', cls.ground_truth_registry
+
+    @classmethod
+    def load_ground_truth(
+            cls,
+            name: str,
+            *args: Any,
+            **kwargs: Any
+    ) -> GroundTruth[TInput]:
+        """Loads registered ground-truth."""
+        return cls.ground_truth_registry[name](*args, **kwargs)
 
     #: Examples.
     examples: Sequence[GroundTruthPair[TInput]]
@@ -321,18 +470,6 @@ class Classification(
 
     #: The underlying language model.
     _llm: BaseChatModel
-
-    @classmethod
-    def _load_default_prompt_template(
-            cls,
-            filename: str,
-            format: str = 'mustache'
-    ) -> PromptTemplate:
-        import importlib
-        with importlib.resources.path(  # pyright: ignore
-                'dzai.task.prompts') as dir:
-            return PromptTemplate.from_file(
-                dir / filename, template_format=format)
 
     def __init__(
             self,
@@ -514,27 +651,6 @@ class BulkClassification(
         Task[Sequence[TInput], Sequence[Classification.Results]],
         task_name='.bulk-classification'):
     """LLM-backed bulk classification."""
-
-    # The class of the subtask to be run in bulk.
-    subtask_class: ClassVar[type[Classification]]
-
-    @classmethod
-    def __init_subclass__(
-            cls,
-            task_name: str,
-            task_description: str | None = None,
-            subtask_class: type[Task] | None = None,
-            **kwargs: Any
-    ) -> None:
-        super().__init_subclass__(
-            task_name=task_name,
-            task_description=task_description,
-            **kwargs)
-        if subtask_class is None:
-            subtask_class = getattr(cls, 'subtask_class')
-        assert isinstance(subtask_class, type)
-        assert issubclass(subtask_class, Classification)
-        cls.subtask_class = subtask_class
 
     @dataclasses.dataclass(kw_only=True)
     class Results(Task.Results[Sequence[Classification.Results]]):
@@ -770,6 +886,33 @@ class BulkClassification(
                 self.true_labels, self.predicted_labels,
                 labels=self.labels, **kwargs)
 
+    # The class of the subtask to be run in bulk.
+    subtask_class: ClassVar[type[Classification[TInput]]]  # pyright: ignore
+
+    @classmethod
+    def __init_subclass__(
+            cls,
+            task_name: str,
+            task_description: str | None = None,
+            subtask_class: type[Classification[TInput]] | None = None,
+            **kwargs: Any
+    ) -> None:
+        super().__init_subclass__(
+            task_name=task_name,
+            task_description=task_description,
+            **kwargs)
+        if subtask_class is None:
+            subtask_class = getattr(cls, 'subtask_class')
+        assert isinstance(subtask_class, type)
+        assert issubclass(subtask_class, Classification)
+        cls.subtask_class = subtask_class
+
+    @classmethod
+    @override
+    def dump(cls) -> Iterator[tuple[str, Any]]:
+        yield from super().dump()
+        yield 'subtask_class', cls.subtask_class.task_name
+
     #: Ground-truth map.
     ground_truth: Classification.GroundTruth | None
 
@@ -903,3 +1046,7 @@ class BulkClassification(
             with open(path, 'w', encoding='utf-8') as fp:
                 fp.write(results.to_json(indent=2))
                 fp.write('\n')
+
+
+Classification.GroundTruth.ground_truth_pair_class = (  # type: ignore
+    Classification.GroundTruthPair)

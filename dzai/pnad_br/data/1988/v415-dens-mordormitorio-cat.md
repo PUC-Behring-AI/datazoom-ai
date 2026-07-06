@@ -1,0 +1,9 @@
+# Variable 1988.V415. DENS. MOR/DORMITORIO CAT
+* (1) ATE 1.0
+* (2) MAIS 1.0 A 1.5
+* (3) MAIS 1.5 A 2.0
+* (4) MAIS 2.0 A 2.5
+* (5) MAIS 2.5 A 3.0
+* (6) MAIS 3.0 A 4.0
+* (7) MAIS DE 4.0
+* (8) SEM DECLARACAO

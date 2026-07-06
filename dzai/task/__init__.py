@@ -23,6 +23,15 @@ from .variable_theme import VariableTheme, VariableTheme1
 from .variable_yes_no import VariableYesNo, VariableYesNo1
 from .variable_yes_no_strict import VariableYesNoStrict, VariableYesNoStrict1
 from .task import Task
+from .value_pair_match import ValuePairMatch, ValuePairMatch1
+from .variable_pair_match import (
+    PairwiseVariableMatch,
+    VariablePairMatch,
+    VariablePairMatch1,
+)
+from .variable_theme import VariableTheme, VariableTheme1
+from .variable_yes_no import VariableYesNo, VariableYesNo1
+from .variable_yes_no_strict import VariableYesNoStrict, VariableYesNoStrict1
 
 __all__ = (
     'AnswerPairMatch',

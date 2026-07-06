@@ -1,0 +1,5 @@
+# Variable 1982.V511. CONTRIB.INST.PREVIDENC
+* (1) SIM
+* (3) NÃO
+* (9) SEM DECLARAÇÃO
+* () MENOR 10 ANOS

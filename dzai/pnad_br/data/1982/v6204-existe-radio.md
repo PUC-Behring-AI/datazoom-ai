@@ -1,0 +1,5 @@
+# Variable 1982.V6204. EXISTE RADIO
+* (2) SIM
+* (4) NAO
+* (9) DESCONHECE
+* () NÃO APLICAVEL

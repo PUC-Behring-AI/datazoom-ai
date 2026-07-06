@@ -1,0 +1,5 @@
+# Variable 1982.V311. SABE LER E ESCREVER
+* (1) SIM
+* (3) NÃO
+* (9) SEM DECLARAÇÃO
+* () MENOR 5 ANOS

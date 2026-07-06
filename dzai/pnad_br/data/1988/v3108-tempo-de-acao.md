@@ -1,0 +1,8 @@
+# Variable 1988.V3108. TEMPO DE ACAO
+* (1) ATE 1 ANO
+* (3) DE 1 A 2 ANOS
+* (5) DE 2 A 4 ANOS
+* (7) DE 4 A 5 ANOS
+* (8) NAO SABE
+* (9) IGNORADO
+* () NAO APLICAVEL

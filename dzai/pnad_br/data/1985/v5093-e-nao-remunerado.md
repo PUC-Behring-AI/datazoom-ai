@@ -1,0 +1,3 @@
+# Variable 1985.V5093. E NÃO REMUNERADO
+* (7) SIM
+* () NÃO APLICAVEL
