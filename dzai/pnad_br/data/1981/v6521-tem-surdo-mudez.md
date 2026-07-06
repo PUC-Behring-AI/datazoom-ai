@@ -1,0 +1,3 @@
+# Variable 1981.V6521. TEM SURDO-MUDEZ?
+* (3) SIM
+* () NAO

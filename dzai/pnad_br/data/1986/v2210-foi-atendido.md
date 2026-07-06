@@ -1,0 +1,5 @@
+# Variable 1986.V2210. FOI ATENDIDO
+* (2) SIM
+* (4) NAO
+* (9) OMISSAO DADO
+* () NAO APLICAVEL

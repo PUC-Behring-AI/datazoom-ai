@@ -1,0 +1,12 @@
+# Variable 1976.V2226. SERIE - NÃO FREQUENTA ESCOLA
+* () NÃO APLICAVEL
+* (0) NÃO HA SERIE
+* (1) 1ª SERIE
+* (2) 2ª SERIE
+* (3) 3ª SERIE
+* (4) 4ª SERIE
+* (5) 5ª SERIE
+* (6) 6ª SERIE
+* (7) 7ª SERIE
+* (8) 8ª SERIE
+* (9) SEM DECLARAÇÃO

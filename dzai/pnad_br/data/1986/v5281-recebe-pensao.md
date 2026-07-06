@@ -1,0 +1,3 @@
+# Variable 1986.V5281. RECEBE PENSAO
+* (2) SIM
+* () NAO/MENOR 10 A.

@@ -1,0 +1,5 @@
+# Variable 1985.V506. TEM CARTEIRA ASSINADA
+* (2) SIM
+* (4) NÃO
+* (9) SEM DECLARAÇÃO
+* () NÃO APLICAVEL

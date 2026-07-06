@@ -1,0 +1,3 @@
+# Variable 2004.V1091. Número de anos desde que saiu do último trabalho
+* (99) Sem declaração [00 a 98]
+* () Não-aplicável [00 a 98]

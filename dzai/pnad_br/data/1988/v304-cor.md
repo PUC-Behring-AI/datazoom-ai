@@ -1,0 +1,6 @@
+# Variable 1988.V304. COR
+* (2) BRANCA
+* (4) PRETA
+* (6) PARDA
+* (8) AMARELA
+* (9) SEM DECLARACAO

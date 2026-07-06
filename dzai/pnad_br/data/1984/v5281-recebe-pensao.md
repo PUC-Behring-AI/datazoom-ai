@@ -1,0 +1,3 @@
+# Variable 1984.V5281. RECEBE PENSAO
+* (2) SIM
+* () NAO APLICAVEL

@@ -1,0 +1,4 @@
+# Variable 1977.V16. SEXO
+* () NÃO APLICAVEL
+* (1) HOMEM
+* (2) MULHER

@@ -1,0 +1,3 @@
+# Variable 1977.V56. TRABALHOU NO MÊS DE MAIO
+* () NÃO APLICAVEL
+* (5) MAIO

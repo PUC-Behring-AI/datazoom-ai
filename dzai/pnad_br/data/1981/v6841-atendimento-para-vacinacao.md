@@ -1,0 +1,3 @@
+# Variable 1981.V6841. ATENDIMENTO PARA VACINAÇÃO?
+* (5) SIM
+* () NAO

@@ -1,0 +1,3 @@
+# Variable 1978.V3303. SEXO
+* (1) HOMEM
+* (2) MULHER

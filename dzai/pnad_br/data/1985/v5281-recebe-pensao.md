@@ -1,0 +1,3 @@
+# Variable 1985.V5281. RECEBE PENSÃO
+* (2) SIM
+* () NÃO APLICAVEL

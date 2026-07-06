@@ -1,0 +1,5 @@
+# Variable 1984.V4073. FILHO-07 ESTA VIVO
+* (2) SIM
+* (4) NAO
+* (9) IGNORADO
+* () NAO APLICAVEL

@@ -1,0 +1,7 @@
+# Variable 1985.V2301. COR DA PELE
+* (2) BRANCO
+* (4) PRETA
+* (6) PARDA
+* (8) AMARELA
+* (9) SEM DECLARAÇÃO
+* () NAO INFORMADO

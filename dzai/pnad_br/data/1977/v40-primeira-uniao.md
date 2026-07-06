@@ -1,0 +1,6 @@
+# Variable 1977.V40. PRIMEIRA UNIÃO
+* () HOMEM MAIOR DE 15 ANOS
+* (1) SIM
+* (2) NÃO
+* (3) NÃO CASADA
+* (9) SEM DECLARAÇÃO

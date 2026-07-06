@@ -1,0 +1,3 @@
+# Variable 1988.V5283. RECEBE ALUGUEL
+* (4) SIM
+* () NAO/MENOR 10 A.

@@ -1,0 +1,3 @@
+# Variable 1977.V54. TRABALHOU NO MÊS DE MARÇO
+* () NÃO APLICAVEL
+* (3) MARÇO

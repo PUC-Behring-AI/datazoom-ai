@@ -1,0 +1,3 @@
+# Variable 1981.V6300. ESTEVE HOSPITALIZADO?
+* (1) SIM
+* () NAO

@@ -1,0 +1,4 @@
+# Variable 2012.V0214. Água utilizada no domicílio é de poço ou nascente localizado na propriedade
+* (2) Sim
+* (4) Não
+* () Não aplicável

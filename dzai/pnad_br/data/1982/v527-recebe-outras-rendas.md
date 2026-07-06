@@ -1,0 +1,5 @@
+# Variable 1982.V527. RECEBE OUTRAS RENDAS
+* (2) SIM
+* (4) NÃO
+* (9) SEM DECLARAÇÃO
+* () MENOR 10 ANOS

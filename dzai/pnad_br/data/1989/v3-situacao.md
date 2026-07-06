@@ -1,0 +1,5 @@
+# Variable 1989.V3. SITUACAO
+* (1) URBANA
+* (3) CONGL URBANO
+* (5) RURAL
+* (7) CONGL RURAL

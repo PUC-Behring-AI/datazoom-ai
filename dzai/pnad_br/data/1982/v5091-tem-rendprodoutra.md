@@ -1,0 +1,3 @@
+# Variable 1982.V5091. TEM REND.PROD.OUTRA
+* (3) SIM
+* () NÃO/MENOR 10 A

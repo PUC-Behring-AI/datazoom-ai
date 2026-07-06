@@ -1,0 +1,3 @@
+# Variable 1989.V592. FAIXA OUTRAS
+* (0) SEM ADVERT
+* (1) COM ADVERT

@@ -1,0 +1,12 @@
+# Variable 1985.V2907. PARTE 9 ITEM
+* (0) 0 VEZES
+* (1) 1 VEZ
+* (2) 2 VEZES
+* (3) 3 VEZES
+* (4) 4 VEZES
+* (5) 5 VEZES
+* (6) 6 VEZES
+* (7) 7 VEZES
+* (8) 8 VEZES
+* (9) SEM DECLARAÇÃO
+* () NAO INFORMADO

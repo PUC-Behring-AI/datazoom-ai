@@ -1,0 +1,3 @@
+# Variable 1988.V5070. TEM REND.DINHEIRO
+* (2) SIM
+* () NAO/MENOR 10 A.

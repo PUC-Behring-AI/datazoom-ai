@@ -1,0 +1,4 @@
+# Variable 1985.V5. TIPO DE AREA
+* (1) METROPOLITANA
+* (2) AUTO REPRES.
+* (3) NÃO AUTO REP.

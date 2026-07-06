@@ -1,0 +1,3 @@
+# Variable 1981.V6200. TEVE FILHO OU GRAVIDEZ?
+* (1) SIM
+* () NAO

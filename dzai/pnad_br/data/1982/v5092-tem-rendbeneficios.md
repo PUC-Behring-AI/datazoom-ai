@@ -1,0 +1,3 @@
+# Variable 1982.V5092. TEM REND.BENEFICIOS
+* (5) SIM
+* () NÃO/MENOR 10 A

@@ -1,0 +1,5 @@
+# Variable 1982.V214. FILTRO
+* (1) TEM
+* (3) NÃO TEM
+* (9) SEM DECLARAÇÃO
+* () NÃO APLICAVEL

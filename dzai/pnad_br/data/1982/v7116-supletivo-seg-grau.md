@@ -1,0 +1,5 @@
+# Variable 1982.V7116. SUPLETIVO SEG. GRAU
+* (2) SIM
+* (4) NAO
+* (9) DESCONHECE
+* () NÃO APLICAVEL

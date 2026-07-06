@@ -1,0 +1,4 @@
+# Variable 2008.V0504. Morou em outra Unidade da Federação ou país estrangeiro
+* (2) Sim
+* (4) Não
+* () Não aplicável

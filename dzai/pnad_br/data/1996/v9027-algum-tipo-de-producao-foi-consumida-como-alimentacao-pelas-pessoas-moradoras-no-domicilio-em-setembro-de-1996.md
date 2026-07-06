@@ -1,0 +1,5 @@
+# Variable 1996.V9027. Algum tipo de produção foi consumida como alimentação pelas pessoas moradoras no domicílio em setembro de 1996
+* (1) Sim
+* (3) Não
+* (9) Ignorado
+* () Não aplicável

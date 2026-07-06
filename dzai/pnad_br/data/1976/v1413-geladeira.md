@@ -1,0 +1,12 @@
+# Variable 1976.V1413. GELADEIRA
+* () NÃO APLICAVEL
+* (0) NÃO TEM
+* (1) UM
+* (2) DOIS
+* (3) TRES
+* (4) QUATRO
+* (5) CINCO
+* (6) SEIS
+* (7) SETE
+* (8) OITO
+* (9) SEM DECLARAÇÃO

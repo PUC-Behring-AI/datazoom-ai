@@ -1,0 +1,4 @@
+# Variable 1977.V162. RENDIMENTO DO TRABALHO
+* () NÃO APLICAVEL
+* (0) NÃO
+* (1) SIM

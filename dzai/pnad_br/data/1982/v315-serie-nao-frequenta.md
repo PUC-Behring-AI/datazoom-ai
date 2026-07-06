@@ -1,0 +1,12 @@
+# Variable 1982.V315. SERIE-NÃO FREQUENTA
+* (0) FREQ. ESCOLA
+* (1) 1 SERIE
+* (2) 2 SERIE
+* (3) 3 SERIE
+* (4) 4 SERIE
+* (5) 5 SERIE
+* (6) 6 SERIE
+* (7) 7 SERIE
+* (8) 8 SERIE
+* (9) SEM DECLARAÇÃO
+* () MENOR 5 ANOS

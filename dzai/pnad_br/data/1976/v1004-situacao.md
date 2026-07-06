@@ -1,0 +1,3 @@
+# Variable 1976.V1004. SITUAÇÃO
+* (1) URBANA
+* (2) RURAL
