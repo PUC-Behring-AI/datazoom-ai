@@ -10,19 +10,21 @@ import re
 from .._typing import Any, ClassVar, Iterator, Self, cast, override
 from .object import Object
 
+xdataclass = dataclasses.dataclass(order=True, unsafe_hash=True)
 
-@dataclasses.dataclass(order=True)
+
+@xdataclass
 class Itemization(Object):
     """Itemization object."""
 
-    @dataclasses.dataclass(order=True)
+    @xdataclass
     class Item(Object):
         """Item in an itemization."""
 
         #: Parent itemization (if any).
         parent: Itemization | None =\
             dataclasses.field(
-                default_factory=type(None),
+                default_factory=lambda: None,
                 compare=False)
 
         @override
@@ -46,27 +48,26 @@ class Itemization(Object):
             return ''.join(it())
 
     #: Concrete subclasses.
-    _itemization_classes: ClassVar[list[type[Itemization]]] = []  # noqa: RUF008
+    _itemization_classes: ClassVar[set[type[Itemization]]] = set()
 
     #: Concrete class to be used for items.
     _item_class: ClassVar[type[Item] | None] = None
 
     @classmethod
     def __init_subclass__(cls, /, item_class: str) -> None:
-        cls._itemization_classes.append(cls)
+        cls._itemization_classes.add(cls)
         cls._item_class = getattr(cls, item_class)
         cls._md_re_heading = re.compile(rf'{cls.__name__}\s+(\S+)\.(.*)')
 
     #: Itemization items (children).
-    items: list[Item] = dataclasses.field(
-        default_factory=lambda: cast(list[Itemization.Item], []))
+    items: tuple[Item, ...] = dataclasses.field(
+        default_factory=lambda: cast(tuple[Itemization.Item, ...], ()))
 
-    def add_item(self, item: Item) -> None:
-        """Adds item to itemization."""
+    def _add_item(self, item: Item) -> None:
         assert self._item_class is not None
         assert isinstance(item, self._item_class)
         item.parent = self
-        self.items.append(item)
+        self.items = tuple(itertools.chain(self.items, (item,)))
 
     @classmethod
     @override
@@ -79,7 +80,7 @@ class Itemization(Object):
                 item = cls._item_class.of_dict(x)
                 item.parent = obj
                 yield item
-        obj.items = list(it())
+        obj.items = tuple(it())
         return obj
 
     @override
@@ -155,7 +156,7 @@ class Itemization(Object):
                                         v = f'{seen[-2][2]}({v})'
                                     metadata['map'] = v
                             assert ty._item_class is not None
-                            obj.add_item(ty._item_class(
+                            obj._add_item(ty._item_class(
                                 label=label, text=text, comments=list(
                                     md.resolve_footnotes_raw(x)),
                                 metadata=metadata))

@@ -3,32 +3,17 @@
 
 from __future__ import annotations
 
-import dataclasses
+from .._typing import Sequence, cast
+from .itemization import Itemization, xdataclass
 
-from .itemization import Itemization
 
-
-@dataclasses.dataclass
+@xdataclass
 class Question(Itemization, item_class='Answer'):
-    """A categorical question together with its possible answers."""
+    """Question object."""
 
-    def __hash__(self) -> int:
-        return hash(self.label)
-
-    @property
-    def answers(self) -> list[Question.Answer]:
-        """The child answers."""
-        return self.items       # type: ignore
-
-    @dataclasses.dataclass
+    @xdataclass
     class Answer(Itemization.Item):
-        """Answer item."""
-
-        def __hash__(self) -> int:
-            if self.parent is not None:
-                return hash((self.parent, self.label))
-            else:
-                return hash(self.label)
+        """Answer object."""
 
         @property
         def question(self) -> Question | None:
@@ -39,3 +24,32 @@ class Question(Itemization, item_class='Answer'):
         @question.setter
         def question(self, question: Question | None) -> None:
             self.parent = question
+
+    @property
+    def answers(self) -> Sequence[Question.Answer]:
+        """The question answers."""
+        return cast(Sequence[Question.Answer], self.items)
+
+
+@xdataclass
+class Variable(Question, item_class='Value'):
+    """Variable object."""
+
+    @xdataclass
+    class Value(Question.Answer):
+        """Value object."""
+
+        @property
+        def variable(self) -> Variable | None:
+            """The parent variable (if any)."""
+            assert self.parent is None or isinstance(self.parent, Variable)
+            return self.parent
+
+        @variable.setter
+        def variable(self, variable: Variable | None) -> None:
+            self.parent = variable
+
+    @property
+    def values(self) -> Sequence[Variable.Value]:
+        """The variable values."""
+        return cast(Sequence[Variable.Value], self.items)

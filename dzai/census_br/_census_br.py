@@ -60,50 +60,31 @@ class CensusBR:
         return cast(Self, cls._instance)
 
     #: All questions.
-    questions: Set[Question] =\
-        dataclasses.field(
-            default_factory=lambda: cast(Set[Question], set()))
+    questions: Set[Question]  # pyright: ignore
 
     #: Questions by label.
-    questions_by_label: dict[str, Question] =\
-        dataclasses.field(
-            default_factory=lambda: cast(dict[str, Question], {}))
+    questions_by_label: dict[str, Question]  # pyright: ignore
 
     #: Questions by year.
-    questions_by_year: dict[int, Set[Question]] =\
-        dataclasses.field(
-            default_factory=lambda: cast(dict[int, Set[Question]], {}))
+    questions_by_year: dict[int, Set[Question]]  # pyright: ignore
 
     #: All answers.
-    answers: Set[Question.Answer] =\
-        dataclasses.field(
-            default_factory=lambda: cast(Set[Question.Answer], set()))
+    answers: Set[Question.Answer]  # pyright: ignore
 
     #: Answers by label.
-    answers_by_label: dict[str, Question.Answer] =\
-        dataclasses.field(
-            default_factory=lambda: cast(dict[str, Question.Answer], {}))
+    answers_by_label: dict[str, Question.Answer]  # pyright: ignore
 
     #: Answers by year.
-    answers_by_year: dict[int, Set[Question.Answer]] =\
-        dataclasses.field(
-            default_factory=lambda: cast(
-                dict[int, Set[Question.Answer]], {}))
+    answers_by_year: dict[int, Set[Question.Answer]]  # pyright: ignore
 
     #: All variables.
-    variables: Set[Variable] =\
-        dataclasses.field(
-            default_factory=lambda: cast(Set[Variable], set()))
+    variables: Set[Variable]  # pyright: ignore
 
     #: Variables by label.
-    variables_by_label: dict[str, Variable] =\
-        dataclasses.field(
-            default_factory=lambda: cast(dict[str, Variable], {}))
+    variables_by_label: dict[str, Variable]  # pyright: ignore
 
     #: Variables by year.
-    variables_by_year: dict[int, Set[Variable]] =\
-        dataclasses.field(
-            default_factory=lambda: cast(dict[int, Set[Variable]], {}))
+    variables_by_year: dict[int, Set[Variable]]  # pyright: ignore
 
     _re_split_label: ClassVar[re.Pattern[str]] =\
         re.compile(r'^(\d+)\.(.*)')
@@ -122,7 +103,11 @@ class CensusBR:
         self.variables_by_year = collections.defaultdict(set)
         num_qs, num_as, num_vs = 0, 0, 0
         for obj in Itemization.of_markdown_dir(_DATA_DIR):
-            if isinstance(obj, Question):
+            if isinstance(obj, Variable):
+                self.variables.add(obj)
+                self.variables_by_label[obj.label] = obj
+                num_vs += 1
+            elif isinstance(obj, Question):
                 self.questions.add(obj)
                 self.questions_by_label[obj.label] = obj
                 num_qs += 1
@@ -131,10 +116,6 @@ class CensusBR:
                     self.answers_by_label[
                         f'{obj.label}({answer.label})'] = answer
                     num_as += 1
-            elif isinstance(obj, Variable):
-                self.variables.add(obj)
-                self.variables_by_label[obj.label] = obj
-                num_vs += 1
             else:
                 _logger.warning(
                     'unexpected itemization type: %s', type(obj))
@@ -145,14 +126,12 @@ class CensusBR:
                 continue
             year = int(m.group(1))
             obj.metadata['year'] = int(year)
-            if isinstance(obj, Question):
+            if isinstance(obj, Variable):
+                self.variables_by_year[year].add(obj)  # type: ignore
+            else:
                 self.questions_by_year[year].add(obj)  # type: ignore
                 for answer in obj.answers:
                     self.answers_by_year[year].add(answer)  # type: ignore
-            elif isinstance(obj, Variable):                 # pyright: ignore
-                self.variables_by_year[year].add(obj)  # type: ignore
-            else:
-                raise TypeError('should not get here')
         _logger.debug(
             'loaded %d questions, %d answers, %d variables from %s',
             num_qs, num_as, num_vs, _DATA_DIR)

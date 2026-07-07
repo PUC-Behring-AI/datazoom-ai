@@ -3,19 +3,18 @@
 
 from __future__ import annotations
 
-import abc
 import dataclasses
 import itertools
 import json
 import pathlib
 
-from .._typing import Any, Iterator, Self, TypeAlias, cast
+from .._typing import Any, Hashable, Iterator, Self, TypeAlias, cast
 
 _MD: TypeAlias = str | dict[str, Any] | list[dict[str, Any]]
 
 
-@dataclasses.dataclass
-class Object:
+@dataclasses.dataclass(order=True)
+class Object(Hashable):
     """Base class for model objects."""
 
     #: Object label.
@@ -31,9 +30,10 @@ class Object:
             compare=False)
 
     #: Attached metadata.
-    metadata: dict[str, Any] = dataclasses.field(
-        default_factory=lambda: cast(dict[str, Any], {}),
-        compare=False)
+    metadata: dict[str, Any] =\
+        dataclasses.field(
+            default_factory=lambda: cast(dict[str, Any], {}),
+            compare=False)
 
     @classmethod
     def check(cls, value: Any) -> Self:
@@ -64,6 +64,9 @@ class Object:
             'text': self.text,
             'comments': self.comments,
             'metadata': self.metadata}
+
+    def __hash__(self) -> int:
+        return hash((self.label, self.text))
 
     @classmethod
     def of_json(cls, s: str, /, **kwargs: Any) -> Self:
@@ -162,7 +165,6 @@ class Object:
         yield from itertools.chain(*map(
             cls.of_markdown_file, sorted(pathlib.Path(path).rglob('*.md'))))
 
-    @abc.abstractmethod
     def to_markdown(self, quoted: bool = False, heading: int = 1) -> str:
         """Converts object to Markdown string."""
         raise NotImplementedError

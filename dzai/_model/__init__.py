@@ -4,11 +4,12 @@
 from __future__ import annotations
 
 from .itemization import Itemization
-from .question import Question
-from .variable import Variable
+from .object import Object
+from .question import Question, Variable
 
 __all__ = (
     'Itemization',
+    'Object',
     'Question',
     'Variable',
 )

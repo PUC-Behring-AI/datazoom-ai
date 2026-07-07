@@ -12,27 +12,27 @@ class Test(unittest.TestCase):
 
     def test_of_dict(self) -> None:
         self.assertRaises(KeyError, Variable.of_dict, {})
-        var = Variable(
+        v = Variable(
             label='abc',
             text='def',
             comments=['xyz', 'ijk'],
             metadata={'b': 2, 'a': 1})
         self.assertEqual(
-            var,
+            v,
             Variable.of_dict(
                 {'label': 'abc',
                  'text': 'def',
                  'comments': ['xyz', 'ijk'],
                  'metadata': {'a': 1, 'b': 2}}))
-        var.add_item(Variable.Value(
+        v._add_item(Variable.Value(  # pyright: ignore
             label='1',
             text='first',
             comments=['1.1', '2.2']))
-        var.add_item(Variable.Value(
+        v._add_item(Variable.Value(  # pyright: ignore
             label='2',
             text='second'))
         self.assertEqual(
-            var,
+            v,
             Variable.of_dict(
                 {'label': 'abc',
                  'text': 'def',
@@ -46,28 +46,28 @@ class Test(unittest.TestCase):
                       'text': 'second'}]}))
 
     def test_to_dict(self) -> None:
-        var = Variable(
+        v = Variable(
             label='abc',
             text='def',
             comments=['xyz', 'ijk'],
             metadata={'a': 1, 'b': 2})
         self.assertEqual(
-            var.to_dict(),
+            v.to_dict(),
             {'type': 'Variable',
              'label': 'abc',
              'text': 'def',
              'comments': ['xyz', 'ijk'],
              'metadata': {'b': 2, 'a': 1},
              'items': []})
-        var.add_item(Variable.Value(
+        v._add_item(Variable.Value(  # pyright: ignore
             label='1',
             text='first',
             comments=['1.1', '2.2']))
-        var.add_item(Variable.Value(
+        v._add_item(Variable.Value(  # pyright: ignore
             label='2',
             text='second'))
         self.assertEqual(
-            var.to_dict(),
+            v.to_dict(),
             {'type': 'Variable',
              'label': 'abc',
              'text': 'def',
@@ -84,7 +84,7 @@ class Test(unittest.TestCase):
                   'metadata': {},
                   'comments': [],
                   'text': 'second'}]})
-        self.assertEqual(var, Variable.of_dict(var.to_dict()))
+        self.assertEqual(v, Variable.of_dict(v.to_dict()))
 
     def test_of_markdown(self) -> None:
         u, v = Variable.of_markdown('''
