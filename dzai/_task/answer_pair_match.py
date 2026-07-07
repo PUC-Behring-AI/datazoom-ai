@@ -57,13 +57,11 @@ class AnswerPairMatch1(
                     assert r.question is not None
                     yield {
                         'left_question_label': l.question.label,
-                        'left_question_plain_text':
-                        l.question.to_plain_text(single_line=True),
+                        'left_question_text': l.question.to_text(),
                         'left_answer_label': l.label,
                         'left_answer_text': l.text,
                         'right_question_label': r.question.label,
-                        'right_question_plain_text':
-                        r.question.to_plain_text(single_line=True),
+                        'right_question_text': r.question.to_text(),
                         'right_answer_label': r.label,
                         'right_answer_text': r.text,
                         'label': label}
@@ -116,9 +114,9 @@ class AnswerPairMatch1(
         assert left.question is not None
         assert right.question is not None
         return self.prompt_template.format(
-            left_question=left.question.to_plain_text(single_line=True),
+            left_question=left.question.to_text(),
             left_answer=left.text,
-            right_question=right.question.to_plain_text(single_line=True),
+            right_question=right.question.to_text(),
             right_answer=right.text,
             examples=[self._generate_llm_input_format_example(ex)
                       for ex in self.examples])
@@ -132,9 +130,9 @@ class AnswerPairMatch1(
         assert left.question is not None
         assert right.question is not None
         return {
-            'left_question': left.question.to_plain_text(single_line=True),
+            'left_question': left.question.to_text(),
             'left_answer': left.text,
-            'right_question': right.question.to_plain_text(single_line=True),
+            'right_question': right.question.to_text(),
             'right_answer': right.text,
             'label': label}
 
@@ -170,19 +168,11 @@ class AnswerPairMatch(
             assert isinstance(results, AnswerPairMatch1.Results)
             assert results.left.question is not None
             assert results.right.question is not None
-            yield ('left_question_label',
-                   results.left.question.label)
-            yield ('left_question_plain_text',
-                   results.left.question.to_plain_text(single_line=True))
-            yield ('left_answer_label',
-                   results.left.label)
-            yield ('left_answer_text',
-                   results.left.text)
-            yield ('right_question_label',
-                   results.right.question.label)
-            yield ('right_question_plain_text',
-                   results.right.question.to_plain_text(single_line=True))
-            yield ('right_answer_label',
-                   results.right.label)
-            yield ('right_answer_text',
-                   results.right.text)
+            yield 'left_question_label', results.left.question.label
+            yield 'left_question_text', results.left.question.to_text()
+            yield 'left_answer_label', results.left.label
+            yield 'left_answer_text', results.left.text
+            yield 'right_question_label', results.right.question.label
+            yield 'right_question_text', results.right.question.to_text()
+            yield 'right_answer_label', results.right.label
+            yield 'right_answer_text', results.right.text

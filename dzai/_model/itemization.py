@@ -13,16 +13,19 @@ from .object import Object
 
 @dataclasses.dataclass(order=True)
 class Itemization(Object):
-    """An itemization object together with its sequence of items."""
+    """Itemization object."""
 
     @dataclasses.dataclass(order=True)
     class Item(Object):
         """Item in an itemization."""
 
         #: Parent itemization (if any).
-        parent: Itemization | None = dataclasses.field(
-            default_factory=type(None), compare=False)
+        parent: Itemization | None =\
+            dataclasses.field(
+                default_factory=type(None),
+                compare=False)
 
+        @override
         def to_markdown(self, quoted: bool = False, heading: int = 1) -> str:
             footnotes: list[str] = []
 
@@ -42,9 +45,6 @@ class Itemization(Object):
                 yield '\n'
             return ''.join(it())
 
-        def _repr_markdown_(self) -> str:
-            return self.to_markdown(quoted=False, heading=0)
-
     #: Concrete subclasses.
     _itemization_classes: ClassVar[list[type[Itemization]]] = []  # noqa: RUF008
 
@@ -57,14 +57,9 @@ class Itemization(Object):
         cls._item_class = getattr(cls, item_class)
         cls._md_re_heading = re.compile(rf'{cls.__name__}\s+(\S+)\.(.*)')
 
-    @classmethod
-    def _iterate_other_itemization_classes(cls) -> Iterator[type[Itemization]]:
-        for other_cls in cls._itemization_classes:
-            if other_cls != cls:
-                yield other_cls
-
     #: Itemization items (children).
-    items: list[Item] = dataclasses.field(default_factory=list)  # pyright: ignore
+    items: list[Item] = dataclasses.field(
+        default_factory=lambda: cast(list[Itemization.Item], []))
 
     def add_item(self, item: Item) -> None:
         """Adds item to itemization."""
@@ -93,9 +88,9 @@ class Itemization(Object):
         t['items'] = [x.to_dict() for x in self.items]
         return t
 
-    def to_plain_text(self, single_line: bool = False) -> str:
-        """Converts itemization to plain text representation."""
-        return (' ' if single_line else '\n').join(itertools.chain(
+    @override
+    def to_text(self) -> str:
+        return ' '.join(itertools.chain(
             (self.text,), ('* ' + item.text for item in self.items)))
 
     #: Patterns used to parse the Markdown representation.
@@ -172,6 +167,7 @@ class Itemization(Object):
             except (KeyError, IndexError, cls._Skip):
                 continue
 
+    @override
     def to_markdown(self, quoted: bool = False, heading: int = 1) -> str:
         footnotes: list[str] = []
 
@@ -204,6 +200,3 @@ class Itemization(Object):
                 yield f'[^{i}]: {text}'
             yield '\n'
         return ''.join(it())
-
-    def _repr_markdown_(self) -> str:
-        return self.to_markdown(quoted=False, heading=0)

@@ -41,10 +41,8 @@ class QuestionPairMatch1(
                     yield {
                         'left_label': left.label,
                         'right_label': right.label,
-                        'left_plain_text': left.to_plain_text(
-                            single_line=True),
-                        'right_plain_text': right.to_plain_text(
-                            single_line=True),
+                        'left_text': left.to_text(),
+                        'right_text': right.to_text(),
                         'label': label}
             return pandas.DataFrame(list(it()))
 
@@ -81,8 +79,8 @@ class QuestionPairMatch1(
     @override
     def _generate_llm_input(self) -> str:
         return self.prompt_template.format(
-            left=self.input[0].to_plain_text(single_line=True),
-            right=self.input[1].to_plain_text(single_line=True),
+            left=self.input[0].to_text(),
+            right=self.input[1].to_text(),
             examples=[self._generate_llm_input_format_example(ex)
                       for ex in self.examples])
 
@@ -91,8 +89,8 @@ class QuestionPairMatch1(
             example: C.GroundTruthPair[tuple[Question, Question]]
     ) -> dict[str, str]:
         (left, right), label = example.input, example.label
-        return {'left': left.to_plain_text(single_line=True),
-                'right': right.to_plain_text(single_line=True),
+        return {'left': left.to_text(),
+                'right': right.to_text(),
                 'label': self._label_to_text(label).upper()}
 
     @override
@@ -122,10 +120,8 @@ class QuestionPairMatch(
             assert isinstance(results, QuestionPairMatch1.Results)
             yield 'left_label', results.left.label,
             yield 'right_label', results.right.label,
-            yield 'left_plain_text', results.left.to_plain_text(
-                single_line=True)
-            yield 'right_plain_text', results.right.to_plain_text(
-                single_line=True)
+            yield 'left_text', results.left.to_text()
+            yield 'right_text', results.right.to_text()
 
 
 class PairwiseQuestionMatch(

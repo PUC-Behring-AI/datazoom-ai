@@ -26,8 +26,7 @@ class QuestionYesNo1(
                 for question, label in self.items():
                     yield {
                         'question': question.label,
-                        'question_plain_text': question.to_plain_text(
-                            single_line=True),
+                        'question_text': question.to_text(),
                         'label': label}
             return pandas.DataFrame(list(it()))
 
@@ -58,7 +57,7 @@ class QuestionYesNo1(
     @override
     def _generate_llm_input(self) -> str:
         return self.prompt_template.format(
-            question=self.input.to_plain_text(single_line=True),
+            question=self.input.to_text(),
             examples=[self._generate_llm_input_format_example(ex)
                       for ex in self.examples])
 
@@ -67,7 +66,7 @@ class QuestionYesNo1(
             example: C.GroundTruthPair[Question]
     ) -> dict[str, str]:
         question, label = example.input, example.label
-        return {'question': question.to_plain_text(single_line=True),
+        return {'question': question.to_text(),
                 'label': self._label_to_text(label).upper()}
 
     @override
@@ -94,5 +93,4 @@ class QuestionYesNo(
         ) -> Iterator[tuple[str, Any]]:
             assert isinstance(results, QuestionYesNo1.Results)
             yield 'question_label', results.question.label,
-            yield 'question_plain_text', results.question.to_plain_text(
-                single_line=True)
+            yield 'question_text', results.question.to_text()

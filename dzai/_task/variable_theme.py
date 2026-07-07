@@ -45,8 +45,7 @@ class VariableTheme1(
                 for variable, label in self.items():
                     yield {
                         'variable_label': variable.label,
-                        'variable_plain_text': variable.to_plain_text(
-                            single_line=True),
+                        'variable_text': variable.to_text(),
                         'label': label}
             return pandas.DataFrame(list(it()))
 
@@ -96,7 +95,7 @@ class VariableTheme1(
     @override
     def _generate_llm_input(self) -> str:
         return self.prompt_template.format(
-            variable=self.input.to_plain_text(single_line=True),
+            variable=self.input.to_text(),
             themes=', '.join(self.themes),
             examples=[self._generate_llm_input_format_example(ex)
                       for ex in self.examples])
@@ -106,7 +105,7 @@ class VariableTheme1(
             example: Classification.GroundTruthPair[Variable]
     ) -> dict[str, str]:
         variable, label = example.input, example.label
-        return {'variable': variable.to_plain_text(single_line=True),
+        return {'variable': variable.to_text(),
                 'themes': str(self.themes),
                 'label': self._text_to_label(label)}
 
@@ -147,8 +146,7 @@ class VariableTheme(
         ) -> Iterator[tuple[str, Any]]:
             assert isinstance(results, VariableTheme1.Results)
             yield 'variable_label', results.variable.label
-            yield 'variable_plain_text', results.variable.to_plain_text(
-                single_line=True)
+            yield 'variable_text', results.variable.to_text()
             yield 'themes', str(results.themes)
 
     def _make_subtask(

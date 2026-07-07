@@ -44,8 +44,7 @@ class QuestionTheme1(
                 for question, label in self.items():
                     yield {
                         'question_label': question.label,
-                        'question_plain_text': question.to_plain_text(
-                            single_line=True),
+                        'question_text': question.to_text(),
                         'label': label}
             return pandas.DataFrame(list(it()))
 
@@ -94,7 +93,7 @@ class QuestionTheme1(
     @override
     def _generate_llm_input(self) -> str:
         return self.prompt_template.format(
-            question=self.input.to_plain_text(single_line=True),
+            question=self.input.to_text(),
             themes=', '.join(self.themes),
             examples=[self._generate_llm_input_format_example(ex)
                       for ex in self.examples])
@@ -104,7 +103,7 @@ class QuestionTheme1(
             example: Classification.GroundTruthPair[Question]
     ) -> dict[str, str]:
         question, label = example.input, example.label
-        return {'question': question.to_plain_text(single_line=True),
+        return {'question': question.to_text(),
                 'themes': str(self.themes),
                 'label': self._text_to_label(label)}
 
@@ -145,8 +144,7 @@ class QuestionTheme(
         ) -> Iterator[tuple[str, Any]]:
             assert isinstance(results, QuestionTheme1.Results)
             yield 'question_label', results.question.label
-            yield 'question_plain_text', results.question.to_plain_text(
-                single_line=True)
+            yield 'question_text', results.question.to_text()
             yield 'themes', str(results.themes)
 
     def _make_subtask(

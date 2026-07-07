@@ -25,8 +25,7 @@ class VariableYesNo1(
                 for variable, label in self.items():
                     yield {
                         'variable': variable.label,
-                        'variable_plain_text': variable.to_plain_text(
-                            single_line=True),
+                        'variable_text': variable.to_text(),
                         'label': label}
             return pandas.DataFrame(list(it()))
 
@@ -57,7 +56,7 @@ class VariableYesNo1(
     @override
     def _generate_llm_input(self) -> str:
         return self.prompt_template.format(
-            variable=self.input.to_plain_text(single_line=True),
+            variable=self.input.to_text(),
             examples=[self._generate_llm_input_format_example(ex)
                       for ex in self.examples])
 
@@ -66,7 +65,7 @@ class VariableYesNo1(
             example: BooleanClassification.GroundTruthPair[Variable]
     ) -> dict[str, str]:
         variable, label = example.input, example.label
-        return {'variable': variable.to_plain_text(single_line=True),
+        return {'variable': variable.to_text(),
                 'label': self._label_to_text(label).upper()}
 
     @override
@@ -93,5 +92,4 @@ class VariableYesNo(
         ) -> Iterator[tuple[str, Any]]:
             assert isinstance(results, VariableYesNo1.Results)
             yield 'variable_label', results.variable.label,
-            yield 'variable_plain_text', results.variable.to_plain_text(
-                single_line=True)
+            yield 'variable_text', results.variable.to_text()

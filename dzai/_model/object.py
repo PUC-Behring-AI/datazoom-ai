@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import abc
 import dataclasses
 import itertools
 import json
@@ -24,12 +25,15 @@ class Object:
     text: str
 
     #: Attached comments.
-    comments: list[str] = dataclasses.field(  # pyright: ignore
-        default_factory=list, compare=False)
+    comments: list[str] =\
+        dataclasses.field(
+            default_factory=lambda: cast(list[str], []),
+            compare=False)
 
     #: Attached metadata.
-    metadata: dict[str, Any] = dataclasses.field(  # pyright: ignore
-        default_factory=dict, compare=False)
+    metadata: dict[str, Any] = dataclasses.field(
+        default_factory=lambda: cast(dict[str, Any], {}),
+        compare=False)
 
     @classmethod
     def check(cls, value: Any) -> Self:
@@ -44,8 +48,8 @@ class Object:
             raise TypeError(f'bad {cls.__name__}: {value}')
 
     @classmethod
-    def of_dict(cls, t: dict[str, Any]) -> Self:
-        """Converts dictionary to model object."""
+    def of_dict(cls, t: dict[Any, Any]) -> Self:
+        """Converts dictionary to object."""
         return cls(
             label=t['label'],
             text=t['text'],
@@ -53,7 +57,7 @@ class Object:
             metadata=t.get('metadata', {}))
 
     def to_dict(self) -> dict[str, Any]:
-        """Converts model object to dictionary."""
+        """Converts object to dictionary."""
         return {
             'type': type(self).__name__,
             'label': self.label,
@@ -63,11 +67,11 @@ class Object:
 
     @classmethod
     def of_json(cls, s: str, /, **kwargs: Any) -> Self:
-        """Converts JSON string to model object."""
+        """Converts JSON string to object."""
         return cls.of_dict(json.loads(s))
 
     def to_json(self, /, **kwargs: Any) -> str:
-        """Converts model object to JSON string."""
+        """Converts object to JSON string."""
         return json.dumps(self.to_dict(), **kwargs)
 
     @dataclasses.dataclass
@@ -84,7 +88,7 @@ class Object:
                 renderer=None, plugins=['footnotes'])(text))
 
         @property
-        def foonotes(self) -> _MD:
+        def footnotes(self) -> _MD:
             if (isinstance(self.tree, list) and
                 self.tree[-1]['type'] == 'footnotes'):
                 return cast(_MD, self.tree[-1]['children'])
@@ -113,7 +117,7 @@ class Object:
             try:
                 if isinstance(key, dict):
                     key = key['raw']
-                for t in self.foonotes:
+                for t in self.footnotes:
                     if isinstance(t, dict) and t['attrs']['key'] == key:
                         return t
             except BaseException:  # noqa
@@ -138,12 +142,12 @@ class Object:
 
     @classmethod
     def of_markdown(cls, text: str) -> Iterator[Self]:
-        """Reads model objects from Markdown string."""
+        """Loads objects from Markdown string."""
         yield from cls._of_markdown(cls._Markdown.parse(text))
 
     @classmethod
     def of_markdown_file(cls, path: pathlib.Path | str) -> Iterator[Self]:
-        """Reads model objects from Markdown file."""
+        """Loads objects from Markdown file."""
         with open(path, 'r', encoding='utf-8') as fp:
             try:
                 for obj in cls.of_markdown(fp.read()):
@@ -154,6 +158,18 @@ class Object:
 
     @classmethod
     def of_markdown_dir(cls, path: pathlib.Path | str) -> Iterator[Self]:
-        """Reads model objects from Markdown files in directory."""
+        """Loads objects from Markdown files in directory."""
         yield from itertools.chain(*map(
             cls.of_markdown_file, sorted(pathlib.Path(path).rglob('*.md'))))
+
+    @abc.abstractmethod
+    def to_markdown(self, quoted: bool = False, heading: int = 1) -> str:
+        """Converts object to Markdown string."""
+        raise NotImplementedError
+
+    def _repr_markdown_(self) -> str:
+        return self.to_markdown(quoted=False, heading=0)
+
+    def to_text(self) -> str:
+        """Converts object to plain text string."""
+        return self.text

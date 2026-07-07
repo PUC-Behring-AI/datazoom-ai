@@ -57,13 +57,11 @@ class ValuePairMatch1(
                     assert r.variable is not None
                     yield {
                         'left_variable_label': l.variable.label,
-                        'left_variable_plain_text':
-                        l.variable.to_plain_text(single_line=True),
+                        'left_variable_text': l.variable.to_text(),
                         'left_value_label': l.label,
                         'left_value_text': l.text,
                         'right_variable_label': r.variable.label,
-                        'right_variable_plain_text':
-                        r.variable.to_plain_text(single_line=True),
+                        'right_variable_text': r.variable.to_text(),
                         'right_value_label': r.label,
                         'right_value_text': r.text,
                         'label': label}
@@ -116,9 +114,9 @@ class ValuePairMatch1(
         assert left.variable is not None
         assert right.variable is not None
         return self.prompt_template.format(
-            left_variable=left.variable.to_plain_text(single_line=True),
+            left_variable=left.variable.to_text(),
             left_value=left.text,
-            right_variable=right.variable.to_plain_text(single_line=True),
+            right_variable=right.variable.to_text(),
             right_value=right.text,
             examples=[self._generate_llm_input_format_example(ex)
                       for ex in self.examples])
@@ -132,9 +130,9 @@ class ValuePairMatch1(
         assert left.variable is not None
         assert right.variable is not None
         return {
-            'left_variable': left.variable.to_plain_text(single_line=True),
+            'left_variable': left.variable.to_text(),
             'left_value': left.text,
-            'right_variable': right.variable.to_plain_text(single_line=True),
+            'right_variable': right.variable.to_text(),
             'right_value': right.text,
             'label': label}
 
@@ -172,16 +170,16 @@ class ValuePairMatch(
             assert results.right.variable is not None
             yield ('left_variable_label',
                    results.left.variable.label)
-            yield ('left_variable_plain_text',
-                   results.left.variable.to_plain_text(single_line=True))
+            yield ('left_variable_text',
+                   results.left.variable.to_text())
             yield ('left_value_label',
                    results.left.label)
             yield ('left_value_text',
                    results.left.text)
             yield ('right_variable_label',
                    results.right.variable.label)
-            yield ('right_variable_plain_text',
-                   results.right.variable.to_plain_text(single_line=True))
+            yield ('right_variable_text',
+                   results.right.variable.to_text())
             yield ('right_value_label',
                    results.right.label)
             yield ('right_value_text',
