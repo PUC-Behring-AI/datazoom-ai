@@ -56,8 +56,7 @@ class Test(unittest.TestCase):
         self.assertGreaterEqual(res.total_tokens, 0)
         self.assertEqual(len(res.predicted_labels), 3)
         self.assertEqual(len(res.predicted_indices), 3)
-        self.assertTrue(all(map(
-            lambda x: x in res.labels, res.predicted_labels)))  # type: ignore
+        self.assertTrue(all(x in res.labels for x in res.predicted_labels))
         self.assertEqual(len(res.true_labels), 3)
         self.assertEqual(res.true_labels, ['yes', 'yes', 'no'])
         self.assertEqual(len(res.true_indices), 3)

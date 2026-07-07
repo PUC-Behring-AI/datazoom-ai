@@ -7,8 +7,8 @@ import dataclasses
 
 import pandas
 
-from ..model import Question
-from ..typing import Any, Iterator, override, Self
+from .._model import Question
+from .._typing import Any, Iterator, Self, override
 from .classification import BooleanClassification as C
 from .classification import BulkClassification as BulkC
 

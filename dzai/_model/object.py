@@ -8,7 +8,7 @@ import itertools
 import json
 import pathlib
 
-from ..typing import Any, Iterator, Self, TypeAlias
+from .._typing import Any, Iterator, Self, TypeAlias, cast
 
 _MD: TypeAlias = str | dict[str, Any] | list[dict[str, Any]]
 
@@ -24,11 +24,11 @@ class Object:
     text: str
 
     #: Attached comments.
-    comments: list[str] = dataclasses.field(
+    comments: list[str] = dataclasses.field(  # pyright: ignore
         default_factory=list, compare=False)
 
     #: Attached metadata.
-    metadata: dict[str, Any] = dataclasses.field(
+    metadata: dict[str, Any] = dataclasses.field(  # pyright: ignore
         default_factory=dict, compare=False)
 
     @classmethod
@@ -37,7 +37,7 @@ class Object:
         if isinstance(value, cls):
             return value
         elif isinstance(value, dict):
-            return cls.of_dict(value)
+            return cls.of_dict(value)  # pyright: ignore
         elif isinstance(value, str):
             return cls.of_json(value)
         else:
@@ -85,9 +85,9 @@ class Object:
 
         @property
         def foonotes(self) -> _MD:
-            if isinstance(self.tree, list):
-                if self.tree[-1]['type'] == 'footnotes':
-                    return self.tree[-1]['children']
+            if (isinstance(self.tree, list) and
+                self.tree[-1]['type'] == 'footnotes'):
+                return cast(_MD, self.tree[-1]['children'])
             return []
 
         def dfs(
@@ -106,7 +106,7 @@ class Object:
                 yield from self.dfs([tree])
 
         def raw(self, tree: _MD | None = None) -> Iterator[str]:
-            return (t['raw'] for t in self.dfs(tree)  # type: ignore
+            return (t['raw'] for t in self.dfs(tree)
                     if 'type' in t and t['type'] == 'text' and 'raw' in t)
 
         def resolve_footnote(self, key: _MD) -> _MD:
@@ -116,7 +116,7 @@ class Object:
                 for t in self.foonotes:
                     if isinstance(t, dict) and t['attrs']['key'] == key:
                         return t
-            except BaseException:
+            except BaseException:  # noqa
                 pass
             return ''
 

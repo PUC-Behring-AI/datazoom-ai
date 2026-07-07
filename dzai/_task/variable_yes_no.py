@@ -7,18 +7,17 @@ import dataclasses
 
 import pandas
 
-from ..model import Variable
-from ..typing import Any, Iterator, override, Self
-from .classification import BooleanClassification as C
-from .classification import BulkClassification as BulkC
+from .._model import Variable
+from .._typing import Any, Iterator, Self, override
+from .classification import BooleanClassification, BulkClassification
 
 
 class VariableYesNo1(
-        C[Variable],
+        BooleanClassification[Variable],
         task_name='variable-yes-no-1'):
     """Yes/no test."""
 
-    class GroundTruth(C.GroundTruth[Variable]):
+    class GroundTruth(BooleanClassification.GroundTruth[Variable]):
 
         @override
         def to_dataframe(self) -> pandas.DataFrame:
@@ -32,7 +31,7 @@ class VariableYesNo1(
             return pandas.DataFrame(list(it()))
 
     @dataclasses.dataclass(kw_only=True)
-    class Results(C.Results):
+    class Results(BooleanClassification.Results):
 
         #: Variable.
         variable: Variable
@@ -64,33 +63,33 @@ class VariableYesNo1(
 
     def _generate_llm_input_format_example(
             self,
-            example: C.GroundTruthPair[Variable]
+            example: BooleanClassification.GroundTruthPair[Variable]
     ) -> dict[str, str]:
         variable, label = example.input, example.label
         return {'variable': variable.to_plain_text(single_line=True),
                 'label': self._label_to_text(label).upper()}
 
     @override
-    def _make_results(self, **kwargs: Any) -> C.Results:
+    def _make_results(self, **kwargs: Any) -> BooleanClassification.Results:
         return super()._make_results(
             variable=self.input, **kwargs)
 
 
 class VariableYesNo(
-        BulkC[Variable],
+        BulkClassification[Variable],
         task_name='variable-yes-no',
         subtask_class=VariableYesNo1):
     """Yes/no test (bulk)."""
 
     @dataclasses.dataclass(kw_only=True)
     class Results(
-            BulkC.Results,
+            BulkClassification.Results,
             subtask_results_class=VariableYesNo1.Results):
 
         @override
         def _to_dataframe(
                 self,
-                results: C.Results
+                results: BooleanClassification.Results
         ) -> Iterator[tuple[str, Any]]:
             assert isinstance(results, VariableYesNo1.Results)
             yield 'variable_label', results.variable.label,

@@ -8,8 +8,8 @@ import itertools
 
 import pandas
 
-from ..model import Question
-from ..typing import Any, Iterable, Iterator, override, Self
+from .._model import Question
+from .._typing import Any, Iterable, Iterator, Self, override
 from .classification import BooleanClassification as C
 from .classification import BulkClassification as BulkC
 
@@ -144,5 +144,5 @@ class PairwiseQuestionMatch(
             self,
             input: Iterable[Iterable[Question]]
     ) -> Iterator[tuple[Question, Question]]:
-        for (X, Y) in itertools.combinations(input, 2):
-            yield from itertools.product(X, Y)
+        for (x, y) in itertools.combinations(input, 2):
+            yield from itertools.product(x, y)

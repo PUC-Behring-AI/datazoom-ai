@@ -36,9 +36,11 @@ THEMES = ['identificação do domicílio',
           'autismo',
           'prestação das informações']
 
+
 def random_examples(list: list[str]) -> dict[str, int]:
     examples = random.sample(list, 4)
     return {s: 1 for s in examples}
+
 
 EXAMPLE_LIST = random_examples(THEMES)
 
@@ -109,6 +111,7 @@ def eval(
     with open(OUTDIR / filename, 'w', encoding='utf-8') as fp:
         fp.write(results.to_json(indent=2))
         fp.write('\n')
+
 
 for setup in SETUPS:
     print('===', setup, '===')

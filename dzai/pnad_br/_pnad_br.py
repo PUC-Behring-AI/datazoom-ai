@@ -6,7 +6,7 @@ from __future__ import annotations
 import collections
 import dataclasses
 import functools
-import importlib
+import importlib.resources
 import itertools
 import logging
 import pathlib
@@ -14,22 +14,24 @@ import re
 
 import pandas
 
-from ..model import Itemization, Variable
-from ..task import ValuePairMatch1 as WPM1
-from ..task import VariablePairMatch1 as VPM1
-from ..task import VariableTheme1 as VT1
-from ..task import VariableYesNo1 as VYN1
-from ..task import VariableYesNoStrict1 as VYNS1
-from ..typing import (
+from .._model import Itemization, Variable
+from .._task import (
+    ValuePairMatch1,
+    VariablePairMatch1,
+    VariableTheme1,
+    VariableYesNo1,
+    VariableYesNoStrict1,
+)
+from .._typing import (
     Any,
     Callable,
-    cast,
     ClassVar,
     Final,
     Iterator,
     Self,
     Set,
     TypeVar,
+    cast,
 )
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
@@ -37,13 +39,13 @@ _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 T = TypeVar('T')
 
-with importlib.resources.path('dzai.pnad_br') as dir:  # pyright: ignore
+with importlib.resources.path('dzai.pnad_br', '') as dir:
     _DATA_DIR: Final[pathlib.Path] = dir / 'data'
     _DATA_DIR_GOLD: Final[pathlib.Path] = _DATA_DIR / 'gold'
 
 
 @dataclasses.dataclass
-class PNAD_BR:
+class PNAD_BR:                  # noqa: N801
     """The PNAD BR dataset."""
 
     #: Singleton instance.
@@ -59,24 +61,36 @@ class PNAD_BR:
         return cast(Self, cls._instance)
 
     #: All variables.
-    variables: Set[Variable]
+    variables: Set[Variable] =\
+        dataclasses.field(default_factory=lambda: cast(Set[Variable], set()))
 
     #: Variables by label.
-    variables_by_label: dict[str, Variable]
+    variables_by_label: dict[str, Variable] =\
+        dataclasses.field(
+            default_factory=lambda: cast(dict[str, Variable], {}))
 
     #: Variables by year.
-    variables_by_year: dict[int, Set[Variable]]
+    variables_by_year: dict[int, Set[Variable]] =\
+        dataclasses.field(
+            default_factory=lambda: cast(dict[int, Set[Variable]], {}))
 
     #: All values.
-    values: Set[Variable.Value]
+    values: Set[Variable.Value] =\
+        dataclasses.field(
+            default_factory=lambda: cast(Set[Variable.Value], set()))
 
     #: Values by label.
-    values_by_label: dict[str, Variable.Value]
+    values_by_label: dict[str, Variable.Value] =\
+        dataclasses.field(
+            default_factory=lambda: cast(dict[str, Variable.Value], {}))
 
     #: Values by year.
-    values_by_year: dict[int, Set[Variable.Value]]
+    values_by_year: dict[int, Set[Variable.Value]] =\
+        dataclasses.field(
+            default_factory=lambda: cast(
+                dict[int, Set[Variable.Value]], {}))
 
-    _re_split_label: ClassVar[re.Pattern] = re.compile(r'^(\d+)\.(.*)')
+    _re_split_label: ClassVar[re.Pattern[str]] = re.compile(r'^(\d+)\.(.*)')
 
     def __init__(self) -> None:
         if self._instance_init_called:
@@ -90,7 +104,7 @@ class PNAD_BR:
         num_vs, num_ws = 0, 0
         for obj in Itemization.of_markdown_dir(_DATA_DIR):
             if isinstance(obj, Variable):
-                self.variables.add(obj)  # type: ignore
+                self.variables.add(obj)
                 self.variables_by_label[obj.label] = obj
                 num_vs += 1
                 for value in obj.values:
@@ -99,21 +113,21 @@ class PNAD_BR:
                         f'{obj.label}({value.label})'] = value
                     num_ws += 1
             else:
-                _logger.warn(
+                _logger.warning(
                     'unexpected itemization type: %s', type(obj))
                 continue
             m = self._re_split_label.match(obj.label)
             if m is None:
-                _logger.warn('cannot determine year of %s', obj)
+                _logger.warning('cannot determine year of %s', obj)
                 continue
             year = int(m.group(1))
             obj.metadata['year'] = int(year)
-            if isinstance(obj, Variable):
+            if isinstance(obj, Variable):             # pyright: ignore
                 self.variables_by_year[year].add(obj)  # type: ignore
                 for value in obj.values:
                     self.values_by_year[year].add(value)  # type: ignore
             else:
-                raise RuntimeError('should not get here')
+                raise TypeError('should not get here')
         _logger.debug(
             'loaded %d variables, %d values from %s',
             num_vs, num_ws, _DATA_DIR)
@@ -144,7 +158,7 @@ class PNAD_BR:
                     'year': year,
                     'variables': num_vs,
                     'values': num_ws,
-                    'values/variable': (num_ws/num_vs
+                    'values/variable': (num_ws / num_vs
                                         if num_vs > 0 else float('nan'))}
         df = pandas.DataFrame(list(it()))
         df_sum = df[[
@@ -169,51 +183,51 @@ class PNAD_BR:
     def _repr_markdown_(self) -> str:
         return self.to_markdown()
 
-    def V(self, label: str) -> Variable:
+    def V(self, label: str) -> Variable:  # noqa: N802
         """The variable with the given label."""
         return self.variables_by_label[label]
 
-    def Vs(self, *labels: str) -> Iterator[Variable]:
+    def Vs(self, *labels: str) -> Iterator[Variable]:  # noqa: N802
         """The variables with the given labels."""
         return map(self.V, labels)
 
-    def W(self, label: str) -> Variable.Value:
+    def W(self, label: str) -> Variable.Value:  # noqa: N802
         """The value with the given label."""
         return self.values_by_label[label]
 
-    def Ws(self, *labels: str) -> Iterator[Variable.Value]:
+    def Ws(self, *labels: str) -> Iterator[Variable.Value]:  # noqa: N802
         """The values with the given labels."""
         return map(self.W, labels)
 
     @functools.cached_property
-    def V1976(self) -> Set[Variable]:
+    def V1976(self) -> Set[Variable]:  # noqa: N802
         """The 1976 variables."""
         return set(self.variables_by_year[1976])
 
     @functools.cached_property
-    def V1977(self) -> Set[Variable]:
+    def V1977(self) -> Set[Variable]:  # noqa: N802
         """The 1977 variables."""
         return set(self.variables_by_year[1977])
 
     @functools.cached_property
-    def V1978(self) -> Set[Variable]:
+    def V1978(self) -> Set[Variable]:  # noqa: N802
         """The 1978 variables."""
         return set(self.variables_by_year[1978])
 
     @functools.cached_property
-    def V1979(self) -> Set[Variable]:
+    def V1979(self) -> Set[Variable]:  # noqa: N802
         """The 1979 variables."""
         return set(self.variables_by_year[1979])
 
     @functools.cached_property
-    def V1981(self) -> Set[Variable]:
+    def V1981(self) -> Set[Variable]:  # noqa: N802
         """The 1981 variables."""
         return set(self.variables_by_year[1981])
 
-    class VPM1_GroundTruth(
-            VPM1.GroundTruth,
+    class VariablePairMatch1GroundTruth(
+            VariablePairMatch1.GroundTruth,
             register=[{
-                'task': VPM1,
+                'task': VariablePairMatch1,
                 'name': 'pnad-br:common-sense',
                 'path': _DATA_DIR_GOLD
                 / 'common-sense-variable-pair-match1.csv'}]):
@@ -226,27 +240,27 @@ class PNAD_BR:
         ) -> Self:
             def it() -> Iterator[tuple[Variable, Variable]]:
                 pnad = PNAD_BR()
-                for A, B in itertools.combinations([
+                for a, b in itertools.combinations([
                     pnad.variables_by_year[y]
-                        for y in pnad.variables_by_year.keys()], 2):
-                    yield from itertools.product(A, B)
-            return type(ground_truth)(map(
-                lambda t: (t, fallback_label), it())).extend(
+                        for y in pnad.variables_by_year], 2):
+                    yield from itertools.product(a, b)
+            return type(ground_truth)(
+                (t, fallback_label) for t in it()).extend(
                     ground_truth.pairs())
 
         @classmethod
         def _of_csv_file_convert(
                 cls,
                 row: tuple[Any, ...]
-        ) -> VPM1.TGroundTruthPair[  # pyright: ignore
+        ) -> VariablePairMatch1.TGroundTruthPair[  # pyright: ignore
                 tuple[Variable, Variable]]:
             pnad = PNAD_BR()
             return (pnad.V(row[0]), pnad.V(row[1])), row[2]
 
-    class WPM1_GroundTruth(
-            WPM1.GroundTruth,
+    class ValuePairMatch1GroundTruth(
+            ValuePairMatch1.GroundTruth,
             register=[{
-                'task': WPM1,
+                'task': ValuePairMatch1,
                 'name': 'pnad-br:common-sense',
                 'path': _DATA_DIR_GOLD
                 / 'common-sense-value-pair-match1.csv'}]):
@@ -259,27 +273,28 @@ class PNAD_BR:
         ) -> Self:
             def it() -> Iterator[tuple[Variable.Value, Variable.Value]]:
                 pnad = PNAD_BR()
-                for A, B in itertools.combinations([
+                for a, b in itertools.combinations([
                     pnad.values_by_year[y]
-                        for y in pnad.values_by_year.keys()], 2):
-                    yield from itertools.product(A, B)
-            return type(ground_truth)(map(
-                lambda t: (t, fallback_label), it())).extend(
+                        for y in pnad.values_by_year], 2):
+                    yield from itertools.product(a, b)
+            return type(ground_truth)(
+                (t, fallback_label) for t in it()).extend(
                     ground_truth.pairs())
 
         @classmethod
         def _of_csv_file_convert(
                 cls,
                 row: tuple[Any, ...]
-        ) -> WPM1.TGroundTruthPair[  # pyright: ignore
+        ) -> ValuePairMatch1.TGroundTruthPair[  # pyright: ignore
                 tuple[Variable.Value, Variable.Value]]:
             pnad = PNAD_BR()
-            return (pnad.W(row[0]), pnad.W(row[1])), WPM1.Label(row[2])
+            return ((pnad.W(row[0]), pnad.W(row[1])),
+                    ValuePairMatch1.Label(row[2]))
 
-    class VT1_GroundTruth(
-            VT1.GroundTruth,
+    class VariableTheme1GroundTruth(
+            VariableTheme1.GroundTruth,
             register=[
-                {'task': VT1,
+                {'task': VariableTheme1,
                  'name': 'pnad-br:common-sense',
                  'path': _DATA_DIR_GOLD
                  / 'common-sense-variable-theme1.csv'}]):
@@ -288,7 +303,7 @@ class PNAD_BR:
         def _of_csv_file_convert(
                 cls,
                 row: tuple[Any, ...]
-        ) -> VT1.TGroundTruthPair[Variable]:  # pyright: ignore
+        ) -> VariableTheme1.TGroundTruthPair[Variable]:  # pyright: ignore
             return PNAD_BR().V(row[0]), row[1]
 
         @classmethod
@@ -297,14 +312,14 @@ class PNAD_BR:
                 ground_truth: Self,
                 fallback_label: str
         ) -> Self:
-            return type(ground_truth)(map(
-                lambda t: (t, fallback_label),
-                PNAD_BR().variables)).extend(ground_truth.pairs())
+            return type(ground_truth)(
+                (t, fallback_label) for t in PNAD_BR().variables).extend(
+                    ground_truth.pairs())
 
-    class VYN1_GroundTruth(
-            VYN1.GroundTruth,
+    class VariableYesNo1GroundTruth(
+            VariableYesNo1.GroundTruth,
             register=[{
-                'task': VYN1,
+                'task': VariableYesNo1,
                 'name': 'pnad-br:common-sense',
                 'path': _DATA_DIR_GOLD
                 / 'common-sense-variable-yes-no1.csv'}]):
@@ -313,7 +328,7 @@ class PNAD_BR:
         def _of_csv_file_convert(
                 cls,
                 row: tuple[Any, ...]
-        ) -> VYN1.TGroundTruthPair[Variable]:  # pyright: ignore
+        ) -> VariableYesNo1.TGroundTruthPair[Variable]:  # pyright: ignore
             return PNAD_BR().V(row[0]), row[1]
 
         @classmethod
@@ -322,14 +337,14 @@ class PNAD_BR:
                 ground_truth: Self,
                 fallback_label: str
         ) -> Self:
-            return type(ground_truth)(map(
-                lambda t: (t, fallback_label),
-                PNAD_BR().variables)).extend(ground_truth.pairs())
+            return type(ground_truth)(
+                (t, fallback_label) for t in PNAD_BR().variables).extend(
+                    ground_truth.pairs())
 
-    class VYNS1_GroundTruth(
-            VYN1_GroundTruth,
+    class VariableYesNoStrict1GroundTruth(
+            VariableYesNo1GroundTruth,
             register=[{
-                'task': VYNS1,
+                'task': VariableYesNoStrict1,
                 'name': 'pnad-br:common-sense',
                 'path': _DATA_DIR_GOLD
                 / 'common-sense-variable-yes-no1-strict.csv'}]):
@@ -338,7 +353,7 @@ class PNAD_BR:
         def _of_csv_file_convert(
                 cls,
                 row: tuple[Any, ...]
-        ) -> VYNS1.TGroundTruthPair[Variable]:  # pyright: ignore
+        ) -> VariableYesNoStrict1.TGroundTruthPair[Variable]:  # pyright: ignore
             return PNAD_BR().V(row[0]), row[1]
 
         @classmethod
@@ -347,6 +362,6 @@ class PNAD_BR:
                 ground_truth: Self,
                 fallback_label: str
         ) -> Self:
-            return type(ground_truth)(map(
-                lambda t: (t, fallback_label),
-                PNAD_BR().variables)).extend(ground_truth.pairs())
+            return type(ground_truth)(
+                (t, fallback_label) for t in PNAD_BR().variables).extend(
+                    ground_truth.pairs())

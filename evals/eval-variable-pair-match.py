@@ -4,7 +4,6 @@
 
 from __future__ import annotations
 
-import itertools
 import pathlib
 import re
 import sys
@@ -18,7 +17,7 @@ if len(sys.argv) != 2:
 PNAD = PnadBR()
 COMMON_SENSE = PNAD.VariablePairMatch1.common_sense_ground_truth()
 
-N = round(int(sys.argv[1])/len(PNAD.VariablePairMatch1.labels))
+N = round(int(sys.argv[1]) / len(PNAD.VariablePairMatch1.labels))
 while True:
     print('== INPUT ==')
     INPUT = COMMON_SENSE.shrink(int(sys.argv[1]))

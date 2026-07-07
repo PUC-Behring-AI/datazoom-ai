@@ -11,7 +11,7 @@ import logging
 import os
 import pathlib
 
-from ..typing import (
+from .._typing import (
     Any,
     ClassVar,
     Final,
@@ -87,7 +87,7 @@ class Task(Generic[TInput, TOutput]):
             self.results = results
 
     #: The task registry.
-    registry: ClassVar[Mapping[str, type[Task]]] = {}
+    registry: ClassVar[Mapping[str, type[Task]]] = {}  # pyright: ignore
 
     #: The name of this task plugin.
     task_name: ClassVar[str]
@@ -105,7 +105,7 @@ class Task(Generic[TInput, TOutput]):
         super().__init_subclass__(**kwargs)
         cls.task_name = task_name
         cls.task_description = task_description or cls.__doc__ or task_name
-        assert cls.task_name not in cls.registry
+        assert cls.task_name not in cls.registry  # pyright: ignore
         cls.registry[cls.task_name] = cls  # type: ignore
 
     @classmethod
@@ -135,7 +135,7 @@ class Task(Generic[TInput, TOutput]):
     ) -> None:
         self.input = input
         if cache is None:
-            cache = bool(os.getenv('DZAI_TASK_CACHE', False))
+            cache = bool(os.getenv('DZAI_TASK_CACHE'))
         self.cache = bool(cache)
         if cache_dir is None:
             cache_dir = os.getenv('DZAI_TASK_CACHE_DIR')
@@ -168,9 +168,9 @@ class Task(Generic[TInput, TOutput]):
                     try:
                         cached_results = results.of_dict(json.load(fp))
                         _logger.info('cache hit: %s', path)
-                        setattr(cached_results, '_cached', True)
+                        # cached_results._cached = True
                         return cached_results, True
-                    except Exception:
+                    except FileNotFoundError:
                         _logger.error(
                             'failed to load cached results: %s', path)
         return results, False

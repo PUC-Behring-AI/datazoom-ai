@@ -2,8 +2,10 @@
 # Copyright (C) 2026 PUC-Rio/PUC-Behring Institute for AI
 # SPDX-License-Identifier: Apache-2.0
 
-"""Generate markdown files for PNAD-BR categorical variables from PDF
-dictionaries (1982-1990)."""
+
+"""Generate markdown files for PNAD-BR categorical variables (1982-1990)."""
+
+from __future__ import annotations
 
 import os
 import re
@@ -27,7 +29,8 @@ RE_SKIP = re.compile(
 
 
 def slugify(text: str) -> str:
-    text = unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode('ascii')
+    text = unicodedata.normalize('NFKD', text).encode(
+        'ascii', 'ignore').decode('ascii')
     text = text.lower()
     text = re.sub(r'[^\w\s-]', '', text)
     text = re.sub(r'[\s_]+', '-', text)

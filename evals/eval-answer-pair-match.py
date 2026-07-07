@@ -4,7 +4,6 @@
 
 from __future__ import annotations
 
-import itertools
 import pathlib
 import re
 import sys
@@ -20,7 +19,7 @@ COMMON_SENSE = CENSUS.AnswerPairMatch1.common_sense_ground_truth(
     fallback_label='ne',
     fallback_label_years=(1980, 1991, 2010))
 
-N = round(int(sys.argv[1])/len(CENSUS.AnswerPairMatch1.labels))
+N = round(int(sys.argv[1]) / len(CENSUS.AnswerPairMatch1.labels))
 while True:
     print('== INPUT ==')
     INPUT = COMMON_SENSE.sample({

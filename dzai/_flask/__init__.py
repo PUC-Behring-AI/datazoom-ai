@@ -8,8 +8,8 @@ import os
 import flask
 import mistune
 
+from .._typing import Final, cast
 from ..census_br import CensusBR
-from ..typing import cast, Final
 
 #: The Flask application.
 app: Final[flask.Flask] = flask.Flask(__name__)
@@ -17,7 +17,7 @@ app: Final[flask.Flask] = flask.Flask(__name__)
 SECRET_KEY: str | None = os.environ.get('SECRET_KEY')
 if not SECRET_KEY:
     import secrets
-    SECRET_KEY = secrets.token_hex()
+    SECRET_KEY = secrets.token_hex()  # pyright: ignore
 app.config['SECRET_KEY'] = SECRET_KEY
 
 

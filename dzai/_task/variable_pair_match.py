@@ -8,19 +8,19 @@ import itertools
 
 import pandas
 
-from ..model import Variable
-from ..typing import Any, Iterable, Iterator, override, Self
-from .classification import BooleanClassification as C
-from .classification import BulkClassification as BulkC
+from .._model import Variable
+from .._typing import Any, Iterable, Iterator, Self, override
+from .classification import BooleanClassification, BulkClassification
 
 
 class VariablePairMatch1(
-        C[tuple[Variable, Variable]],
+        BooleanClassification[tuple[Variable, Variable]],
         task_name='variable-pair-match1'):
     """Variable pair match."""
 
     @dataclasses.dataclass(frozen=True)
-    class GroundTruthPair(C.GroundTruthPair[tuple[Variable, Variable]]):
+    class GroundTruthPair(BooleanClassification.GroundTruthPair[
+            tuple[Variable, Variable]]):
 
         @classmethod
         @override
@@ -31,7 +31,7 @@ class VariablePairMatch1(
             return tuple(sorted(input))  # type: ignore
 
     class GroundTruth(
-            C.GroundTruth[tuple[Variable, Variable]],
+            BooleanClassification.GroundTruth[tuple[Variable, Variable]],
             ground_truth_pair_class=GroundTruthPair):
 
         @override
@@ -49,7 +49,7 @@ class VariablePairMatch1(
             return pandas.DataFrame(list(it()))
 
     @dataclasses.dataclass(kw_only=True)
-    class Results(C.Results):
+    class Results(BooleanClassification.Results):
         """Variable pair match results."""
 
         #: Left variable.
@@ -88,7 +88,8 @@ class VariablePairMatch1(
 
     def _generate_llm_input_format_example(
             self,
-            example: C.GroundTruthPair[tuple[Variable, Variable]]
+            example: BooleanClassification.GroundTruthPair[
+                tuple[Variable, Variable]]
     ) -> dict[str, str]:
         (left, right), label = example.input, example.label
         return {'left': left.to_plain_text(single_line=True),
@@ -96,7 +97,7 @@ class VariablePairMatch1(
                 'label': self._label_to_text(label).upper()}
 
     @override
-    def _make_results(self, **kwargs: Any) -> C.Results:
+    def _make_results(self, **kwargs: Any) -> BooleanClassification.Results:
         return super()._make_results(
             left=self.input[0],
             right=self.input[1],
@@ -104,20 +105,20 @@ class VariablePairMatch1(
 
 
 class VariablePairMatch(
-        BulkC[tuple[Variable, Variable]],
+        BulkClassification[tuple[Variable, Variable]],
         task_name='variable-pair-match',
         subtask_class=VariablePairMatch1):
     """Variable pair match (bulk)."""
 
     @dataclasses.dataclass(kw_only=True)
     class Results(
-            BulkC.Results,
+            BulkClassification.Results,
             subtask_results_class=VariablePairMatch1.Results):
 
         @override
         def _to_dataframe(
                 self,
-                results: C.Results
+                results: BooleanClassification.Results
         ) -> Iterator[tuple[str, Any]]:
             assert isinstance(results, VariablePairMatch1.Results)
             yield 'left_label', results.left.label,
@@ -144,5 +145,5 @@ class PairwiseVariableMatch(
             self,
             input: Iterable[Iterable[Variable]]
     ) -> Iterator[tuple[Variable, Variable]]:
-        for (X, Y) in itertools.combinations(input, 2):
-            yield from itertools.product(X, Y)
+        for (x, y) in itertools.combinations(input, 2):
+            yield from itertools.product(x, y)

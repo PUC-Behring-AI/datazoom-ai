@@ -7,15 +7,14 @@ import dataclasses
 
 import pandas
 
-from ..model import Question
-from ..typing import Any, Iterator, override, Self, Sequence
-from .classification import BulkClassification as BulkC
-from .classification import Classification as C
+from .._model import Question
+from .._typing import Any, Iterator, Self, Sequence, override
+from .classification import BulkClassification, Classification
 from .task import Task
 
 
 class QuestionTheme1(
-        C[Question],
+        Classification[Question],
         task_name='question-theme1'):
     """Theme test."""
 
@@ -37,7 +36,7 @@ class QuestionTheme1(
         self.themes = tuple(themes)
         self.labels = self.themes  # type: ignore
 
-    class GroundTruth(C.GroundTruth[Question]):
+    class GroundTruth(Classification.GroundTruth[Question]):
 
         @override
         def to_dataframe(self) -> pandas.DataFrame:
@@ -51,7 +50,7 @@ class QuestionTheme1(
             return pandas.DataFrame(list(it()))
 
     @dataclasses.dataclass(kw_only=True)
-    class Results(C.Results):
+    class Results(Classification.Results):
 
         #: Question.
         question: Question
@@ -89,7 +88,7 @@ class QuestionTheme1(
         raise ValueError(f'failed to parse label from: {text}')
 
     @override
-    def _parse_llm_output(self, text: str) -> C.Label:
+    def _parse_llm_output(self, text: str) -> Classification.Label:
         return super()._parse_llm_output(self._text_to_label(text))
 
     @override
@@ -102,7 +101,7 @@ class QuestionTheme1(
 
     def _generate_llm_input_format_example(
             self,
-            example: C.GroundTruthPair[Question]
+            example: Classification.GroundTruthPair[Question]
     ) -> dict[str, str]:
         question, label = example.input, example.label
         return {'question': question.to_plain_text(single_line=True),
@@ -110,7 +109,7 @@ class QuestionTheme1(
                 'label': self._text_to_label(label)}
 
     @override
-    def _make_results(self, **kwargs: Any) -> C.Results:
+    def _make_results(self, **kwargs: Any) -> Classification.Results:
         return super()._make_results(
             question=self.input,
             themes=self.themes,
@@ -118,31 +117,31 @@ class QuestionTheme1(
 
 
 class QuestionTheme(
-        BulkC[Question],
+        BulkClassification[Question],
         task_name='question-theme',
         subtask_class=QuestionTheme1):
     """Theme test (bulk)."""
 
-    themes: tuple[C.Label, ...]
+    themes: tuple[Classification.Label, ...]
 
     def __init__(
             self,
             input: Sequence[Question],
-            themes: Sequence[C.TLabel],
+            themes: Sequence[Classification.TLabel],
             **kwargs: Any
     ) -> None:
         super().__init__(input=input, **kwargs)
-        self.themes = tuple(map(C.as_label, themes))
+        self.themes = tuple(map(Classification.as_label, themes))
 
     @dataclasses.dataclass(kw_only=True)
     class Results(
-            BulkC.Results,
+            BulkClassification.Results,
             subtask_results_class=QuestionTheme1.Results):
 
         @override
         def _to_dataframe(
                 self,
-                results: C.Results
+                results: Classification.Results
         ) -> Iterator[tuple[str, Any]]:
             assert isinstance(results, QuestionTheme1.Results)
             yield 'question_label', results.question.label
@@ -154,14 +153,14 @@ class QuestionTheme(
             self,
             input: Question,
             **kwargs: Any
-    ) -> C[Question]:
+    ) -> Classification[Question]:
         return super()._make_subtask(input=input, themes=self.themes, **kwargs)
 
     @override
     def _post_run(
             self,
-            results: Task.Results[Sequence[C.Results]]
-    ) -> Task.Results[Sequence[C.Results]]:
-        assert isinstance(results, BulkC.Results)
+            results: Task.Results[Sequence[Classification.Results]]
+    ) -> Task.Results[Sequence[Classification.Results]]:
+        assert isinstance(results, BulkClassification.Results)
         results.labels = self.themes
         return results

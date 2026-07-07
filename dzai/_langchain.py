@@ -10,12 +10,12 @@ import re
 from langchain_core.language_models import BaseChatModel
 from langchain_core.prompts import PromptTemplate
 
-from .typing import Any, Final
+from ._typing import Any, Final, cast
 
 __all__ = (
-    'base_chat_model_of_spec',
     'BaseChatModel',
     'PromptTemplate',
+    'base_chat_model_of_spec',
 )
 
 _re_provider_model: Final[re.Pattern[str]] = re.compile(
@@ -36,20 +36,22 @@ def base_chat_model_of_spec(
     if model:
         kwargs['model'] = model
     if provider == 'deepseek':
-        from langchain_deepseek import ChatDeepSeek
+        from langchain_deepseek import ChatDeepSeek  # type: ignore
         _getpass_api_key('DEEPSEEK_API_KEY', 'DeepSeek API key')
-        return ChatDeepSeek(**kwargs)
+        return cast(BaseChatModel, ChatDeepSeek(**kwargs))
     elif provider == 'google-genai':
-        from langchain_google_genai import ChatGoogleGenerativeAI
+        from langchain_google_genai import (  # type: ignore
+            ChatGoogleGenerativeAI,  # pyright: ignore
+        )
         _getpass_api_key('GOOGLE_API_KEY', 'Google API key')
-        return ChatGoogleGenerativeAI(**kwargs)
+        return cast(BaseChatModel, ChatGoogleGenerativeAI(**kwargs))
     elif provider == 'ollama':
         from langchain_ollama import ChatOllama
-        return ChatOllama(**kwargs)
+        return cast(BaseChatModel, ChatOllama(**kwargs))
     elif provider == 'openai':
-        from langchain_openai import ChatOpenAI
+        from langchain_openai import ChatOpenAI  # type: ignore
         _getpass_api_key('OPENAI_API_KEY', 'OpenAI API key')
-        return ChatOpenAI(**kwargs)
+        return cast(BaseChatModel, ChatOpenAI(**kwargs))
     else:
         raise ValueError(f'bad provider: {provider}')
 
@@ -77,9 +79,8 @@ def _parse_provider_model(
         else:
             raise ValueError('provider must not be empty')
     assert provider
-    if not model:
-        if len(provider_model) > 1:
-            model = provider_model[1]
+    if not model and len(provider_model) > 1:
+        model = provider_model[1]
     return provider, model
 
 

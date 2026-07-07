@@ -2,6 +2,8 @@
 # Copyright (C) 2026 PUC-Rio/PUC-Behring Institute for AI
 # SPDX-License-Identifier: Apache-2.0
 
+"""Delete duplicated variables within a same year."""
+
 from __future__ import annotations
 
 import collections

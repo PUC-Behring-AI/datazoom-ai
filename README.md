@@ -1,6 +1,6 @@
 # Datazoom AI
 
-AI Tools for PUC-Rio's [Datazoom](https://github.com/datazoompuc).
+The [Datazoom](https://github.com/datazoompuc) AI toolkit.
 
 ## Installation
 

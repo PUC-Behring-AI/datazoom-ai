@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import unittest
 
-from dzai.task.classification import BooleanClassification as C
+from dzai._task.classification import BooleanClassification as C
 
 
 class Test(unittest.TestCase):

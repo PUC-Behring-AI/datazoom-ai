@@ -7,7 +7,7 @@ import dataclasses
 import itertools
 import re
 
-from ..typing import Any, cast, ClassVar, Iterator, override, Self
+from .._typing import Any, ClassVar, Iterator, Self, cast, override
 from .object import Object
 
 
@@ -46,10 +46,10 @@ class Itemization(Object):
             return self.to_markdown(quoted=False, heading=0)
 
     #: Concrete subclasses.
-    _itemization_classes: ClassVar[list[type[Itemization]]] = []
+    _itemization_classes: ClassVar[list[type[Itemization]]] = []  # noqa: RUF008
 
     #: Concrete class to be used for items.
-    _item_class: ClassVar[type[Item]]
+    _item_class: ClassVar[type[Item] | None] = None
 
     @classmethod
     def __init_subclass__(cls, /, item_class: str) -> None:
@@ -64,13 +64,14 @@ class Itemization(Object):
                 yield other_cls
 
     #: Itemization items (children).
-    items: list[Item] = dataclasses.field(default_factory=list)
+    items: list[Item] = dataclasses.field(default_factory=list)  # pyright: ignore
 
     def add_item(self, item: Item) -> None:
         """Adds item to itemization."""
+        assert self._item_class is not None
         assert isinstance(item, self._item_class)
         item.parent = self
-        self.items.append(item)  # type: ignore
+        self.items.append(item)
 
     @classmethod
     @override
@@ -79,6 +80,7 @@ class Itemization(Object):
 
         def it() -> Iterator[Itemization.Item]:
             for x in t.get('items', []):
+                assert cls._item_class is not None
                 item = cls._item_class.of_dict(x)
                 item.parent = obj
                 yield item
@@ -97,9 +99,9 @@ class Itemization(Object):
             (self.text,), ('* ' + item.text for item in self.items)))
 
     #: Patterns used to parse the Markdown representation.
-    _md_re_heading: ClassVar[re.Pattern]
-    _md_re_item: ClassVar[re.Pattern] = re.compile(r'(?:\((.*?)\))?(.*)')
-    _md_re_coloneq: ClassVar[re.Pattern] = re.compile('(.*?):=(.*)')
+    _md_re_heading: ClassVar[re.Pattern[str] | None] = None
+    _md_re_item: ClassVar[re.Pattern[str]] = re.compile(r'(?:\((.*?)\))?(.*)')
+    _md_re_coloneq: ClassVar[re.Pattern[str]] = re.compile('(.*?):=(.*)')
 
     class _Skip(BaseException):
         pass
@@ -107,6 +109,7 @@ class Itemization(Object):
     @classmethod
     def _md_match_heading(cls, s: str) -> tuple[type[Itemization], str, str]:
         for ty in cls._itemization_classes:
+            assert ty._md_re_heading is not None
             m = ty._md_re_heading.match(s)
             if m is not None:
                 return ty, *map(str.strip, m.groups())  # type: ignore
@@ -145,7 +148,7 @@ class Itemization(Object):
                     t = next(it)
                     try:
                         for x in t['children']:
-                            metadata = {}
+                            metadata: dict[str, Any] = {}
                             s = ''.join(md.raw(x))
                             label, text = ty._md_match_item(s)
                             m = ty._md_re_coloneq.match(label)
@@ -156,6 +159,7 @@ class Itemization(Object):
                                     if len(seen) > 1:
                                         v = f'{seen[-2][2]}({v})'
                                     metadata['map'] = v
+                            assert ty._item_class is not None
                             obj.add_item(ty._item_class(
                                 label=label, text=text, comments=list(
                                     md.resolve_footnotes_raw(x)),

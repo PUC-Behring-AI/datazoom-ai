@@ -9,20 +9,20 @@ from .itemization import Itemization
 
 
 @dataclasses.dataclass
-class Variable(Itemization, item_class='Value'):
-    """A variable together with its possible values."""
+class Question(Itemization, item_class='Answer'):
+    """A categorical question together with its possible answers."""
 
     def __hash__(self) -> int:
         return hash(self.label)
 
     @property
-    def values(self) -> list[Variable.Value]:
-        """The child values."""
+    def answers(self) -> list[Question.Answer]:
+        """The child answers."""
         return self.items       # type: ignore
 
     @dataclasses.dataclass
-    class Value(Itemization.Item):
-        """Value item."""
+    class Answer(Itemization.Item):
+        """Answer item."""
 
         def __hash__(self) -> int:
             if self.parent is not None:
@@ -31,11 +31,11 @@ class Variable(Itemization, item_class='Value'):
                 return hash(self.label)
 
         @property
-        def variable(self) -> Variable | None:
-            """The parent variable (if any)"""
-            assert self.parent is None or isinstance(self.parent, Variable)
+        def question(self) -> Question | None:
+            """The parent question (if any)."""
+            assert self.parent is None or isinstance(self.parent, Question)
             return self.parent
 
-        @variable.setter
-        def variable(self, variable: Variable | None) -> None:
-            self.parent = variable
+        @question.setter
+        def question(self, question: Question | None) -> None:
+            self.parent = question

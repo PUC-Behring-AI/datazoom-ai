@@ -4,7 +4,6 @@
 
 from __future__ import annotations
 
-import itertools
 import pathlib
 import re
 import sys
@@ -20,7 +19,7 @@ COMMON_SENSE = PNAD.VariableYesNo1.common_sense_ground_truth(
     fallback_label='no',
     fallback_label_years=(1976, 1977, 1978))
 
-N = round(int(sys.argv[1])/len(PNAD.VariableYesNo1.labels))
+N = round(int(sys.argv[1]) / len(PNAD.VariableYesNo1.labels))
 while True:
     print('== INPUT ==')
     INPUT = COMMON_SENSE.shrink(int(sys.argv[1]))

@@ -7,34 +7,33 @@ import dataclasses
 
 import pandas
 
-from ..model import Question
-from ..typing import Any, ClassVar, Iterator, override, Self
-from .classification import BulkClassification as BulkC
-from .classification import Classification as C
+from .._model import Question
+from .._typing import Any, ClassVar, Iterator, Self, override
+from .classification import BulkClassification, Classification
 
 
 class AnswerPairMatch1(
-        C[tuple[Question.Answer, Question.Answer]],
+        Classification[tuple[Question.Answer, Question.Answer]],
         task_name='answer-pair-match1'):
     """Answer pair match."""
 
     #: The "subset" label.
-    SUB: ClassVar[C.Label] = C.as_label('sub')
+    SUB: ClassVar[Classification.Label] = Classification.as_label('sub')
 
     #: The "superset" label.
-    SUP: ClassVar[C.Label] = C.as_label('sup')
+    SUP: ClassVar[Classification.Label] = Classification.as_label('sup')
 
     #: The "equal" label.
-    EQ: ClassVar[C.Label] = C.as_label('eq')
+    EQ: ClassVar[Classification.Label] = Classification.as_label('eq')
 
     #: The "not equal" label.
-    NE: ClassVar[C.Label] = C.as_label('ne')
+    NE: ClassVar[Classification.Label] = Classification.as_label('ne')
 
     #: Classification labels.
     labels = (SUB, SUP, EQ, NE)
 
     @dataclasses.dataclass(frozen=True)
-    class GroundTruthPair(C.GroundTruthPair[
+    class GroundTruthPair(Classification.GroundTruthPair[
             tuple[Question.Answer, Question.Answer]]):
 
         @classmethod
@@ -46,14 +45,14 @@ class AnswerPairMatch1(
             return tuple(sorted(input))  # type: ignore
 
     class GroundTruth(
-            C.GroundTruth[
+            Classification.GroundTruth[
                 tuple[Question.Answer, Question.Answer]],
             ground_truth_pair_class=GroundTruthPair):
 
         @override
         def to_dataframe(self) -> pandas.DataFrame:
             def it() -> Iterator[dict[str, Any]]:
-                for (l, r), label in self.items():
+                for (l, r), label in self.items():  # noqa: E741
                     assert l.question is not None
                     assert r.question is not None
                     yield {
@@ -71,7 +70,7 @@ class AnswerPairMatch1(
             return pandas.DataFrame(list(it()))
 
     @dataclasses.dataclass(kw_only=True)
-    class Results(C.Results):
+    class Results(Classification.Results):
         """Answer pair match results."""
 
         #: Left answer.
@@ -126,7 +125,7 @@ class AnswerPairMatch1(
 
     def _generate_llm_input_format_example(
             self,
-            example: C.GroundTruthPair[
+            example: Classification.GroundTruthPair[
                 tuple[Question.Answer, Question.Answer]]
     ) -> dict[str, str]:
         (left, right), label = example.input, example.label
@@ -140,11 +139,11 @@ class AnswerPairMatch1(
             'label': label}
 
     @override
-    def _parse_llm_output(self, text: str) -> C.Label:
+    def _parse_llm_output(self, text: str) -> Classification.Label:
         return super()._parse_llm_output(text.strip('\'" \t\n'))
 
     @override
-    def _make_results(self, **kwargs: Any) -> C.Results:
+    def _make_results(self, **kwargs: Any) -> Classification.Results:
         return super()._make_results(
             left=self.input[0],
             right=self.input[1],
@@ -152,21 +151,21 @@ class AnswerPairMatch1(
 
 
 class AnswerPairMatch(
-        BulkC[tuple[Question.Answer, Question.Answer]],
+        BulkClassification[tuple[Question.Answer, Question.Answer]],
         task_name='answer-pair-match',
         subtask_class=AnswerPairMatch1):
     """Answer pair match (bulk)."""
 
     @dataclasses.dataclass(kw_only=True)
     class Results(
-            BulkC.Results,
+            BulkClassification.Results,
             subtask_results_class=AnswerPairMatch1.Results):
         """Answer pair match task results."""
 
         @override
         def _to_dataframe(
                 self,
-                results: C.Results
+                results: Classification.Results
         ) -> Iterator[tuple[str, Any]]:
             assert isinstance(results, AnswerPairMatch1.Results)
             assert results.left.question is not None

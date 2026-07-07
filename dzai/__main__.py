@@ -1,6 +1,8 @@
 # Copyright (C) 2026 PUC-Rio/PUC-Behring Institute for AI
 # SPDX-License-Identifier: Apache-2.0
 
+"""The Datazoom AI Toolkit command-line interface."""
+
 from __future__ import annotations
 
 import itertools
@@ -14,18 +16,18 @@ import click
 import tabulate
 
 from . import __description__, __version__
-from .model import Question
-from .task import Task
-from .task.classification import BulkClassification, Classification
-from .typing import (
+from ._model import Question
+from ._task import Task
+from ._task.classification import BulkClassification, Classification
+from ._typing import (
     Any,
     Callable,
     Final,
     Iterable,
     Iterator,
-    override,
     Sequence,
     TypeVar,
+    override,
 )
 
 T = TypeVar('T')
@@ -47,6 +49,7 @@ _logger.setLevel(logging.INFO)
     multiple=True,
     help='Load module MOD.')
 def cli(debug: bool, module: Sequence[str] = ()) -> None:
+    """CLI entry-point."""
     if debug:
         logging.getLogger('dzai').setLevel(logging.DEBUG)
     if module:
@@ -61,7 +64,7 @@ def cli(debug: bool, module: Sequence[str] = ()) -> None:
 # ---
 
 @cli.group(help='Flask application.')
-def flask() -> None:
+def flask() -> None:            # noqa: D103
     pass
 
 
@@ -71,8 +74,8 @@ def flask() -> None:
     type=int,
     default=5050,
     help='Server port.')
-def start(port: int) -> None:
-    from .flask import app
+def start(port: int) -> None:   # noqa: D103
+    from ._flask import app
     app.run(port=port, debug=True)
 
 
@@ -81,7 +84,7 @@ def start(port: int) -> None:
 # ---
 
 @cli.group(help='Markdown commands.')
-def markdown() -> None:
+def markdown() -> None:         # noqa: D103
     pass
 
 
@@ -96,8 +99,11 @@ def markdown() -> None:
     type=click.Choice(['any', 'question', 'variable']),
     default='any',
     help='Itemization type.')
-def parse(path: tuple[pathlib.Path, ...], itemization_type: str) -> None:
-    from .model import Itemization, Question, Variable
+def parse(                      # noqa: D103
+        path: tuple[pathlib.Path, ...],
+        itemization_type: str
+) -> None:
+    from ._model import Itemization, Question, Variable
     ty: type[Itemization]
     if itemization_type == 'any':
         ty = Itemization
@@ -124,21 +130,23 @@ def parse(path: tuple[pathlib.Path, ...], itemization_type: str) -> None:
 # ---
 
 @cli.group(help='Task commands.')
-def task() -> None:
+def task() -> None:             # noqa: D103
     pass
 
 
 class ModelParamType(click.ParamType):
+    """Model parameter."""
+
     name: str = 'model'
 
     @override
-    def convert(
+    def convert(                # noqa: D102
             self,
             value: Any,
             param: click.Parameter | None,
             ctx: click.Context | None
     ) -> tuple[str, str | None]:
-        from .langchain import _parse_provider_model
+        from ._langchain import _parse_provider_model  # pyright: ignore
         try:
             return _parse_provider_model(value)
         except ValueError:
@@ -146,10 +154,12 @@ class ModelParamType(click.ParamType):
 
 
 class QuestionParamType(click.ParamType):
+    """Question parameter."""
+
     name: str = 'question'
 
     @override
-    def convert(
+    def convert(                # noqa: D102
             self,
             value: Any,
             param: click.Parameter | None,
@@ -165,11 +175,6 @@ arg_question = click.argument(
     'question',
     type=QuestionParamType(),
     nargs=-1)
-
-arg_task = click.argument(
-    'task',
-    metavar='TASK',
-    type=click.Choice(list(Task.registry.keys())))
 
 opt_ground_truth = click.option(
     '--ground-truth',
@@ -192,7 +197,7 @@ arg_question_pair = click.argument(
 arg_task = click.argument(
     'task',
     metavar='TASK',
-    type=click.Choice(list(Task.registry.keys())))
+    type=click.Choice(list(Task.registry.keys())))  # pyright: ignore
 
 opt_ground_truth = click.option(
     '--ground-truth',
@@ -257,18 +262,18 @@ opt_theme = click.option(
 
 @task.command(help='Dump task information.')
 @arg_task
-def dump(task: str) -> None:
+def dump(task: str) -> None:    # noqa: D103
     import pprint
-    cls = Task.registry[task]
+    cls = Task.registry[task]   # pyright: ignore
     for k, v in cls.dump():
         click.echo(f'* {k}: {pprint.pformat(v)}')
 
 
 @task.command(name='list', help='List available tasks.')
-def list_() -> None:
+def list_() -> None:            # noqa: D103
     click.echo(tabulate.tabulate(
         [(cls.task_name, cls.task_description)
-         for cls in Task.registry.values()],
+         for cls in Task.registry.values()],  # pyright: ignore
         headers=('task', 'description')))
 
 
@@ -281,12 +286,12 @@ def list_() -> None:
 @opt_output
 @opt_seed
 @opt_temperature
-def answer_pair_match(
+def answer_pair_match(          # noqa: D103
         question: Sequence[Question],
         output: pathlib.Path | None,
         **kwargs: Any
 ) -> None:
-    from .task import AnswerPairMatch
+    from ._task import AnswerPairMatch
     if not question:
         raise click.BadArgumentUsage('no question')
     if len(question) % 2 != 0:
@@ -299,8 +304,8 @@ def answer_pair_match(
         task=_make_bulk_classification_task(
             AnswerPairMatch, answers_pairs, **kwargs),  # pyright: ignore
         format_input=lambda t: (
-            f'{t[0].parent.label}({t[0].label})',  # type: ignore
-            f'{t[1].parent.label}({t[1].label})'),  # type: ignore
+            f'{t[0].parent.label}({t[0].label})',  # pyright: ignore
+            f'{t[1].parent.label}({t[1].label})'),  # pyright: ignore
         output=output)
 
 
@@ -313,12 +318,12 @@ def answer_pair_match(
 @opt_output
 @opt_seed
 @opt_temperature
-def question_pair_match(
+def question_pair_match(        # noqa: D103
         question: Sequence[Question],
         output: pathlib.Path | None,
         **kwargs: Any
 ) -> None:
-    from .task import QuestionPairMatch
+    from ._task import QuestionPairMatch
     if not question:
         raise click.BadArgumentUsage('no question')
     if len(question) % 2 != 0:
@@ -355,7 +360,7 @@ def _iterate_question_pairs(
 @opt_seed
 @opt_temperature
 @opt_theme
-def question_theme(
+def question_theme(             # noqa: D103
         question: Sequence[Question],
         output: pathlib.Path | None,
         theme: Sequence[str],
@@ -364,7 +369,7 @@ def question_theme(
     if not theme:
         raise click.BadParameter('--theme is missing')
     else:
-        from .task import QuestionTheme
+        from ._task import QuestionTheme
         _do_run(
             task=_make_bulk_classification_task(
                 QuestionTheme, question, theme, **kwargs),
@@ -381,12 +386,12 @@ def question_theme(
 @opt_output
 @opt_seed
 @opt_temperature
-def question_yes_no(
+def question_yes_no(            # noqa: D103
         question: Sequence[Question],
         output: pathlib.Path | None,
         **kwargs: Any
 ) -> None:
-    from .task import QuestionYesNoStrict
+    from ._task import QuestionYesNoStrict
     _do_run(
         task=_make_bulk_classification_task(
             QuestionYesNoStrict, question, **kwargs),
@@ -405,7 +410,9 @@ def _make_bulk_classification_task(
         'ground_truth_fallback_label', None)
     if ground_truth:
         gt: Classification.GroundTruth[T] = _load_ground_truth(
-            cls.subtask_class, ground_truth, ground_truth_fallback_label)
+                cls.subtask_class,  # pyright: ignore
+                ground_truth,
+                ground_truth_fallback_label)
         kwargs['ground_truth'] = gt
     if ground_truth_fallback_label:
         kwargs['ground_truth_fallback_label'] = ground_truth_fallback_label
