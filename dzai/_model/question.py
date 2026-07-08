@@ -3,15 +3,17 @@
 
 from __future__ import annotations
 
+import dataclasses
+
 from .._typing import Sequence, cast
-from .itemization import Itemization, xdataclass
+from .itemization import Itemization
 
 
-@xdataclass
+@dataclasses.dataclass(order=True, unsafe_hash=True)
 class Question(Itemization, item_class='Answer'):
     """Question object."""
 
-    @xdataclass
+    @dataclasses.dataclass(order=True, unsafe_hash=True)
     class Answer(Itemization.Item):
         """Answer object."""
 
@@ -31,11 +33,11 @@ class Question(Itemization, item_class='Answer'):
         return cast(Sequence[Question.Answer], self.items)
 
 
-@xdataclass
+@dataclasses.dataclass(order=True, unsafe_hash=True)
 class Variable(Question, item_class='Value'):
     """Variable object."""
 
-    @xdataclass
+    @dataclasses.dataclass(order=True, unsafe_hash=True)
     class Value(Question.Answer):
         """Value object."""
 

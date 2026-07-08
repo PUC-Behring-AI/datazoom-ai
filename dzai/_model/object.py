@@ -62,7 +62,7 @@ class Object(Hashable):
             'metadata': self.metadata}
 
     def __hash__(self) -> int:
-        return hash((self.label, self.text))
+        raise NotImplementedError
 
     @classmethod
     def of_json(cls, s: str, /, **kwargs: Any) -> Self:

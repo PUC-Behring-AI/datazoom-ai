@@ -10,6 +10,79 @@ from dzai import Question
 
 class Test(unittest.TestCase):
 
+    def test__init__(self) -> None:
+        q = Question('x', 'xyz')
+        self.assertEqual(q.label, 'x')
+        self.assertEqual(q.text, 'xyz')
+        self.assertFalse(q.comments)
+        self.assertFalse(q.metadata)
+        self.assertFalse(q.items)
+        q = Question(
+            label='x',
+            text='xyz',
+            comments=['a', 'b', 'c'],
+            metadata={'u': 1, 'v': 2, 'w': 3},
+            items=[
+                Question.Answer('a', 'aa'),
+                {'label': 'b', 'text': 'bb'},  # type: ignore
+                Question.Answer('c', 'cc')])
+        self.assertEqual(q.label, 'x')
+        self.assertEqual(q.text, 'xyz')
+        self.assertEqual(q.comments, ['a', 'b', 'c'])
+        self.assertEqual(q.metadata, {'u': 1, 'v': 2, 'w': 3})
+        self.assertEqual(len(q.answers), 3)
+        self.assertEqual(q.answers, q.items)
+        self.assertIsInstance(q.items, tuple)
+        self.assertEqual(q.items[0], Question.Answer('a', 'aa'))
+        self.assertEqual(q.items[1], Question.Answer('b', 'bb'))
+        self.assertEqual(q.items[2], Question.Answer('c', 'cc'))
+        self.assertEqual(q.items[0].parent, q)
+        self.assertEqual(q.items[1].parent, q)
+        self.assertEqual(q.items[2].parent, q)
+
+    def test__eq__(self) -> None:
+        self.assertEqual(Question('a', 'b'), Question('a', 'b'))
+        self.assertNotEqual(Question('b', 'a'), Question('a', 'b'))
+        q1 = Question(
+            'a', 'b', ['c', 'd'], {'u': 1, 'v': 2}, [
+                Question.Answer('x', 'y', [], {'w': 3}),
+                Question.Answer('i', 'j')])
+        q2 = Question('a', 'b', items=[
+            Question.Answer('x', 'y'),
+            Question.Answer('i', 'j')])
+        self.assertEqual(q1, q2)
+        q3 = Question('a', 'b', items=[Question.Answer('i', 'j')])
+        self.assertNotEqual(q1, q3)
+
+    def test_check(self) -> None:
+        self.assertRaises(TypeError, Question.check, 0)
+        self.assertEqual(
+            Question.check(Question('a', 'b')),
+            Question('a', 'b'))
+        # dict
+        self.assertEqual(
+            Question.check({
+                'label': 'a',
+                'text': 'b',
+                'comments': ['c'],
+                'items': [{'label': 'd', 'text': 'e'}]}),
+            Question('a', 'b', ['c'], {}, [Question.Answer('d', 'e')]))
+        # json
+        self.assertEqual(
+            Question.check(
+                '{"label": "a", "text": "b",'
+                ' "comment": ["c"], "items": '
+                '[{"label": "d", "text": "e"}]}'),
+            Question('a', 'b', ['c'], {}, [Question.Answer('d', 'e')]))
+
+    def test__hash__(self) -> None:
+        self.assertIsInstance(hash(Question('a', 'b')), int)
+        q1 = Question('a', 'b', ['c'])
+        q2 = Question('a', 'b', ['d'], {'u': 1}, [])
+        self.assertEqual(hash(q1), hash(q2))
+        q3 = Question('a', 'b', items=[Question.Answer('c', 'd')])
+        self.assertNotEqual(hash(q1), hash(q3))
+
     def test_of_dict(self) -> None:
         self.assertRaises(KeyError, Question.of_dict, {})
         q = Question(
@@ -134,6 +207,20 @@ This is some unrelated text.
         self.assertEqual(q2.items[1].label, '2')
         self.assertEqual(q2.items[1].text, 'NÃO')
         self.assertEqual(q2.comments[0], 'CARACTERÍSTICAS DO MORADOR')
+
+    def test_to_markdown(self) -> None:
+        q = Question('a', 'b', ['c'], {'u': 1, 'v': 2}, [
+            Question.Answer('x', 'y', ['a'], {'w': 3}),
+            Question.Answer('z', 'w', [], {'k': -1})])
+        self.assertEqual(q.to_markdown(), '''\
+# Question a. b [^1]
+* (x) y [^2]
+* (z) w
+
+[^1]: c
+
+[^2]: a
+''')
 
 
 if __name__ == '__main__':

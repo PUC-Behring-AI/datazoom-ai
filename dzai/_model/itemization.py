@@ -6,18 +6,17 @@ from __future__ import annotations
 import dataclasses
 import itertools
 import re
+import typing
 
-from .._typing import Any, ClassVar, Iterator, Self, cast, override
+from .._typing import Any, Iterator, Self, Sequence, cast, override
 from .object import Object
 
-xdataclass = dataclasses.dataclass(order=True, unsafe_hash=True)
 
-
-@xdataclass
+@dataclasses.dataclass(order=True, unsafe_hash=True)
 class Itemization(Object):
     """Itemization object."""
 
-    @xdataclass
+    @dataclasses.dataclass(order=True, unsafe_hash=True)
     class Item(Object):
         """Item in an itemization."""
 
@@ -46,10 +45,10 @@ class Itemization(Object):
             return ''.join(it())
 
     #: Concrete subclasses.
-    _itemization_classes: ClassVar[set[type[Itemization]]] = set()
+    _itemization_classes: typing.ClassVar[set[Any]] = set()
 
     #: Concrete class to be used for items.
-    _item_class: ClassVar[type[Item] | None] = None
+    _item_class: typing.ClassVar[type[Item] | None] = None
 
     @classmethod
     def __init_subclass__(cls, /, item_class: str) -> None:
@@ -57,14 +56,21 @@ class Itemization(Object):
         cls._item_class = getattr(cls, item_class)
         cls._md_re_heading = re.compile(rf'{cls.__name__}\s+(\S+)\.(.*)')
 
-    #: Itemization items (children).
-    items: tuple[Item, ...] = dataclasses.field(default_factory=tuple)
-
     def _add_item(self, item: Item) -> None:
         assert self._item_class is not None
         assert isinstance(item, self._item_class)
         item.parent = self
         self.items = tuple(itertools.chain(self.items, (item,)))
+
+    #: Itemization items (children).
+    items: Sequence[Item] = dataclasses.field(default_factory=tuple)
+
+    def __post_init__(self) -> None:
+        assert self._item_class is not None
+        items = self.items
+        self.items = ()
+        for item in items:
+            self._add_item(self._item_class.check(item))
 
     @classmethod
     @override
@@ -92,9 +98,13 @@ class Itemization(Object):
             (self.text,), ('* ' + item.text for item in self.items)))
 
     #: Patterns used to parse the Markdown representation.
-    _md_re_heading: ClassVar[re.Pattern[str] | None] = None
-    _md_re_item: ClassVar[re.Pattern[str]] = re.compile(r'(?:\((.*?)\))?(.*)')
-    _md_re_coloneq: ClassVar[re.Pattern[str]] = re.compile('(.*?):=(.*)')
+    _md_re_heading: typing.ClassVar[re.Pattern[str] | None] = None
+
+    _md_re_item: typing.ClassVar[re.Pattern[str]] =\
+        re.compile(r'(?:\((.*?)\))?(.*)')
+
+    _md_re_coloneq: typing.ClassVar[re.Pattern[str]] =\
+        re.compile('(.*?):=(.*)')
 
     class _Skip(BaseException):
         pass
@@ -105,7 +115,7 @@ class Itemization(Object):
             assert ty._md_re_heading is not None
             m = ty._md_re_heading.match(s)
             if m is not None:
-                return ty, *map(str.strip, m.groups())  # type: ignore
+                return ty, *map(str.strip, m.groups())  # pyright: ignore
         raise cls._Skip
 
     @classmethod
