@@ -14,4 +14,3 @@
 * (13) Outro motivo
 * (99) Sem declaração
 * () Não-aplicável
-* (2) Sim
