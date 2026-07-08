@@ -25,15 +25,11 @@ class Object(Hashable):
 
     #: Attached comments.
     comments: list[str] =\
-        dataclasses.field(
-            default_factory=lambda: cast(list[str], []),
-            compare=False)
+        dataclasses.field(default_factory=list, compare=False)
 
     #: Attached metadata.
     metadata: dict[str, Any] =\
-        dataclasses.field(
-            default_factory=lambda: cast(dict[str, Any], {}),
-            compare=False)
+        dataclasses.field(default_factory=dict, compare=False)
 
     @classmethod
     def check(cls, value: Any) -> Self:
@@ -131,10 +127,10 @@ class Object(Hashable):
             if isinstance(tree, str):
                 return tree
             else:
-                return [self.resolve_footnote(t)  # type: ignore
-                        for t in self.dfs(tree)
-                        if 'type' in t
-                        and t['type'] == 'footnote_ref']
+                return [
+                    self.resolve_footnote(t)  # type: ignore
+                    for t in self.dfs(tree)
+                    if 'type' in t and t['type'] == 'footnote_ref']
 
         def resolve_footnotes_raw(self, tree: _MD) -> Iterator[str]:
             return self.raw(self.resolve_footnotes(tree))

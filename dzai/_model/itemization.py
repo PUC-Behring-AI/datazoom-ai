@@ -60,8 +60,7 @@ class Itemization(Object):
         cls._md_re_heading = re.compile(rf'{cls.__name__}\s+(\S+)\.(.*)')
 
     #: Itemization items (children).
-    items: tuple[Item, ...] = dataclasses.field(
-        default_factory=lambda: cast(tuple[Itemization.Item, ...], ()))
+    items: tuple[Item, ...] = dataclasses.field(default_factory=tuple)
 
     def _add_item(self, item: Item) -> None:
         assert self._item_class is not None
