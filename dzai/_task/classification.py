@@ -101,13 +101,13 @@ class Classification(
 
         class Spec(TypedDict):
             """Ground-truth registry specification."""
-            task: type[Classification]  # pyright: ignore
+            task: type[Classification]
             name: str
             path: pathlib.Path
 
         #: The type of entries (pairs) in ground-truth.
-        ground_truth_pair_class: ClassVar[type[  # pyright: ignore
-            Classification.GroundTruthPair[T]]]
+        ground_truth_pair_class: ClassVar[
+            type[Classification.GroundTruthPair[T]]]  # pyright: ignore
 
         @classmethod
         def __init_subclass__(
@@ -140,7 +140,7 @@ class Classification(
             if isinstance(value, cls):
                 return value
             elif isinstance(value, Mapping):
-                value = value.items()  # pyright: ignore
+                value = value.items()
             try:
                 return cls(map(cls.ground_truth_pair_class.check, value))
             except (TypeError, ValueError) as err:
@@ -237,7 +237,8 @@ class Classification(
             df = self.to_dataframe()
             return pandas.concat(
                 [df['label'].value_counts(),
-                 df['label'].value_counts(normalize=True)], axis=1)
+                 df['label'].value_counts(normalize=True)],
+                axis=1)
 
         def _repr_markdown_(self) -> Any:
             return self.to_summary_dataframe().to_markdown()
@@ -248,7 +249,7 @@ class Classification(
             t = collections.defaultdict(lambda: 0)  # type: ignore
             for label in self.values():
                 t[label] += 1
-            return t            # pyright: ignore
+            return t
 
         def label_proportions(self) -> dict[Label, float]:
             """Gets the proportion of distinct labels."""
@@ -530,7 +531,7 @@ class Classification(
 
     @property
     def _llm_provider_and_model_name(self) -> str:
-        t = self._llm._get_ls_params()  # pyright: ignore
+        t = self._llm._get_ls_params()
         return (t.get('ls_provider', 'unknown') + '-'
                 + t.get('ls_model_name', 'unknown'))
 
@@ -793,16 +794,16 @@ class BulkClassification(
 
         def accuracy_score(self, **kwargs: Any) -> float:
             """Gets the accuracy score of results."""
-            from sklearn.metrics import accuracy_score  # type: ignore
-            return accuracy_score(                      # type: ignore
+            from sklearn.metrics import accuracy_score
+            return cast(float, accuracy_score(
                 self.true_labels,
                 self.predicted_labels,
-                **kwargs)
+                **kwargs))
 
         def precision_score(self, **kwargs: Any) -> float:
             """Gets the precision score of results."""
-            from sklearn.metrics import precision_score  # pyright: ignore
-            return precision_score(                      # type: ignore
+            from sklearn.metrics import precision_score
+            return cast(float, precision_score(
                 self.true_indices,
                 self.predicted_indices,
                 pos_label=kwargs.pop('pos_label', 1),
@@ -810,12 +811,12 @@ class BulkClassification(
                 average=kwargs.pop(
                     'average',
                     'binary' if len(self.labels) == 2 else 'weighted'),
-                **kwargs)
+                **kwargs))
 
         def recall_score(self, **kwargs: Any) -> float:
             """Gets the recall score of results."""
-            from sklearn.metrics import recall_score  # pyright: ignore
-            return recall_score(                      # type: ignore
+            from sklearn.metrics import recall_score
+            return cast(float, recall_score(
                 self.true_indices,
                 self.predicted_indices,
                 pos_label=kwargs.pop('pos_label', 1),
@@ -823,12 +824,12 @@ class BulkClassification(
                 average=kwargs.pop(
                     'average',
                     'binary' if len(self.labels) == 2 else 'weighted'),
-                **kwargs)
+                **kwargs))
 
         def f1_score(self, **kwargs: Any) -> float:
             """Gets the recall score of results."""
-            from sklearn.metrics import f1_score  # pyright: ignore
-            return f1_score(                      # type: ignore
+            from sklearn.metrics import f1_score
+            return cast(float, f1_score(
                 self.true_indices,
                 self.predicted_indices,
                 pos_label=kwargs.pop('pos_label', 1),
@@ -836,17 +837,19 @@ class BulkClassification(
                 average=kwargs.pop(
                     'average',
                     'binary' if len(self.labels) == 2 else 'weighted'),
-                **kwargs)
+                **kwargs))
 
         def precision_recall_fscore_support(
                 self,
                 **kwargs: Any,
         ) -> tuple[Any, Any, Any, Any]:
             """Gets precision, recall, F-measure, and support of results."""
-            from sklearn.metrics import (  # pyright: ignore
-                precision_recall_fscore_support,  # pyright: ignore
+            from sklearn.metrics import (
+                precision_recall_fscore_support,
             )
-            return precision_recall_fscore_support(  # type: ignore
+            return cast(
+                tuple[Any, Any, Any, Any],
+                precision_recall_fscore_support(
                     self.true_indices,
                     self.predicted_indices,
                     pos_label=kwargs.pop('pos_label', 1),
@@ -854,23 +857,25 @@ class BulkClassification(
                     average=kwargs.pop(
                         'average',
                         'binary' if len(self.labels) == 2 else 'weighted'),
-                    **kwargs)
+                    **kwargs))
 
         def classification_report(self, **kwargs: Any) -> str | dict[str, Any]:
             """Gets the classification report of results."""
-            from sklearn.metrics import (  # pyright: ignore
-                classification_report,  # pyright: ignore
+            from sklearn.metrics import (
+                classification_report,
             )
-            return classification_report(                      # type: ignore
-                self.true_labels,
-                self.predicted_labels,
-                zero_division=kwargs.pop('zero_division', 0.),
-                **kwargs)
+            return cast(
+                str | dict[str, Any],
+                classification_report(
+                    self.true_labels,
+                    self.predicted_labels,
+                    zero_division=kwargs.pop('zero_division', 0.),
+                    **kwargs))
 
         def confusion_matrix(self, **kwargs: Any) -> Any:
             """Gets the confusion matrix of results."""
-            from sklearn.metrics import confusion_matrix  # pyright: ignore
-            return confusion_matrix(  # pyright: ignore
+            from sklearn.metrics import confusion_matrix
+            return confusion_matrix(
                 self.true_labels,
                 self.predicted_labels,
                 labels=self.labels,
@@ -878,10 +883,10 @@ class BulkClassification(
 
         def confusion_matrix_display(self, **kwargs: Any) -> Any:
             """Gets the confusion matrix display of results."""
-            from sklearn.metrics import (  # pyright: ignore
+            from sklearn.metrics import (
                 ConfusionMatrixDisplay,
             )
-            return ConfusionMatrixDisplay.from_predictions(  # pyright: ignore
+            return ConfusionMatrixDisplay.from_predictions(
                 self.true_labels,
                 self.predicted_labels,
                 labels=self.labels,
@@ -932,8 +937,7 @@ class BulkClassification(
             **kwargs: Any
     ) -> None:
         super().__init__(list(input), **kwargs)
-        self.ground_truth = self._check_ground_truth(  # pyright: ignore
-            ground_truth)
+        self.ground_truth = self._check_ground_truth(ground_truth)
         self.ground_truth_fallback_label =\
             self._check_ground_truth_fallback_label(
                 ground_truth_fallback_label)
@@ -945,8 +949,7 @@ class BulkClassification(
                 TInput] | None
     ) -> Classification.GroundTruth[TInput] | None:
         if ground_truth is not None:
-            return self.subtask_class.GroundTruth[TInput].check(  # type: ignore
-                ground_truth)
+            return self.subtask_class.GroundTruth.check(ground_truth)
         else:
             return None
 
@@ -985,7 +988,7 @@ class BulkClassification(
     @override
     def _run(self) -> Task.Results[Sequence[Classification.Results]]:
         try:
-            import tqdm  # type: ignore
+            import tqdm
             progress: Callable[[Any], Any] =\
                 (lambda x: tqdm.tqdm(list(x)))
         except ImportError:

@@ -80,9 +80,14 @@ check-ruff:
 install:
 	${PIP} install --upgrade -e .
 
+# install extra dependencies
+.PHONY: install-extra
+install-extra:
+	${PIP} install --upgrade '.[extra]'
+
 # install development dependencies
 .PHONY: install-dev
-install-dev:
+install-dev: install-extra
 	${PIP} install --upgrade '.[dev]'
 
 # run tox

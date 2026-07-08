@@ -87,7 +87,7 @@ class Task(Generic[TInput, TOutput]):
             self.results = results
 
     #: The task registry.
-    registry: ClassVar[Mapping[str, type[Task]]] = {}  # pyright: ignore
+    registry: ClassVar[Mapping[str, type[Task]]] = {}
 
     #: The name of this task plugin.
     task_name: ClassVar[str]
@@ -105,7 +105,7 @@ class Task(Generic[TInput, TOutput]):
         super().__init_subclass__(**kwargs)
         cls.task_name = task_name
         cls.task_description = task_description or cls.__doc__ or task_name
-        assert cls.task_name not in cls.registry  # pyright: ignore
+        assert cls.task_name not in cls.registry
         cls.registry[cls.task_name] = cls  # type: ignore
 
     @classmethod

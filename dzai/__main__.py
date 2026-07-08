@@ -146,7 +146,7 @@ class ModelParamType(click.ParamType):
             param: click.Parameter | None,
             ctx: click.Context | None
     ) -> tuple[str, str | None]:
-        from ._langchain import _parse_provider_model  # pyright: ignore
+        from ._langchain import _parse_provider_model
         try:
             return _parse_provider_model(value)
         except ValueError:
@@ -197,7 +197,7 @@ arg_question_pair = click.argument(
 arg_task = click.argument(
     'task',
     metavar='TASK',
-    type=click.Choice(list(Task.registry.keys())))  # pyright: ignore
+    type=click.Choice(list(Task.registry.keys())))
 
 opt_ground_truth = click.option(
     '--ground-truth',
@@ -264,7 +264,7 @@ opt_theme = click.option(
 @arg_task
 def dump(task: str) -> None:    # noqa: D103
     import pprint
-    cls = Task.registry[task]   # pyright: ignore
+    cls = Task.registry[task]
     for k, v in cls.dump():
         click.echo(f'* {k}: {pprint.pformat(v)}')
 
@@ -273,7 +273,7 @@ def dump(task: str) -> None:    # noqa: D103
 def list_() -> None:            # noqa: D103
     click.echo(tabulate.tabulate(
         [(cls.task_name, cls.task_description)
-         for cls in Task.registry.values()],  # pyright: ignore
+         for cls in Task.registry.values()],
         headers=('task', 'description')))
 
 

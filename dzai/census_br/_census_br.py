@@ -43,7 +43,7 @@ with importlib.resources.path('dzai.census_br', '') as dir:
     _DATA_DIR_GOLD: Final[pathlib.Path] = _DATA_DIR / 'gold'
 
 
-@dataclasses.dataclass
+@dataclasses.dataclass(kw_only=True)
 class CensusBR:
     """The Census BR dataset."""
 
@@ -60,31 +60,31 @@ class CensusBR:
         return cast(Self, cls._instance)
 
     #: All questions.
-    questions: Set[Question]  # pyright: ignore
+    questions: Set[Question]
 
     #: Questions by label.
-    questions_by_label: dict[str, Question]  # pyright: ignore
+    questions_by_label: dict[str, Question]
 
     #: Questions by year.
-    questions_by_year: dict[int, Set[Question]]  # pyright: ignore
+    questions_by_year: dict[int, Set[Question]]
 
     #: All answers.
-    answers: Set[Question.Answer]  # pyright: ignore
+    answers: Set[Question.Answer]
 
     #: Answers by label.
-    answers_by_label: dict[str, Question.Answer]  # pyright: ignore
+    answers_by_label: dict[str, Question.Answer]
 
     #: Answers by year.
-    answers_by_year: dict[int, Set[Question.Answer]]  # pyright: ignore
+    answers_by_year: dict[int, Set[Question.Answer]]
 
     #: All variables.
-    variables: Set[Variable]  # pyright: ignore
+    variables: Set[Variable]
 
     #: Variables by label.
-    variables_by_label: dict[str, Variable]  # pyright: ignore
+    variables_by_label: dict[str, Variable]
 
     #: Variables by year.
-    variables_by_year: dict[int, Set[Variable]]  # pyright: ignore
+    variables_by_year: dict[int, Set[Variable]]
 
     _re_split_label: ClassVar[re.Pattern[str]] =\
         re.compile(r'^(\d+)\.(.*)')

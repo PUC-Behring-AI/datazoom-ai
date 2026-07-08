@@ -36,20 +36,26 @@ def base_chat_model_of_spec(
     if model:
         kwargs['model'] = model
     if provider == 'deepseek':
-        from langchain_deepseek import ChatDeepSeek  # type: ignore
+        from langchain_deepseek import (
+            ChatDeepSeek,
+        )
         _getpass_api_key('DEEPSEEK_API_KEY', 'DeepSeek API key')
         return cast(BaseChatModel, ChatDeepSeek(**kwargs))
     elif provider == 'google-genai':
-        from langchain_google_genai import (  # type: ignore
-            ChatGoogleGenerativeAI,  # pyright: ignore
+        from langchain_google_genai import (
+            ChatGoogleGenerativeAI,
         )
         _getpass_api_key('GOOGLE_API_KEY', 'Google API key')
         return cast(BaseChatModel, ChatGoogleGenerativeAI(**kwargs))
     elif provider == 'ollama':
-        from langchain_ollama import ChatOllama
+        from langchain_ollama import (
+            ChatOllama,
+        )
         return cast(BaseChatModel, ChatOllama(**kwargs))
     elif provider == 'openai':
-        from langchain_openai import ChatOpenAI  # type: ignore
+        from langchain_openai import (
+            ChatOpenAI,
+        )
         _getpass_api_key('OPENAI_API_KEY', 'OpenAI API key')
         return cast(BaseChatModel, ChatOpenAI(**kwargs))
     else:

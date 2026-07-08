@@ -44,7 +44,7 @@ with importlib.resources.path('dzai.pnad_br', '') as dir:
     _DATA_DIR_GOLD: Final[pathlib.Path] = _DATA_DIR / 'gold'
 
 
-@dataclasses.dataclass
+@dataclasses.dataclass(kw_only=True)
 class PNAD_BR:                  # noqa: N801
     """The PNAD BR dataset."""
 
@@ -61,34 +61,22 @@ class PNAD_BR:                  # noqa: N801
         return cast(Self, cls._instance)
 
     #: All variables.
-    variables: Set[Variable] =\
-        dataclasses.field(default_factory=lambda: cast(Set[Variable], set()))
+    variables: Set[Variable]
 
     #: Variables by label.
-    variables_by_label: dict[str, Variable] =\
-        dataclasses.field(
-            default_factory=lambda: cast(dict[str, Variable], {}))
+    variables_by_label: dict[str, Variable]
 
     #: Variables by year.
-    variables_by_year: dict[int, Set[Variable]] =\
-        dataclasses.field(
-            default_factory=lambda: cast(dict[int, Set[Variable]], {}))
+    variables_by_year: dict[int, Set[Variable]]
 
     #: All values.
-    values: Set[Variable.Value] =\
-        dataclasses.field(
-            default_factory=lambda: cast(Set[Variable.Value], set()))
+    values: Set[Variable.Value]
 
     #: Values by label.
-    values_by_label: dict[str, Variable.Value] =\
-        dataclasses.field(
-            default_factory=lambda: cast(dict[str, Variable.Value], {}))
+    values_by_label: dict[str, Variable.Value]
 
     #: Values by year.
-    values_by_year: dict[int, Set[Variable.Value]] =\
-        dataclasses.field(
-            default_factory=lambda: cast(
-                dict[int, Set[Variable.Value]], {}))
+    values_by_year: dict[int, Set[Variable.Value]]
 
     _re_split_label: ClassVar[re.Pattern[str]] = re.compile(r'^(\d+)\.(.*)')
 
@@ -122,10 +110,10 @@ class PNAD_BR:                  # noqa: N801
                 continue
             year = int(m.group(1))
             obj.metadata['year'] = int(year)
-            if isinstance(obj, Variable):             # pyright: ignore
-                self.variables_by_year[year].add(obj)  # type: ignore
+            if isinstance(obj, Variable):
+                cast(set, self.variables_by_year[year]).add(obj)
                 for value in obj.values:
-                    self.values_by_year[year].add(value)  # type: ignore
+                    cast(set, self.values_by_year[year]).add(value)
             else:
                 raise TypeError('should not get here')
         _logger.debug(
@@ -253,7 +241,7 @@ class PNAD_BR:                  # noqa: N801
                 cls,
                 row: tuple[Any, ...]
         ) -> VariablePairMatch1.TGroundTruthPair[  # pyright: ignore
-                tuple[Variable, Variable]]:
+            tuple[Variable, Variable]]:
             pnad = PNAD_BR()
             return (pnad.V(row[0]), pnad.V(row[1])), row[2]
 

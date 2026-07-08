@@ -41,7 +41,7 @@ class Object(Hashable):
         if isinstance(value, cls):
             return value
         elif isinstance(value, dict):
-            return cls.of_dict(value)  # pyright: ignore
+            return cls.of_dict(value)
         elif isinstance(value, str):
             return cls.of_json(value)
         else:

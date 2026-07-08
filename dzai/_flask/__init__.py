@@ -17,7 +17,7 @@ app: Final[flask.Flask] = flask.Flask(__name__)
 SECRET_KEY: str | None = os.environ.get('SECRET_KEY')
 if not SECRET_KEY:
     import secrets
-    SECRET_KEY = secrets.token_hex()  # pyright: ignore
+    SECRET_KEY = secrets.token_hex()
 app.config['SECRET_KEY'] = SECRET_KEY
 
 
