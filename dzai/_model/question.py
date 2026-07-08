@@ -17,7 +17,7 @@ class Question(Itemization, item_class='Answer'):
 
         @property
         def question(self) -> Question | None:
-            """The parent question (if any)."""
+            """The parent question."""
             assert self.parent is None or isinstance(self.parent, Question)
             return self.parent
 
@@ -41,7 +41,7 @@ class Variable(Question, item_class='Value'):
 
         @property
         def variable(self) -> Variable | None:
-            """The parent variable (if any)."""
+            """The parent variable."""
             assert self.parent is None or isinstance(self.parent, Variable)
             return self.parent
 

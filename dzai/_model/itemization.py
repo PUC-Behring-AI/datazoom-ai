@@ -21,11 +21,9 @@ class Itemization(Object):
     class Item(Object):
         """Item in an itemization."""
 
-        #: Parent itemization (if any).
+        #: Parent itemization.
         parent: Itemization | None =\
-            dataclasses.field(
-                default_factory=lambda: None,
-                compare=False)
+            dataclasses.field(default_factory=lambda: None, compare=False)
 
         @override
         def to_markdown(self, quoted: bool = False, heading: int = 1) -> str:
