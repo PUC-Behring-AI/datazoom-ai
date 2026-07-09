@@ -1,0 +1,12 @@
+# Variable 1970.v031. TEMPO DE RESIDÊNCIA NESTA UF
+* (0) MENOS DE 1 ANO
+* (1) 1 ANO
+* (2) 2 ANOS
+* (3) 3 ANOS
+* (4) 4 ANOS
+* (5) 5 ANOS
+* (6) DE 6 A 10 ANOS
+* (7) DE 11 ANOS E MAIS
+* (8) FRENTE DE SECA
+* (9) NÃO APLICÁVEL
+

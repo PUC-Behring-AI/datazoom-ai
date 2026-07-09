@@ -1,0 +1,4759 @@
+{
+  "dict_nodes": [
+    "v006",
+    "v006_0",
+    "v006_1",
+    "v006_2",
+    "v006_3",
+    "v006_4",
+    "v007",
+    "v007_0",
+    "v007_1",
+    "v007_NA",
+    "v008",
+    "v008_0",
+    "v008_1",
+    "v008_2",
+    "v009",
+    "v009_0",
+    "v009_1",
+    "v009_2",
+    "v009_3",
+    "v009_4",
+    "v009_5",
+    "v010",
+    "v010_0",
+    "v010_1",
+    "v010_2",
+    "v010_3",
+    "v010_4",
+    "v010_5",
+    "v010_6",
+    "v010_7",
+    "v010_8",
+    "v010_9",
+    "v010_NA",
+    "v011",
+    "v011_0",
+    "v011_1",
+    "v011_2",
+    "v011_3",
+    "v011_4",
+    "v011_5",
+    "v011_6",
+    "v012",
+    "v012_1",
+    "v012_2",
+    "v012_3",
+    "v012_4",
+    "v012_5",
+    "v012_NA",
+    "v013",
+    "v013_0",
+    "v013_1",
+    "v013_2",
+    "v013_3",
+    "v013_4",
+    "v013_5",
+    "v014",
+    "v014_1",
+    "v014_2",
+    "v014_NA",
+    "v015",
+    "v015_1",
+    "v015_2",
+    "v015_3",
+    "v015_4",
+    "v015_5",
+    "v015_6",
+    "v015_NA",
+    "v016",
+    "v016_1",
+    "v016_2",
+    "v016_NA",
+    "v017",
+    "v017_1",
+    "v017_2",
+    "v017_NA",
+    "v018",
+    "v018_1",
+    "v018_2",
+    "v018_NA",
+    "v019",
+    "v019_1",
+    "v019_2",
+    "v019_NA",
+    "v023",
+    "v023_0",
+    "v023_1",
+    "v024",
+    "v024_0",
+    "v024_1",
+    "v024_2",
+    "v025",
+    "v025_0",
+    "v025_1",
+    "v025_2",
+    "v025_3",
+    "v025_4",
+    "v025_5",
+    "v025_6",
+    "v025_7",
+    "v025_8",
+    "v025_9",
+    "v028",
+    "v028_0",
+    "v028_1",
+    "v028_2",
+    "v028_3",
+    "v028_4",
+    "v028_5",
+    "v029",
+    "v029_0",
+    "v029_1",
+    "v029_2",
+    "v031",
+    "v031_0",
+    "v031_1",
+    "v031_2",
+    "v031_3",
+    "v031_4",
+    "v031_5",
+    "v031_6",
+    "v031_7",
+    "v031_8",
+    "v031_9",
+    "v032",
+    "v032_0",
+    "v032_1",
+    "v032_2",
+    "v032_3",
+    "v032_4",
+    "v032_5",
+    "v032_6",
+    "v032_7",
+    "v032_8",
+    "v034",
+    "v034_0",
+    "v034_1",
+    "v034_2",
+    "v034_8",
+    "v034_9",
+    "v035",
+    "v035_0",
+    "v035_1",
+    "v035_2",
+    "v036",
+    "v036_0",
+    "v036_1",
+    "v036_2",
+    "v037",
+    "v037_0",
+    "v037_1",
+    "v037_2",
+    "v037_3",
+    "v037_4",
+    "v037_5",
+    "v037_6",
+    "v037_7",
+    "v037_8",
+    "v037_9",
+    "v038",
+    "v038_0",
+    "v038_1",
+    "v038_2",
+    "v038_3",
+    "v038_4",
+    "v038_5",
+    "v040",
+    "v040_0",
+    "v040_1",
+    "v040_2",
+    "v040_3",
+    "v040_4",
+    "v040_5",
+    "v040_6",
+    "v040_7",
+    "v040_8",
+    "v040_9",
+    "v043",
+    "v043_0",
+    "v043_1",
+    "v043_2",
+    "v043_3",
+    "v043_4",
+    "v043_5",
+    "v043_6",
+    "v043_7",
+    "v046",
+    "v046_0",
+    "v046_1",
+    "v046_2",
+    "v046_3",
+    "v046_4",
+    "v046_5",
+    "v046_6",
+    "v047",
+    "v047_0",
+    "v047_1",
+    "v047_2",
+    "v047_3",
+    "v047_4",
+    "v047_5",
+    "v048",
+    "v048_0",
+    "v048_1",
+    "v048_2",
+    "v048_3",
+    "v048_4",
+    "v048_5",
+    "v048_6",
+    "v048_7",
+    "v048_8",
+    "v048_9",
+    "v049",
+    "v049_0",
+    "v049_1",
+    "v049_2",
+    "v049_3"
+  ],
+  "harmonized_nodes": [
+    "especie_0",
+    "especie_1",
+    "especie_2",
+    "cond_ocup_B_1",
+    "cond_ocup_B_2",
+    "cond_ocup_B_3",
+    "cond_ocup_B_4",
+    "aluguel_70_1",
+    "aluguel_70_2",
+    "aluguel_70_3",
+    "aluguel_70_4",
+    "aluguel_70_5",
+    "aluguel_70_6",
+    "aluguel_70_7",
+    "aluguel_70_8",
+    "abast_agua_1",
+    "abast_agua_2",
+    "abast_agua_3",
+    "abast_agua_4",
+    "abast_agua_5",
+    "tipo_esc_san_1",
+    "tipo_esc_san_2",
+    "tipo_esc_san_3",
+    "tipo_esc_san_4",
+    "ilum_eletr_1",
+    "ilum_eletr_0",
+    "comb_fogao_2",
+    "comb_fogao_1",
+    "comb_fogao_3",
+    "comb_fogao_4",
+    "comb_fogao_0",
+    "radio_1",
+    "radio_0",
+    "geladeira_1",
+    "geladeira_0",
+    "televisao_1",
+    "televisao_0",
+    "automov_part_1",
+    "automov_part_0",
+    "sexo_1",
+    "sexo_0",
+    "cond_fam_B_1",
+    "cond_fam_B_2",
+    "cond_fam_B_3",
+    "cond_fam_B_4",
+    "cond_fam_B_5",
+    "cond_fam_B_6",
+    "cond_fam_B_7",
+    "cond_fam_B_8",
+    "cond_fam_B_10",
+    "religiao_B_1",
+    "religiao_B_2",
+    "religiao_B_3",
+    "religiao_B_4",
+    "religiao_B_0",
+    "nacionalidade_0",
+    "nacionalidade_1",
+    "nacionalidade_2",
+    "t_mor_UF_70_0",
+    "t_mor_UF_70_1",
+    "t_mor_UF_70_2",
+    "t_mor_UF_70_3",
+    "t_mor_UF_70_4",
+    "t_mor_UF_70_5",
+    "t_mor_UF_70_6",
+    "t_mor_UF_70_7",
+    "t_mor_mun_70_0",
+    "t_mor_mun_70_1",
+    "t_mor_mun_70_2",
+    "t_mor_mun_70_3",
+    "t_mor_mun_70_4",
+    "t_mor_mun_70_5",
+    "t_mor_mun_70_6",
+    "t_mor_mun_70_7",
+    "sit_mun_ant_1",
+    "sit_mun_ant_0",
+    "alfabetizado_1",
+    "alfabetizado_0",
+    "freq_escola_1",
+    "freq_escola_0",
+    "estado_conj_1",
+    "estado_conj_2",
+    "estado_conj_3",
+    "estado_conj_4",
+    "estado_conj_5",
+    "estado_conj_6",
+    "estado_conj_7",
+    "estado_conj_8",
+    "estado_conj_9",
+    "pea_0",
+    "pea_1",
+    "pos_ocup_habB_4",
+    "pos_ocup_habB_5",
+    "pos_ocup_habB_1",
+    "pos_ocup_habB_6",
+    "pos_ocup_habB_0",
+    "trab_semana_1",
+    "trab_semana_3",
+    "trab_semana_2",
+    "trab_semana_4",
+    "especie",
+    "cond_ocup_B",
+    "aluguel_70",
+    "abast_agua",
+    "tipo_esc_san",
+    "ilum_eletr",
+    "comb_fogao",
+    "radio",
+    "geladeira",
+    "televisao",
+    "automov_part",
+    "sexo",
+    "cond_fam_B",
+    "religiao_B",
+    "nacionalidade",
+    "t_mor_UF_70",
+    "t_mor_mun_70",
+    "sit_mun_ant",
+    "alfabetizado",
+    "freq_escola",
+    "estado_conj",
+    "pea",
+    "pos_ocup_habB",
+    "trab_semana"
+  ],
+  "plain_nodes": [
+    "cond_ativB.8",
+    "cond_ativB.6",
+    "cond_ativB.3",
+    "cond_ativB.4",
+    "cond_ativB.7",
+    "cond_ativB.5",
+    "cond_ativB.0",
+    "cond_ativB.1",
+    "cond_ocup_B..",
+    "aluguel_70..",
+    "tipo_esc_san..",
+    "cond_fam_B..",
+    "religiao_B..",
+    "t_mor_UF_70..",
+    "t_mor_mun_70..",
+    "sit_mun_ant..",
+    "alfabetizado..",
+    "freq_escola..",
+    "estado_conj..",
+    "pos_ocup_habB..",
+    "trab_semana.."
+  ],
+  "hub_nodes": [
+    "v006",
+    "v007",
+    "v008",
+    "v009",
+    "v010",
+    "v011",
+    "v012",
+    "v013",
+    "v014",
+    "v015",
+    "v016",
+    "v017",
+    "v018",
+    "v019",
+    "v023",
+    "v024",
+    "v025",
+    "v028",
+    "v029",
+    "v031",
+    "v032",
+    "v034",
+    "v035",
+    "v036",
+    "v037",
+    "v038",
+    "v040",
+    "v043",
+    "v046",
+    "v047",
+    "v048",
+    "v049",
+    "especie",
+    "cond_ocup_B",
+    "aluguel_70",
+    "abast_agua",
+    "tipo_esc_san",
+    "ilum_eletr",
+    "comb_fogao",
+    "radio",
+    "geladeira",
+    "televisao",
+    "automov_part",
+    "sexo",
+    "cond_fam_B",
+    "religiao_B",
+    "nacionalidade",
+    "t_mor_UF_70",
+    "t_mor_mun_70",
+    "sit_mun_ant",
+    "alfabetizado",
+    "freq_escola",
+    "estado_conj",
+    "pea",
+    "pos_ocup_habB",
+    "trab_semana"
+  ],
+  "edges": [
+    {
+      "from": [
+        "dict",
+        "v008_0"
+      ],
+      "to": [
+        "harmonized",
+        "especie_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v008_1"
+      ],
+      "to": [
+        "harmonized",
+        "especie_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v008_2"
+      ],
+      "to": [
+        "harmonized",
+        "especie_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v009_0"
+      ],
+      "to": [
+        "plain",
+        "cond_ocup_B.."
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v009_1"
+      ],
+      "to": [
+        "harmonized",
+        "cond_ocup_B_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v009_2"
+      ],
+      "to": [
+        "harmonized",
+        "cond_ocup_B_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v009_3"
+      ],
+      "to": [
+        "harmonized",
+        "cond_ocup_B_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v009_4"
+      ],
+      "to": [
+        "harmonized",
+        "cond_ocup_B_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v009_5"
+      ],
+      "to": [
+        "harmonized",
+        "cond_ocup_B_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v010_0"
+      ],
+      "to": [
+        "plain",
+        "aluguel_70.."
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v010_1"
+      ],
+      "to": [
+        "harmonized",
+        "aluguel_70_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v010_2"
+      ],
+      "to": [
+        "harmonized",
+        "aluguel_70_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v010_3"
+      ],
+      "to": [
+        "harmonized",
+        "aluguel_70_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v010_4"
+      ],
+      "to": [
+        "harmonized",
+        "aluguel_70_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v010_5"
+      ],
+      "to": [
+        "harmonized",
+        "aluguel_70_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v010_6"
+      ],
+      "to": [
+        "harmonized",
+        "aluguel_70_6"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v010_7"
+      ],
+      "to": [
+        "harmonized",
+        "aluguel_70_7"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v010_8"
+      ],
+      "to": [
+        "harmonized",
+        "aluguel_70_8"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v010_9"
+      ],
+      "to": [
+        "plain",
+        "aluguel_70.."
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v012_1"
+      ],
+      "to": [
+        "harmonized",
+        "abast_agua_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v012_2"
+      ],
+      "to": [
+        "harmonized",
+        "abast_agua_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v012_3"
+      ],
+      "to": [
+        "harmonized",
+        "abast_agua_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v012_4"
+      ],
+      "to": [
+        "harmonized",
+        "abast_agua_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v012_5"
+      ],
+      "to": [
+        "harmonized",
+        "abast_agua_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v013_0"
+      ],
+      "to": [
+        "plain",
+        "tipo_esc_san.."
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v013_1"
+      ],
+      "to": [
+        "harmonized",
+        "tipo_esc_san_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v013_2"
+      ],
+      "to": [
+        "harmonized",
+        "tipo_esc_san_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v013_3"
+      ],
+      "to": [
+        "harmonized",
+        "tipo_esc_san_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v013_4"
+      ],
+      "to": [
+        "harmonized",
+        "tipo_esc_san_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v013_5"
+      ],
+      "to": [
+        "plain",
+        "tipo_esc_san.."
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v014_1"
+      ],
+      "to": [
+        "harmonized",
+        "ilum_eletr_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v014_2"
+      ],
+      "to": [
+        "harmonized",
+        "ilum_eletr_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v015_1"
+      ],
+      "to": [
+        "harmonized",
+        "comb_fogao_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v015_2"
+      ],
+      "to": [
+        "harmonized",
+        "comb_fogao_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v015_3"
+      ],
+      "to": [
+        "harmonized",
+        "comb_fogao_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v015_4"
+      ],
+      "to": [
+        "harmonized",
+        "comb_fogao_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v015_5"
+      ],
+      "to": [
+        "harmonized",
+        "comb_fogao_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v015_6"
+      ],
+      "to": [
+        "harmonized",
+        "comb_fogao_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v016_1"
+      ],
+      "to": [
+        "harmonized",
+        "radio_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v016_2"
+      ],
+      "to": [
+        "harmonized",
+        "radio_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v017_1"
+      ],
+      "to": [
+        "harmonized",
+        "geladeira_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v017_2"
+      ],
+      "to": [
+        "harmonized",
+        "geladeira_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v018_1"
+      ],
+      "to": [
+        "harmonized",
+        "televisao_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v018_2"
+      ],
+      "to": [
+        "harmonized",
+        "televisao_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v019_1"
+      ],
+      "to": [
+        "harmonized",
+        "automov_part_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v019_2"
+      ],
+      "to": [
+        "harmonized",
+        "automov_part_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v023_0"
+      ],
+      "to": [
+        "harmonized",
+        "sexo_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v023_1"
+      ],
+      "to": [
+        "harmonized",
+        "sexo_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v025_0"
+      ],
+      "to": [
+        "plain",
+        "cond_fam_B.."
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v025_1"
+      ],
+      "to": [
+        "harmonized",
+        "cond_fam_B_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v025_2"
+      ],
+      "to": [
+        "harmonized",
+        "cond_fam_B_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v025_3"
+      ],
+      "to": [
+        "harmonized",
+        "cond_fam_B_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v025_4"
+      ],
+      "to": [
+        "harmonized",
+        "cond_fam_B_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v025_5"
+      ],
+      "to": [
+        "harmonized",
+        "cond_fam_B_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v025_6"
+      ],
+      "to": [
+        "harmonized",
+        "cond_fam_B_6"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v025_7"
+      ],
+      "to": [
+        "harmonized",
+        "cond_fam_B_7"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v025_8"
+      ],
+      "to": [
+        "harmonized",
+        "cond_fam_B_8"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v025_9"
+      ],
+      "to": [
+        "harmonized",
+        "cond_fam_B_10"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v028_0"
+      ],
+      "to": [
+        "plain",
+        "religiao_B.."
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v028_1"
+      ],
+      "to": [
+        "harmonized",
+        "religiao_B_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v028_2"
+      ],
+      "to": [
+        "harmonized",
+        "religiao_B_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v028_3"
+      ],
+      "to": [
+        "harmonized",
+        "religiao_B_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v028_4"
+      ],
+      "to": [
+        "harmonized",
+        "religiao_B_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v028_5"
+      ],
+      "to": [
+        "harmonized",
+        "religiao_B_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v029_0"
+      ],
+      "to": [
+        "harmonized",
+        "nacionalidade_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v029_1"
+      ],
+      "to": [
+        "harmonized",
+        "nacionalidade_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v029_2"
+      ],
+      "to": [
+        "harmonized",
+        "nacionalidade_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v031_0"
+      ],
+      "to": [
+        "plain",
+        "t_mor_UF_70.."
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v031_1"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_UF_70_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v031_2"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_UF_70_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v031_3"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_UF_70_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v031_4"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_UF_70_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v031_5"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_UF_70_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v031_6"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_UF_70_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v031_7"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_UF_70_6"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v031_8"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_UF_70_7"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v031_9"
+      ],
+      "to": [
+        "plain",
+        "t_mor_UF_70.."
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v032_0"
+      ],
+      "to": [
+        "plain",
+        "t_mor_mun_70.."
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v032_1"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_mun_70_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v032_2"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_mun_70_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v032_3"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_mun_70_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v032_4"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_mun_70_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v032_5"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_mun_70_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v032_6"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_mun_70_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v032_7"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_mun_70_6"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v032_8"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_mun_70_7"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v034_0"
+      ],
+      "to": [
+        "plain",
+        "sit_mun_ant.."
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v034_1"
+      ],
+      "to": [
+        "harmonized",
+        "sit_mun_ant_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v034_2"
+      ],
+      "to": [
+        "harmonized",
+        "sit_mun_ant_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v034_8"
+      ],
+      "to": [
+        "harmonized",
+        "sit_mun_ant_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v034_9"
+      ],
+      "to": [
+        "harmonized",
+        "sit_mun_ant_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v035_0"
+      ],
+      "to": [
+        "plain",
+        "alfabetizado.."
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v035_1"
+      ],
+      "to": [
+        "harmonized",
+        "alfabetizado_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v035_2"
+      ],
+      "to": [
+        "harmonized",
+        "alfabetizado_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v036_0"
+      ],
+      "to": [
+        "plain",
+        "freq_escola.."
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v036_1"
+      ],
+      "to": [
+        "harmonized",
+        "freq_escola_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v036_2"
+      ],
+      "to": [
+        "harmonized",
+        "freq_escola_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v040_0"
+      ],
+      "to": [
+        "plain",
+        "estado_conj.."
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v040_1"
+      ],
+      "to": [
+        "harmonized",
+        "estado_conj_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v040_2"
+      ],
+      "to": [
+        "harmonized",
+        "estado_conj_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v040_3"
+      ],
+      "to": [
+        "harmonized",
+        "estado_conj_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v040_4"
+      ],
+      "to": [
+        "harmonized",
+        "estado_conj_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v040_5"
+      ],
+      "to": [
+        "harmonized",
+        "estado_conj_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v040_6"
+      ],
+      "to": [
+        "harmonized",
+        "estado_conj_6"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v040_7"
+      ],
+      "to": [
+        "harmonized",
+        "estado_conj_7"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v040_8"
+      ],
+      "to": [
+        "harmonized",
+        "estado_conj_8"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v040_9"
+      ],
+      "to": [
+        "harmonized",
+        "estado_conj_9"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v043_0"
+      ],
+      "to": [
+        "plain",
+        "cond_ativB.8"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v043_1"
+      ],
+      "to": [
+        "plain",
+        "cond_ativB.6"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v043_2"
+      ],
+      "to": [
+        "plain",
+        "cond_ativB.3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v043_3"
+      ],
+      "to": [
+        "plain",
+        "cond_ativB.4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v043_4"
+      ],
+      "to": [
+        "plain",
+        "cond_ativB.7"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v043_5"
+      ],
+      "to": [
+        "plain",
+        "cond_ativB.5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v043_6"
+      ],
+      "to": [
+        "plain",
+        "cond_ativB.0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v043_7"
+      ],
+      "to": [
+        "plain",
+        "cond_ativB.1"
+      ]
+    },
+    {
+      "from": [
+        "plain",
+        "cond_ativB.8"
+      ],
+      "to": [
+        "harmonized",
+        "pea_0"
+      ]
+    },
+    {
+      "from": [
+        "plain",
+        "cond_ativB.6"
+      ],
+      "to": [
+        "harmonized",
+        "pea_0"
+      ]
+    },
+    {
+      "from": [
+        "plain",
+        "cond_ativB.3"
+      ],
+      "to": [
+        "harmonized",
+        "pea_0"
+      ]
+    },
+    {
+      "from": [
+        "plain",
+        "cond_ativB.4"
+      ],
+      "to": [
+        "harmonized",
+        "pea_0"
+      ]
+    },
+    {
+      "from": [
+        "plain",
+        "cond_ativB.7"
+      ],
+      "to": [
+        "harmonized",
+        "pea_0"
+      ]
+    },
+    {
+      "from": [
+        "plain",
+        "cond_ativB.5"
+      ],
+      "to": [
+        "harmonized",
+        "pea_0"
+      ]
+    },
+    {
+      "from": [
+        "plain",
+        "cond_ativB.0"
+      ],
+      "to": [
+        "harmonized",
+        "pea_0"
+      ]
+    },
+    {
+      "from": [
+        "plain",
+        "cond_ativB.1"
+      ],
+      "to": [
+        "harmonized",
+        "pea_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v046_0"
+      ],
+      "to": [
+        "plain",
+        "pos_ocup_habB.."
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v046_1"
+      ],
+      "to": [
+        "harmonized",
+        "pos_ocup_habB_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v046_2"
+      ],
+      "to": [
+        "harmonized",
+        "pos_ocup_habB_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v046_3"
+      ],
+      "to": [
+        "harmonized",
+        "pos_ocup_habB_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v046_4"
+      ],
+      "to": [
+        "harmonized",
+        "pos_ocup_habB_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v046_5"
+      ],
+      "to": [
+        "harmonized",
+        "pos_ocup_habB_6"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v046_6"
+      ],
+      "to": [
+        "harmonized",
+        "pos_ocup_habB_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v047_0"
+      ],
+      "to": [
+        "plain",
+        "trab_semana.."
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v047_1"
+      ],
+      "to": [
+        "harmonized",
+        "trab_semana_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v047_2"
+      ],
+      "to": [
+        "harmonized",
+        "trab_semana_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v047_3"
+      ],
+      "to": [
+        "harmonized",
+        "trab_semana_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v047_4"
+      ],
+      "to": [
+        "harmonized",
+        "trab_semana_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v047_5"
+      ],
+      "to": [
+        "harmonized",
+        "trab_semana_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v006"
+      ],
+      "to": [
+        "dict",
+        "v006_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v006"
+      ],
+      "to": [
+        "dict",
+        "v006_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v006"
+      ],
+      "to": [
+        "dict",
+        "v006_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v006"
+      ],
+      "to": [
+        "dict",
+        "v006_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v006"
+      ],
+      "to": [
+        "dict",
+        "v006_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v007"
+      ],
+      "to": [
+        "dict",
+        "v007_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v007"
+      ],
+      "to": [
+        "dict",
+        "v007_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v007"
+      ],
+      "to": [
+        "dict",
+        "v007_NA"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v008"
+      ],
+      "to": [
+        "dict",
+        "v008_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v008"
+      ],
+      "to": [
+        "dict",
+        "v008_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v008"
+      ],
+      "to": [
+        "dict",
+        "v008_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v009"
+      ],
+      "to": [
+        "dict",
+        "v009_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v009"
+      ],
+      "to": [
+        "dict",
+        "v009_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v009"
+      ],
+      "to": [
+        "dict",
+        "v009_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v009"
+      ],
+      "to": [
+        "dict",
+        "v009_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v009"
+      ],
+      "to": [
+        "dict",
+        "v009_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v009"
+      ],
+      "to": [
+        "dict",
+        "v009_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v010"
+      ],
+      "to": [
+        "dict",
+        "v010_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v010"
+      ],
+      "to": [
+        "dict",
+        "v010_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v010"
+      ],
+      "to": [
+        "dict",
+        "v010_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v010"
+      ],
+      "to": [
+        "dict",
+        "v010_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v010"
+      ],
+      "to": [
+        "dict",
+        "v010_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v010"
+      ],
+      "to": [
+        "dict",
+        "v010_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v010"
+      ],
+      "to": [
+        "dict",
+        "v010_6"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v010"
+      ],
+      "to": [
+        "dict",
+        "v010_7"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v010"
+      ],
+      "to": [
+        "dict",
+        "v010_8"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v010"
+      ],
+      "to": [
+        "dict",
+        "v010_9"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v010"
+      ],
+      "to": [
+        "dict",
+        "v010_NA"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v011"
+      ],
+      "to": [
+        "dict",
+        "v011_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v011"
+      ],
+      "to": [
+        "dict",
+        "v011_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v011"
+      ],
+      "to": [
+        "dict",
+        "v011_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v011"
+      ],
+      "to": [
+        "dict",
+        "v011_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v011"
+      ],
+      "to": [
+        "dict",
+        "v011_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v011"
+      ],
+      "to": [
+        "dict",
+        "v011_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v011"
+      ],
+      "to": [
+        "dict",
+        "v011_6"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v012"
+      ],
+      "to": [
+        "dict",
+        "v012_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v012"
+      ],
+      "to": [
+        "dict",
+        "v012_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v012"
+      ],
+      "to": [
+        "dict",
+        "v012_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v012"
+      ],
+      "to": [
+        "dict",
+        "v012_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v012"
+      ],
+      "to": [
+        "dict",
+        "v012_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v012"
+      ],
+      "to": [
+        "dict",
+        "v012_NA"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v013"
+      ],
+      "to": [
+        "dict",
+        "v013_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v013"
+      ],
+      "to": [
+        "dict",
+        "v013_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v013"
+      ],
+      "to": [
+        "dict",
+        "v013_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v013"
+      ],
+      "to": [
+        "dict",
+        "v013_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v013"
+      ],
+      "to": [
+        "dict",
+        "v013_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v013"
+      ],
+      "to": [
+        "dict",
+        "v013_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v014"
+      ],
+      "to": [
+        "dict",
+        "v014_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v014"
+      ],
+      "to": [
+        "dict",
+        "v014_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v014"
+      ],
+      "to": [
+        "dict",
+        "v014_NA"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v015"
+      ],
+      "to": [
+        "dict",
+        "v015_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v015"
+      ],
+      "to": [
+        "dict",
+        "v015_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v015"
+      ],
+      "to": [
+        "dict",
+        "v015_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v015"
+      ],
+      "to": [
+        "dict",
+        "v015_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v015"
+      ],
+      "to": [
+        "dict",
+        "v015_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v015"
+      ],
+      "to": [
+        "dict",
+        "v015_6"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v015"
+      ],
+      "to": [
+        "dict",
+        "v015_NA"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v016"
+      ],
+      "to": [
+        "dict",
+        "v016_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v016"
+      ],
+      "to": [
+        "dict",
+        "v016_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v016"
+      ],
+      "to": [
+        "dict",
+        "v016_NA"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v017"
+      ],
+      "to": [
+        "dict",
+        "v017_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v017"
+      ],
+      "to": [
+        "dict",
+        "v017_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v017"
+      ],
+      "to": [
+        "dict",
+        "v017_NA"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v018"
+      ],
+      "to": [
+        "dict",
+        "v018_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v018"
+      ],
+      "to": [
+        "dict",
+        "v018_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v018"
+      ],
+      "to": [
+        "dict",
+        "v018_NA"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v019"
+      ],
+      "to": [
+        "dict",
+        "v019_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v019"
+      ],
+      "to": [
+        "dict",
+        "v019_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v019"
+      ],
+      "to": [
+        "dict",
+        "v019_NA"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v023"
+      ],
+      "to": [
+        "dict",
+        "v023_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v023"
+      ],
+      "to": [
+        "dict",
+        "v023_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v024"
+      ],
+      "to": [
+        "dict",
+        "v024_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v024"
+      ],
+      "to": [
+        "dict",
+        "v024_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v024"
+      ],
+      "to": [
+        "dict",
+        "v024_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v025"
+      ],
+      "to": [
+        "dict",
+        "v025_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v025"
+      ],
+      "to": [
+        "dict",
+        "v025_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v025"
+      ],
+      "to": [
+        "dict",
+        "v025_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v025"
+      ],
+      "to": [
+        "dict",
+        "v025_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v025"
+      ],
+      "to": [
+        "dict",
+        "v025_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v025"
+      ],
+      "to": [
+        "dict",
+        "v025_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v025"
+      ],
+      "to": [
+        "dict",
+        "v025_6"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v025"
+      ],
+      "to": [
+        "dict",
+        "v025_7"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v025"
+      ],
+      "to": [
+        "dict",
+        "v025_8"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v025"
+      ],
+      "to": [
+        "dict",
+        "v025_9"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v028"
+      ],
+      "to": [
+        "dict",
+        "v028_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v028"
+      ],
+      "to": [
+        "dict",
+        "v028_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v028"
+      ],
+      "to": [
+        "dict",
+        "v028_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v028"
+      ],
+      "to": [
+        "dict",
+        "v028_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v028"
+      ],
+      "to": [
+        "dict",
+        "v028_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v028"
+      ],
+      "to": [
+        "dict",
+        "v028_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v029"
+      ],
+      "to": [
+        "dict",
+        "v029_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v029"
+      ],
+      "to": [
+        "dict",
+        "v029_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v029"
+      ],
+      "to": [
+        "dict",
+        "v029_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v031"
+      ],
+      "to": [
+        "dict",
+        "v031_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v031"
+      ],
+      "to": [
+        "dict",
+        "v031_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v031"
+      ],
+      "to": [
+        "dict",
+        "v031_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v031"
+      ],
+      "to": [
+        "dict",
+        "v031_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v031"
+      ],
+      "to": [
+        "dict",
+        "v031_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v031"
+      ],
+      "to": [
+        "dict",
+        "v031_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v031"
+      ],
+      "to": [
+        "dict",
+        "v031_6"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v031"
+      ],
+      "to": [
+        "dict",
+        "v031_7"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v031"
+      ],
+      "to": [
+        "dict",
+        "v031_8"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v031"
+      ],
+      "to": [
+        "dict",
+        "v031_9"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v032"
+      ],
+      "to": [
+        "dict",
+        "v032_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v032"
+      ],
+      "to": [
+        "dict",
+        "v032_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v032"
+      ],
+      "to": [
+        "dict",
+        "v032_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v032"
+      ],
+      "to": [
+        "dict",
+        "v032_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v032"
+      ],
+      "to": [
+        "dict",
+        "v032_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v032"
+      ],
+      "to": [
+        "dict",
+        "v032_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v032"
+      ],
+      "to": [
+        "dict",
+        "v032_6"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v032"
+      ],
+      "to": [
+        "dict",
+        "v032_7"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v032"
+      ],
+      "to": [
+        "dict",
+        "v032_8"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v034"
+      ],
+      "to": [
+        "dict",
+        "v034_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v034"
+      ],
+      "to": [
+        "dict",
+        "v034_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v034"
+      ],
+      "to": [
+        "dict",
+        "v034_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v034"
+      ],
+      "to": [
+        "dict",
+        "v034_8"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v034"
+      ],
+      "to": [
+        "dict",
+        "v034_9"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v035"
+      ],
+      "to": [
+        "dict",
+        "v035_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v035"
+      ],
+      "to": [
+        "dict",
+        "v035_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v035"
+      ],
+      "to": [
+        "dict",
+        "v035_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v036"
+      ],
+      "to": [
+        "dict",
+        "v036_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v036"
+      ],
+      "to": [
+        "dict",
+        "v036_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v036"
+      ],
+      "to": [
+        "dict",
+        "v036_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v037"
+      ],
+      "to": [
+        "dict",
+        "v037_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v037"
+      ],
+      "to": [
+        "dict",
+        "v037_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v037"
+      ],
+      "to": [
+        "dict",
+        "v037_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v037"
+      ],
+      "to": [
+        "dict",
+        "v037_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v037"
+      ],
+      "to": [
+        "dict",
+        "v037_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v037"
+      ],
+      "to": [
+        "dict",
+        "v037_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v037"
+      ],
+      "to": [
+        "dict",
+        "v037_6"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v037"
+      ],
+      "to": [
+        "dict",
+        "v037_7"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v037"
+      ],
+      "to": [
+        "dict",
+        "v037_8"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v037"
+      ],
+      "to": [
+        "dict",
+        "v037_9"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v038"
+      ],
+      "to": [
+        "dict",
+        "v038_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v038"
+      ],
+      "to": [
+        "dict",
+        "v038_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v038"
+      ],
+      "to": [
+        "dict",
+        "v038_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v038"
+      ],
+      "to": [
+        "dict",
+        "v038_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v038"
+      ],
+      "to": [
+        "dict",
+        "v038_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v038"
+      ],
+      "to": [
+        "dict",
+        "v038_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v040"
+      ],
+      "to": [
+        "dict",
+        "v040_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v040"
+      ],
+      "to": [
+        "dict",
+        "v040_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v040"
+      ],
+      "to": [
+        "dict",
+        "v040_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v040"
+      ],
+      "to": [
+        "dict",
+        "v040_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v040"
+      ],
+      "to": [
+        "dict",
+        "v040_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v040"
+      ],
+      "to": [
+        "dict",
+        "v040_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v040"
+      ],
+      "to": [
+        "dict",
+        "v040_6"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v040"
+      ],
+      "to": [
+        "dict",
+        "v040_7"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v040"
+      ],
+      "to": [
+        "dict",
+        "v040_8"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v040"
+      ],
+      "to": [
+        "dict",
+        "v040_9"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v043"
+      ],
+      "to": [
+        "dict",
+        "v043_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v043"
+      ],
+      "to": [
+        "dict",
+        "v043_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v043"
+      ],
+      "to": [
+        "dict",
+        "v043_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v043"
+      ],
+      "to": [
+        "dict",
+        "v043_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v043"
+      ],
+      "to": [
+        "dict",
+        "v043_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v043"
+      ],
+      "to": [
+        "dict",
+        "v043_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v043"
+      ],
+      "to": [
+        "dict",
+        "v043_6"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v043"
+      ],
+      "to": [
+        "dict",
+        "v043_7"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v046"
+      ],
+      "to": [
+        "dict",
+        "v046_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v046"
+      ],
+      "to": [
+        "dict",
+        "v046_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v046"
+      ],
+      "to": [
+        "dict",
+        "v046_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v046"
+      ],
+      "to": [
+        "dict",
+        "v046_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v046"
+      ],
+      "to": [
+        "dict",
+        "v046_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v046"
+      ],
+      "to": [
+        "dict",
+        "v046_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v046"
+      ],
+      "to": [
+        "dict",
+        "v046_6"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v047"
+      ],
+      "to": [
+        "dict",
+        "v047_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v047"
+      ],
+      "to": [
+        "dict",
+        "v047_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v047"
+      ],
+      "to": [
+        "dict",
+        "v047_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v047"
+      ],
+      "to": [
+        "dict",
+        "v047_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v047"
+      ],
+      "to": [
+        "dict",
+        "v047_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v047"
+      ],
+      "to": [
+        "dict",
+        "v047_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v048"
+      ],
+      "to": [
+        "dict",
+        "v048_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v048"
+      ],
+      "to": [
+        "dict",
+        "v048_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v048"
+      ],
+      "to": [
+        "dict",
+        "v048_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v048"
+      ],
+      "to": [
+        "dict",
+        "v048_3"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v048"
+      ],
+      "to": [
+        "dict",
+        "v048_4"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v048"
+      ],
+      "to": [
+        "dict",
+        "v048_5"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v048"
+      ],
+      "to": [
+        "dict",
+        "v048_6"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v048"
+      ],
+      "to": [
+        "dict",
+        "v048_7"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v048"
+      ],
+      "to": [
+        "dict",
+        "v048_8"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v048"
+      ],
+      "to": [
+        "dict",
+        "v048_9"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v049"
+      ],
+      "to": [
+        "dict",
+        "v049_0"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v049"
+      ],
+      "to": [
+        "dict",
+        "v049_1"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v049"
+      ],
+      "to": [
+        "dict",
+        "v049_2"
+      ]
+    },
+    {
+      "from": [
+        "dict",
+        "v049"
+      ],
+      "to": [
+        "dict",
+        "v049_3"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "especie_0"
+      ],
+      "to": [
+        "harmonized",
+        "especie"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "especie_1"
+      ],
+      "to": [
+        "harmonized",
+        "especie"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "especie_2"
+      ],
+      "to": [
+        "harmonized",
+        "especie"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "cond_ocup_B_1"
+      ],
+      "to": [
+        "harmonized",
+        "cond_ocup_B"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "cond_ocup_B_2"
+      ],
+      "to": [
+        "harmonized",
+        "cond_ocup_B"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "cond_ocup_B_3"
+      ],
+      "to": [
+        "harmonized",
+        "cond_ocup_B"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "cond_ocup_B_4"
+      ],
+      "to": [
+        "harmonized",
+        "cond_ocup_B"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "aluguel_70_1"
+      ],
+      "to": [
+        "harmonized",
+        "aluguel_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "aluguel_70_2"
+      ],
+      "to": [
+        "harmonized",
+        "aluguel_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "aluguel_70_3"
+      ],
+      "to": [
+        "harmonized",
+        "aluguel_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "aluguel_70_4"
+      ],
+      "to": [
+        "harmonized",
+        "aluguel_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "aluguel_70_5"
+      ],
+      "to": [
+        "harmonized",
+        "aluguel_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "aluguel_70_6"
+      ],
+      "to": [
+        "harmonized",
+        "aluguel_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "aluguel_70_7"
+      ],
+      "to": [
+        "harmonized",
+        "aluguel_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "aluguel_70_8"
+      ],
+      "to": [
+        "harmonized",
+        "aluguel_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "abast_agua_1"
+      ],
+      "to": [
+        "harmonized",
+        "abast_agua"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "abast_agua_2"
+      ],
+      "to": [
+        "harmonized",
+        "abast_agua"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "abast_agua_3"
+      ],
+      "to": [
+        "harmonized",
+        "abast_agua"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "abast_agua_4"
+      ],
+      "to": [
+        "harmonized",
+        "abast_agua"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "abast_agua_5"
+      ],
+      "to": [
+        "harmonized",
+        "abast_agua"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "tipo_esc_san_1"
+      ],
+      "to": [
+        "harmonized",
+        "tipo_esc_san"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "tipo_esc_san_2"
+      ],
+      "to": [
+        "harmonized",
+        "tipo_esc_san"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "tipo_esc_san_3"
+      ],
+      "to": [
+        "harmonized",
+        "tipo_esc_san"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "tipo_esc_san_4"
+      ],
+      "to": [
+        "harmonized",
+        "tipo_esc_san"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "ilum_eletr_1"
+      ],
+      "to": [
+        "harmonized",
+        "ilum_eletr"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "ilum_eletr_0"
+      ],
+      "to": [
+        "harmonized",
+        "ilum_eletr"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "comb_fogao_2"
+      ],
+      "to": [
+        "harmonized",
+        "comb_fogao"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "comb_fogao_1"
+      ],
+      "to": [
+        "harmonized",
+        "comb_fogao"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "comb_fogao_3"
+      ],
+      "to": [
+        "harmonized",
+        "comb_fogao"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "comb_fogao_4"
+      ],
+      "to": [
+        "harmonized",
+        "comb_fogao"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "comb_fogao_0"
+      ],
+      "to": [
+        "harmonized",
+        "comb_fogao"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "radio_1"
+      ],
+      "to": [
+        "harmonized",
+        "radio"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "radio_0"
+      ],
+      "to": [
+        "harmonized",
+        "radio"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "geladeira_1"
+      ],
+      "to": [
+        "harmonized",
+        "geladeira"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "geladeira_0"
+      ],
+      "to": [
+        "harmonized",
+        "geladeira"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "televisao_1"
+      ],
+      "to": [
+        "harmonized",
+        "televisao"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "televisao_0"
+      ],
+      "to": [
+        "harmonized",
+        "televisao"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "automov_part_1"
+      ],
+      "to": [
+        "harmonized",
+        "automov_part"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "automov_part_0"
+      ],
+      "to": [
+        "harmonized",
+        "automov_part"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "sexo_1"
+      ],
+      "to": [
+        "harmonized",
+        "sexo"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "sexo_0"
+      ],
+      "to": [
+        "harmonized",
+        "sexo"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "cond_fam_B_1"
+      ],
+      "to": [
+        "harmonized",
+        "cond_fam_B"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "cond_fam_B_2"
+      ],
+      "to": [
+        "harmonized",
+        "cond_fam_B"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "cond_fam_B_3"
+      ],
+      "to": [
+        "harmonized",
+        "cond_fam_B"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "cond_fam_B_4"
+      ],
+      "to": [
+        "harmonized",
+        "cond_fam_B"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "cond_fam_B_5"
+      ],
+      "to": [
+        "harmonized",
+        "cond_fam_B"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "cond_fam_B_6"
+      ],
+      "to": [
+        "harmonized",
+        "cond_fam_B"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "cond_fam_B_7"
+      ],
+      "to": [
+        "harmonized",
+        "cond_fam_B"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "cond_fam_B_8"
+      ],
+      "to": [
+        "harmonized",
+        "cond_fam_B"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "cond_fam_B_10"
+      ],
+      "to": [
+        "harmonized",
+        "cond_fam_B"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "religiao_B_1"
+      ],
+      "to": [
+        "harmonized",
+        "religiao_B"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "religiao_B_2"
+      ],
+      "to": [
+        "harmonized",
+        "religiao_B"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "religiao_B_3"
+      ],
+      "to": [
+        "harmonized",
+        "religiao_B"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "religiao_B_4"
+      ],
+      "to": [
+        "harmonized",
+        "religiao_B"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "religiao_B_0"
+      ],
+      "to": [
+        "harmonized",
+        "religiao_B"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "nacionalidade_0"
+      ],
+      "to": [
+        "harmonized",
+        "nacionalidade"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "nacionalidade_1"
+      ],
+      "to": [
+        "harmonized",
+        "nacionalidade"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "nacionalidade_2"
+      ],
+      "to": [
+        "harmonized",
+        "nacionalidade"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "t_mor_UF_70_0"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_UF_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "t_mor_UF_70_1"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_UF_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "t_mor_UF_70_2"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_UF_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "t_mor_UF_70_3"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_UF_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "t_mor_UF_70_4"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_UF_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "t_mor_UF_70_5"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_UF_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "t_mor_UF_70_6"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_UF_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "t_mor_UF_70_7"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_UF_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "t_mor_mun_70_0"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_mun_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "t_mor_mun_70_1"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_mun_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "t_mor_mun_70_2"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_mun_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "t_mor_mun_70_3"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_mun_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "t_mor_mun_70_4"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_mun_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "t_mor_mun_70_5"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_mun_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "t_mor_mun_70_6"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_mun_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "t_mor_mun_70_7"
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_mun_70"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "sit_mun_ant_1"
+      ],
+      "to": [
+        "harmonized",
+        "sit_mun_ant"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "sit_mun_ant_0"
+      ],
+      "to": [
+        "harmonized",
+        "sit_mun_ant"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "alfabetizado_1"
+      ],
+      "to": [
+        "harmonized",
+        "alfabetizado"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "alfabetizado_0"
+      ],
+      "to": [
+        "harmonized",
+        "alfabetizado"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "freq_escola_1"
+      ],
+      "to": [
+        "harmonized",
+        "freq_escola"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "freq_escola_0"
+      ],
+      "to": [
+        "harmonized",
+        "freq_escola"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "estado_conj_1"
+      ],
+      "to": [
+        "harmonized",
+        "estado_conj"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "estado_conj_2"
+      ],
+      "to": [
+        "harmonized",
+        "estado_conj"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "estado_conj_3"
+      ],
+      "to": [
+        "harmonized",
+        "estado_conj"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "estado_conj_4"
+      ],
+      "to": [
+        "harmonized",
+        "estado_conj"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "estado_conj_5"
+      ],
+      "to": [
+        "harmonized",
+        "estado_conj"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "estado_conj_6"
+      ],
+      "to": [
+        "harmonized",
+        "estado_conj"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "estado_conj_7"
+      ],
+      "to": [
+        "harmonized",
+        "estado_conj"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "estado_conj_8"
+      ],
+      "to": [
+        "harmonized",
+        "estado_conj"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "estado_conj_9"
+      ],
+      "to": [
+        "harmonized",
+        "estado_conj"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "pea_0"
+      ],
+      "to": [
+        "harmonized",
+        "pea"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "pea_1"
+      ],
+      "to": [
+        "harmonized",
+        "pea"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "pos_ocup_habB_4"
+      ],
+      "to": [
+        "harmonized",
+        "pos_ocup_habB"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "pos_ocup_habB_5"
+      ],
+      "to": [
+        "harmonized",
+        "pos_ocup_habB"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "pos_ocup_habB_1"
+      ],
+      "to": [
+        "harmonized",
+        "pos_ocup_habB"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "pos_ocup_habB_6"
+      ],
+      "to": [
+        "harmonized",
+        "pos_ocup_habB"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "pos_ocup_habB_0"
+      ],
+      "to": [
+        "harmonized",
+        "pos_ocup_habB"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "trab_semana_1"
+      ],
+      "to": [
+        "harmonized",
+        "trab_semana"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "trab_semana_3"
+      ],
+      "to": [
+        "harmonized",
+        "trab_semana"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "trab_semana_2"
+      ],
+      "to": [
+        "harmonized",
+        "trab_semana"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "trab_semana_4"
+      ],
+      "to": [
+        "harmonized",
+        "trab_semana"
+      ]
+    },
+    {
+      "from": [
+        "plain",
+        "cond_ocup_B.."
+      ],
+      "to": [
+        "harmonized",
+        "cond_ocup_B"
+      ]
+    },
+    {
+      "from": [
+        "plain",
+        "aluguel_70.."
+      ],
+      "to": [
+        "harmonized",
+        "aluguel_70"
+      ]
+    },
+    {
+      "from": [
+        "plain",
+        "tipo_esc_san.."
+      ],
+      "to": [
+        "harmonized",
+        "tipo_esc_san"
+      ]
+    },
+    {
+      "from": [
+        "plain",
+        "cond_fam_B.."
+      ],
+      "to": [
+        "harmonized",
+        "cond_fam_B"
+      ]
+    },
+    {
+      "from": [
+        "plain",
+        "religiao_B.."
+      ],
+      "to": [
+        "harmonized",
+        "religiao_B"
+      ]
+    },
+    {
+      "from": [
+        "plain",
+        "t_mor_UF_70.."
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_UF_70"
+      ]
+    },
+    {
+      "from": [
+        "plain",
+        "t_mor_mun_70.."
+      ],
+      "to": [
+        "harmonized",
+        "t_mor_mun_70"
+      ]
+    },
+    {
+      "from": [
+        "plain",
+        "sit_mun_ant.."
+      ],
+      "to": [
+        "harmonized",
+        "sit_mun_ant"
+      ]
+    },
+    {
+      "from": [
+        "plain",
+        "alfabetizado.."
+      ],
+      "to": [
+        "harmonized",
+        "alfabetizado"
+      ]
+    },
+    {
+      "from": [
+        "plain",
+        "freq_escola.."
+      ],
+      "to": [
+        "harmonized",
+        "freq_escola"
+      ]
+    },
+    {
+      "from": [
+        "plain",
+        "estado_conj.."
+      ],
+      "to": [
+        "harmonized",
+        "estado_conj"
+      ]
+    },
+    {
+      "from": [
+        "plain",
+        "pos_ocup_habB.."
+      ],
+      "to": [
+        "harmonized",
+        "pos_ocup_habB"
+      ]
+    },
+    {
+      "from": [
+        "plain",
+        "trab_semana.."
+      ],
+      "to": [
+        "harmonized",
+        "trab_semana"
+      ]
+    }
+  ]
+}
