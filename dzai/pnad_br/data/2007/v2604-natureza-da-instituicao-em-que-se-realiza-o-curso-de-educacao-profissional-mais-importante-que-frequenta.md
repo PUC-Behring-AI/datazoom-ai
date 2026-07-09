@@ -4,4 +4,3 @@
 * (6) Instituição de ensino particular
 * (8) Outro tipo de instituição
 * () Não aplicável
-* () Não aplicável

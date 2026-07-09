@@ -7,7 +7,3 @@
 * (6) Não há interesse em fazer curso de alfabetização de jovens e adultos
 * (7) Outro motivo
 * () Não aplicável
-* (2) A própria pessoa
-* (4) Pessoa não moradora do domicílio
-* (6) Outra pessoa moradora do domicílio
-* () Não aplicável

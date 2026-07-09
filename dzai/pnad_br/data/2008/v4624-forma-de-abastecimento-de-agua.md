@@ -6,5 +6,3 @@
 * (5) Poço ou nascente sem canalização interna
 * (6) Outra procedência sem canalização interna
 * () Não aplicável
-* (0) Não selecionado para a PETab
-* (1) Selecionado para a PETab

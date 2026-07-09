@@ -11,9 +11,6 @@
 * (10) DEZ
 * (11) ONZE
 * (12) DOZE
-* (10) DEZ
-* (11) ONZE
-* (12) DOZE
 * (13) TREZE
 * (14) CATORZE
 * (15) QUINZE

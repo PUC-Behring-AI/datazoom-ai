@@ -1,6 +1,5 @@
 # Variable 1984.V526. ULT.EMP.RECEB.FGTS
 * (1) SIM
-* (1) SIM
 * (3) NAO
 * (9) SEM DECLARACAO
 * () NAO APLICAVEL

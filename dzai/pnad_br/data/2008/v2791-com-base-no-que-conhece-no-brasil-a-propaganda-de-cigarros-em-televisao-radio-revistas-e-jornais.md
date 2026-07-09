@@ -4,8 +4,3 @@
 * (5) Não é proibida
 * (7) Não sabe
 * () Não aplicável
-* (0) Não selecionada com parte 28 realizada
-* (1) Selecionada com parte 27 realizada
-* (2) Selecionada com parte 27 ignorada
-* (3) Não selecionada com parte 28 ignorada
-* () Não aplicavel

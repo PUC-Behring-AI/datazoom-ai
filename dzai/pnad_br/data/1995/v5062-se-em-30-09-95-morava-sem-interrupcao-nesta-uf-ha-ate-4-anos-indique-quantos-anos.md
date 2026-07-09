@@ -5,6 +5,5 @@
 * (3) 3 anos
 * (4) 4 anos
 * (8) Sem declaração na faixa
-* (9) Sem declaração no quesito
-* () 6
+* (9) Sem declaração no quesito 6
 * () Não aplicável
