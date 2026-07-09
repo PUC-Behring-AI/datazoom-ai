@@ -1,2 +1,0 @@
-# Variable 2003.V9160. Número de algarismos usados em V9159
-* () Não-aplicável
