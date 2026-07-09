@@ -81,9 +81,9 @@ class ValuePairMatch1(
         @override
         def _of_kwargs(cls, /, **kwargs: Any) -> Self:
             left = Variable.Value.of_dict(kwargs.pop('left_value'))
-            left.variable = Variable.of_dict(kwargs.pop('left_variable'))
+            left.parent = Variable.of_dict(kwargs.pop('left_variable'))
             right = Variable.Value.of_dict(kwargs.pop('right_value'))
-            right.variable = Variable.of_dict(kwargs.pop('right_variable'))
+            right.parent = Variable.of_dict(kwargs.pop('right_variable'))
             return super()._of_kwargs(left=left, right=right, **kwargs)
 
         @override

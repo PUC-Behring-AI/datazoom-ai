@@ -23,10 +23,6 @@ class Question(Itemization, item_class='Answer'):
             assert self.parent is None or isinstance(self.parent, Question)
             return self.parent
 
-        @question.setter
-        def question(self, question: Question | None) -> None:
-            self.parent = question
-
     @property
     def answers(self) -> Sequence[Question.Answer]:
         """The question answers."""
@@ -46,10 +42,6 @@ class Variable(Question, item_class='Value'):
             """The parent variable."""
             assert self.parent is None or isinstance(self.parent, Variable)
             return self.parent
-
-        @variable.setter
-        def variable(self, variable: Variable | None) -> None:
-            self.parent = variable
 
     @property
     def values(self) -> Sequence[Variable.Value]:

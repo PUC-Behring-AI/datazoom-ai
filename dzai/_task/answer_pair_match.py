@@ -81,9 +81,9 @@ class AnswerPairMatch1(
         @override
         def _of_kwargs(cls, /, **kwargs: Any) -> Self:
             left = Question.Answer.of_dict(kwargs.pop('left_answer'))
-            left.question = Question.of_dict(kwargs.pop('left_question'))
+            left.parent = Question.of_dict(kwargs.pop('left_question'))
             right = Question.Answer.of_dict(kwargs.pop('right_answer'))
-            right.question = Question.of_dict(kwargs.pop('right_question'))
+            right.parent = Question.of_dict(kwargs.pop('right_question'))
             return super()._of_kwargs(left=left, right=right, **kwargs)
 
         @override
