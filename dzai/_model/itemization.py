@@ -121,9 +121,12 @@ class Itemization(Object):
     @classmethod
     def _md_match_item(cls, s: str) -> tuple[str, str]:
         m = cls._md_re_item.match(s)
-        if m is None:
+        assert m is not None    # this match should always succeed
+        label, text = m.groups()
+        if label and text:
+            return tuple(map(str.strip, (label, text)))  # type: ignore
+        else:
             raise cls._Skip
-        return tuple(map(str.strip, m.groups()))  # type: ignore
 
     @classmethod
     @override
@@ -153,7 +156,13 @@ class Itemization(Object):
                         for x in t['children']:
                             metadata: dict[str, Any] = {}
                             s = ''.join(md.raw(x))
-                            label, text = ty._md_match_item(s)
+                            try:
+                                label, text = ty._md_match_item(s)
+                            except cls._Skip:
+                                continue
+                            else:
+                                assert label is not None
+                                assert text is not None
                             m = ty._md_re_coloneq.match(label)
                             if m is not None:
                                 k, v = m.groups()
@@ -182,8 +191,9 @@ class Itemization(Object):
         def it() -> Iterator[str]:
             if quoted:
                 yield '> '
-            yield f'{"#" * heading} '
-            if not heading:
+            if heading:
+                yield f'{"#" * heading} '
+            else:
                 yield '**'
             yield f'{type(self).__name__} {self.label}. '
             yield self.text
@@ -202,7 +212,7 @@ class Itemization(Object):
                     footnotes.append(cmt)
             for i, text in enumerate(footnotes, 1):
                 if quoted:
-                    yield '\n>\n>'
+                    yield '\n>\n> '
                 else:
                     yield '\n\n'
                 yield f'[^{i}]: {text}'

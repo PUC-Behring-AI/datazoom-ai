@@ -7,6 +7,48 @@ import unittest
 
 from dzai import Question
 
+MD = '''
+# Question 1.6. SITUAÇÃO DO DOMICÍLIO
+* (1) Urbana
+* (3) Suburbana
+* (5) Rural [^3]
+
+[^3]: Características do domicílio
+
+## Variable v198. Situação no domicílio
+* (1:=1) cidade ou vila
+* (3:=3) área urbana isolada
+* (5:=5) aglomerado rural
+* (7:=5) zona rural
+
+# Question 4.55. NO PERÍODO DE 30 DE JUNHO A 29 DE JULHO DE 2000, \
+TOMOU ALGUMA PROVIDÊNCIA PARA CONSEGUIR ALGUM TRABALHO? [^1] [^2]
+* (1) SIM
+* (2) NÃO
+*
+* This should be ignored
+
+[^1]: CARACTERÍSTICAS DO MORADOR
+
+This is some unrelated text.
+
+# Unknown x123. This should be skipped.
+* (0) abc
+* (1) def
+
+# Variable v533. Posição no estabelecimento
+* (0) sem remuneração
+* (1) trabalhador agrícola volante – com intermediário
+* (2) trabalhador agrícola volante – sem intermediário
+* (3) parceiro ou empregado
+* (4) parceiro ou empregador
+* (5) parceiro ou conta própria
+* (6) empregado
+* (7) empregador
+* (8) conta própria
+* (9) sem declaração
+'''
+
 
 class Test(unittest.TestCase):
 
@@ -159,47 +201,33 @@ class Test(unittest.TestCase):
                   'text': 'second'}]})
         self.assertEqual(q, Question.of_dict(q.to_dict()))
 
+    def test_to_text(self) -> None:
+        q = Question(
+            'a', 'b', ['c', 'd'], {'u': 1, 'v': 2}, [
+                Question.Answer('x', 'y', ['abc'], {'w': 3}),
+                Question.Answer('i', 'j')])
+        self.assertEqual(q.to_text(), 'b * y * j')
+
     def test_of_markdown(self) -> None:
         self.assertRaises(StopIteration, next, Question.of_markdown(''))
-        q1, q2 = Question.of_markdown('''
-# Question 1.6. SITUAÇÃO DO DOMICÍLIO
-* (1) Urbana
-* (3) Suburbana
-* (5) Rural
-
-## Variable v198. Situação no domicílio
-* (1:=1) cidade ou vila
-* (3:=3) área urbana isolada
-* (5:=5) aglomerado rural
-* (7:=5) zona rural
-
-# Question 4.55. NO PERÍODO DE 30 DE JUNHO A 29 DE JULHO DE 2000, \
-TOMOU ALGUMA PROVIDÊNCIA PARA CONSEGUIR ALGUM TRABALHO? [^1] [^2]
-* (1) SIM
-* (2) NÃO
-
-[^1]: CARACTERÍSTICAS DO MORADOR
-
-This is some unrelated text.
-
-# Variable v533. Posição no estabelecimento
-* (0) sem remuneração
-* (1) trabalhador agrícola volante – com intermediário
-* (2) trabalhador agrícola volante – sem intermediário
-* (3) parceiro ou empregado
-* (4) parceiro ou empregador
-* (5) parceiro ou conta própria
-* (6) empregado
-* (7) empregador
-* (8) conta própria
-* (9) sem declaração
-        ''')
+        q1, q2 = Question.of_markdown(MD)
         self.assertIsInstance(q1, Question)
         self.assertEqual(q1.label, '1.6')
         self.assertEqual(q1.text, 'SITUAÇÃO DO DOMICÍLIO')
         self.assertEqual(len(q1.items), 3)
+        self.assertEqual(q1.items[0].parent, q1)
+        self.assertIsInstance(q1.items[0], Question.Answer)
+        self.assertEqual(q1.items[1].parent, q1)
+        self.assertIsInstance(q1.items[1], Question.Answer)
         self.assertEqual(q1.items[1].label, '3')
         self.assertEqual(q1.items[1].text, 'Suburbana')
+        self.assertEqual(q1.items[2].parent, q1)
+        self.assertIsInstance(q1.items[2], Question.Answer)
+        self.assertEqual(q1.items[2].label, '5')
+        self.assertEqual(q1.items[2].text, 'Rural')
+        self.assertEqual(
+            q1.items[2].comments,
+            ['Características do domicílio'])
         self.assertIsInstance(q2, Question)
         self.assertEqual(q2.label, '4.55')
         self.assertTrue(q2.text.startswith('NO PERÍODO DE 30 DE JUNHO'))
@@ -214,6 +242,25 @@ This is some unrelated text.
             Question.Answer('z', 'w', [], {'k': -1})])
         self.assertEqual(q.to_markdown(), '''\
 # Question a. b [^1]
+* (x) y [^2]
+* (z) w
+
+[^1]: c
+
+[^2]: a
+''')
+        self.assertEqual(q.to_markdown(quoted=True), '''\
+> # Question a. b [^1]
+> * (x) y [^2]
+> * (z) w
+>
+> [^1]: c
+>
+> [^2]: a
+''')
+
+        self.assertEqual(q.to_markdown(heading=0), '''\
+**Question a. b** [^1]
 * (x) y [^2]
 * (z) w
 
