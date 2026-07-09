@@ -1,5 +1,4 @@
-# Variable 2012.V4802. Nível de ensino e grupos de séries do ensino fundamental que frequentavam 
-(todos os estudantes)
+# Variable 2012.V4802. Nível de ensino e grupos de séries do ensino fundamental que frequentavam (todos os estudantes)
 * (1) Maternal, jardim de infância etc.
 * (2) Classe de alfabetização
 * (3) Alfabetização de adultos

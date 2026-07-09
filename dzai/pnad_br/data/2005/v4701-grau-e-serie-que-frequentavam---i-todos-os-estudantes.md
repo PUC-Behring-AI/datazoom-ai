@@ -1,5 +1,4 @@
-# Variable 2005.V4701. Grau e Série que freqüentavam - I 
-(todos os estudantes)
+# Variable 2005.V4701. Grau e Série que freqüentavam - I (todos os estudantes)
 * (1) Pré-escolar
 * (2) Alfabetização de adultos
 * (3) 1ª série do ensino fundamental ou 1º grau regular
