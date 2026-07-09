@@ -81,6 +81,8 @@ class Test(unittest.TestCase):
         self.assertEqual(q.items[0].parent, q)
         self.assertEqual(q.items[1].parent, q)
         self.assertEqual(q.items[2].parent, q)
+        assert isinstance(q.items[0], Question.Answer)
+        self.assertEqual(q.items[0].question, q)
 
     def test__eq__(self) -> None:
         self.assertEqual(Question('a', 'b'), Question('a', 'b'))

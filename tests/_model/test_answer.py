@@ -5,26 +5,84 @@ from __future__ import annotations
 
 import unittest
 
+from dzai import Question
+
 
 class Test(unittest.TestCase):
 
     def test__init__(self) -> None:
-        pass
+        a = Question.Answer('x', 'xyz')
+        self.assertIsNone(a.parent)
+        self.assertEqual(a.label, 'x')
+        self.assertEqual(a.text, 'xyz')
+        self.assertFalse(a.comments)
+        self.assertFalse(a.metadata)
 
     def test__eq__(self) -> None:
-        pass
+        self.assertEqual(
+            Question.Answer('a', 'b'),
+            Question.Answer('a', 'b'))
+        self.assertNotEqual(
+            Question.Answer('b', 'a'),
+            Question.Answer('a', 'b'))
 
     def test__hash__(self) -> None:
-        pass
+        self.assertRaises(TypeError, Question.Answer.check, 0)
+        self.assertEqual(
+            Question.Answer.check(Question.Answer('a', 'b')),
+            Question.Answer('a', 'b'))
+        # dict
+        self.assertEqual(
+            Question.Answer.check({
+                'label': 'a',
+                'text': 'b',
+                'comments': ['c'],
+                'metadata': {'u': 1, 'v': 2}}),
+            Question.Answer('a', 'b', ['c']))
 
     def test_of_dict(self) -> None:
-        pass
+        self.assertRaises(KeyError, Question.Answer.of_dict, {})
+        self.assertEqual(
+            Question.Answer('abc', 'def', ['x', 'y'], {'u': 0}),
+            Question.Answer.of_dict(
+                {'label': 'abc',
+                 'text': 'def',
+                 'comments': ['x', 'y'],
+                 'metadata': {'u': 0}}))
 
     def test_to_dict(self) -> None:
-        pass
+        self.assertEqual(
+            Question.Answer('abc', 'def', ['x', 'y'], {'u': 0}).to_dict(),
+            {'type': 'Answer',
+             'label': 'abc',
+             'text': 'def',
+             'comments': ['x', 'y'],
+             'metadata': {'u': 0}})
 
-    def test_of_markdown(self) -> None:
-        pass
+    def test_to_text(self) -> None:
+        self.assertEqual(
+            Question.Answer('abc', 'def', ['x', 'y'], {'u': 0}).to_text(),
+            'def')
+
+    def test_to_markdown(self) -> None:
+        self.assertEqual(Question.Answer(
+            'abc', 'def', ['x', 'y'], {'u': 0}).to_markdown(), '''\
+* (abc) def [^1] [^2]
+
+[^1]: x
+
+[^2]: y
+''')
+        self.assertEqual(
+            Question.Answer(
+                'abc', 'def', ['x', 'y'],
+                {'u': 0}).to_markdown(quoted=True), '''\
+> * (abc) def [^1] [^2]
+>
+> [^1]: x
+>
+> [^2]: y
+''')
 
 
 if __name__ == '__main__':

@@ -37,7 +37,7 @@ class Itemization(Object):
                     footnotes.append(cmt)
                 for i, text in enumerate(footnotes, 1):
                     if quoted:
-                        yield '\n>\n>'
+                        yield '\n>\n> '
                     else:
                         yield '\n\n'
                     yield f'[^{i}]: {text}'
