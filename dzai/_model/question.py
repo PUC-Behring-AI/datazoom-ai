@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import dataclasses
 
-from .._typing import Sequence, cast
+from .._typing import Sequence
 from .itemization import Itemization
 
 
@@ -26,7 +26,7 @@ class Question(Itemization, item_class='Answer'):
     @property
     def answers(self) -> Sequence[Question.Answer]:
         """The question answers."""
-        return cast(Sequence[Question.Answer], self.items)
+        return self.items       # type: ignore
 
 
 @dataclasses.dataclass(order=True, unsafe_hash=True)
@@ -46,4 +46,4 @@ class Variable(Question, item_class='Value'):
     @property
     def values(self) -> Sequence[Variable.Value]:
         """The variable values."""
-        return cast(Sequence[Variable.Value], self.items)
+        return self.items       # type: ignore

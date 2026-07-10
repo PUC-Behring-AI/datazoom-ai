@@ -8,13 +8,13 @@ import itertools
 import json
 import pathlib
 
-from .._typing import Any, Hashable, Iterator, Self, TypeAlias, cast
+from .._typing import Any, Iterator, Self, TypeAlias, cast
 
 _MD: TypeAlias = str | dict[str, Any] | list[dict[str, Any]]
 
 
 @dataclasses.dataclass(order=True)
-class Object(Hashable):
+class Object:
     """Base class for model objects."""
 
     #: Object label.
@@ -60,9 +60,6 @@ class Object(Hashable):
             'text': self.text,
             'comments': self.comments,
             'metadata': self.metadata}
-
-    def __hash__(self) -> int:
-        raise NotImplementedError
 
     @classmethod
     def of_json(cls, s: str, /, **kwargs: Any) -> Self:

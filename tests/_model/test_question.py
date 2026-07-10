@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import unittest
 
 from dzai import Question
@@ -209,6 +210,13 @@ class Test(unittest.TestCase):
                 Question.Answer('x', 'y', ['abc'], {'w': 3}),
                 Question.Answer('i', 'j')])
         self.assertEqual(q.to_text(), 'b * y * j')
+
+    def test_to_json(self) -> None:
+        q = Question(
+            'a', 'b', ['c', 'd'], {'u': 1, 'v': 2}, [
+                Question.Answer('x', 'y', ['abc'], {'w': 3}),
+                Question.Answer('i', 'j')])
+        self.assertEqual(q.to_json(), json.dumps(q.to_dict()))
 
     def test_of_markdown(self) -> None:
         self.assertRaises(StopIteration, next, Question.of_markdown(''))
