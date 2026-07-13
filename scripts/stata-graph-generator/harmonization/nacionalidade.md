@@ -1,8 +1,3 @@
-# Variable 1970.v029. CODIGO DA NACIONALIDADE
-* (0) BRASILEIRO NATO
-* (1) BRASILEIRO NATURALIZADO
-* (2) ESTRANGEIRO
-
 # Variable 2010.v0620. NACIONALIDADE
 * (1) Brasileiro nato
 * (2) Naturalizado brasileiro
@@ -19,4 +14,9 @@
 * (2) brasileiro nato
 * (4) brasileiro naturalizado
 * (6) estrangeiro
+
+# Variable 1970.v029. CODIGO DA NACIONALIDADE
+* (0) BRASILEIRO NATO
+* (1) BRASILEIRO NATURALIZADO
+* (2) ESTRANGEIRO
 

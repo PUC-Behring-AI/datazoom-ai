@@ -7,16 +7,13 @@
 * (6) Outro escoadouro
 * () para domicílio particular improvisado, domicílio coletivo e domicílio particular permanente que tinha banheiro(s) ou sanitário.
 
-# Variable 1991.v0206. Instalação Sanitária
-* (0) Não tem
-* (1) Rede geral
-* (2) Fossa séptica ligada à rede pluvial
-* (3) Fossa séptica sem escoadouro
-* (4) Fossa rudimentar
-* (5) Vala negra
-* (6) Outro
-* (7) Não sabe
-* () Domicílios improvisados ou Domicílios coletivos
+# Variable 1970.v013. TIPO DE INSTALAÇÃO SANITARIA
+* (0) SEM DECLARAÇÃO
+* (1) REDE GERAL DE ESGOSTO
+* (2) FOSSA SÉPTICA
+* (3) FOSSA RUDIMENTAR
+* (4) OUTRO ESCOADOURO
+* (5) NÃO TEM
 
 # Variable 1980.v207. Escoadouro
 * (2) rede geral
@@ -27,11 +24,14 @@
 * (9) ignorado
 * () não aplicável
 
-# Variable 1970.v013. TIPO DE INSTALAÇÃO SANITARIA
-* (0) SEM DECLARAÇÃO
-* (1) REDE GERAL DE ESGOSTO
-* (2) FOSSA SÉPTICA
-* (3) FOSSA RUDIMENTAR
-* (4) OUTRO ESCOADOURO
-* (5) NÃO TEM
+# Variable 1991.v0206. Instalação Sanitária
+* (0) Não tem
+* (1) Rede geral
+* (2) Fossa séptica ligada à rede pluvial
+* (3) Fossa séptica sem escoadouro
+* (4) Fossa rudimentar
+* (5) Vala negra
+* (6) Outro
+* (7) Não sabe
+* () Domicílios improvisados ou Domicílios coletivos
 

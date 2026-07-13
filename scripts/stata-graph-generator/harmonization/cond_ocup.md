@@ -1,3 +1,12 @@
+# Variable 1991.v0208. Condição de Ocupação do Domicílio
+* (1) Próprio - A construção e o terreno
+* (2) Próprio - Só a construção
+* (3) Alugado
+* (4) Cedido por empregador
+* (5) Cedido por particular
+* (6) Outra
+* () Domicílios improvisados ou Domicílios coletivos
+
 # Variable 1980.v209. Condição de ocupação
 * (1) próprio – já acabou de pagar
 * (3) próprio – não acabou de pagar
@@ -7,13 +16,4 @@
 * (0) outra
 * (9) ignorado
 * () não aplicável
-
-# Variable 1991.v0208. Condição de Ocupação do Domicílio
-* (1) Próprio - A construção e o terreno
-* (2) Próprio - Só a construção
-* (3) Alugado
-* (4) Cedido por empregador
-* (5) Cedido por particular
-* (6) Outra
-* () Domicílios improvisados ou Domicílios coletivos
 

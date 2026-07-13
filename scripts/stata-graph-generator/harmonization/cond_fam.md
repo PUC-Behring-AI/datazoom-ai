@@ -1,17 +1,3 @@
-# Variable 2000.v0403. RELAÇÃO COM RESPONSÁVEL PELA FAMÍLIA
-* (01) Pessoa responsável
-* (02) Cônjuge, companheiro(a)
-* (03) Filho(a), enteado(a)
-* (04) Pai, mãe, sogro(a)
-* (05) Neto(a), bisneto(a)
-* (06) Irmão, irmã
-* (07) Outro parente
-* (08) Agregado(a)
-* (09) Pensionista
-* (10) Empregado(a) doméstico(a)
-* (11) Parente do(a) empregado(a) doméstico(a)
-* (12) Individual em domicílio coletivo
-
 # Variable 1991.v0303. Condição na Família
 * (01) Chefe
 * (02) Cônjuge
@@ -29,4 +15,18 @@
 * (14) Pensionista
 * (15) Empregado(a) Doméstico(a)
 * (20) Individual
+
+# Variable 2000.v0403. RELAÇÃO COM RESPONSÁVEL PELA FAMÍLIA
+* (01) Pessoa responsável
+* (02) Cônjuge, companheiro(a)
+* (03) Filho(a), enteado(a)
+* (04) Pai, mãe, sogro(a)
+* (05) Neto(a), bisneto(a)
+* (06) Irmão, irmã
+* (07) Outro parente
+* (08) Agregado(a)
+* (09) Pensionista
+* (10) Empregado(a) doméstico(a)
+* (11) Parente do(a) empregado(a) doméstico(a)
+* (12) Individual em domicílio coletivo
 

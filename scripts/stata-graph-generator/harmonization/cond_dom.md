@@ -12,6 +12,25 @@
 * (11) Parente do(a) empregado(a) doméstico(a)
 * (12) Individual em domicílio coletivo
 
+# Variable 1991.v0302. Condição no Domicílio
+* (01) Chefe
+* (02) Cônjuge
+* (03) Filho(a)
+* (04) Enteado(a)
+* (05) Pai ou Mãe
+* (06) Sogro(a)
+* (07) Avô(ó) ou Bisavô(ó)
+* (08) Neto(a) ou Bisneto(a)
+* (09) Sogro(a)
+* (10) Irmão ou Irmã
+* (11) Cunhado(a)
+* (12) Outros parentes
+* (13) Agregado(a)
+* (14) Pensionista
+* (15) Empregado(a) Doméstico(a)
+* (16) Parente do(a) empregado(a)
+* (20) Individual
+
 # Variable 2010.v0502. RELAÇÃO DE PARENTESCO OU DE CONVIVÊNCIA COM A PESSOA RESPONSÁVEL PELO DOMICÍLIO
 * (1) Pessoa responsável pelo domicílio
 * (2) Cônjuge ou companheiro(a) de sexo diferente
@@ -33,23 +52,4 @@
 * (18) Empregado(a) doméstico(a)
 * (19) Parente do(a) empregado(a)  doméstico(a)
 * (20) Individual em domicílio coletivo
-
-# Variable 1991.v0302. Condição no Domicílio
-* (01) Chefe
-* (02) Cônjuge
-* (03) Filho(a)
-* (04) Enteado(a)
-* (05) Pai ou Mãe
-* (06) Sogro(a)
-* (07) Avô(ó) ou Bisavô(ó)
-* (08) Neto(a) ou Bisneto(a)
-* (09) Sogro(a)
-* (10) Irmão ou Irmã
-* (11) Cunhado(a)
-* (12) Outros parentes
-* (13) Agregado(a)
-* (14) Pensionista
-* (15) Empregado(a) Doméstico(a)
-* (16) Parente do(a) empregado(a)
-* (20) Individual
 

@@ -1,15 +1,3 @@
-# Variable 1980.v503. Relação com o chefe do domicílio
-* (0) individual
-* (1) chefe
-* (2) cônjuge
-* (3) filho ou enteado
-* (4) pais ou sogros
-* (5) genro, nora ou outro parente
-* (6) agregado
-* (7) hóspede ou pensionista
-* (8) empregado doméstico
-* (9) parente do empregado doméstico
-
 # Variable 2000.v0402. RELAÇÃO COM RESPONSÁVEL PELO DOMICÍLIO
 * (01) Pessoa responsável
 * (02) Cônjuge, companheiro(a)
@@ -23,6 +11,18 @@
 * (10) Empregado(a) doméstico(a)
 * (11) Parente do(a) empregado(a) doméstico(a)
 * (12) Individual em domicílio coletivo
+
+# Variable 1980.v503. Relação com o chefe do domicílio
+* (0) individual
+* (1) chefe
+* (2) cônjuge
+* (3) filho ou enteado
+* (4) pais ou sogros
+* (5) genro, nora ou outro parente
+* (6) agregado
+* (7) hóspede ou pensionista
+* (8) empregado doméstico
+* (9) parente do empregado doméstico
 
 # Variable 2010.v0502. RELAÇÃO DE PARENTESCO OU DE CONVIVÊNCIA COM A PESSOA RESPONSÁVEL PELO DOMICÍLIO
 * (1) Pessoa responsável pelo domicílio
