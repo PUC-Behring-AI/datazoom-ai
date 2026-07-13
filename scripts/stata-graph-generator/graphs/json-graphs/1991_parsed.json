@@ -615,7 +615,16 @@
     "sit_dom5anos..",
     "trab_ult_12m.1",
     "trab_ult_12m.0",
-    "previd_A.."
+    "previd_A..",
+    "cond_ativB.9",
+    "cond_ativB.1",
+    "cond_ativB.2",
+    "cond_ativB.3",
+    "cond_ativB.4",
+    "cond_ativB.5",
+    "cond_ativB.6",
+    "cond_ativB.7",
+    "cond_ativB.8"
   ],
   "hub_nodes": [
     "v0201",
@@ -3079,6 +3088,96 @@
       "to": [
         "harmonized",
         "cond_ativ_8"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "cond_ativ_9"
+      ],
+      "to": [
+        "plain",
+        "cond_ativB.9"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "cond_ativ_1"
+      ],
+      "to": [
+        "plain",
+        "cond_ativB.1"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "cond_ativ_2"
+      ],
+      "to": [
+        "plain",
+        "cond_ativB.2"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "cond_ativ_3"
+      ],
+      "to": [
+        "plain",
+        "cond_ativB.3"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "cond_ativ_4"
+      ],
+      "to": [
+        "plain",
+        "cond_ativB.4"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "cond_ativ_5"
+      ],
+      "to": [
+        "plain",
+        "cond_ativB.5"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "cond_ativ_6"
+      ],
+      "to": [
+        "plain",
+        "cond_ativB.6"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "cond_ativ_7"
+      ],
+      "to": [
+        "plain",
+        "cond_ativB.7"
+      ]
+    },
+    {
+      "from": [
+        "harmonized",
+        "cond_ativ_8"
+      ],
+      "to": [
+        "plain",
+        "cond_ativB.8"
       ]
     },
     {

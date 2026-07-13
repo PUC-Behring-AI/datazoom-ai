@@ -350,7 +350,7 @@
     "cond_ativB.4",
     "cond_ativB.7",
     "cond_ativB.5",
-    "cond_ativB.0",
+    "cond_ativB.9",
     "cond_ativB.1",
     "cond_ocup_B..",
     "aluguel_70..",
@@ -363,6 +363,7 @@
     "alfabetizado..",
     "freq_escola..",
     "estado_conj..",
+    "pea.9",
     "pos_ocup_habB..",
     "trab_semana.."
   ],
@@ -1562,7 +1563,7 @@
       ],
       "to": [
         "plain",
-        "cond_ativB.0"
+        "cond_ativB.9"
       ]
     },
     {
@@ -1638,11 +1639,11 @@
     {
       "from": [
         "plain",
-        "cond_ativB.0"
+        "cond_ativB.9"
       ],
       "to": [
-        "harmonized",
-        "pea_0"
+        "plain",
+        "pea.9"
       ]
     },
     {
@@ -4733,6 +4734,16 @@
       "to": [
         "harmonized",
         "estado_conj"
+      ]
+    },
+    {
+      "from": [
+        "plain",
+        "pea.9"
+      ],
+      "to": [
+        "harmonized",
+        "pea"
       ]
     },
     {

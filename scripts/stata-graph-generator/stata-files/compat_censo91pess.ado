@@ -623,7 +623,7 @@ rename v3045 rend_fam
 drop v0360 v0361 v3562 v3563 v3564 v3574 v3604 v3614
 
 recode v0358 (4=3) (5=4) (6=5) (7=6) (8=7) (9=8) (0=9) // 1 a 3 mantidos
-replace v0358 = 0 if trab_ult_12m == 1
+replace v0358 = 0 if v0358 == . & trab_ult_12m == 1
 rename v0358 cond_ativ
 * cond_ativ = 0 trabalhou nos últimos 12 meses
 *             1 procurando trabalho - já trabalhou
@@ -636,6 +636,18 @@ rename v0358 cond_ativ
 *             8 afazeres domésticos
 *             9 sem ocupação
 drop v0359
+
+gen cond_ativB = cond_ativ
+recode cond_ativB (0 = 1)
+* cond_ativB = 1 trabalhou nos últimos 12 meses ou procurando trabalho - já trabalhou
+*             2 procurando trabalho - nunca trabalhou
+*             3 aposentado ou pensionista
+*             4 vive de renda
+*             5 detento
+*             6 estudante
+*             7 doente ou inválido
+*             8 afazeres domésticos
+*             9 sem ocupação
 
 recode cond_ativ (0 2=1) (3/9 =0), copy g(pea)
 lab var pea "população economicamente ativa"

@@ -650,6 +650,18 @@ if `p'==1 {
 	*             8 afazeres domésticos
 	*             9 sem ocupação
 
+	gen cond_ativB = cond_ativ
+	recode cond_ativB (0 = 1)
+	* cond_ativB = 1 trabalhou nos últimos 12 meses ou procurando trabalho - já trabalhou
+	*             2 procurando trabalho - nunca trabalhou
+	*             3 aposentado ou pensionista
+	*             4 vive de renda
+	*             5 detento
+	*             6 estudante
+	*             7 doente ou inválido
+	*             8 afazeres domésticos
+	*             9 sem ocupação
+
 	recode cond_ativ (0/2=1) (3/9 =0), copy g(pea)
 	lab var pea "população economicamente ativa"
 	* pea	= 1 economicamente ativo

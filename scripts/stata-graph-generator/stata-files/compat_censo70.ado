@@ -52,7 +52,7 @@ if `d'==1 {
 
 	/* C.2. ESPÉCIE */
 	replace v008 = 0 if (v007 == 0 & (v008 == 0 | v008 == 1))
-	replace v008 = 1 if (v007 == 1 & (v008 == 2 | v008 == .))
+	replace v008 = 1 if (v007 == 0 & (v008 == 2 | v008 == .))
 	replace v008 = 2 if v007 == 1
 	rename v008 especie
 	* especie = 0 - particular permanente
@@ -442,11 +442,11 @@ if `p'==1 {
 	by id_dom num_fam: egen rend_fam = total(rend_total*(cond_fam_B <= 6))
 	lab var rend_fam "renda familiar"
 	
-	recode v043 (0=8) (1=6) (2=3) (3=4) (4=7) (5=5) (6=0) (7=1) (nonmissing = .)
+	recode v043 (0=8) (1=6) (2=3) (3=4) (4=7) (5=5) (6=9) (7=1) (nonmissing = .)
 	replace v043 = 2 if v044 == 924 & v045 == 933 // duas condições dizem o mesmo:
 												  // procura trabalho pela 1a vez
-	rename v043 cond_ativB // NO DICIONARIO SO TEM cond_ativ, NAO TEM cond_ativB. AJUSTAR O NOME AQUI?!
-	* cond_ativ = 1 trabalha/procurando trabalho - já trabalhou
+	rename v043 cond_ativB
+	* cond_ativB = 1 trabalhou nos últimos 12 meses ou procurando trabalho - já trabalhou
 	*             2 procurando trabalho - nunca trabalhou
 	*             3 aposentado ou pensionista
 	*             4 vive de renda
@@ -454,7 +454,7 @@ if `p'==1 {
 	*             6 estudante
 	*             7 doente ou inválido
 	*             8 afazeres domésticos
-	*             0 sem ocupação
+	*             9 sem ocupação
 
 	recode cond_ativB (2=1) (3/8 =0), copy g(pea)
 	lab var pea "população economicamente ativa"
