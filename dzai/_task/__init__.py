@@ -11,7 +11,6 @@ from .question_pair_match import (
 )
 from .question_theme import QuestionTheme, QuestionTheme1
 from .question_yes_no import QuestionYesNo, QuestionYesNo1
-from .question_yes_no_strict import QuestionYesNoStrict, QuestionYesNoStrict1
 from .task import Task
 from .value_pair_match import ValuePairMatch, ValuePairMatch1
 from .variable_pair_match import (
@@ -34,8 +33,6 @@ __all__ = (
     'QuestionTheme1',
     'QuestionYesNo',
     'QuestionYesNo1',
-    'QuestionYesNoStrict',
-    'QuestionYesNoStrict1',
     'Task',
     'ValuePairMatch',
     'ValuePairMatch1',

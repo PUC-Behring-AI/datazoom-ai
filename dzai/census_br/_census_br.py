@@ -20,7 +20,6 @@ from .._task import (
     QuestionPairMatch1,
     QuestionTheme1,
     QuestionYesNo1,
-    QuestionYesNoStrict1,
 )
 from .._typing import (
     Any,
@@ -389,31 +388,6 @@ class CensusBR:
                 cls,
                 row: tuple[Any, ...]
         ) -> QuestionYesNo1.TGroundTruthPair[Question]:  # pyright: ignore
-            return CensusBR().Q(row[0]), row[1]
-
-        @classmethod
-        def _of_csv_file_patch_fallback_label(  # pyright: ignore
-                cls,
-                ground_truth: Self,
-                fallback_label: str
-        ) -> Self:
-            return type(ground_truth)(
-                (t, fallback_label) for t in CensusBR().questions).extend(
-                    ground_truth.pairs())
-
-    class QuestionYesNoStrict1GroundTruth(
-            QuestionYesNo1GroundTruth,
-            register=[{
-                'task': QuestionYesNoStrict1,
-                'name': 'census-br:common-sense',
-                'path': _DATA_DIR_GOLD
-                / 'common-sense-question-yes-no1-strict.csv'}]):
-
-        @classmethod
-        def _of_csv_file_convert(
-                cls,
-                row: tuple[Any, ...]
-        ) -> QuestionYesNoStrict1.TGroundTruthPair[Question]:  # pyright: ignore
             return CensusBR().Q(row[0]), row[1]
 
         @classmethod

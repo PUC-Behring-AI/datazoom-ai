@@ -407,10 +407,10 @@ def question_yes_no(            # noqa: D103
         output: pathlib.Path | None,
         **kwargs: Any
 ) -> None:
-    from ._task import QuestionYesNoStrict
+    from ._task import QuestionYesNo
     _do_run(
         task=_make_bulk_classification_task(
-            QuestionYesNoStrict, question, **kwargs),
+            QuestionYesNo, question, **kwargs),
         format_input=lambda q: (q.label,),
         output=output)
 
