@@ -438,8 +438,8 @@ class Classification(
 
     @classmethod
     @override
-    def dump(cls) -> Iterator[tuple[str, Any]]:
-        yield from super().dump()
+    def _dump(cls) -> Iterator[tuple[str, Any]]:
+        yield from super()._dump()
         yield 'default_language', cls.default_language
         yield 'default_prompt_templates', cls.default_prompt_templates
         yield 'labels', cls.labels
@@ -915,8 +915,8 @@ class BulkClassification(
 
     @classmethod
     @override
-    def dump(cls) -> Iterator[tuple[str, Any]]:
-        yield from super().dump()
+    def _dump(cls) -> Iterator[tuple[str, Any]]:
+        yield from super()._dump()
         yield 'subtask_class', cls.subtask_class.task_name
 
     #: Ground-truth map.

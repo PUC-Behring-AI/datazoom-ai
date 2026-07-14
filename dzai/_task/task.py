@@ -70,7 +70,7 @@ class Task(Generic[TInput, TOutput]):
 
         def digest(self) -> str:
             """Computes digest identifier for results."""
-            return self._hexdigest('')
+            raise NotImplementedError  # pragma: nocover
 
     class Error(Exception):
         """Task error."""
@@ -106,8 +106,12 @@ class Task(Generic[TInput, TOutput]):
         cls.registry[cls.task_name] = cls  # type: ignore
 
     @classmethod
-    def dump(cls) -> Iterator[tuple[str, Any]]:
+    def dump(cls) -> dict[str, Any]:
         """Dumps task information."""
+        return dict(cls._dump())
+
+    @classmethod
+    def _dump(cls) -> Iterator[tuple[str, Any]]:
         yield 'class', cls.__name__
         yield 'super', [
             x.task_name for x in cls.__mro__[1:-3]]  # type: ignore

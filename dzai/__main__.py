@@ -265,7 +265,7 @@ opt_theme = click.option(
 def dump(task: str) -> None:    # noqa: D103
     import pprint
     cls = Task.registry[task]
-    for k, v in cls.dump():
+    for k, v in cls.dump().items():
         click.echo(f'* {k}: {pprint.pformat(v)}')
 
 
