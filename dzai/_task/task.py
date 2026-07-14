@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import abc
 import dataclasses
-import itertools
 import json
 import logging
 import os
@@ -66,10 +65,8 @@ class Task(Generic[TInput, TOutput]):
 
         @classmethod
         def _hexdigest(cls, arg: Any, *args: Any) -> str:
-            import hashlib
-            import json
-            s = ''.join(map(json.dumps, itertools.chain((arg,), args)))
-            return hashlib.sha256(s.encode('utf-8')).hexdigest()
+            from .._model import Object
+            return Object._hexdigest(arg, *args)
 
         def digest(self) -> str:
             """Computes digest identifier for results."""

@@ -44,6 +44,17 @@ class Object:
             raise TypeError(f'bad {cls.__name__}: {value}')
 
     @classmethod
+    def _hexdigest(cls, arg: Any, *args: Any) -> str:
+        import hashlib
+        import json
+        s = json.dumps(list(itertools.chain((arg,), args)))
+        return hashlib.sha256(s.encode('utf-8')).hexdigest()
+
+    def digest(self) -> str:
+        """Computes digest identifier for object."""
+        return self._hexdigest(type(self).__name__, self.label, self.text)
+
+    @classmethod
     def of_dict(cls, t: dict[Any, Any]) -> Self:
         """Converts dictionary to object."""
         return cls(
@@ -134,7 +145,7 @@ class Object:
 
     @classmethod
     def _of_markdown(cls, md: _Markdown) -> Iterator[Self]:
-        raise NotImplementedError
+        raise NotImplementedError  # pragma: nocover
 
     @classmethod
     def of_markdown(cls, text: str) -> Iterator[Self]:
@@ -160,7 +171,7 @@ class Object:
 
     def to_markdown(self, quoted: bool = False, heading: int = 1) -> str:
         """Converts object to Markdown string."""
-        raise NotImplementedError
+        raise NotImplementedError  # pragma: nocover
 
     def _repr_markdown_(self) -> str:
         return self.to_markdown(quoted=False, heading=0)

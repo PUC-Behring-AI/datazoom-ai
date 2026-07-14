@@ -40,6 +40,23 @@ class Test(unittest.TestCase):
                 'metadata': {'u': 1, 'v': 2}}),
             Variable('a', 'b', ['c']))
 
+    def test_digest(self) -> None:
+        v1 = Variable(
+            label='abc',
+            text='def',
+            comments=['xyz', 'ijk'],
+            metadata={'b': 2, 'a': 1})
+        v2 = Variable(
+            label='abc',
+            text='def',
+            comments=['uwx'])
+        q3 = Question(
+            label='abc',
+            text='def',
+            comments=['uwx'])
+        self.assertEqual(v1.digest(), v2.digest())
+        self.assertNotEqual(v1.digest(), q3.digest())
+
     def test_of_markdown(self) -> None:
         self.assertRaises(StopIteration, next, Variable.of_markdown(''))
         a1, a2 = Variable.of_markdown(MD)

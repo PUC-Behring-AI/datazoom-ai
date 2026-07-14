@@ -8,47 +8,8 @@ import unittest
 
 from dzai import Question
 
-MD = '''
-# Question 1.6. SITUAÇÃO DO DOMICÍLIO
-* (1) Urbana
-* (3) Suburbana
-* (5) Rural [^3]
-
-[^3]: Características do domicílio
-
-## Variable v198. Situação no domicílio
-* (1:=1) cidade ou vila
-* (3:=3) área urbana isolada
-* (5:=5) aglomerado rural
-* (7:=5) zona rural
-
-# Question 4.55. NO PERÍODO DE 30 DE JUNHO A 29 DE JULHO DE 2000, \
-TOMOU ALGUMA PROVIDÊNCIA PARA CONSEGUIR ALGUM TRABALHO? [^1] [^2]
-* (1) SIM
-* (2) NÃO
-*
-* This should be ignored
-
-[^1]: CARACTERÍSTICAS DO MORADOR
-
-This is some unrelated text.
-
-# Unknown x123. This should be skipped.
-* (0) abc
-* (1) def
-
-# Variable v533. Posição no estabelecimento
-* (0) sem remuneração
-* (1) trabalhador agrícola volante – com intermediário
-* (2) trabalhador agrícola volante – sem intermediário
-* (3) parceiro ou empregado
-* (4) parceiro ou empregador
-* (5) parceiro ou conta própria
-* (6) empregado
-* (7) empregador
-* (8) conta própria
-* (9) sem declaração
-'''
+with open('tests/data/census.md', encoding='utf-8') as fp:
+    MD = fp.read()
 
 
 class Test(unittest.TestCase):
@@ -99,6 +60,31 @@ class Test(unittest.TestCase):
         q3 = Question('a', 'b', items=[Question.Answer('i', 'j')])
         self.assertNotEqual(q1, q3)
 
+    def test__hash__(self) -> None:
+        self.assertIsInstance(hash(Question('a', 'b')), int)
+        q1 = Question('a', 'b', ['c'])
+        q2 = Question('a', 'b', ['d'], {'u': 1}, [])
+        self.assertEqual(hash(q1), hash(q2))
+        q3 = Question('a', 'b', items=[Question.Answer('c', 'd')])
+        self.assertNotEqual(hash(q1), hash(q3))
+
+    def test_digest(self) -> None:
+        q1 = Question(
+            label='abc',
+            text='def',
+            comments=['xyz', 'ijk'],
+            metadata={'b': 2, 'a': 1})
+        q2 = Question(
+            label='abc',
+            text='def',
+            comments=['uwx'])
+        q3 = Question(
+            label='abX',
+            text='def',
+            comments=['xyz'])
+        self.assertEqual(q1.digest(), q2.digest())
+        self.assertNotEqual(q1.digest(), q3.digest())
+
     def test_check(self) -> None:
         self.assertRaises(TypeError, Question.check, 0)
         self.assertEqual(
@@ -119,14 +105,6 @@ class Test(unittest.TestCase):
                 ' "comment": ["c"], "items": '
                 '[{"label": "d", "text": "e"}]}'),
             Question('a', 'b', ['c'], {}, [Question.Answer('d', 'e')]))
-
-    def test__hash__(self) -> None:
-        self.assertIsInstance(hash(Question('a', 'b')), int)
-        q1 = Question('a', 'b', ['c'])
-        q2 = Question('a', 'b', ['d'], {'u': 1}, [])
-        self.assertEqual(hash(q1), hash(q2))
-        q3 = Question('a', 'b', items=[Question.Answer('c', 'd')])
-        self.assertNotEqual(hash(q1), hash(q3))
 
     def test_of_dict(self) -> None:
         self.assertRaises(KeyError, Question.of_dict, {})
@@ -245,6 +223,13 @@ class Test(unittest.TestCase):
         self.assertEqual(q2.items[1].label, '2')
         self.assertEqual(q2.items[1].text, 'NÃO')
         self.assertEqual(q2.comments[0], 'CARACTERÍSTICAS DO MORADOR')
+
+    def test_of_markdown_file(self) -> None:
+        self.assertRaises(
+            FileNotFoundError, list,
+            Question.of_markdown_file('-nonexistent-'))
+        qs = list(Question.of_markdown_file('tests/data/census.md'))
+        self.assertEqual(len(qs), 2)
 
     def test_to_markdown(self) -> None:
         q = Question('a', 'b', ['c'], {'u': 1, 'v': 2}, [
