@@ -16,7 +16,7 @@ import click
 import tabulate
 
 from . import __description__, __version__
-from ._model import Question
+from ._model import Itemization, Question, Variable
 from ._task import Task
 from ._task.classification import BulkClassification, Classification
 from ._typing import (
@@ -83,6 +83,36 @@ def start(port: int) -> None:   # noqa: D103
 # Markdown
 # ---
 
+class ItemizationTypeParamType(click.ParamType):
+    """Itemization class parameter."""
+
+    name: str = 'type'
+
+    @override
+    def convert(                # noqa: D102
+            self,
+            value: Any,
+            param: click.Parameter | None,
+            ctx: click.Context | None
+    ) -> type[Itemization]:
+        if value == 'any' or value == 'itemization':
+            return Itemization
+        elif value == 'question':
+            return Question
+        elif value == 'variable':
+            return Variable
+        else:
+            self.fail(f'bad type: {value}')
+
+
+opt_type = click.option(
+    '-t', '--type',
+    'itemization_type',
+    type=ItemizationTypeParamType(),
+    default='any',
+    help='Itemization type.')
+
+
 @cli.group(help='Markdown commands.')
 def markdown() -> None:         # noqa: D103
     pass
@@ -93,31 +123,16 @@ def markdown() -> None:         # noqa: D103
     'path',
     type=pathlib.Path,
     nargs=-1)
-@click.option(
-    '-t', '--type',
-    'itemization_type',
-    type=click.Choice(['any', 'question', 'variable']),
-    default='any',
-    help='Itemization type.')
+@opt_type
 def parse(                      # noqa: D103
         path: tuple[pathlib.Path, ...],
-        itemization_type: str
+        itemization_type: type[Itemization]
 ) -> None:
-    from ._model import Itemization, Question, Variable
-    ty: type[Itemization]
-    if itemization_type == 'any':
-        ty = Itemization
-    elif itemization_type == 'question':
-        ty = Question
-    elif itemization_type == 'variable':
-        ty = Variable
-    else:
-        raise RuntimeError('should not get here')
     for p in path:
         if p.is_dir():
-            f = ty.of_markdown_dir
+            f = itemization_type.of_markdown_dir
         else:
-            f = ty.of_markdown_file
+            f = itemization_type.of_markdown_file
         for entry in f(p):
             try:
                 pprint.pprint(entry)
@@ -150,7 +165,7 @@ class ModelParamType(click.ParamType):
         try:
             return _parse_provider_model(value)
         except ValueError:
-            raise ValueError(f'bad model: {value}')
+            self.fail(f'bad model: {value}')
 
 
 class QuestionParamType(click.ParamType):
@@ -168,8 +183,13 @@ class QuestionParamType(click.ParamType):
         try:
             return next(Question.of_markdown_file(value))
         except ValueError:
-            raise ValueError(f'bad question: {value}')
+            self.fail(f'bad question: {value}')
 
+
+arg_file = click.argument(
+    'file',
+    type=pathlib.Path,
+    nargs=-1)
 
 arg_question = click.argument(
     'question',
@@ -392,7 +412,7 @@ def question_theme(             # noqa: D103
 
 
 @task.command(name='question-yes/no', help='Runs question yes/no task.')
-@arg_question
+@arg_file
 @opt_cache
 @opt_cache_dir
 @opt_ground_truth
@@ -402,22 +422,24 @@ def question_theme(             # noqa: D103
 @opt_output
 @opt_seed
 @opt_temperature
+@opt_type
 def question_yes_no(            # noqa: D103
-        question: Sequence[Question],
+        file: Sequence[pathlib.Path],
         output: pathlib.Path | None,
+        itemization_type: type[Itemization],
         **kwargs: Any
 ) -> None:
     from ._task import QuestionYesNo
     _do_run(
         task=_make_bulk_classification_task(
-            QuestionYesNo, question, **kwargs),
+            QuestionYesNo, _do_parse(file, itemization_type), **kwargs),
         format_input=lambda q: (q.label,),
         output=output)
 
 
 def _make_bulk_classification_task(
         cls: type[BulkClassification[T]],
-        input: Sequence[T],
+        input: Iterable[T],
         *args: Any,
         **kwargs: Any
 ) -> BulkClassification[T]:
@@ -432,7 +454,7 @@ def _make_bulk_classification_task(
         kwargs['ground_truth'] = gt
     if ground_truth_fallback_label:
         kwargs['ground_truth_fallback_label'] = ground_truth_fallback_label
-    return cls(input, *args, **kwargs)
+    return cls(list(input), *args, **kwargs)
 
 
 def _load_ground_truth(
@@ -445,6 +467,18 @@ def _load_ground_truth(
             f'bad --ground-truth: {ground_truth}')
     return cls.ground_truth_registry[ground_truth](  # pyright: ignore
         fallback_label=ground_truth_fallback_label)
+
+
+def _do_parse(
+        paths: Sequence[pathlib.Path],
+        itemization_type: type[Itemization]
+) -> Iterator[Question]:
+    for path in paths:
+        assert isinstance(path, pathlib.Path), type(path)
+        if path.is_dir():
+            yield from itemization_type.of_markdown_dir(path)  # type: ignore
+        else:
+            yield from itemization_type.of_markdown_file(path)  # type: ignore
 
 
 def _do_run(
