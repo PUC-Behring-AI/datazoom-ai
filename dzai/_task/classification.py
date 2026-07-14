@@ -339,7 +339,6 @@ class Classification(
         @override
         def digest(self) -> str:
             return self._hexdigest(
-                super().digest(),
                 self.model_dump,
                 self.language,
                 self.prompt,
@@ -734,7 +733,7 @@ class BulkClassification(
         @override
         def digest(self) -> str:
             return self._hexdigest(
-                super().digest(),
+                *(res.digest() for res in (self.output or ())),
                 bool(self.has_ground_truth))
 
         def _iterate_output_attr(self, name: str) -> Iterator[Any]:
@@ -942,6 +941,13 @@ class BulkClassification(
             self._check_ground_truth_fallback_label(
                 ground_truth_fallback_label)
         self._subtask_cb = self._make_subtask_cb(**kwargs)
+        ##
+        # FIXME: We're deliberately *not* using the cache in the bulk case.
+        # To make it work, we need to be able to differentiate between
+        # results generated from different inputs, which is currently not
+        # supported.
+        ##
+        self.cache = False
 
     def _check_ground_truth(
             self,
@@ -993,13 +999,11 @@ class BulkClassification(
                 (lambda x: tqdm.tqdm(list(x)))
         except ImportError:
             progress = (lambda x: x)
-        ##
-        # FIXME: We're deliberately *not* using the cache in the bulk case.
-        # To make it work, we need to be able to differentiate between
-        # results generated from different inputs, which is currently not
-        # supported.
-        ##
-        results = self._make_results()
+        results, status = self._make_results_trying_cached()
+        assert isinstance(results, self.Results)
+        if status:
+            return results
+        assert results.output is None
         results.output = []
         for input in progress(self.input):
             try:

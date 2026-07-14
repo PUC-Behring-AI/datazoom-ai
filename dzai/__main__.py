@@ -199,6 +199,20 @@ arg_task = click.argument(
     metavar='TASK',
     type=click.Choice(list(Task.registry.keys())))
 
+opt_cache = click.option(
+    '--cache / --no-cache',
+    is_flag=True,
+    default=True,
+    show_default=True,
+    help='Whether to cache results.')
+
+opt_cache_dir = click.option(
+    '--cache-dir',
+    type=pathlib.Path,
+    default=pathlib.Path('cache'),
+    show_default=True,
+    help='Cache directory.')
+
 opt_ground_truth = click.option(
     '--ground-truth',
     type=str,
@@ -379,6 +393,8 @@ def question_theme(             # noqa: D103
 
 @task.command(name='question-yes/no', help='Runs question yes/no task.')
 @arg_question
+@opt_cache
+@opt_cache_dir
 @opt_ground_truth
 @opt_ground_truth_fallback_label
 @opt_language

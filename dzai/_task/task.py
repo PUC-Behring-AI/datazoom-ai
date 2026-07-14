@@ -169,7 +169,7 @@ class Task(Generic[TInput, TOutput]):
                     try:
                         cached_results = results.of_dict(json.load(fp))
                         _logger.info('cache hit: %s', path)
-                        # cached_results._cached = True
+                        cached_results._cached = True  # type: ignore
                         return cached_results, True
                     except FileNotFoundError:
                         _logger.error(
