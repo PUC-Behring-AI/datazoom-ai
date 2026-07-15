@@ -5,11 +5,10 @@ from __future__ import annotations
 
 import dataclasses
 
-import pandas
-
 from .._model import Question
-from .._typing import Any, Iterator, Self, Sequence, override
+from .._typing import Any, Sequence, override
 from .classification import BulkClassification, Classification
+from .question_yes_no import QuestionYesNo, QuestionYesNo1
 from .task import Task
 
 
@@ -18,66 +17,30 @@ class QuestionTheme1(
         task_name='question-theme1'):
     """Theme test."""
 
-    class GroundTruth(Classification.GroundTruth[Question]):
-
-        @override
-        def to_dataframe(self) -> pandas.DataFrame:
-            def it() -> Iterator[dict[str, Any]]:
-                for question, label in self.items():
-                    yield {
-                        'question_label': question.label,
-                        'question_text': question.to_text(),
-                        'label': label}
-            return pandas.DataFrame(list(it()))
+    class GroundTruth(QuestionYesNo1.GroundTruth):
+        pass
 
     @dataclasses.dataclass(kw_only=True)
-    class Results(Classification.Results):
-
-        #: Question.
-        question: Question
-
-        #: Themes.
-        themes: list[str]
-
-        @classmethod
-        @override
-        def _of_kwargs(cls, /, **kwargs: Any) -> Self:
-            return super()._of_kwargs(
-                question=Question.of_dict(kwargs.pop('question')),
-                themes=kwargs.pop('themes'),
-                **kwargs)
-
-        @override
-        def to_dict(self) -> dict[str, Any]:
-            t = super().to_dict()
-            t['question'] = self.question.to_dict()
-            t['themes'] = self.themes
-            return t
-
-        @override
-        def digest(self) -> str:
-            return self._hexdigest(
-                super().digest(),
-                self.question.to_json(),
-                self.themes)
+    class Results(QuestionYesNo1.Results):
+        pass
 
     # This is overwritten in the constructor.
     labels = ()
 
     # Themes.
-    themes: tuple[str, ...]
+    themes: tuple[Classification.Label, ...]
 
     def __init__(
             self,
             input: Question,
-            themes: Sequence[str],
+            themes: Sequence[Classification.TLabel],
             **kwargs: Any
     ) -> None:
         super().__init__(input=input, **kwargs)
         if not themes:
             raise ValueError('themes must not be empty')
-        self.themes = tuple(themes)
-        self.labels = self.themes  # type: ignore
+        self.themes = tuple(map(Classification.as_label, themes))
+        self.labels = tuple(self.themes)  # type: ignore
 
     def _text_to_label(self, text: str) -> str:
         predicted_label = text.strip().lower()
@@ -111,7 +74,6 @@ class QuestionTheme1(
     def _make_results(self, **kwargs: Any) -> Classification.Results:
         return super()._make_results(
             question=self.input,
-            themes=self.themes,
             **kwargs)
 
 
@@ -121,6 +83,7 @@ class QuestionTheme(
         subtask_class=QuestionTheme1):
     """Theme test (bulk)."""
 
+    #: Themes.
     themes: tuple[Classification.Label, ...]
 
     def __init__(
@@ -134,18 +97,9 @@ class QuestionTheme(
 
     @dataclasses.dataclass(kw_only=True)
     class Results(
-            BulkClassification.Results,
+            QuestionYesNo.Results,
             subtask_results_class=QuestionTheme1.Results):
-
-        @override
-        def _to_dataframe(
-                self,
-                results: Classification.Results
-        ) -> Iterator[tuple[str, Any]]:
-            assert isinstance(results, QuestionTheme1.Results)
-            yield 'question_label', results.question.label
-            yield 'question_text', results.question.to_text()
-            yield 'themes', str(results.themes)
+        pass
 
     def _make_subtask(
             self,

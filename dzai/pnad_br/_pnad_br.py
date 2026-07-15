@@ -16,10 +16,10 @@ import pandas
 
 from .._model import Itemization, Question, Variable
 from .._task import (
+    QuestionTheme1,
     QuestionYesNo1,
     ValuePairMatch1,
     VariablePairMatch1,
-    VariableTheme1,
 )
 from .._typing import (
     Any,
@@ -278,10 +278,10 @@ class PNAD_BR:                  # noqa: N801
             return ((pnad.W(row[0]), pnad.W(row[1])),
                     ValuePairMatch1.Label(row[2]))
 
-    class VariableTheme1GroundTruth(
-            VariableTheme1.GroundTruth,
+    class QuestionTheme1GroundTruth(
+            QuestionTheme1.GroundTruth,
             register=[
-                {'task': VariableTheme1,
+                {'task': QuestionTheme1,
                  'name': 'pnad-br:common-sense',
                  'path': _DATA_DIR_GOLD
                  / 'common-sense-variable-theme1.csv'}]):
@@ -290,7 +290,7 @@ class PNAD_BR:                  # noqa: N801
         def _of_csv_file_convert(
                 cls,
                 row: tuple[Any, ...]
-        ) -> VariableTheme1.TGroundTruthPair[Variable]:  # pyright: ignore
+        ) -> QuestionTheme1.TGroundTruthPair[Question]:  # pyright: ignore
             return PNAD_BR().V(row[0]), row[1]
 
         @classmethod

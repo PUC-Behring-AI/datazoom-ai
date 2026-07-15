@@ -106,9 +106,34 @@ class ItemizationTypeParamType(click.ParamType):
             self.fail(f'bad type: {value}')
 
 
+arg_file = click.argument(
+    'file',
+    type=pathlib.Path,
+    nargs=-1)
+
+opt_format = click.option(
+    '--format',
+    type=click.Choice(['jsonl', 'markdown', 'repr']),
+    default='repr',
+    show_default=True,
+    help='Output format.')
+
+opt_limit = click.option(
+    '--limit',
+    type=int,
+    required=False,
+    help='Maximum number of inputs to process.')
+
+opt_output = click.option(
+    '-o', '--output',
+    type=pathlib.Path,
+    required=False,
+    metavar='FILE',
+    help='Write results to FILE.')
+
 opt_type = click.option(
     '-t', '--type',
-    'itemization_type',
+    'type_',
     type=ItemizationTypeParamType(),
     default='any',
     help='Itemization type.')
@@ -120,30 +145,42 @@ def markdown() -> None:         # noqa: D103
 
 
 @markdown.command(help='Parse questions or variables in Markdown.')
-@click.argument(
-    'path',
-    type=pathlib.Path,
-    nargs=-1)
+@arg_file
+@opt_format
+@opt_limit
+@opt_output
 @opt_type
 def parse(                      # noqa: D103
-        path: tuple[pathlib.Path, ...],
-        itemization_type: type[Itemization]
+        file: Sequence[pathlib.Path],
+        format: str,
+        limit: int | None,
+        output: pathlib.Path | None,
+        type_: type[Itemization]
 ) -> None:
-    for p in path:
-        if p.is_dir():
-            f = itemization_type.of_markdown_dir
-        else:
-            f = itemization_type.of_markdown_file
-        for entry in f(p):
-            try:
-                pprint.pprint(entry)
-            except ValueError as err:
-                _logger.error(err)
-
+    if format == 'repr':
+        fmt: Callable[[Question], str] = pprint.pformat
+    elif format == 'jsonl':
+        fmt = lambda q: q.to_json()
+    elif format == 'markdown':
+        fmt = lambda q: q.to_markdown()
+    else:
+        raise RuntimeError('should not get here')
+    if output:
+        fp = open(output, 'wt', encoding='utf-8')  # noqa: SIM115
+        put: Callable[[Question], None] = lambda q: print(fmt(q), file=fp)
+    else:
+        put = lambda q: click.echo(fmt(q))
+    try:
+        for question in _do_parse(file, type_, limit):
+            put(question)
+    finally:
+        if output:
+            fp.close()          # pyright: ignore
 
 # ---
 # Task
 # ---
+
 
 @cli.group(help='Task commands.')
 def task() -> None:             # noqa: D103
@@ -210,10 +247,23 @@ class QuestionParamType(click.ParamType):
             self.fail(f'bad question: {value}')
 
 
-arg_file = click.argument(
-    'file',
-    type=pathlib.Path,
-    nargs=-1)
+class ThemesParamType(click.ParamType):
+    """Themes parameter."""
+
+    name: str = 'themes'
+
+    @override
+    def convert(                # noqa: D102
+            self,
+            value: Any,
+            param: click.Parameter | None,
+            ctx: click.Context | None
+    ) -> Sequence[str]:
+        try:
+            return [theme.strip() for theme in str(value).split(',')]
+        except ValueError:
+            self.fail(f'bad themes: {value}')
+
 
 arg_question = click.argument(
     'question',
@@ -270,12 +320,6 @@ opt_language = click.option(
     default='en',
     help='Language.')
 
-opt_limit = click.option(
-    '--limit',
-    type=int,
-    required=False,
-    help='Maximum number of inputs to process.')
-
 opt_model = click.option(
     '--llm',
     'provider_model',
@@ -290,13 +334,6 @@ opt_matrix = click.option(
     default=False,
     show_default=True,
     help='Show confusion matrix.')
-
-opt_output = click.option(
-    '-o', '--output',
-    type=pathlib.Path,
-    required=False,
-    metavar='PATH',
-    help='Write results as JSON to PATH.')
 
 opt_seed = click.option(
     '--seed',
@@ -318,11 +355,11 @@ opt_temperature = click.option(
     show_default=True,
     help='LLM temperature.')
 
-opt_theme = click.option(
-    '--theme',
-    type=str,
-    multiple=True,
-    help='Classification theme.')
+opt_themes = click.option(
+    '--themes',
+    type=ThemesParamType(),
+    required=True,
+    help='Classification themes.')
 
 
 @task.command(help='Dump task information.')
@@ -429,25 +466,23 @@ def _iterate_question_pairs(
 @opt_output
 @opt_seed
 @opt_temperature
-@opt_theme
+@opt_themes
 @opt_type
 def question_theme(             # noqa: D103
         file: Sequence[pathlib.Path],
-        output: pathlib.Path | None,
-        itemization_type: type[Itemization],
         limit: int | None,
         matrix: bool,
-        theme: Sequence[str],
+        output: pathlib.Path | None,
+        themes: Sequence[str],
+        type_: type[Itemization],
         **kwargs: Any
 ) -> None:
     from ._task import QuestionTheme
-    if not theme:
-        raise click.BadParameter('--theme is missing')
     _do_run(
         task=_make_bulk_classification_task(
             QuestionTheme,
-            _do_parse(file, itemization_type, limit),
-            theme,
+            _do_parse(file, type_, limit),
+            themes,
             **kwargs),
         format_input=lambda q: (q.label,),
         output=output,
@@ -471,17 +506,17 @@ def question_theme(             # noqa: D103
 @opt_type
 def question_yes_no(            # noqa: D103
         file: Sequence[pathlib.Path],
-        output: pathlib.Path | None,
-        itemization_type: type[Itemization],
         limit: int | None,
         matrix: bool,
+        output: pathlib.Path | None,
+        type_: type[Itemization],
         **kwargs: Any
 ) -> None:
     from ._task import QuestionYesNo
     _do_run(
         task=_make_bulk_classification_task(
             QuestionYesNo,
-            _do_parse(file, itemization_type, limit),
+            _do_parse(file, type_, limit),
             **kwargs),
         format_input=lambda q: (q.label,),
         output=output,
@@ -525,18 +560,16 @@ def _load_ground_truth(
 
 def _do_parse(
         paths: Sequence[pathlib.Path],
-        itemization_type: type[Itemization],
+        type_: type[Itemization],
         limit: int | None = None
 ) -> Iterator[Question]:
     def read() -> Iterator[Question]:
         for path in paths:
             assert isinstance(path, pathlib.Path), type(path)
             if path.is_dir():
-                yield from itemization_type.of_markdown_dir(
-                    path)  # type: ignore
+                yield from type_.of_markdown_dir(path)  # type: ignore
             else:
-                yield from itemization_type.of_markdown_file(
-                    path)  # type: ignore
+                yield from type_.of_markdown_file(path)  # type: ignore
     it = read()
     for _ in range(max(0, limit or sys.maxsize)):
         try:

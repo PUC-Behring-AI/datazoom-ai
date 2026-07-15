@@ -18,7 +18,6 @@ from .variable_pair_match import (
     VariablePairMatch,
     VariablePairMatch1,
 )
-from .variable_theme import VariableTheme, VariableTheme1
 
 __all__ = (
     'AnswerPairMatch',
@@ -36,6 +35,4 @@ __all__ = (
     'ValuePairMatch1',
     'VariablePairMatch',
     'VariablePairMatch1',
-    'VariableTheme',
-    'VariableTheme1',
 )
