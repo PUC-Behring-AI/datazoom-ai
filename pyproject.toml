@@ -52,6 +52,8 @@ extra = [
     'langchain-google-genai',
     'langchain-ollama',
     'langchain-openai',
+    'matplotlib',
+    'PyQt5',
     'scikit-learn',
     'tqdm',
     'types-tqdm',

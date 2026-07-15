@@ -284,6 +284,13 @@ opt_model = click.option(
     show_default=True,
     help='LLM provider and model.')
 
+opt_matrix = click.option(
+    '--matrix',
+    is_flag=True,
+    default=False,
+    show_default=True,
+    help='Show confusion matrix.')
+
 opt_output = click.option(
     '-o', '--output',
     type=pathlib.Path,
@@ -444,6 +451,7 @@ def question_theme(             # noqa: D103
 @opt_ground_truth_fallback_label
 @opt_language
 @opt_limit
+@opt_matrix
 @opt_model
 @opt_output
 @opt_seed
@@ -454,6 +462,7 @@ def question_yes_no(            # noqa: D103
         output: pathlib.Path | None,
         itemization_type: type[Itemization],
         limit: int | None,
+        matrix: bool,
         **kwargs: Any
 ) -> None:
     from ._task import QuestionYesNo
@@ -463,7 +472,8 @@ def question_yes_no(            # noqa: D103
             _do_parse(file, itemization_type, limit),
             **kwargs),
         format_input=lambda q: (q.label,),
-        output=output)
+        output=output,
+        matrix=matrix)
 
 
 def _make_bulk_classification_task(
@@ -523,7 +533,8 @@ def _do_parse(
 def _do_run(
         task: BulkClassification[T],
         format_input: Callable[[T], Iterable[str]] | None = None,
-        output: pathlib.Path | None = None
+        output: pathlib.Path | None = None,
+        matrix: bool | None = None
 ) -> None:
     results = task.run()
     if output:
@@ -545,6 +556,11 @@ def _do_run(
             click.echo('\t'.join(it(i, res)))
         click.echo()
         click.echo(results.classification_report(output_dict=False))
+        assert isinstance(results, BulkClassification.Results)
+        if matrix:
+            import matplotlib.pyplot as plt
+            disp = results.confusion_matrix_display()
+            plt.show()
     else:
         raise RuntimeError('should not get here')
 
