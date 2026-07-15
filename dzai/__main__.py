@@ -559,7 +559,7 @@ def _do_run(
         assert isinstance(results, BulkClassification.Results)
         if matrix:
             import matplotlib.pyplot as plt
-            disp = results.confusion_matrix_display()
+            results.confusion_matrix_display()
             plt.show()
     else:
         raise RuntimeError('should not get here')
