@@ -416,33 +416,45 @@ def _iterate_question_pairs(
 
 
 @task.command(help='Run question theme task.')
-@arg_question
+@arg_file
+@opt_cache
+@opt_cache_dir
+@opt_examples
 @opt_ground_truth
 @opt_ground_truth_fallback_label
 @opt_language
+@opt_limit
+@opt_matrix
 @opt_model
 @opt_output
 @opt_seed
 @opt_temperature
 @opt_theme
+@opt_type
 def question_theme(             # noqa: D103
-        question: Sequence[Question],
+        file: Sequence[pathlib.Path],
         output: pathlib.Path | None,
+        itemization_type: type[Itemization],
+        limit: int | None,
+        matrix: bool,
         theme: Sequence[str],
         **kwargs: Any
 ) -> None:
+    from ._task import QuestionTheme
     if not theme:
         raise click.BadParameter('--theme is missing')
-    else:
-        from ._task import QuestionTheme
-        _do_run(
-            task=_make_bulk_classification_task(
-                QuestionTheme, question, theme, **kwargs),
-            format_input=lambda q: (q.label,),
-            output=output)
+    _do_run(
+        task=_make_bulk_classification_task(
+            QuestionTheme,
+            _do_parse(file, itemization_type, limit),
+            theme,
+            **kwargs),
+        format_input=lambda q: (q.label,),
+        output=output,
+        matrix=matrix)
 
 
-@task.command(name='question-yes/no', help='Runs question yes/no task.')
+@task.command(name='question-yes/no', help='Run question yes/no task.')
 @arg_file
 @opt_cache
 @opt_cache_dir
@@ -527,7 +539,10 @@ def _do_parse(
                     path)  # type: ignore
     it = read()
     for _ in range(max(0, limit or sys.maxsize)):
-        yield next(it)
+        try:
+            yield next(it)
+        except StopIteration:
+            break
 
 
 def _do_run(
@@ -554,13 +569,14 @@ def _do_run(
         assert results.output is not None
         for i, res in enumerate(results.output):
             click.echo('\t'.join(it(i, res)))
-        click.echo()
-        click.echo(results.classification_report(output_dict=False))
-        assert isinstance(results, BulkClassification.Results)
-        if matrix:
-            import matplotlib.pyplot as plt
-            results.confusion_matrix_display()
-            plt.show()
+        if results.has_ground_truth:
+            click.echo()
+            click.echo(results.classification_report(output_dict=False))
+            assert isinstance(results, BulkClassification.Results)
+            if matrix:
+                import matplotlib.pyplot as plt
+                results.confusion_matrix_display()
+                plt.show()
     else:
         raise RuntimeError('should not get here')
 

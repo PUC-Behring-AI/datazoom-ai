@@ -354,9 +354,9 @@ class CensusBR:
                  'path': _DATA_DIR_GOLD
                  / 'common-sense-question-theme1.csv'},
                 {'task': QuestionTheme1,
-                 'name': 'census-br:common-sense-more-themes',
+                 'name': 'census-br:common-sense-17themes',
                  'path': _DATA_DIR_GOLD
-                 / 'common-sense-question-theme1-more-themes.csv'}]):
+                 / 'common-sense-question-theme1-17themes.csv'}]):
 
         @classmethod
         def _of_csv_file_convert(

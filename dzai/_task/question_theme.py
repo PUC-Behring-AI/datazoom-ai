@@ -104,7 +104,7 @@ class QuestionTheme1(
     ) -> dict[str, str]:
         question, label = example.input, example.label
         return {'question': question.to_text(),
-                'themes': str(self.themes),
+                'themes': ', '.join(self.themes),
                 'label': self._text_to_label(label)}
 
     @override
