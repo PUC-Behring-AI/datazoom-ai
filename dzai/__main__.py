@@ -177,10 +177,10 @@ def parse(                      # noqa: D103
         if output:
             fp.close()          # pyright: ignore
 
+
 # ---
 # Task
 # ---
-
 
 @cli.group(help='Task commands.')
 def task() -> None:             # noqa: D103
