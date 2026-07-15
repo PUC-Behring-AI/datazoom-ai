@@ -14,13 +14,12 @@ import re
 
 import pandas
 
-from .._model import Itemization, Variable
+from .._model import Itemization, Question, Variable
 from .._task import (
+    QuestionYesNo1,
     ValuePairMatch1,
     VariablePairMatch1,
     VariableTheme1,
-    VariableYesNo1,
-    VariableYesNoStrict1,
 )
 from .._typing import (
     Any,
@@ -304,10 +303,10 @@ class PNAD_BR:                  # noqa: N801
                 (t, fallback_label) for t in PNAD_BR().variables).extend(
                     ground_truth.pairs())
 
-    class VariableYesNo1GroundTruth(
-            VariableYesNo1.GroundTruth,
+    class QuestionYesNo1GroundTruth(
+            QuestionYesNo1.GroundTruth,
             register=[{
-                'task': VariableYesNo1,
+                'task': QuestionYesNo1,
                 'name': 'pnad-br:common-sense',
                 'path': _DATA_DIR_GOLD
                 / 'common-sense-variable-yes-no1.csv'}]):
@@ -316,32 +315,7 @@ class PNAD_BR:                  # noqa: N801
         def _of_csv_file_convert(
                 cls,
                 row: tuple[Any, ...]
-        ) -> VariableYesNo1.TGroundTruthPair[Variable]:  # pyright: ignore
-            return PNAD_BR().V(row[0]), row[1]
-
-        @classmethod
-        def _of_csv_file_patch_fallback_label(  # pyright: ignore
-                cls,
-                ground_truth: Self,
-                fallback_label: str
-        ) -> Self:
-            return type(ground_truth)(
-                (t, fallback_label) for t in PNAD_BR().variables).extend(
-                    ground_truth.pairs())
-
-    class VariableYesNoStrict1GroundTruth(
-            VariableYesNo1GroundTruth,
-            register=[{
-                'task': VariableYesNoStrict1,
-                'name': 'pnad-br:common-sense',
-                'path': _DATA_DIR_GOLD
-                / 'common-sense-variable-yes-no1-strict.csv'}]):
-
-        @classmethod
-        def _of_csv_file_convert(
-                cls,
-                row: tuple[Any, ...]
-        ) -> VariableYesNoStrict1.TGroundTruthPair[Variable]:  # pyright: ignore
+        ) -> QuestionYesNo1.TGroundTruthPair[Question]:  # pyright: ignore
             return PNAD_BR().V(row[0]), row[1]
 
         @classmethod

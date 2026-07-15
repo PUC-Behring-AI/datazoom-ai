@@ -19,8 +19,6 @@ from .variable_pair_match import (
     VariablePairMatch1,
 )
 from .variable_theme import VariableTheme, VariableTheme1
-from .variable_yes_no import VariableYesNo, VariableYesNo1
-from .variable_yes_no_strict import VariableYesNoStrict, VariableYesNoStrict1
 
 __all__ = (
     'AnswerPairMatch',
@@ -40,8 +38,4 @@ __all__ = (
     'VariablePairMatch1',
     'VariableTheme',
     'VariableTheme1',
-    'VariableYesNo',
-    'VariableYesNo1',
-    'VariableYesNoStrict',
-    'VariableYesNoStrict1',
 )

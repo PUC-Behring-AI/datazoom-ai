@@ -869,6 +869,7 @@ class BulkClassification(
                     self.true_labels,
                     self.predicted_labels,
                     zero_division=kwargs.pop('zero_division', 0.),
+                    output_dict=kwargs.pop('output_dict', True),
                     **kwargs))
 
         def confusion_matrix(self, **kwargs: Any) -> Any:

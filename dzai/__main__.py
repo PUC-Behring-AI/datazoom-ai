@@ -27,6 +27,7 @@ from ._typing import (
     Iterator,
     Sequence,
     TypeVar,
+    cast,
     override,
 )
 
@@ -149,6 +150,29 @@ def task() -> None:             # noqa: D103
     pass
 
 
+class ExamplesSpecParamType(click.ParamType):
+    """Examples spec parameter."""
+
+    name: str = 'examples'
+
+    @override
+    def convert(                # noqa: D102
+            self,
+            value: Any,
+            param: click.Parameter | None,
+            ctx: click.Context | None
+    ) -> int | dict[str, int]:
+        import json
+        try:
+            spec = json.loads(value)
+            if isinstance(spec, dict):
+                return cast(dict[str, int], spec)
+            else:
+                return int(spec)
+        except (TypeError, ValueError):
+            self.fail(f'bad examples spec: {value}')
+
+
 class ModelParamType(click.ParamType):
     """Model parameter."""
 
@@ -196,18 +220,6 @@ arg_question = click.argument(
     type=QuestionParamType(),
     nargs=-1)
 
-opt_ground_truth = click.option(
-    '--ground-truth',
-    type=str,
-    required=False,
-    help='Ground-truth.')
-
-opt_ground_truth_fallback_label = click.option(
-    '--ground-truth-fallback-label',
-    type=str,
-    required=False,
-    help='Ground-truth fallback label.')
-
 arg_question_pair = click.argument(
     'question_pair',
     metavar='QUESTION',
@@ -233,6 +245,13 @@ opt_cache_dir = click.option(
     show_default=True,
     help='Cache directory.')
 
+opt_examples = click.option(
+    '--examples',
+    type=ExamplesSpecParamType(),
+    metavar='SPEC',
+    required=False,
+    help='Examples specification.')
+
 opt_ground_truth = click.option(
     '--ground-truth',
     type=str,
@@ -249,8 +268,13 @@ opt_language = click.option(
     '--language',
     type=click.Choice(['en', 'pt']),
     default='en',
-    show_default=True,
     help='Language.')
+
+opt_limit = click.option(
+    '--limit',
+    type=int,
+    required=False,
+    help='Maximum number of inputs to process.')
 
 opt_model = click.option(
     '--llm',
@@ -415,9 +439,11 @@ def question_theme(             # noqa: D103
 @arg_file
 @opt_cache
 @opt_cache_dir
+@opt_examples
 @opt_ground_truth
 @opt_ground_truth_fallback_label
 @opt_language
+@opt_limit
 @opt_model
 @opt_output
 @opt_seed
@@ -427,12 +453,15 @@ def question_yes_no(            # noqa: D103
         file: Sequence[pathlib.Path],
         output: pathlib.Path | None,
         itemization_type: type[Itemization],
+        limit: int | None,
         **kwargs: Any
 ) -> None:
     from ._task import QuestionYesNo
     _do_run(
         task=_make_bulk_classification_task(
-            QuestionYesNo, _do_parse(file, itemization_type), **kwargs),
+            QuestionYesNo,
+            _do_parse(file, itemization_type, limit),
+            **kwargs),
         format_input=lambda q: (q.label,),
         output=output)
 
@@ -443,6 +472,7 @@ def _make_bulk_classification_task(
         *args: Any,
         **kwargs: Any
 ) -> BulkClassification[T]:
+    examples = kwargs.pop('examples', None)
     ground_truth = kwargs.pop('ground_truth', None)
     ground_truth_fallback_label = kwargs.pop(
         'ground_truth_fallback_label', None)
@@ -452,6 +482,8 @@ def _make_bulk_classification_task(
                 ground_truth,
                 ground_truth_fallback_label)
         kwargs['ground_truth'] = gt
+        if examples:
+            kwargs['examples'] = gt.sample(examples)
     if ground_truth_fallback_label:
         kwargs['ground_truth_fallback_label'] = ground_truth_fallback_label
     return cls(list(input), *args, **kwargs)
@@ -471,14 +503,21 @@ def _load_ground_truth(
 
 def _do_parse(
         paths: Sequence[pathlib.Path],
-        itemization_type: type[Itemization]
+        itemization_type: type[Itemization],
+        limit: int | None = None
 ) -> Iterator[Question]:
-    for path in paths:
-        assert isinstance(path, pathlib.Path), type(path)
-        if path.is_dir():
-            yield from itemization_type.of_markdown_dir(path)  # type: ignore
-        else:
-            yield from itemization_type.of_markdown_file(path)  # type: ignore
+    def read() -> Iterator[Question]:
+        for path in paths:
+            assert isinstance(path, pathlib.Path), type(path)
+            if path.is_dir():
+                yield from itemization_type.of_markdown_dir(
+                    path)  # type: ignore
+            else:
+                yield from itemization_type.of_markdown_file(
+                    path)  # type: ignore
+    it = read()
+    for _ in range(max(0, limit or sys.maxsize)):
+        yield next(it)
 
 
 def _do_run(
@@ -504,6 +543,8 @@ def _do_run(
         assert results.output is not None
         for i, res in enumerate(results.output):
             click.echo('\t'.join(it(i, res)))
+        click.echo()
+        click.echo(results.classification_report(output_dict=False))
     else:
         raise RuntimeError('should not get here')
 
