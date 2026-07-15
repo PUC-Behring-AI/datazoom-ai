@@ -18,24 +18,6 @@ class QuestionTheme1(
         task_name='question-theme1'):
     """Theme test."""
 
-    # This is overwritten in the constructor.
-    labels = ()
-
-    # Themes.
-    themes: tuple[str, ...]
-
-    def __init__(
-            self,
-            input: Question,
-            themes: Sequence[str],
-            **kwargs: Any
-    ) -> None:
-        super().__init__(input=input, **kwargs)
-        if not themes:
-            raise ValueError('themes must not be empty')
-        self.themes = tuple(themes)
-        self.labels = self.themes  # type: ignore
-
     class GroundTruth(Classification.GroundTruth[Question]):
 
         @override
@@ -78,6 +60,24 @@ class QuestionTheme1(
                 super().digest(),
                 self.question.to_json(),
                 self.themes)
+
+    # This is overwritten in the constructor.
+    labels = ()
+
+    # Themes.
+    themes: tuple[str, ...]
+
+    def __init__(
+            self,
+            input: Question,
+            themes: Sequence[str],
+            **kwargs: Any
+    ) -> None:
+        super().__init__(input=input, **kwargs)
+        if not themes:
+            raise ValueError('themes must not be empty')
+        self.themes = tuple(themes)
+        self.labels = self.themes  # type: ignore
 
     def _text_to_label(self, text: str) -> str:
         predicted_label = text.strip().lower()

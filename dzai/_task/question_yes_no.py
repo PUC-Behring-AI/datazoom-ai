@@ -9,16 +9,15 @@ import pandas
 
 from .._model import Question
 from .._typing import Any, Iterator, Self, override
-from .classification import BooleanClassification as C
-from .classification import BulkClassification as BulkC
+from .classification import BooleanClassification, BulkClassification
 
 
 class QuestionYesNo1(
-        C[Question],
+        BooleanClassification[Question],
         task_name='question-yes-no1'):
     """Yes/no test."""
 
-    class GroundTruth(C.GroundTruth[Question]):
+    class GroundTruth(BooleanClassification.GroundTruth[Question]):
 
         @override
         def to_dataframe(self) -> pandas.DataFrame:
@@ -31,7 +30,7 @@ class QuestionYesNo1(
             return pandas.DataFrame(list(it()))
 
     @dataclasses.dataclass(kw_only=True)
-    class Results(C.Results):
+    class Results(BooleanClassification.Results):
 
         #: Question.
         question: Question
@@ -52,7 +51,8 @@ class QuestionYesNo1(
         @override
         def digest(self) -> str:
             return self._hexdigest(
-                super().digest(), self.question.to_json())
+                super().digest(),
+                self.question.to_json())
 
     @override
     def _generate_llm_input(self) -> str:
@@ -63,33 +63,34 @@ class QuestionYesNo1(
 
     def _generate_llm_input_format_example(
             self,
-            example: C.GroundTruthPair[Question]
+            example: BooleanClassification.GroundTruthPair[Question]
     ) -> dict[str, str]:
         question, label = example.input, example.label
         return {'question': question.to_text(),
                 'label': self._label_to_text(label).upper()}
 
     @override
-    def _make_results(self, **kwargs: Any) -> C.Results:
+    def _make_results(self, **kwargs: Any) -> BooleanClassification.Results:
         return super()._make_results(
-            question=self.input, **kwargs)
+            question=self.input,
+            **kwargs)
 
 
 class QuestionYesNo(
-        BulkC[Question],
+        BulkClassification[Question],
         task_name='question-yes-no',
         subtask_class=QuestionYesNo1):
     """Yes/no test (bulk)."""
 
     @dataclasses.dataclass(kw_only=True)
     class Results(
-            BulkC.Results,
+            BulkClassification.Results,
             subtask_results_class=QuestionYesNo1.Results):
 
         @override
         def _to_dataframe(
                 self,
-                results: C.Results
+                results: BooleanClassification.Results
         ) -> Iterator[tuple[str, Any]]:
             assert isinstance(results, QuestionYesNo1.Results)
             yield 'question_label', results.question.label,
