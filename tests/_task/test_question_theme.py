@@ -57,8 +57,6 @@ class Test(unittest.TestCase):
         self.assertGreaterEqual(res.output_tokens, 0)
         self.assertGreaterEqual(res.total_tokens, 0)
         self.assertEqual(len(res.predicted_labels), 3)
-        # print(res.labels)
-        # print(task._get_subtask_class().labels)
         self.assertEqual(len(res.predicted_indices), 3)
         self.assertTrue(all(x in res.labels for x in res.predicted_labels))
         self.assertEqual(len(res.true_labels), 3)

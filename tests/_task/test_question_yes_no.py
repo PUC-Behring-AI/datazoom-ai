@@ -24,8 +24,7 @@ class Test(unittest.TestCase):
             ground_truth=[
                 (q1, 'yes'),
                 (q2, 'yes'),
-                (q3, 'no'),
-            ],
+                (q3, 'no')],
             examples=examples,
             temperature=0.,
             seed=0)
