@@ -10,6 +10,7 @@ import logging
 import os
 import pathlib
 import pprint
+import random
 import sys
 
 import click
@@ -540,7 +541,8 @@ def _make_bulk_classification_task(
                 ground_truth_fallback_label)
         kwargs['ground_truth'] = gt
         if examples:
-            kwargs['examples'] = gt.sample(examples)
+            kwargs['examples'] = gt.sample(
+                examples, rng=random.Random(kwargs.get('seed', 0)))
     if ground_truth_fallback_label:
         kwargs['ground_truth_fallback_label'] = ground_truth_fallback_label
     return cls(list(input), *args, **kwargs)

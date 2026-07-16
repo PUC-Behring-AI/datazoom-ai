@@ -259,44 +259,54 @@ class Classification(
         def sample(
                 self,
                 spec: int | Mapping[TLabel, int] = 1,
-                exclude: Callable[[T], bool] | None = None
+                exclude: Callable[[T], bool] | None = None,
+                rng: random.Random | None = None
         ) -> Classification.GroundTruth[T]:
             """Gets a random sample of ground-truth pairs."""
+            rng = cast(random.Random, rng or random)
+
             def it() -> Iterator[tuple[T, Label]]:
                 items = [x for x in self._map.items()
                          if not (exclude and exclude(x[0]))]
+                items.sort()
                 if isinstance(spec, int):
-                    yield from random.sample(items, spec)
+                    yield from rng.sample(items, spec)
                 else:
                     for label, size in spec.items():
                         population = [x for x in items if x[1] == label]
                         if len(population) < size:
                             raise ValueError(
                                 f'not enough pairs with label: {label}')
-                        yield from random.sample(population, size)
+                        yield from rng.sample(population, size)
             res = list(map(self.ground_truth_pair_class.check, it()))
-            random.shuffle(res)
+            rng.shuffle(res)
             return type(self)(res)
 
         def disjoint_samples(
                 self,
-                specs: Iterable[int | Mapping[TLabel, int]] = (1,)
+                specs: Iterable[int | Mapping[TLabel, int]] = (1,),
+                rng: random.Random | None = None
         ) -> Sequence[Classification.GroundTruth[T]]:
             """Gets disjoint random samples of ground-truth pairs."""
             def it() -> Iterator[Classification.GroundTruth[T]]:
                 seen: set[T] = set()
                 for spec in specs:
-                    sample = self.sample(spec, exclude=seen.__contains__)
+                    sample = self.sample(
+                        spec, exclude=seen.__contains__, rng=rng)
                     yield sample
                     seen.update(sample.keys())
             return list(it())
 
-        def shrink(self, size: int) -> Classification.GroundTruth[T]:
+        def shrink(
+                self,
+                size: int,
+                rng: random.Random | None = None
+        ) -> Classification.GroundTruth[T]:
             """Shrinks ground-truth trying to keep label proportions."""
             assert size < len(self)
             return self.sample(
                 {label: round(size * p) for label, p in
-                 self.label_proportions().items()})
+                 self.label_proportions().items()}, rng=rng)
 
     #: Type alias for ground-truth map coercible values.
     TGroundTruth: TypeAlias = Mapping[T, Label] | Iterable[TGroundTruthPair[T]]

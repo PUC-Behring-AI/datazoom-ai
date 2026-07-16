@@ -106,7 +106,8 @@ class QuestionTheme(
             input: Question,
             **kwargs: Any
     ) -> Classification[Question]:
-        return super()._make_subtask(input=input, themes=self.themes, **kwargs)
+        return super()._make_subtask(
+            input=input, themes=self.themes, **kwargs)
 
     @override
     def _post_run(
