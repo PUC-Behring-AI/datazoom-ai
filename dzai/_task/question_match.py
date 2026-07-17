@@ -8,30 +8,30 @@ import itertools
 
 import pandas
 
-from .._model import Variable
+from .._model import Question
 from .._typing import Any, Iterable, Iterator, Self, override
 from .classification import BooleanClassification, BulkClassification
 
 
-class VariablePairMatch1(
-        BooleanClassification[tuple[Variable, Variable]],
-        task_name='variable-pair-match1'):
-    """Variable pair match."""
+class QuestionMatch1(
+        BooleanClassification[tuple[Question, Question]],
+        task_name='question-match1'):
+    """Question match."""
 
     @dataclasses.dataclass(frozen=True)
     class GroundTruthPair(BooleanClassification.GroundTruthPair[
-            tuple[Variable, Variable]]):
+            tuple[Question, Question]]):
 
         @classmethod
         @override
         def normalize_input(
                 cls,
-                input: tuple[Variable, Variable]
-        ) -> tuple[Variable, Variable]:
+                input: tuple[Question, Question]
+        ) -> tuple[Question, Question]:
             return tuple(sorted(input))  # type: ignore
 
     class GroundTruth(
-            BooleanClassification.GroundTruth[tuple[Variable, Variable]],
+            BooleanClassification.GroundTruth[tuple[Question, Question]],
             ground_truth_pair_class=GroundTruthPair):
 
         @override
@@ -48,20 +48,20 @@ class VariablePairMatch1(
 
     @dataclasses.dataclass(kw_only=True)
     class Results(BooleanClassification.Results):
-        """Variable pair match results."""
+        """Question pair match results."""
 
-        #: Left variable.
-        left: Variable
+        #: Left question.
+        left: Question
 
-        #: Right variable.
-        right: Variable
+        #: Right question.
+        right: Question
 
         @classmethod
         @override
         def _of_kwargs(cls, /, **kwargs: Any) -> Self:
             return super()._of_kwargs(
-                left=Variable.of_dict(kwargs.pop('left')),
-                right=Variable.of_dict(kwargs.pop('right')),
+                left=Question.of_dict(kwargs.pop('left')),
+                right=Question.of_dict(kwargs.pop('right')),
                 **kwargs)
 
         @override
@@ -74,7 +74,9 @@ class VariablePairMatch1(
         @override
         def digest(self) -> str:
             return self._hexdigest(
-                super().digest(), self.left.to_json(), self.right.to_json())
+                super().digest(),
+                self.left.to_json(),
+                self.right.to_json())
 
     @override
     def _generate_llm_input(self) -> str:
@@ -87,7 +89,7 @@ class VariablePairMatch1(
     def _generate_llm_input_format_example(
             self,
             example: BooleanClassification.GroundTruthPair[
-                tuple[Variable, Variable]]
+                tuple[Question, Question]]
     ) -> dict[str, str]:
         (left, right), label = example.input, example.label
         return {'left': left.to_text(),
@@ -102,44 +104,42 @@ class VariablePairMatch1(
             **kwargs)
 
 
-class VariablePairMatch(
-        BulkClassification[tuple[Variable, Variable]],
-        task_name='variable-pair-match',
-        subtask_class=VariablePairMatch1):
-    """Variable pair match (bulk)."""
+class QuestionMatch(
+        BulkClassification[tuple[Question, Question]],
+        task_name='question-match',
+        subtask_class=QuestionMatch1):
+    """Question match (bulk)."""
 
     @dataclasses.dataclass(kw_only=True)
     class Results(
             BulkClassification.Results,
-            subtask_results_class=VariablePairMatch1.Results):
+            subtask_results_class=QuestionMatch1.Results):
 
         @override
         def _to_dataframe(
                 self,
                 results: BooleanClassification.Results
         ) -> Iterator[tuple[str, Any]]:
-            assert isinstance(results, VariablePairMatch1.Results)
+            assert isinstance(results, QuestionMatch1.Results)
             yield 'left_label', results.left.label,
             yield 'right_label', results.right.label,
             yield 'left_text', results.left.to_text()
             yield 'right_text', results.right.to_text()
 
-
-class PairwiseVariableMatch(
-        VariablePairMatch,
-        task_name='pairwise-variable-match'):
-    """Pairwise variable match (bulk)."""
-
-    def __init__(
-            self,
-            input: Iterable[Iterable[Variable]],
+    @classmethod
+    def of_pairwise_combination(
+            cls,
+            input: Iterable[Iterable[Question]],
+            *args: Any,
             **kwargs: Any
-    ) -> None:
-        super().__init__(list(self._iterate_pairs(input)), **kwargs)
+    ) -> Self:
+        """Creates task from pairwise combination of questions in input."""
+        return cls(list(cls._iterate_pairs(input)), *args, **kwargs)
 
+    @classmethod
     def _iterate_pairs(
-            self,
-            input: Iterable[Iterable[Variable]]
-    ) -> Iterator[tuple[Variable, Variable]]:
-        for (x, y) in itertools.combinations(input, 2):
+            cls,
+            input: Iterable[Iterable[Question]]
+    ) -> Iterator[tuple[Question, Question]]:
+        for x, y in itertools.combinations(input, 2):
             yield from itertools.product(x, y)

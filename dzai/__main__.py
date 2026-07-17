@@ -420,7 +420,7 @@ def answer_pair_match(          # noqa: D103
 @opt_seed
 @opt_temperature
 @opt_type
-def question_pair_match(        # noqa: D103
+def question_match(        # noqa: D103
         file: Sequence[pathlib.Path],
         dry_run: bool,
         limit: int | None,
@@ -429,13 +429,13 @@ def question_pair_match(        # noqa: D103
         type_: type[Itemization],
         **kwargs: Any
 ) -> None:
-    from ._task import QuestionPairMatch
+    from ._task import QuestionMatch
     input = map(functools.partial(
         _do_parse, type_=type_, limit=limit), ((f,) for f in file))
     _do_run(
         task=_make_bulk_classification_task(
-            constr=QuestionPairMatch.of_pairwise_combination,
-            cls=QuestionPairMatch,
+            constr=QuestionMatch.of_pairwise_combination,
+            cls=QuestionMatch,
             input=input,
             **kwargs),
         dry_run=dry_run,

@@ -16,10 +16,10 @@ import pandas
 
 from .._model import Itemization, Question, Variable
 from .._task import (
+    QuestionMatch1,
     QuestionTheme1,
     QuestionYesNo1,
     ValuePairMatch1,
-    VariablePairMatch1,
 )
 from .._typing import (
     Any,
@@ -211,13 +211,13 @@ class PNAD_BR:                  # noqa: N801
         """The 1981 variables."""
         return set(self.variables_by_year[1981])
 
-    class VariablePairMatch1GroundTruth(
-            VariablePairMatch1.GroundTruth,
+    class QuestionMatch1GroundTruth(
+            QuestionMatch1.GroundTruth,
             register=[{
-                'task': VariablePairMatch1,
+                'task': QuestionMatch1,
                 'name': 'pnad-br:common-sense',
                 'path': _DATA_DIR_GOLD
-                / 'common-sense-variable-pair-match1.csv'}]):
+                / 'common-sense-variable-match1.csv'}]):
 
         @classmethod
         def _of_csv_file_patch_fallback_label(  # pyright: ignore
@@ -239,8 +239,8 @@ class PNAD_BR:                  # noqa: N801
         def _of_csv_file_convert(
                 cls,
                 row: tuple[Any, ...]
-        ) -> VariablePairMatch1.TGroundTruthPair[  # pyright: ignore
-            tuple[Variable, Variable]]:
+        ) -> QuestionMatch1.TGroundTruthPair[  # pyright: ignore
+            tuple[Question, Question]]:
             pnad = PNAD_BR()
             return (pnad.V(row[0]), pnad.V(row[1])), row[2]
 

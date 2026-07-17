@@ -17,7 +17,7 @@ import pandas
 from .._model import Itemization, Question, Variable
 from .._task import (
     AnswerPairMatch1,
-    QuestionPairMatch1,
+    QuestionMatch1,
     QuestionTheme1,
     QuestionYesNo1,
 )
@@ -313,13 +313,13 @@ class CensusBR:
             return ((census.A(row[0]), census.A(row[1])),
                     AnswerPairMatch1.Label(row[2]))
 
-    class QuestionPairMatch1GroundTruth(
-            QuestionPairMatch1.GroundTruth,
+    class QuestionMatch1GroundTruth(
+            QuestionMatch1.GroundTruth,
             register=[{
-                'task': QuestionPairMatch1,
+                'task': QuestionMatch1,
                 'name': 'census-br:common-sense',
                 'path': _DATA_DIR_GOLD
-                / 'common-sense-question-pair-match1.csv'}]):
+                / 'common-sense-question-match1.csv'}]):
 
         @classmethod
         def _of_csv_file_patch_fallback_label(  # pyright: ignore
@@ -341,7 +341,7 @@ class CensusBR:
         def _of_csv_file_convert(
                 cls,
                 row: tuple[Any, ...]
-        ) -> QuestionPairMatch1.TGroundTruthPair[  # pyright: ignore
+        ) -> QuestionMatch1.TGroundTruthPair[  # pyright: ignore
                 tuple[Question, Question]]:
             census = CensusBR()
             return (census.Q(row[0]), census.Q(row[1])), row[2]

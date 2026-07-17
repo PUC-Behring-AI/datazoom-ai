@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import unittest
 
-from dzai import QuestionPairMatch1
+from dzai import QuestionMatch1
 from dzai.census_br import CensusBR
 
 
@@ -13,7 +13,7 @@ class Test(unittest.TestCase):
 
     def test_run(self) -> None:
         census = CensusBR()
-        task = QuestionPairMatch1(
+        task = QuestionMatch1(
             (census.Q('1991.2.8'), census.Q('2022.3.01')),
             examples=None,
             language='pt',
@@ -21,7 +21,7 @@ class Test(unittest.TestCase):
             temperature=0.,
             seed=0)
         res = task.run()
-        assert isinstance(res, QuestionPairMatch1.Results)
+        assert isinstance(res, QuestionMatch1.Results)
         # We assume the run was successful (error is None).
         self.assertIsNotNone(res.output)
         self.assertIsNone(res.error)
