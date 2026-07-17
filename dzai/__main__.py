@@ -297,6 +297,12 @@ opt_cache_dir = click.option(
     show_default=True,
     help='Cache directory.')
 
+opt_dry_run = click.option(
+    '--dry-run',
+    is_flag=True,
+    default=False,
+    help='Dry run.')
+
 opt_examples = click.option(
     '--examples',
     type=ExamplesSpecParamType(),
@@ -402,6 +408,7 @@ def answer_pair_match(          # noqa: D103
 @arg_file
 @opt_cache
 @opt_cache_dir
+@opt_dry_run
 @opt_examples
 @opt_ground_truth
 @opt_ground_truth_fallback_label
@@ -415,6 +422,7 @@ def answer_pair_match(          # noqa: D103
 @opt_type
 def question_pair_match(        # noqa: D103
         file: Sequence[pathlib.Path],
+        dry_run: bool,
         limit: int | None,
         matrix: bool,
         output: pathlib.Path | None,
@@ -430,6 +438,7 @@ def question_pair_match(        # noqa: D103
             cls=QuestionPairMatch,
             input=input,
             **kwargs),
+        dry_run=dry_run,
         format_input=lambda t: (t[0].label, t[1].label),
         output=output,
         matrix=matrix)
@@ -439,6 +448,7 @@ def question_pair_match(        # noqa: D103
 @arg_file
 @opt_cache
 @opt_cache_dir
+@opt_dry_run
 @opt_examples
 @opt_ground_truth
 @opt_ground_truth_fallback_label
@@ -453,6 +463,7 @@ def question_pair_match(        # noqa: D103
 @opt_type
 def question_theme(             # noqa: D103
         file: Sequence[pathlib.Path],
+        dry_run: bool | None,
         limit: int | None,
         matrix: bool,
         output: pathlib.Path | None,
@@ -468,6 +479,7 @@ def question_theme(             # noqa: D103
             input=_do_parse(file, type_, limit),
             themes=themes,
             **kwargs),
+        dry_run=dry_run,
         format_input=lambda q: (q.label,),
         output=output,
         matrix=matrix)
@@ -477,6 +489,7 @@ def question_theme(             # noqa: D103
 @arg_file
 @opt_cache
 @opt_cache_dir
+@opt_dry_run
 @opt_examples
 @opt_ground_truth
 @opt_ground_truth_fallback_label
@@ -490,6 +503,7 @@ def question_theme(             # noqa: D103
 @opt_type
 def question_yes_no(            # noqa: D103
         file: Sequence[pathlib.Path],
+        dry_run: bool | None,
         limit: int | None,
         matrix: bool,
         output: pathlib.Path | None,
@@ -503,6 +517,7 @@ def question_yes_no(            # noqa: D103
             cls=QuestionYesNo,
             input=_do_parse(file, type_, limit),
             **kwargs),
+        dry_run=dry_run,
         format_input=lambda q: (q.label,),
         output=output,
         matrix=matrix)
@@ -567,10 +582,17 @@ def _do_parse(
 
 def _do_run(
         task: BulkClassification[T],
+        dry_run: bool | None = None,
         format_input: Callable[[T], Iterable[str]] | None = None,
         output: pathlib.Path | None = None,
         matrix: bool | None = None
 ) -> None:
+    if dry_run:
+        assert format_input is not None
+        for i, entry in enumerate(task.input, 1):
+            input = '\t'.join(format_input(entry))
+            click.echo(f'{i}\t{input}')
+        return
     results = task.run()
     if output:
         if str(output) == '-':
