@@ -351,8 +351,7 @@ class Classification(
             return self._hexdigest(
                 self.model_dump,
                 self.language,
-                self.prompt,
-                self.true_label)
+                self.prompt)
 
         @property
         def _mmd(self) -> dict[str, dict[str, Any]]:

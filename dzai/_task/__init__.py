@@ -4,11 +4,7 @@
 from __future__ import annotations
 
 from .answer_pair_match import AnswerPairMatch, AnswerPairMatch1
-from .question_pair_match import (
-    PairwiseQuestionMatch,
-    QuestionPairMatch,
-    QuestionPairMatch1,
-)
+from .question_pair_match import QuestionPairMatch, QuestionPairMatch1
 from .question_theme import QuestionTheme, QuestionTheme1
 from .question_yes_no import QuestionYesNo, QuestionYesNo1
 from .task import Task
@@ -22,7 +18,6 @@ from .variable_pair_match import (
 __all__ = (
     'AnswerPairMatch',
     'AnswerPairMatch1',
-    'PairwiseQuestionMatch',
     'PairwiseVariableMatch',
     'QuestionPairMatch',
     'QuestionPairMatch1',

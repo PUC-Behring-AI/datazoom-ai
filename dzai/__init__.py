@@ -11,7 +11,6 @@ from ._model import Itemization, Object, Question, Variable
 from ._task import (
     AnswerPairMatch,
     AnswerPairMatch1,
-    PairwiseQuestionMatch,
     QuestionPairMatch,
     QuestionPairMatch1,
     QuestionTheme,
@@ -34,7 +33,6 @@ __all__ = (
     'AnswerPairMatch1',
     'Itemization',
     'Object',
-    'PairwiseQuestionMatch',
     'Question',
     'QuestionPairMatch',
     'QuestionPairMatch1',

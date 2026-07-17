@@ -10,17 +10,17 @@ import pandas
 
 from .._model import Question
 from .._typing import Any, Iterable, Iterator, Self, override
-from .classification import BooleanClassification as C
-from .classification import BulkClassification as BulkC
+from .classification import BooleanClassification, BulkClassification
 
 
 class QuestionPairMatch1(
-        C[tuple[Question, Question]],
+        BooleanClassification[tuple[Question, Question]],
         task_name='question-pair-match1'):
-    """Question pair match."""
+    """Question match."""
 
     @dataclasses.dataclass(frozen=True)
-    class GroundTruthPair(C.GroundTruthPair[tuple[Question, Question]]):
+    class GroundTruthPair(BooleanClassification.GroundTruthPair[
+            tuple[Question, Question]]):
 
         @classmethod
         @override
@@ -31,7 +31,7 @@ class QuestionPairMatch1(
             return tuple(sorted(input))  # type: ignore
 
     class GroundTruth(
-            C.GroundTruth[tuple[Question, Question]],
+            BooleanClassification.GroundTruth[tuple[Question, Question]],
             ground_truth_pair_class=GroundTruthPair):
 
         @override
@@ -47,7 +47,7 @@ class QuestionPairMatch1(
             return pandas.DataFrame(list(it()))
 
     @dataclasses.dataclass(kw_only=True)
-    class Results(C.Results):
+    class Results(BooleanClassification.Results):
         """Question pair match results."""
 
         #: Left question.
@@ -74,7 +74,9 @@ class QuestionPairMatch1(
         @override
         def digest(self) -> str:
             return self._hexdigest(
-                super().digest(), self.left.to_json(), self.right.to_json())
+                super().digest(),
+                self.left.to_json(),
+                self.right.to_json())
 
     @override
     def _generate_llm_input(self) -> str:
@@ -86,7 +88,8 @@ class QuestionPairMatch1(
 
     def _generate_llm_input_format_example(
             self,
-            example: C.GroundTruthPair[tuple[Question, Question]]
+            example: BooleanClassification.GroundTruthPair[
+                tuple[Question, Question]]
     ) -> dict[str, str]:
         (left, right), label = example.input, example.label
         return {'left': left.to_text(),
@@ -94,7 +97,7 @@ class QuestionPairMatch1(
                 'label': self._label_to_text(label).upper()}
 
     @override
-    def _make_results(self, **kwargs: Any) -> C.Results:
+    def _make_results(self, **kwargs: Any) -> BooleanClassification.Results:
         return super()._make_results(
             left=self.input[0],
             right=self.input[1],
@@ -102,20 +105,20 @@ class QuestionPairMatch1(
 
 
 class QuestionPairMatch(
-        BulkC[tuple[Question, Question]],
+        BulkClassification[tuple[Question, Question]],
         task_name='question-pair-match',
         subtask_class=QuestionPairMatch1):
-    """Question pair match (bulk)."""
+    """Question match (bulk)."""
 
     @dataclasses.dataclass(kw_only=True)
     class Results(
-            BulkC.Results,
+            BulkClassification.Results,
             subtask_results_class=QuestionPairMatch1.Results):
 
         @override
         def _to_dataframe(
                 self,
-                results: C.Results
+                results: BooleanClassification.Results
         ) -> Iterator[tuple[str, Any]]:
             assert isinstance(results, QuestionPairMatch1.Results)
             yield 'left_label', results.left.label,
@@ -123,22 +126,20 @@ class QuestionPairMatch(
             yield 'left_text', results.left.to_text()
             yield 'right_text', results.right.to_text()
 
-
-class PairwiseQuestionMatch(
-        QuestionPairMatch,
-        task_name='pairwise-question-match'):
-    """Pairwise question match (bulk)."""
-
-    def __init__(
-            self,
+    @classmethod
+    def of_pairwise_combination(
+            cls,
             input: Iterable[Iterable[Question]],
+            *args: Any,
             **kwargs: Any
-    ) -> None:
-        super().__init__(list(self._iterate_pairs(input)), **kwargs)
+    ) -> Self:
+        """Creates task from pairwise combination of questions in input."""
+        return cls(list(cls._iterate_pairs(input)), *args, **kwargs)
 
+    @classmethod
     def _iterate_pairs(
-            self,
+            cls,
             input: Iterable[Iterable[Question]]
     ) -> Iterator[tuple[Question, Question]]:
-        for (x, y) in itertools.combinations(input, 2):
+        for x, y in itertools.combinations(input, 2):
             yield from itertools.product(x, y)

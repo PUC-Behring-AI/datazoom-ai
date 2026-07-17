@@ -5,7 +5,7 @@
 
 from __future__ import annotations
 
-import itertools
+import functools
 import logging
 import os
 import pathlib
@@ -32,6 +32,7 @@ from ._typing import (
     override,
 )
 
+S = TypeVar('S')
 T = TypeVar('T')
 
 logging.basicConfig()
@@ -394,63 +395,44 @@ def answer_pair_match(          # noqa: D103
         output: pathlib.Path | None,
         **kwargs: Any
 ) -> None:
-    from ._task import AnswerPairMatch
-    if not question:
-        raise click.BadArgumentUsage('no question')
-    if len(question) % 2 != 0:
-        raise click.BadArgumentUsage(
-            f'odd number of questions: {len(question)}')
-    question_pairs = list(_iterate_question_pairs(question))
-    answers_pairs = list(itertools.chain(
-        *[itertools.product(p.items, q.items) for p, q in question_pairs]))
-    _do_run(
-        task=_make_bulk_classification_task(
-            AnswerPairMatch, answers_pairs, **kwargs),  # pyright: ignore
-        format_input=lambda t: (
-            f'{t[0].parent.label}({t[0].label})',  # pyright: ignore
-            f'{t[1].parent.label}({t[1].label})'),  # pyright: ignore
-        output=output)
+    raise NotImplementedError
 
 
 @task.command(help='Runs question pair match task.')
-@arg_question
+@arg_file
+@opt_cache
+@opt_cache_dir
+@opt_examples
 @opt_ground_truth
 @opt_ground_truth_fallback_label
 @opt_language
+@opt_limit
+@opt_matrix
 @opt_model
 @opt_output
 @opt_seed
 @opt_temperature
+@opt_type
 def question_pair_match(        # noqa: D103
-        question: Sequence[Question],
+        file: Sequence[pathlib.Path],
+        limit: int | None,
+        matrix: bool,
         output: pathlib.Path | None,
+        type_: type[Itemization],
         **kwargs: Any
 ) -> None:
     from ._task import QuestionPairMatch
-    if not question:
-        raise click.BadArgumentUsage('no question')
-    if len(question) % 2 != 0:
-        raise click.BadArgumentUsage(
-            f'odd number of questions: {len(question)}')
+    input = map(functools.partial(
+        _do_parse, type_=type_, limit=limit), ((f,) for f in file))
     _do_run(
         task=_make_bulk_classification_task(
-            QuestionPairMatch,
-            list(_iterate_question_pairs(question)),
+            constr=QuestionPairMatch.of_pairwise_combination,
+            cls=QuestionPairMatch,
+            input=input,
             **kwargs),
         format_input=lambda t: (t[0].label, t[1].label),
-        output=output)
-
-
-def _iterate_question_pairs(
-        question: Sequence[Question]
-) -> Iterator[tuple[Question, Question]]:
-    assert len(question) % 2 == 0
-    it = iter(question)
-    while True:
-        try:
-            yield next(it), next(it)
-        except StopIteration:
-            break
+        output=output,
+        matrix=matrix)
 
 
 @task.command(help='Run question theme task.')
@@ -481,16 +463,17 @@ def question_theme(             # noqa: D103
     from ._task import QuestionTheme
     _do_run(
         task=_make_bulk_classification_task(
-            QuestionTheme,
-            _do_parse(file, type_, limit),
-            themes,
+            constr=QuestionTheme,
+            cls=QuestionTheme,
+            input=_do_parse(file, type_, limit),
+            themes=themes,
             **kwargs),
         format_input=lambda q: (q.label,),
         output=output,
         matrix=matrix)
 
 
-@task.command(name='question-yes/no', help='Run question yes/no task.')
+@task.command(name='question-yes-no', help='Run question yes/no task.')
 @arg_file
 @opt_cache
 @opt_cache_dir
@@ -516,8 +499,9 @@ def question_yes_no(            # noqa: D103
     from ._task import QuestionYesNo
     _do_run(
         task=_make_bulk_classification_task(
-            QuestionYesNo,
-            _do_parse(file, type_, limit),
+            constr=QuestionYesNo,
+            cls=QuestionYesNo,
+            input=_do_parse(file, type_, limit),
             **kwargs),
         format_input=lambda q: (q.label,),
         output=output,
@@ -525,8 +509,9 @@ def question_yes_no(            # noqa: D103
 
 
 def _make_bulk_classification_task(
+        constr: Callable[..., BulkClassification[T]],
         cls: type[BulkClassification[T]],
-        input: Iterable[T],
+        input: Iterable[S],
         *args: Any,
         **kwargs: Any
 ) -> BulkClassification[T]:
@@ -545,7 +530,7 @@ def _make_bulk_classification_task(
                 examples, rng=random.Random(kwargs.get('seed', 0)))
     if ground_truth_fallback_label:
         kwargs['ground_truth_fallback_label'] = ground_truth_fallback_label
-    return cls(list(input), *args, **kwargs)
+    return constr(list(input), *args, **kwargs)
 
 
 def _load_ground_truth(
