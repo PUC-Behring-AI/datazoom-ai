@@ -575,7 +575,7 @@ class Classification(
             **kwargs)
 
     @override
-    def _run(self, results: Task.Results[Label]) -> Task.Results[Label]:
+    def _run(self, results: Any) -> Results:
         assert isinstance(results, Classification.Results)
         assert results.prompt is not None
         message = self._llm.invoke(self._pre_invoke(results.prompt))
@@ -1000,16 +1000,13 @@ class BulkClassification(
             **kwargs)
 
     @override
-    def _run(
-            self,
-            results: Task.Results[Sequence[Classification.Results]]
-    ) -> Task.Results[Sequence[Classification.Results]]:
+    def _run(self, results: Any) -> Results:
         try:
             import tqdm
-            progress: Callable[[Any], Any] =\
-                (lambda x: tqdm.tqdm(list(x)))
+            progress: Callable[[Any], Any] = (lambda x: tqdm.tqdm(list(x)))
         except ImportError:
             progress = (lambda x: x)
+        assert isinstance(results, BulkClassification.Results)
         assert results.output is None
         results.output = []
         for input in progress(self.input):

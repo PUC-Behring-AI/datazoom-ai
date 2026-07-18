@@ -163,7 +163,7 @@ class Task(Generic[TInput, TOutput]):
             return results
 
     @abc.abstractmethod
-    def _run(self, results: Results[TOutput]) -> Results[TOutput]:
+    def _run(self, results: Any) -> Results[TOutput]:
         raise NotImplementedError
 
     def _pre_run(self, results: Results[TOutput]) -> Results[TOutput]:

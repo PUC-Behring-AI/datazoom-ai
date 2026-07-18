@@ -4,16 +4,18 @@
 from __future__ import annotations
 
 import dataclasses
-import functools
 import itertools
+import logging
 
 import pandas
 
 from .._model import Question
-from .._typing import Any, Callable, Iterable, Iterator, Self, override
+from .._typing import Any, Callable, Final, Iterable, Iterator, Self, override
 from .classification import BooleanClassification, BulkClassification
 from .question_theme import QuestionTheme1
 from .question_yes_no import QuestionYesNo1
+
+_logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
 class QuestionMatch1(
@@ -59,11 +61,17 @@ class QuestionMatch1(
         #: Right question.
         right: Question
 
-        #: Left question yes/no results.
+        #: Left question yes/no test results.
         yes_no_left: QuestionYesNo1.Results | None = None
 
-        #: Right question yes/no results.
+        #: Right question yes/no test results.
         yes_no_right: QuestionYesNo1.Results | None = None
+
+        #: Left question theme test results.
+        theme_left: QuestionTheme1.Results | None = None
+
+        #: Right question theme test results.
+        theme_right: QuestionTheme1.Results | None = None
 
         @classmethod
         @override
@@ -71,6 +79,12 @@ class QuestionMatch1(
             return super()._of_kwargs(
                 left=Question.of_dict(kwargs.pop('left')),
                 right=Question.of_dict(kwargs.pop('right')),
+                theme_left=(
+                    QuestionTheme1.Results.of_dict(kwargs.pop('theme_left'))
+                    if 'theme_left' in kwargs else None),
+                theme_right=(
+                    QuestionTheme1.Results.of_dict(kwargs.pop('theme_right'))
+                    if 'theme_right' in kwargs else None),
                 yes_no_left=(
                     QuestionYesNo1.Results.of_dict(kwargs.pop('yes_no_left'))
                     if 'yes_no_left' in kwargs else None),
@@ -84,6 +98,12 @@ class QuestionMatch1(
             t = super().to_dict()
             t['left'] = self.left.to_dict()
             t['right'] = self.right.to_dict()
+            t['theme_left'] = (
+                self.theme_left.to_dict()
+                if self.theme_left is not None else None)
+            t['theme_right'] = (
+                self.theme_right.to_dict()
+                if self.theme_right is not None else None)
             t['yes_no_left'] = (
                 self.yes_no_left.to_dict()
                 if self.yes_no_left is not None else None)
@@ -98,6 +118,10 @@ class QuestionMatch1(
                 super().digest(),
                 self.left.to_json(),
                 self.right.to_json(),
+                (self.theme_left.to_json()
+                 if self.theme_left is not None else None),
+                (self.theme_right.to_json()
+                 if self.theme_right is not None else None),
                 (self.yes_no_left.to_json()
                  if self.yes_no_left is not None else None),
                 (self.yes_no_right.to_json()
@@ -107,32 +131,26 @@ class QuestionMatch1(
     theme_task_constr: Callable[..., QuestionTheme1] | None
 
     # Yes/no task constructor.
-    yes_no_constr: Callable[..., QuestionYesNo1] | None
+    yes_no_task_constr: Callable[..., QuestionYesNo1] | None
 
     def __init__(
             self,
             input: tuple[Question, Question],
-            theme_test: Callable[..., QuestionTheme1] | bool | None = None,
-            yes_no_test: Callable[..., QuestionYesNo1] | bool | None = None,
+            theme_test: Callable[..., QuestionTheme1] | None = None,
+            yes_no_test: Callable[..., QuestionYesNo1] | None = None,
             **kwargs: Any
     ) -> None:
         super().__init__(input, **kwargs)
-        if theme_test is None or theme_test is False:
+        if not theme_test:
             self.theme_task_constr = None
-        elif theme_test is True:
-            self.theme_task_constr = functools.partial(
-                QuestionTheme1, **kwargs)
         elif callable(theme_test):
             self.theme_task_constr = theme_test
         else:
             raise ValueError(f'bad theme test: {theme_test}')
-        if yes_no_test is None or yes_no_test is False:
-            self.yes_no_constr = None
-        elif yes_no_test is True:
-            self.yes_no_constr = functools.partial(
-                QuestionYesNo1, **kwargs)
+        if yes_no_test is None:
+            self.yes_no_task_constr = None
         elif callable(yes_no_test):
-            self.yes_no_constr = yes_no_test
+            self.yes_no_task_constr = yes_no_test
         else:
             raise ValueError(f'bad yes-no test: {yes_no_test}')
 
@@ -161,34 +179,48 @@ class QuestionMatch1(
             right=self.input[1],
             **kwargs)
 
-    # @override
-    # def _run(
-    #         self,
-    #         results: Task.Results[BooleanClassification.Label]
-    # ) -> Task.Results[BooleanClassification.Label]:
-    #     assert isinstance(results, QuestionMatch1.Results)
-    #     left, right = self.input
-    #     try:
-    #         if self.yes_no_constr:
-    #             results.yes_no_left = self.yes_no_constr(left).run()
-    #             assert isinstance(
-    #                 results.yes_no_left, QuestionYesNo1.Results)
-    #             results.yes_no_right = self.yes_no_constr(right).run()
-    #             assert isinstance(
-    #                 results.yes_no_right, QuestionYesNo1.Results)
-    #             if results.yes_no_left.error:
-    #                 raise self.Error(results.yes_no_left.error)
-    #             if results.yes_no_right.error:
-    #                 raise self.Error(results.yes_no_right.error)
-    #             if results.yes_no_left.output != results.yes_no_right.output:
-    #                 results.output = self.NO
-    #                 return results
-    #     except self.Error as err:
-    #         _logger.error(err)
-    #         results.error = str(err)
-    #         err.results = results
-    #         raise self.err
-    #     return super()._run(results)
+    @override
+    def _run(self, results: Any) -> Results:
+        assert isinstance(results, QuestionMatch1.Results)
+        left, right = self.input
+        try:
+            if self.theme_task_constr:
+                theme_left = self.theme_task_constr(left).run()
+                assert isinstance(theme_left, QuestionTheme1.Results)
+                results.theme_left = theme_left
+                if theme_left.error:
+                    raise self.Error(
+                        theme_left.error, results=results)  # pyright: ignore
+                theme_right = self.theme_task_constr(right).run()
+                assert isinstance(theme_right, QuestionTheme1.Results)
+                results.theme_right = theme_right
+                if theme_right.error:
+                    raise self.Error(
+                        theme_right.error, results=results)  # pyright: ignore
+                if theme_left.output != theme_right.output:
+                    results.output = self.NO
+                    return results  # theme mismatch
+            if self.yes_no_task_constr:
+                yes_no_left = self.yes_no_task_constr(left).run()
+                assert isinstance(yes_no_left, QuestionYesNo1.Results)
+                results.yes_no_left = yes_no_left
+                if yes_no_left.error:
+                    raise self.Error(
+                        yes_no_left.error, results=results)  # pyright: ignore
+                yes_no_right = self.yes_no_task_constr(right).run()
+                assert isinstance(yes_no_right, QuestionYesNo1.Results)
+                results.yes_no_right = yes_no_right
+                if yes_no_right.error:
+                    raise self.Error(
+                        yes_no_right.error, results=results)  # pyright: ignore
+                if yes_no_left.output != yes_no_right.output:
+                    results.output = self.NO
+                    return results  # yes/no mismatch
+        except self.Error as err:
+            _logger.error(err)
+            results.error = str(err)
+            raise err from None
+        return super()._run(results)  # type: ignore
 
 
 class QuestionMatch(
