@@ -86,7 +86,7 @@ class QuestionMatch1(
             t['right'] = self.right.to_dict()
             t['yes_no_left'] = (
                 self.yes_no_left.to_dict()
-                if self.yes_no_left is not None else None),
+                if self.yes_no_left is not None else None)
             t['yes_no_right'] = (
                 self.yes_no_right.to_dict()
                 if self.yes_no_right is not None else None)
@@ -161,19 +161,34 @@ class QuestionMatch1(
             right=self.input[1],
             **kwargs)
 
-    # def _pre_run_saved(self, results: Results) -> bool:
+    # @override
+    # def _run(
+    #         self,
+    #         results: Task.Results[BooleanClassification.Label]
+    # ) -> Task.Results[BooleanClassification.Label]:
     #     assert isinstance(results, QuestionMatch1.Results)
     #     left, right = self.input
-    #     if self.yes_no_constr:
-    #         results.yes_no_left = self.yes_no_constr(left).run()
-    #         assert isinstance(results.yes_no_left, QuestionYesNo1.Results)
-    #         results.yes_no_right = self.yes_no_constr(right).run()
-    #         assert isinstance(results.yes_no_right, QuestionYesNo1.Results)
-    #         if (results.yes_no_left.error or results.yes_no_right.error
-    #             or results.yes_no_left.output
-    #             != results.yes_no_right.output):
-    #             return False
-    #     return True
+    #     try:
+    #         if self.yes_no_constr:
+    #             results.yes_no_left = self.yes_no_constr(left).run()
+    #             assert isinstance(
+    #                 results.yes_no_left, QuestionYesNo1.Results)
+    #             results.yes_no_right = self.yes_no_constr(right).run()
+    #             assert isinstance(
+    #                 results.yes_no_right, QuestionYesNo1.Results)
+    #             if results.yes_no_left.error:
+    #                 raise self.Error(results.yes_no_left.error)
+    #             if results.yes_no_right.error:
+    #                 raise self.Error(results.yes_no_right.error)
+    #             if results.yes_no_left.output != results.yes_no_right.output:
+    #                 results.output = self.NO
+    #                 return results
+    #     except self.Error as err:
+    #         _logger.error(err)
+    #         results.error = str(err)
+    #         err.results = results
+    #         raise self.err
+    #     return super()._run(results)
 
 
 class QuestionMatch(

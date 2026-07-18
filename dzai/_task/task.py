@@ -146,15 +146,12 @@ class Task(Generic[TInput, TOutput]):
 
     def run(self) -> Results[TOutput]:
         """Run task."""
-        return self._post_run(self._run_trying_cached())
-
-    def _run_trying_cached(self) -> Results[TOutput]:
         results, status = self._make_results_trying_cached()
         assert isinstance(results, self.Results)
         if status:              # cache hit
             return results
         else:
-            results = self._run(self._pre_run(results))
+            results = self._post_run(self._run(self._pre_run(results)))
             if (self.cache and self.cache_dir is not None):
                 self.cache_dir.mkdir(parents=True, exist_ok=True)
                 path = (self.cache_dir

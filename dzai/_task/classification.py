@@ -1010,10 +1010,6 @@ class BulkClassification(
                 (lambda x: tqdm.tqdm(list(x)))
         except ImportError:
             progress = (lambda x: x)
-        # results, status = self._make_results_trying_cached()
-        # assert isinstance(results, self.Results)
-        # if status:
-        #     return results
         assert results.output is None
         results.output = []
         for input in progress(self.input):
