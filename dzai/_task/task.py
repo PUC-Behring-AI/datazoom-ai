@@ -146,15 +146,33 @@ class Task(Generic[TInput, TOutput]):
 
     def run(self) -> Results[TOutput]:
         """Run task."""
-        results = self._post_run(self._run())
-        if (not hasattr(results, '_cached')
-                and self.cache and self.cache_dir is not None):
-            self.cache_dir.mkdir(parents=True, exist_ok=True)
-            path = (self.cache_dir / results.digest()).with_suffix('.json')
-            with open(path, 'w', encoding='utf-8') as fp:
-                fp.write(results.to_json(indent=2))
-                fp.write('\n')
-            _logger.debug('wrote results to cache: %s', path)
+        return self._post_run(self._run_trying_cached())
+
+    def _run_trying_cached(self) -> Results[TOutput]:
+        results, status = self._make_results_trying_cached()
+        assert isinstance(results, self.Results)
+        if status:              # cache hit
+            return results
+        else:
+            results = self._run(self._pre_run(results))
+            if (self.cache and self.cache_dir is not None):
+                self.cache_dir.mkdir(parents=True, exist_ok=True)
+                path = (self.cache_dir
+                        / results.digest()).with_suffix('.json')
+                with open(path, 'w', encoding='utf-8') as fp:
+                    fp.write(results.to_json(indent=2))
+                    fp.write('\n')
+                _logger.debug('wrote results to cache: %s', path)
+            return results
+
+    @abc.abstractmethod
+    def _run(self, results: Results[TOutput]) -> Results[TOutput]:
+        raise NotImplementedError
+
+    def _pre_run(self, results: Results[TOutput]) -> Results[TOutput]:
+        return results
+
+    def _post_run(self, results: Results[TOutput]) -> Results[TOutput]:
         return results
 
     def _make_results(self, /, **kwargs: Any) -> Results[TOutput]:
@@ -175,10 +193,3 @@ class Task(Generic[TInput, TOutput]):
                         _logger.error(
                             'failed to load cached results: %s', path)
         return results, False
-
-    @abc.abstractmethod
-    def _run(self) -> Results[TOutput]:
-        raise NotImplementedError
-
-    def _post_run(self, results: Results[TOutput]) -> Results[TOutput]:
-        return results
