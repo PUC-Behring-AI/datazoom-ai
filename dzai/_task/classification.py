@@ -743,6 +743,15 @@ class BulkClassification(
                 *(res.digest() for res in (self.output or ())),
                 bool(self.has_ground_truth))
 
+        @override
+        def _dump(self) -> Iterator[str]:
+            yield f'== {self.task_name} ({", ".join(self.labels)}) =='
+            yield ''
+            for i, results in enumerate(self.output or (), 1):
+                yield f'-- {i} --'
+                yield results.dump()
+                yield ''
+
         def _iterate_output_attr(self, name: str) -> Iterator[Any]:
             assert self.output is not None
             return (getattr(t, name) for t in self.output)

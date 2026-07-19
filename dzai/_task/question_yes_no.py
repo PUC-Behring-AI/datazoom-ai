@@ -8,7 +8,7 @@ import dataclasses
 import pandas
 
 from .._model import Question
-from .._typing import Any, Iterator, Self, override
+from .._typing import Any, Iterable, Iterator, Self, override
 from .classification import BooleanClassification, BulkClassification
 
 
@@ -53,6 +53,30 @@ class QuestionYesNo1(
             return self._hexdigest(
                 super().digest(),
                 self.question.to_json())
+
+        @override
+        def _dump(self) -> Iterator[str]:
+            yield from self._dump_static(
+                (self.question,),
+                (self.task_name, self.output, self.error))
+
+        @staticmethod
+        def _dump_static(
+                questions: Iterable[Question],
+                *tests: tuple[str, str | None, str | None] | None
+        ) -> Iterator[str]:
+            for question in questions:
+                yield f'{question.label}. {question.to_text()}'
+            for test in tests:
+                if not test:
+                    continue
+                task_name, output, error = test
+                if output is not None:
+                    assert error is None
+                    yield f'{task_name}: {output}'
+                else:
+                    assert error is not None
+                    yield f'{task_name}: ***ERROR***: {error}'
 
     @override
     def _generate_llm_input(self) -> str:

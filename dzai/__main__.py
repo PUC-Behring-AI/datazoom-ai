@@ -187,6 +187,7 @@ def parse(                      # noqa: D103
 # Task
 # ---
 
+
 @cli.group(help='Task commands.')
 def task() -> None:             # noqa: D103
     pass
@@ -379,6 +380,7 @@ opt_themes_optional = click.option(
     required=False,
     help='Classification themes.')
 
+
 @task.command(help='Dump task information.')
 @arg_task
 def info(task: str | None) -> None:    # noqa: D103
@@ -389,12 +391,14 @@ def info(task: str | None) -> None:    # noqa: D103
             headers=('task', 'description')))
     else:
         import pprint
+        click.echo(pprint.pformat(Task.registry[task].dump()))
 
 
 @task.command(help='Dump task results.')
 @arg_file1
-def results(file: pathlib.Path) -> None:
-    print(file)
+def results(file: pathlib.Path) -> None:  # noqa: D103
+    results = Task.load_results_json_file(file)
+    click.echo(results.dump())
 
 
 @task.command(help='Runs answer pair match task.')

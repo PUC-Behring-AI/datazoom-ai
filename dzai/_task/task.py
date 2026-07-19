@@ -35,6 +35,9 @@ class Task(Generic[TInput, TOutput]):
     class Results(Generic[T]):
         """Task results."""
 
+        #: Task name.
+        task_name: str
+
         #: Task run output (`None` indicates error).
         output: T | None
 
@@ -52,7 +55,10 @@ class Task(Generic[TInput, TOutput]):
 
         def to_dict(self) -> dict[str, Any]:
             """Converts task results to dictionary."""
-            return {'output': None, 'error': self.error}
+            return {
+                'task_name': self.task_name,
+                'output': self.output,
+                'error': self.error}
 
         @classmethod
         def of_json(cls, s: str) -> Self:
@@ -71,6 +77,13 @@ class Task(Generic[TInput, TOutput]):
         def digest(self) -> str:
             """Computes digest identifier for results."""
             raise NotImplementedError  # pragma: nocover
+
+        def dump(self) -> str:
+            """Dumps results information."""
+            return '\n'.join(self._dump())
+
+        def _dump(self) -> Iterator[str]:
+            raise NotImplementedError
 
     class Error(Exception):
         """Task error."""
@@ -117,6 +130,22 @@ class Task(Generic[TInput, TOutput]):
             x.task_name for x in cls.__mro__[1:-3]]  # type: ignore
         yield 'task_name', cls.task_name
         yield 'task_description', cls.task_description
+
+    @classmethod
+    def load_results_dict(cls, t: dict[str, Any]) -> Results:
+        """Loads task results from dictionary."""
+        return cls.registry[t['task_name']].Results.of_dict(t)
+
+    @classmethod
+    def load_results_json(cls, s: str) -> Results:
+        """Loads task results from JSON string."""
+        return cls.load_results_dict(json.loads(s))
+
+    @classmethod
+    def load_results_json_file(cls, path: pathlib.Path | str) -> Results:
+        """Loads task results from JSON file."""
+        with open(path, 'r', encoding='utf-8') as fp:
+            return cls.load_results_dict(json.load(fp))
 
     #: Task input.
     input: TInput
@@ -174,6 +203,7 @@ class Task(Generic[TInput, TOutput]):
 
     def _make_results(self, /, **kwargs: Any) -> Results[TOutput]:
         return self.Results(
+            task_name=self.task_name,
             output=None,
             error=None,
             **kwargs)

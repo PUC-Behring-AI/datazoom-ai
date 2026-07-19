@@ -129,6 +129,24 @@ class QuestionMatch1(
                 self.theme_test,
                 self.yes_no_test)
 
+        @override
+        def _dump(self) -> Iterator[str]:
+            yield from QuestionYesNo1.Results._dump_static(
+                (self.left, self.right),
+                (self.theme_left.task_name + ' (left)',
+                 self.theme_left.output,
+                 self.theme_left.error) if self.theme_left else None,
+                (self.theme_right.task_name + ' (right)',
+                 self.theme_right.output,
+                 self.theme_right.error) if self.theme_right else None,
+                (self.yes_no_left.task_name + ' (left)',
+                 self.yes_no_left.output,
+                 self.yes_no_left.error) if self.yes_no_left else None,
+                (self.yes_no_right.task_name + ' (right)',
+                 self.yes_no_right.output,
+                 self.yes_no_right.error) if self.yes_no_right else None,
+                (self.task_name, self.output, self.error))
+
     # Theme task constructor.
     theme_task_constr: Callable[..., QuestionTheme1] | None
 
