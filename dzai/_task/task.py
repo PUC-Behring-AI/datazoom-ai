@@ -173,7 +173,10 @@ class Task(Generic[TInput, TOutput]):
         return results
 
     def _make_results(self, /, **kwargs: Any) -> Results[TOutput]:
-        return self.Results(output=None, error=None, **kwargs)
+        return self.Results(
+            output=None,
+            error=None,
+            **kwargs)
 
     def _make_results_trying_cached(self) -> tuple[Results[TOutput], bool]:
         results = self._make_results()

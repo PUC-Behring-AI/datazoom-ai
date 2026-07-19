@@ -18,7 +18,7 @@ import tabulate
 
 from . import __description__, __version__
 from ._model import Itemization, Question, Variable
-from ._task import Task
+from ._task import QuestionTheme1, Task
 from ._task.classification import BulkClassification, Classification
 from ._typing import (
     Any,
@@ -113,6 +113,10 @@ arg_file = click.argument(
     type=pathlib.Path,
     nargs=-1)
 
+arg_file1 = click.argument(
+    'file',
+    type=pathlib.Path)
+
 opt_format = click.option(
     '--format',
     type=click.Choice(['jsonl', 'markdown', 'repr']),
@@ -178,7 +182,6 @@ def parse(                      # noqa: D103
     finally:
         if output:
             fp.close()          # pyright: ignore
-
 
 # ---
 # Task
@@ -280,8 +283,9 @@ arg_question_pair = click.argument(
 
 arg_task = click.argument(
     'task',
-    metavar='TASK',
-    type=click.Choice(list(Task.registry.keys())))
+    metavar='[TASK]',
+    type=click.Choice(list(Task.registry.keys())),
+    required=False)
 
 opt_cache = click.option(
     '--cache / --no-cache',
@@ -369,22 +373,28 @@ opt_themes = click.option(
     required=True,
     help='Classification themes.')
 
+opt_themes_optional = click.option(
+    '--themes',
+    type=ThemesParamType(),
+    required=False,
+    help='Classification themes.')
 
 @task.command(help='Dump task information.')
 @arg_task
-def dump(task: str) -> None:    # noqa: D103
-    import pprint
-    cls = Task.registry[task]
-    for k, v in cls.dump().items():
-        click.echo(f'* {k}: {pprint.pformat(v)}')
+def info(task: str | None) -> None:    # noqa: D103
+    if task is None:
+        click.echo(tabulate.tabulate(
+            [(cls.task_name, cls.task_description)
+             for cls in Task.registry.values()],
+            headers=('task', 'description')))
+    else:
+        import pprint
 
 
-@task.command(name='list', help='List available tasks.')
-def list_() -> None:            # noqa: D103
-    click.echo(tabulate.tabulate(
-        [(cls.task_name, cls.task_description)
-         for cls in Task.registry.values()],
-        headers=('task', 'description')))
+@task.command(help='Dump task results.')
+@arg_file1
+def results(file: pathlib.Path) -> None:
+    print(file)
 
 
 @task.command(help='Runs answer pair match task.')
@@ -419,6 +429,7 @@ def answer_pair_match(          # noqa: D103
 @opt_output
 @opt_seed
 @opt_temperature
+@opt_themes_optional
 @opt_type
 def question_match(        # noqa: D103
         file: Sequence[pathlib.Path],
@@ -426,6 +437,7 @@ def question_match(        # noqa: D103
         limit: int | None,
         matrix: bool,
         output: pathlib.Path | None,
+        themes: Sequence[str] | None,
         type_: type[Itemization],
         **kwargs: Any
 ) -> None:
@@ -437,11 +449,26 @@ def question_match(        # noqa: D103
             constr=QuestionMatch.of_pairwise_combination,
             cls=QuestionMatch,
             input=input,
+            theme_test=_make_theme_task_constructor(themes, **kwargs),
             **kwargs),
         dry_run=dry_run,
         format_input=lambda t: (t[0].label, t[1].label),
         output=output,
         matrix=matrix)
+
+
+def _make_theme_task_constructor(
+        themes: Sequence[str] | None,
+        **kwargs: Any
+) -> Callable[..., QuestionTheme1] | None:
+    kwargs = {**kwargs}
+    kwargs.pop('examples')
+    kwargs.pop('ground_truth')
+    kwargs.pop('ground_truth_fallback_label')
+    if themes:
+        return functools.partial(QuestionTheme1, themes=themes, **kwargs)
+    else:
+        return None
 
 
 @task.command(help='Run question theme task.')

@@ -61,11 +61,8 @@ class QuestionMatch1(
         #: Right question.
         right: Question
 
-        #: Left question yes/no test results.
-        yes_no_left: QuestionYesNo1.Results | None = None
-
-        #: Right question yes/no test results.
-        yes_no_right: QuestionYesNo1.Results | None = None
+        #: Whether theme test is enabled.
+        theme_test: bool
 
         #: Left question theme test results.
         theme_left: QuestionTheme1.Results | None = None
@@ -73,24 +70,33 @@ class QuestionMatch1(
         #: Right question theme test results.
         theme_right: QuestionTheme1.Results | None = None
 
+        #: Whether yes-no test is enabled.
+        yes_no_test: bool
+
+        #: Left question yes/no test results.
+        yes_no_left: QuestionYesNo1.Results | None = None
+
+        #: Right question yes/no test results.
+        yes_no_right: QuestionYesNo1.Results | None = None
+
         @classmethod
         @override
         def _of_kwargs(cls, /, **kwargs: Any) -> Self:
+            theme_left = kwargs.pop('theme_left')
+            theme_right = kwargs.pop('theme_right')
+            yes_no_left = kwargs.pop('yes_no_left')
+            yes_no_right = kwargs.pop('yes_no_right')
             return super()._of_kwargs(
                 left=Question.of_dict(kwargs.pop('left')),
                 right=Question.of_dict(kwargs.pop('right')),
-                theme_left=(
-                    QuestionTheme1.Results.of_dict(kwargs.pop('theme_left'))
-                    if 'theme_left' in kwargs else None),
-                theme_right=(
-                    QuestionTheme1.Results.of_dict(kwargs.pop('theme_right'))
-                    if 'theme_right' in kwargs else None),
-                yes_no_left=(
-                    QuestionYesNo1.Results.of_dict(kwargs.pop('yes_no_left'))
-                    if 'yes_no_left' in kwargs else None),
-                yes_no_right=(
-                    QuestionYesNo1.Results.of_dict(kwargs.pop('yes_no_right'))
-                    if 'yes_no_right' in kwargs else None),
+                theme_left=(QuestionTheme1.Results.of_dict(
+                    theme_left) if theme_left else None),
+                theme_right=(QuestionTheme1.Results.of_dict(
+                    theme_right) if theme_right else None),
+                yes_no_left=(QuestionYesNo1.Results.of_dict(
+                    yes_no_left) if yes_no_left else None),
+                yes_no_right=(QuestionYesNo1.Results.of_dict(
+                    yes_no_right) if yes_no_right else None),
                 **kwargs)
 
         @override
@@ -98,12 +104,14 @@ class QuestionMatch1(
             t = super().to_dict()
             t['left'] = self.left.to_dict()
             t['right'] = self.right.to_dict()
+            t['theme_test'] = self.theme_test
             t['theme_left'] = (
                 self.theme_left.to_dict()
                 if self.theme_left is not None else None)
             t['theme_right'] = (
                 self.theme_right.to_dict()
                 if self.theme_right is not None else None)
+            t['yes_no_test'] = self.yes_no_test
             t['yes_no_left'] = (
                 self.yes_no_left.to_dict()
                 if self.yes_no_left is not None else None)
@@ -118,14 +126,8 @@ class QuestionMatch1(
                 super().digest(),
                 self.left.to_json(),
                 self.right.to_json(),
-                (self.theme_left.to_json()
-                 if self.theme_left is not None else None),
-                (self.theme_right.to_json()
-                 if self.theme_right is not None else None),
-                (self.yes_no_left.to_json()
-                 if self.yes_no_left is not None else None),
-                (self.yes_no_right.to_json()
-                 if self.yes_no_right is not None else None))
+                self.theme_test,
+                self.yes_no_test)
 
     # Theme task constructor.
     theme_task_constr: Callable[..., QuestionTheme1] | None
@@ -177,6 +179,8 @@ class QuestionMatch1(
         return super()._make_results(
             left=self.input[0],
             right=self.input[1],
+            theme_test=self.theme_task_constr is not None,
+            yes_no_test=self.yes_no_task_constr is not None,
             **kwargs)
 
     @override
