@@ -135,17 +135,21 @@ class QuestionMatch1(
                 (self.left, self.right),
                 (self.theme_left.task_name + ' (left)',
                  self.theme_left.output,
-                 self.theme_left.error) if self.theme_left else None,
+                 self.theme_left.error,
+                 self.theme_left.true_label) if self.theme_left else None,
                 (self.theme_right.task_name + ' (right)',
                  self.theme_right.output,
-                 self.theme_right.error) if self.theme_right else None,
+                 self.theme_right.error,
+                 self.theme_right.true_label) if self.theme_right else None,
                 (self.yes_no_left.task_name + ' (left)',
                  self.yes_no_left.output,
-                 self.yes_no_left.error) if self.yes_no_left else None,
+                 self.yes_no_left.error,
+                 self.yes_no_left.true_label) if self.yes_no_left else None,
                 (self.yes_no_right.task_name + ' (right)',
                  self.yes_no_right.output,
-                 self.yes_no_right.error) if self.yes_no_right else None,
-                (self.task_name, self.output, self.error))
+                 self.yes_no_right.error,
+                 self.yes_no_right.true_label) if self.yes_no_right else None,
+                (self.task_name, self.output, self.error, self.true_label))
 
     # Theme task constructor.
     theme_task_constr: Callable[..., QuestionTheme1] | None

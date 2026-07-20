@@ -58,22 +58,28 @@ class QuestionYesNo1(
         def _dump(self) -> Iterator[str]:
             yield from self._dump_static(
                 (self.question,),
-                (self.task_name, self.output, self.error))
+                (self.task_name, self.output, self.error, self.true_label))
 
         @staticmethod
         def _dump_static(
                 questions: Iterable[Question],
-                *tests: tuple[str, str | None, str | None] | None
+                *tests: tuple[str, str | None, str | None, str | None] | None
         ) -> Iterator[str]:
             for question in questions:
                 yield f'{question.label}. {question.to_text()}'
             for test in tests:
                 if not test:
                     continue
-                task_name, output, error = test
+                task_name, output, error, true_label = test
                 if output is not None:
                     assert error is None
-                    yield f'{task_name}: {output}'
+                    line = f'{task_name}: {output}'
+                    if true_label:
+                        if output == true_label:
+                            line += ' ✓'
+                        else:
+                            line += f' ❌ (expected: {true_label})'
+                    yield line
                 else:
                     assert error is not None
                     yield f'{task_name}: ***ERROR***: {error}'

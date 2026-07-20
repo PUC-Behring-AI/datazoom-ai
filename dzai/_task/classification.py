@@ -482,6 +482,8 @@ class Classification(
             self,
             input: TInput,
             examples: TGroundTruth[TInput] | None = None,
+            ground_truth: TGroundTruth[TInput] | None = None,
+            ground_truth_fallback_label: TLabel | None = None,
             true_label: TLabel | None = None,
             language: str | None = None,
             prompt_template: PromptTemplate | str | None = None,
@@ -491,6 +493,9 @@ class Classification(
     ) -> None:
         super().__init__(input, **kwargs)
         self.examples = self._check_examples(examples, skip_biased_examples)
+        if true_label is None and ground_truth is not None:
+            true_label = self.GroundTruth.check(ground_truth).get(
+                self.input, ground_truth_fallback_label)  # type: ignore
         self.true_label = self._check_true_label(true_label)
         self.language = self._check_language(language)
         self.prompt_template = self._check_prompt_template(
@@ -957,7 +962,10 @@ class BulkClassification(
         self.ground_truth_fallback_label =\
             self._check_ground_truth_fallback_label(
                 ground_truth_fallback_label)
-        self._subtask_cb = self._make_subtask_cb(**kwargs)
+        self._subtask_cb = self._make_subtask_cb(
+            ground_truth=self.ground_truth,
+            ground_truth_fallback_label=self.ground_truth_fallback_label,
+            **kwargs)
         ##
         # FIXME: We're deliberately *not* using the cache in the bulk case.
         # To make it work, we need to be able to differentiate between
@@ -987,11 +995,7 @@ class BulkClassification(
             **kwargs: Any
     ) -> Callable[[TInput], Classification[TInput]]:
         def cb(input: TInput) -> Classification[TInput]:
-            true_label: Label | None = None
-            if self.ground_truth is not None:
-                true_label = self.ground_truth.get(
-                    input, self.ground_truth_fallback_label)
-            return self._make_subtask(input, true_label=true_label, **kwargs)
+            return self._make_subtask(input, **kwargs)
         return cb
 
     def _make_subtask(

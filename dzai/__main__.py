@@ -26,6 +26,7 @@ from ._typing import (
     Final,
     Iterable,
     Iterator,
+    Mapping,
     Sequence,
     TypeVar,
     cast,
@@ -380,6 +381,25 @@ opt_themes_optional = click.option(
     required=False,
     help='Classification themes.')
 
+opt_theme_examples = click.option(
+    '--theme-examples',
+    type=ExamplesSpecParamType(),
+    metavar='SPEC',
+    required=False,
+    help='Examples specification for theme test.')
+
+opt_theme_ground_truth = click.option(
+    '--theme-ground-truth',
+    type=str,
+    required=False,
+    help='Ground-truth for theme test.')
+
+opt_theme_ground_truth_fallback_label = click.option(
+    '--theme-ground-truth-fallback-label',
+    type=str,
+    required=False,
+    help='Ground-truth fallback label for theme test.')
+
 
 @task.command(help='Dump task information.')
 @arg_task
@@ -433,6 +453,9 @@ def answer_pair_match(          # noqa: D103
 @opt_output
 @opt_seed
 @opt_temperature
+@opt_theme_examples
+@opt_theme_ground_truth
+@opt_theme_ground_truth_fallback_label
 @opt_themes_optional
 @opt_type
 def question_match(        # noqa: D103
@@ -453,7 +476,12 @@ def question_match(        # noqa: D103
             constr=QuestionMatch.of_pairwise_combination,
             cls=QuestionMatch,
             input=input,
-            theme_test=_make_theme_task_constructor(themes, **kwargs),
+            theme_test=_make_theme_task_constructor(
+                themes,
+                theme_ground_truth=kwargs.pop('theme_ground_truth'),
+                theme_ground_truth_fallback_label=kwargs.pop(
+                    'theme_ground_truth_fallback_label'),
+                theme_examples=kwargs.pop('theme_examples')),
             **kwargs),
         dry_run=dry_run,
         format_input=lambda t: (t[0].label, t[1].label),
@@ -465,14 +493,18 @@ def _make_theme_task_constructor(
         themes: Sequence[str] | None,
         **kwargs: Any
 ) -> Callable[..., QuestionTheme1] | None:
-    kwargs = {**kwargs}
-    kwargs.pop('examples')
-    kwargs.pop('ground_truth')
-    kwargs.pop('ground_truth_fallback_label')
-    if themes:
-        return functools.partial(QuestionTheme1, themes=themes, **kwargs)
-    else:
+    if not themes:
         return None
+    kwargs = {**kwargs}
+    (kwargs['ground_truth'],
+     kwargs['ground_truth_fallback_label'],
+     kwargs['examples']) = _make_ground_truth_and_examples(
+         QuestionTheme1,
+         kwargs.pop('theme_ground_truth'),
+         kwargs.pop('theme_ground_truth_fallback_label'),
+         kwargs.pop('theme_examples'),
+         kwargs.get('seed', 0))
+    return functools.partial(QuestionTheme1, themes=themes, **kwargs)
 
 
 @task.command(help='Run question theme task.')
@@ -561,22 +593,38 @@ def _make_bulk_classification_task(
         *args: Any,
         **kwargs: Any
 ) -> BulkClassification[T]:
-    examples = kwargs.pop('examples', None)
-    ground_truth = kwargs.pop('ground_truth', None)
-    ground_truth_fallback_label = kwargs.pop(
-        'ground_truth_fallback_label', None)
-    if ground_truth:
-        gt: Classification.GroundTruth[T] = _load_ground_truth(
-                cls.subtask_class,  # pyright: ignore
-                ground_truth,
-                ground_truth_fallback_label)
-        kwargs['ground_truth'] = gt
-        if examples:
-            kwargs['examples'] = gt.sample(
-                examples, rng=random.Random(kwargs.get('seed', 0)))
-    if ground_truth_fallback_label:
-        kwargs['ground_truth_fallback_label'] = ground_truth_fallback_label
+    (kwargs['ground_truth'],
+     kwargs['ground_truth_fallback_label'],
+     kwargs['examples']) = _make_ground_truth_and_examples(
+         cls.subtask_class,     # pyright: ignore
+         kwargs.pop('ground_truth'),
+         kwargs.pop('ground_truth_fallback_label'),
+         kwargs.pop('examples'),
+         kwargs.get('seed', 0))
     return constr(list(input), *args, **kwargs)
+
+
+def _make_ground_truth_and_examples(
+        cls: type[Classification[T]],
+        ground_truth: str | None,
+        ground_truth_fallback_label: str | None,
+        examples_spec: int | Mapping[str, int] | None,
+        seed: int | None
+) -> tuple[Classification.GroundTruth[T] | None,
+           Classification.TLabel | None,
+           Classification.GroundTruth[T] | None]:
+    gt: Classification.GroundTruth[T] | None = None
+    fl: Classification.TLabel | None = None
+    ex: Classification.GroundTruth[T] | None = None
+    if ground_truth:
+        gt = _load_ground_truth(
+            cls, ground_truth, ground_truth_fallback_label)
+        if examples_spec:
+            ex = gt.sample(
+                examples_spec, rng=random.Random(seed))
+    if ground_truth_fallback_label:
+        fl = ground_truth_fallback_label
+    return gt, fl, ex
 
 
 def _load_ground_truth(
@@ -632,26 +680,16 @@ def _do_run(
             with open(output, 'wt', encoding='utf-8') as fp:
                 fp.write(results.to_json(indent=2))
                 fp.write('\n')
-    elif isinstance(results, BulkClassification.Results):
-        def it(i: int, res: Classification.Results) -> Iterator[str]:
-            if format_input is not None:
-                yield from format_input(task.input[i])
-            yield res.output if res.output is not None else '*error*'
-            if res.true_label is not None:
-                yield f'expected:{res.true_label}'
-        assert results.output is not None
-        for i, res in enumerate(results.output):
-            click.echo('\t'.join(it(i, res)))
-        if results.has_ground_truth:
+    else:
+        click.echo(results.dump())
+        if (isinstance(results, BulkClassification.Results)
+                and results.has_ground_truth):
             click.echo()
             click.echo(results.classification_report(output_dict=False))
-            assert isinstance(results, BulkClassification.Results)
             if matrix:
                 import matplotlib.pyplot as plt
                 results.confusion_matrix_display()
                 plt.show()
-    else:
-        raise RuntimeError('should not get here')
 
 
 if __name__ == '__main__':
