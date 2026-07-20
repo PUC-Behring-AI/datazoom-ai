@@ -18,7 +18,7 @@ import tabulate
 
 from . import __description__, __version__
 from ._model import Itemization, Question, Variable
-from ._task import QuestionTheme1, Task
+from ._task import QuestionTheme1, QuestionYesNo1, Task
 from ._task.classification import BulkClassification, Classification
 from ._typing import (
     Any,
@@ -304,7 +304,7 @@ opt_cache_dir = click.option(
     help='Cache directory.')
 
 opt_dry_run = click.option(
-    '--dry-run',
+    '--dry-run / --no-dry-run',
     is_flag=True,
     default=False,
     help='Dry run.')
@@ -343,7 +343,7 @@ opt_model = click.option(
     help='LLM provider and model.')
 
 opt_matrix = click.option(
-    '--matrix',
+    '--matrix / --no-matrix',
     is_flag=True,
     default=False,
     show_default=True,
@@ -375,8 +375,8 @@ opt_themes = click.option(
     required=True,
     help='Classification themes.')
 
-opt_themes_optional = click.option(
-    '--themes',
+opt_theme_test = click.option(
+    '--theme-test',
     type=ThemesParamType(),
     required=False,
     help='Classification themes.')
@@ -399,6 +399,31 @@ opt_theme_ground_truth_fallback_label = click.option(
     type=str,
     required=False,
     help='Ground-truth fallback label for theme test.')
+
+opt_yes_no_examples = click.option(
+    '--yes-no-examples',
+    type=ExamplesSpecParamType(),
+    metavar='SPEC',
+    required=False,
+    help='Examples specification for yes/no test.')
+
+opt_yes_no_test = click.option(
+    '--yes-no-test / --no-yes-no-test',
+    is_flag=True,
+    default=False,
+    help='Yes/no test.')
+
+opt_yes_no_ground_truth = click.option(
+    '--yes-no-ground-truth',
+    type=str,
+    required=False,
+    help='Ground-truth for yes/no test.')
+
+opt_yes_no_ground_truth_fallback_label = click.option(
+    '--yes-no-ground-truth-fallback-label',
+    type=str,
+    required=False,
+    help='Ground-truth fallback label for yes/no test.')
 
 
 @task.command(help='Dump task information.')
@@ -456,16 +481,27 @@ def answer_pair_match(          # noqa: D103
 @opt_theme_examples
 @opt_theme_ground_truth
 @opt_theme_ground_truth_fallback_label
-@opt_themes_optional
+@opt_theme_test
 @opt_type
+@opt_yes_no_test
+@opt_yes_no_examples
+@opt_yes_no_ground_truth
+@opt_yes_no_ground_truth_fallback_label
 def question_match(        # noqa: D103
         file: Sequence[pathlib.Path],
         dry_run: bool,
         limit: int | None,
         matrix: bool,
         output: pathlib.Path | None,
-        themes: Sequence[str] | None,
+        theme_test: Sequence[str] | None,
+        theme_examples: int | dict[str, int] | None,
+        theme_ground_truth: str | None,
+        theme_ground_truth_fallback_label: str | None,
         type_: type[Itemization],
+        yes_no_test: bool,
+        yes_no_examples: int | dict[str, int] | None,
+        yes_no_ground_truth: str | None,
+        yes_no_ground_truth_fallback_label: str | None,
         **kwargs: Any
 ) -> None:
     from ._task import QuestionMatch
@@ -476,12 +512,19 @@ def question_match(        # noqa: D103
             constr=QuestionMatch.of_pairwise_combination,
             cls=QuestionMatch,
             input=input,
-            theme_test=_make_theme_task_constructor(
-                themes,
-                theme_ground_truth=kwargs.pop('theme_ground_truth'),
-                theme_ground_truth_fallback_label=kwargs.pop(
-                    'theme_ground_truth_fallback_label'),
-                theme_examples=kwargs.pop('theme_examples')),
+            theme_test=(_make_theme_task_constructor(
+                theme_test,
+                theme_ground_truth=theme_ground_truth,
+                theme_ground_truth_fallback_label=\
+                theme_ground_truth_fallback_label,
+                theme_examples=theme_examples,
+                **kwargs) if theme_test else None),
+            yes_no_test=(_make_yes_no_task_constructor(
+                yes_no_ground_truth=yes_no_ground_truth,
+                yes_no_ground_truth_fallback_label=\
+                yes_no_ground_truth_fallback_label,
+                yes_no_examples=yes_no_examples,
+                **kwargs) if yes_no_test else None),
             **kwargs),
         dry_run=dry_run,
         format_input=lambda t: (t[0].label, t[1].label),
@@ -490,12 +533,9 @@ def question_match(        # noqa: D103
 
 
 def _make_theme_task_constructor(
-        themes: Sequence[str] | None,
+        themes: Sequence[str],
         **kwargs: Any
-) -> Callable[..., QuestionTheme1] | None:
-    if not themes:
-        return None
-    kwargs = {**kwargs}
+) -> Callable[..., QuestionTheme1]:
     (kwargs['ground_truth'],
      kwargs['ground_truth_fallback_label'],
      kwargs['examples']) = _make_ground_truth_and_examples(
@@ -505,6 +545,20 @@ def _make_theme_task_constructor(
          kwargs.pop('theme_examples'),
          kwargs.get('seed', 0))
     return functools.partial(QuestionTheme1, themes=themes, **kwargs)
+
+
+def _make_yes_no_task_constructor(
+        **kwargs: Any
+) -> Callable[..., QuestionYesNo1]:
+    (kwargs['ground_truth'],
+     kwargs['ground_truth_fallback_label'],
+     kwargs['examples']) = _make_ground_truth_and_examples(
+         QuestionYesNo1,
+         kwargs.pop('yes_no_ground_truth'),
+         kwargs.pop('yes_no_ground_truth_fallback_label'),
+         kwargs.pop('yes_no_examples'),
+         kwargs.get('seed', 0))
+    return functools.partial(QuestionYesNo1, **kwargs)
 
 
 @task.command(help='Run question theme task.')
