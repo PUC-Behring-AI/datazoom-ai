@@ -272,17 +272,6 @@ class ThemesParamType(click.ParamType):
             self.fail(f'bad themes: {value}')
 
 
-arg_question = click.argument(
-    'question',
-    type=QuestionParamType(),
-    nargs=-1)
-
-arg_question_pair = click.argument(
-    'question_pair',
-    metavar='QUESTION',
-    nargs=2,
-    type=QuestionParamType())
-
 arg_task = click.argument(
     'task',
     metavar='[TASK]',
@@ -468,24 +457,16 @@ def results(                    # noqa: D103
             plt.show()
 
 
-@task.command(help='Runs answer pair match task.')
-@arg_question
-@opt_ground_truth
-@opt_ground_truth_fallback_label
-@opt_language
-@opt_model
-@opt_output
-@opt_seed
-@opt_temperature
+@task.command(help='Runs answer match task.')
+@arg_file
 def answer_pair_match(          # noqa: D103
-        question: Sequence[Question],
-        output: pathlib.Path | None,
+        file: Sequence[pathlib.Path],
         **kwargs: Any
 ) -> None:
     raise NotImplementedError
 
 
-@task.command(help='Runs question pair match task.')
+@task.command(help='Runs question match task.')
 @arg_file
 @opt_cache
 @opt_cache_dir

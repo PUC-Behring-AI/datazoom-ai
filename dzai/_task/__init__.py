@@ -3,16 +3,15 @@
 
 from __future__ import annotations
 
-from .answer_pair_match import AnswerPairMatch, AnswerPairMatch1
+from .answer_match import AnswerMatch, AnswerMatch1
 from .question_match import QuestionMatch, QuestionMatch1
 from .question_theme import QuestionTheme, QuestionTheme1
 from .question_yes_no import QuestionYesNo, QuestionYesNo1
 from .task import Task
-from .value_pair_match import ValuePairMatch, ValuePairMatch1
 
 __all__ = (
-    'AnswerPairMatch',
-    'AnswerPairMatch1',
+    'AnswerMatch',
+    'AnswerMatch1',
     'QuestionMatch',
     'QuestionMatch1',
     'QuestionTheme',
@@ -20,6 +19,4 @@ __all__ = (
     'QuestionYesNo',
     'QuestionYesNo1',
     'Task',
-    'ValuePairMatch',
-    'ValuePairMatch1',
 )

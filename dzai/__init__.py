@@ -9,8 +9,8 @@ import os
 
 from ._model import Itemization, Object, Question, Variable
 from ._task import (
-    AnswerPairMatch,
-    AnswerPairMatch1,
+    AnswerMatch,
+    AnswerMatch1,
     QuestionMatch,
     QuestionMatch1,
     QuestionTheme,
@@ -29,8 +29,8 @@ __title__ = 'dzai'
 __description__ = 'The Datazoom AI Toolkit'
 
 __all__ = (
-    'AnswerPairMatch',
-    'AnswerPairMatch1',
+    'AnswerMatch',
+    'AnswerMatch1',
     'Itemization',
     'Object',
     'Question',

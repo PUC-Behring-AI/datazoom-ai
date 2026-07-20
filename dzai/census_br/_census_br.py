@@ -16,7 +16,7 @@ import pandas
 
 from .._model import Itemization, Question, Variable
 from .._task import (
-    AnswerPairMatch1,
+    AnswerMatch1,
     QuestionMatch1,
     QuestionTheme1,
     QuestionYesNo1,
@@ -279,10 +279,10 @@ class CensusBR:
         """The 2022 variables."""
         return set(self.variables_by_year[2022])
 
-    class AnswerPairMatch1GroundTruth(
-            AnswerPairMatch1.GroundTruth,
+    class AnswerMatch1GroundTruth(
+            AnswerMatch1.GroundTruth,
             register=[{
-                'task': AnswerPairMatch1,
+                'task': AnswerMatch1,
                 'name': 'census-br:common-sense',
                 'path': _DATA_DIR_GOLD
                 / 'common-sense-answer-pair-match1.csv'}]):
@@ -307,11 +307,11 @@ class CensusBR:
         def _of_csv_file_convert(
                 cls,
                 row: tuple[Any, ...]
-        ) -> AnswerPairMatch1.TGroundTruthPair[  # pyright: ignore
+        ) -> AnswerMatch1.TGroundTruthPair[  # pyright: ignore
                 tuple[Question.Answer, Question.Answer]]:
             census = CensusBR()
             return ((census.A(row[0]), census.A(row[1])),
-                    AnswerPairMatch1.Label(row[2]))
+                    AnswerMatch1.Label(row[2]))
 
     class QuestionMatch1GroundTruth(
             QuestionMatch1.GroundTruth,

@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import unittest
 
-from dzai import AnswerPairMatch
+from dzai import AnswerMatch
 from dzai.census_br import CensusBR
 
 
@@ -20,7 +20,7 @@ class Test(unittest.TestCase):
         a2 = census.A('2010.2.02(9)')
         a3 = census.A('1991.2.3(3)')
         a4 = census.A('2010.2.02(5)')
-        task = AnswerPairMatch(
+        task = AnswerMatch(
             [(a1, a2), (a3, a4)],
             ground_truth=[
                 ((a1, a2), 'sup'),
@@ -41,7 +41,7 @@ class Test(unittest.TestCase):
         self.assertIsNone(task.ground_truth_fallback_label)
 
         res = task.run()
-        assert isinstance(res, AnswerPairMatch.Results)
+        assert isinstance(res, AnswerMatch.Results)
         # We assume the run was successful (error is None).
         self.assertIsNotNone(res.output)
         assert res.output is not None

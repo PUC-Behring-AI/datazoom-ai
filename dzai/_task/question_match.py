@@ -279,10 +279,10 @@ class QuestionMatch(
             **kwargs: Any
     ) -> Self:
         """Creates task from pairwise combination of questions in input."""
-        return cls(list(cls._iterate_pairs(input)), *args, **kwargs)
+        return cls(list(cls._iterate_question_pairs(input)), *args, **kwargs)
 
     @classmethod
-    def _iterate_pairs(
+    def _iterate_question_pairs(
             cls,
             input: Iterable[Iterable[Question]]
     ) -> Iterator[tuple[Question, Question]]:

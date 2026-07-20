@@ -4,36 +4,34 @@
 from __future__ import annotations
 
 import dataclasses
+import itertools
+import logging
 
 import pandas
 
 from .._model import Question
-from .._typing import Any, ClassVar, Iterator, Self, override
-from .classification import BulkClassification, Classification
+from .._typing import (
+    Any,
+    Callable,
+    Final,
+    Iterable,
+    Iterator,
+    Self,
+    override,
+)
+from .classification import BooleanClassification, BulkClassification
+from .question_match import QuestionMatch1
+
+_logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
-class AnswerPairMatch1(
-        Classification[tuple[Question.Answer, Question.Answer]],
-        task_name='answer-pair-match1'):
-    """Answer pair match."""
-
-    #: The "subset" label.
-    SUB: ClassVar[Classification.Label] = Classification.as_label('sub')
-
-    #: The "superset" label.
-    SUP: ClassVar[Classification.Label] = Classification.as_label('sup')
-
-    #: The "equal" label.
-    EQ: ClassVar[Classification.Label] = Classification.as_label('eq')
-
-    #: The "not equal" label.
-    NE: ClassVar[Classification.Label] = Classification.as_label('ne')
-
-    #: Classification labels.
-    labels = (SUB, SUP, EQ, NE)
+class AnswerMatch1(
+        BooleanClassification[tuple[Question.Answer, Question.Answer]],
+        task_name='answer-match1'):
+    """Answer match."""
 
     @dataclasses.dataclass(frozen=True)
-    class GroundTruthPair(Classification.GroundTruthPair[
+    class GroundTruthPair(BooleanClassification.GroundTruthPair[
             tuple[Question.Answer, Question.Answer]]):
 
         @classmethod
@@ -45,7 +43,7 @@ class AnswerPairMatch1(
             return tuple(sorted(input))  # type: ignore
 
     class GroundTruth(
-            Classification.GroundTruth[
+            BooleanClassification.GroundTruth[
                 tuple[Question.Answer, Question.Answer]],
             ground_truth_pair_class=GroundTruthPair):
 
@@ -68,7 +66,7 @@ class AnswerPairMatch1(
             return pandas.DataFrame(list(it()))
 
     @dataclasses.dataclass(kw_only=True)
-    class Results(Classification.Results):
+    class Results(BooleanClassification.Results):
         """Answer pair match results."""
 
         #: Left answer.
@@ -77,14 +75,26 @@ class AnswerPairMatch1(
         #: Right answer.
         right: Question.Answer
 
+        #: Whether question match test is enabled.
+        question_match_test: bool
+
+        #: Question match test results.
+        question_match: QuestionMatch1.Results | None = None
+
         @classmethod
         @override
         def _of_kwargs(cls, /, **kwargs: Any) -> Self:
+            question_match = kwargs.pop('question_match')
             left = Question.Answer.of_dict(kwargs.pop('left_answer'))
             left.parent = Question.of_dict(kwargs.pop('left_question'))
             right = Question.Answer.of_dict(kwargs.pop('right_answer'))
             right.parent = Question.of_dict(kwargs.pop('right_question'))
-            return super()._of_kwargs(left=left, right=right, **kwargs)
+            return super()._of_kwargs(
+                left=left,
+                right=right,
+                question_match=(QuestionMatch1.Results.of_dict(
+                    question_match) if question_match else None),
+                **kwargs)
 
         @override
         def to_dict(self) -> dict[str, Any]:
@@ -95,6 +105,10 @@ class AnswerPairMatch1(
             t['left_answer'] = self.left.to_dict()
             t['right_question'] = self.right.question.to_dict()
             t['right_answer'] = self.right.to_dict()
+            t['question_match_test'] = self.question_match_test
+            t['question_match'] = (
+                self.question_match.to_dict()
+                if self.question_match is not None else None)
             return t
 
         @override
@@ -106,7 +120,26 @@ class AnswerPairMatch1(
                 self.left.question.to_json(),
                 self.left.to_json(),
                 self.right.question.to_json(),
-                self.right.to_json())
+                self.right.to_json(),
+                self.question_match_test)
+
+    # Question match task constructor.
+    question_match_task_constr: Callable[..., QuestionMatch1] | None
+
+    def __init__(
+            self,
+            input: tuple[Question.Answer, Question.Answer],
+            question_match_test: Callable[..., QuestionMatch1] | None = None,
+            **kwargs: Any
+    ) -> None:
+        super().__init__(input, **kwargs)
+        if not question_match_test:
+            self.question_match_task_constr = None
+        elif callable(question_match_test):
+            self.question_match_task_constr = question_match_test
+        else:
+            raise ValueError(
+                f'bad question match test: {question_match_test}')
 
     @override
     def _generate_llm_input(self) -> str:
@@ -123,7 +156,7 @@ class AnswerPairMatch1(
 
     def _generate_llm_input_format_example(
             self,
-            example: Classification.GroundTruthPair[
+            example: BooleanClassification.GroundTruthPair[
                 tuple[Question.Answer, Question.Answer]]
     ) -> dict[str, str]:
         (left, right), label = example.input, example.label
@@ -137,35 +170,57 @@ class AnswerPairMatch1(
             'label': label}
 
     @override
-    def _parse_llm_output(self, text: str) -> Classification.Label:
+    def _parse_llm_output(self, text: str) -> BooleanClassification.Label:
         return super()._parse_llm_output(text.strip('\'" \t\n'))
 
     @override
-    def _make_results(self, **kwargs: Any) -> Classification.Results:
+    def _make_results(self, **kwargs: Any) -> BooleanClassification.Results:
         return super()._make_results(
             left=self.input[0],
             right=self.input[1],
+            question_match_test=self.question_match_task_constr is not None,
             **kwargs)
 
+    @override
+    def _run(self, results: Any) -> Results:
+        assert isinstance(results, AnswerMatch1.Results)
+        left, right = self.input
+        try:
+            if self.question_match_task_constr:
+                question_match = self.question_match_task_constr(
+                    (left.question, right.question)).run()
+                assert isinstance(question_match, QuestionMatch1.Results)
+                if question_match.error:
+                    raise self.Error(
+                        question_match.error,
+                        results=results)  # pyright: ignore
+                if question_match.output != self.YES:
+                    results.output = self.NO
+                    return results  # question mismatch
+        except self.Error as err:
+            _logger.error(err)
+            results.error = str(err)
+            raise err from None
+        return super()._run(results)  # type: ignore
 
-class AnswerPairMatch(
+
+class AnswerMatch(
         BulkClassification[tuple[Question.Answer, Question.Answer]],
-        task_name='answer-pair-match',
-        subtask_class=AnswerPairMatch1):
-    """Answer pair match (bulk)."""
+        task_name='answer-match',
+        subtask_class=AnswerMatch1):
+    """Answer match (bulk)."""
 
     @dataclasses.dataclass(kw_only=True)
     class Results(
             BulkClassification.Results,
-            subtask_results_class=AnswerPairMatch1.Results):
-        """Answer pair match task results."""
+            subtask_results_class=AnswerMatch1.Results):
 
         @override
         def _to_dataframe(
                 self,
-                results: Classification.Results
+                results: BooleanClassification.Results
         ) -> Iterator[tuple[str, Any]]:
-            assert isinstance(results, AnswerPairMatch1.Results)
+            assert isinstance(results, AnswerMatch1.Results)
             assert results.left.question is not None
             assert results.right.question is not None
             yield 'left_question_label', results.left.question.label
@@ -176,3 +231,30 @@ class AnswerPairMatch(
             yield 'right_question_text', results.right.question.to_text()
             yield 'right_answer_label', results.right.label
             yield 'right_answer_text', results.right.text
+
+    @classmethod
+    def of_pairwise_combination(
+            cls,
+            input: Iterable[Iterable[Question]],
+            *args: Any,
+            **kwargs: Any
+    ) -> Self:
+        """Creates task from pairwise combination of questions in input."""
+        return cls(list(cls._iterate_answer_pairs(
+            cls._iterate_question_pairs(input))), *args, **kwargs)
+
+    @classmethod
+    def _iterate_question_pairs(
+            cls,
+            input: Iterable[Iterable[Question]]
+    ) -> Iterator[tuple[Question, Question]]:
+        for x, y in itertools.combinations(input, 2):
+            yield from itertools.product(x, y)
+
+    @classmethod
+    def _iterate_answer_pairs(
+            cls,
+            input: Iterator[tuple[Question, Question]]
+    ) -> Iterator[tuple[Question.Answer, Question.Answer]]:
+        for x, y in input:
+            yield from itertools.product(x.answers, y.answers)
