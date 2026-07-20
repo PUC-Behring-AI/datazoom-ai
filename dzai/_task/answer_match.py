@@ -123,6 +123,18 @@ class AnswerMatch1(
                 self.right.to_json(),
                 self.question_match_test)
 
+        @override
+        def _dump(self) -> Iterator[str]:
+            from .question_yes_no import QuestionYesNo1
+            yield from QuestionYesNo1.Results._dump_static(
+                (self.left, self.right), *self._dump_test_helper())
+
+        def _dump_test_helper(self) -> Iterator[
+                tuple[str, str | None, str | None, str | None]]:
+            if self.question_match:
+                yield from self.question_match._dump_test_helper()
+            yield (self.task_name, self.output, self.error, self.true_label)
+
     # Question match task constructor.
     question_match_task_constr: Callable[..., QuestionMatch1] | None
 
@@ -169,9 +181,9 @@ class AnswerMatch1(
             'right_answer': right.text,
             'label': label}
 
-    @override
-    def _parse_llm_output(self, text: str) -> BooleanClassification.Label:
-        return super()._parse_llm_output(text.strip('\'" \t\n'))
+    # @override
+    # def _parse_llm_output(self, text: str) -> BooleanClassification.Label:
+    #     return super()._parse_llm_output(text.strip('\'" \t\n'))
 
     @override
     def _make_results(self, **kwargs: Any) -> BooleanClassification.Results:
@@ -190,6 +202,7 @@ class AnswerMatch1(
                 question_match = self.question_match_task_constr(
                     (left.question, right.question)).run()
                 assert isinstance(question_match, QuestionMatch1.Results)
+                results.question_match = question_match
                 if question_match.error:
                     raise self.Error(
                         question_match.error,

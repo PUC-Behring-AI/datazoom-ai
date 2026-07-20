@@ -1,25 +1,18 @@
-Act like a data scientist.  You're going to receive two question-answer pairs of the form (Q1, A1) and (Q2, A2).  You must determine the relationship between the answers A1 and A2.  There are four possible relationships:
-
-1. A1 eq A2, if the answers A1 and A2 have the same meaning; or
-2. A1 sub A2, if answer A1 is contained (is a subtype of) answer A2; or
-3. A1 sup A2, if answer A1 contains (is a supertype of) answer A2; or
-4. A1 ne A2, if the answers A1 and A2 do not have the same meaning and A1 neither contains nor is contained in A2.
+You're going to receive two question-answer pairs of the form (Q1, A1) and (Q2, A2). Write "YES" to the output if the first pair (Q1, A1) logically entails the second (Q2, A2), that is, if the assumption that A1 is the answer to question Q1 necessarily implies that A2 is the answer to question Q2. Otherwise, write "NO" to the output. Don't include any kind of explanation or additional suggestion in the output.
 
 {{#examples}}
 EXAMPLE
-Q1: "{{left_question}}"
-A1: "{{left_answer}}"
-Q2: "{{right_question}}"
-A2: "{{right_answer}}"
+Question Q1: {{left_question}}
+Answer A1: {{left_answer}}
+Question Q2: {{right_question}}
+Answer A2: {{right_answer}}
 Output: {{label}}
 
 {{/examples}}
 Your turn.
 
-You must output exactly one of the symbols "eq", "sub", "sup", or "ne" to indicate the relationship between A1 and A2.  Do not include any additional information or explanation in the output.
-
-Q1: "{{left_question}}"
-A1: "{{left_answer}}"
-Q2: "{{right_question}}"
-A2: "{{right_answer}}"
+Question Q1: {{left_question}}
+Answer A1: {{left_answer}}
+Question Q2: {{right_question}}
+Answer A2: {{right_answer}}
 Output:

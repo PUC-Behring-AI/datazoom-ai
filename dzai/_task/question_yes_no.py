@@ -62,11 +62,20 @@ class QuestionYesNo1(
 
         @staticmethod
         def _dump_static(
-                questions: Iterable[Question],
+                objects: Iterable[Question | Question.Answer],
                 *tests: tuple[str, str | None, str | None, str | None] | None
         ) -> Iterator[str]:
-            for question in questions:
-                yield f'{question.label}. {question.to_text()}'
+            for obj in objects:
+                if isinstance(obj, Question):
+                    yield f'{obj.label}. {obj.to_text()}'
+                elif isinstance(obj, Question.Answer):
+                    if obj.question:
+                        yield (f'{obj.question.label}({obj.label}). '
+                               f'{obj.to_text()} : {obj.question.text}')
+                    else:
+                        yield obj.to_text()
+                else:
+                    raise TypeError(f'bad object: {obj}')
             for test in tests:
                 if not test:
                     continue

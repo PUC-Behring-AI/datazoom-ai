@@ -89,10 +89,12 @@ class QuestionMatch1(
             return super()._of_kwargs(
                 left=Question.of_dict(kwargs.pop('left')),
                 right=Question.of_dict(kwargs.pop('right')),
+                theme_test=kwargs.pop('theme_test'),
                 theme_left=(QuestionTheme1.Results.of_dict(
                     theme_left) if theme_left else None),
                 theme_right=(QuestionTheme1.Results.of_dict(
                     theme_right) if theme_right else None),
+                yes_no_test=kwargs.pop('yes_no_test'),
                 yes_no_left=(QuestionYesNo1.Results.of_dict(
                     yes_no_left) if yes_no_left else None),
                 yes_no_right=(QuestionYesNo1.Results.of_dict(
@@ -132,24 +134,31 @@ class QuestionMatch1(
         @override
         def _dump(self) -> Iterator[str]:
             yield from QuestionYesNo1.Results._dump_static(
-                (self.left, self.right),
-                (self.theme_left.task_name + ' (left)',
-                 self.theme_left.output,
-                 self.theme_left.error,
-                 self.theme_left.true_label) if self.theme_left else None,
-                (self.theme_right.task_name + ' (right)',
-                 self.theme_right.output,
-                 self.theme_right.error,
-                 self.theme_right.true_label) if self.theme_right else None,
-                (self.yes_no_left.task_name + ' (left)',
-                 self.yes_no_left.output,
-                 self.yes_no_left.error,
-                 self.yes_no_left.true_label) if self.yes_no_left else None,
-                (self.yes_no_right.task_name + ' (right)',
-                 self.yes_no_right.output,
-                 self.yes_no_right.error,
-                 self.yes_no_right.true_label) if self.yes_no_right else None,
-                (self.task_name, self.output, self.error, self.true_label))
+                (self.left, self.right), *self._dump_test_helper())
+
+        def _dump_test_helper(self) -> Iterator[
+                tuple[str, str | None, str | None, str | None]]:
+            if self.theme_left:
+                yield (self.theme_left.task_name + ' (left)',
+                       self.theme_left.output,
+                       self.theme_left.error,
+                       self.theme_left.true_label)
+            if self.theme_right:
+                yield (self.theme_right.task_name + ' (right)',
+                       self.theme_right.output,
+                       self.theme_right.error,
+                       self.theme_right.true_label)
+            if self.yes_no_left:
+                yield (self.yes_no_left.task_name + ' (left)',
+                       self.yes_no_left.output,
+                       self.yes_no_left.error,
+                       self.yes_no_left.true_label)
+            if self.yes_no_right:
+                yield (self.yes_no_right.task_name + ' (right)',
+                       self.yes_no_right.output,
+                       self.yes_no_right.error,
+                       self.yes_no_right.true_label)
+            yield (self.task_name, self.output, self.error, self.true_label)
 
     # Theme task constructor.
     theme_task_constr: Callable[..., QuestionTheme1] | None
@@ -181,8 +190,10 @@ class QuestionMatch1(
     @override
     def _generate_llm_input(self) -> str:
         return self.prompt_template.format(
-            left=self.input[0].to_text(),
-            right=self.input[1].to_text(),
+            left_question=self.input[0].to_text(items=False),
+            left_answers=self.input[0].to_text(text=False),
+            right_question=self.input[1].to_text(items=False),
+            right_answers=self.input[1].to_text(text=False),
             examples=[self._generate_llm_input_format_example(ex)
                       for ex in self.examples])
 
@@ -192,8 +203,10 @@ class QuestionMatch1(
                 tuple[Question, Question]]
     ) -> dict[str, str]:
         (left, right), label = example.input, example.label
-        return {'left': left.to_text(),
-                'right': right.to_text(),
+        return {'left_question': left.to_text(items=False),
+                'left_answers': left.to_text(text=False),
+                'right_question': right.to_text(items=False),
+                'right_answers': right.to_text(text=False),
                 'label': self._label_to_text(label).upper()}
 
     @override

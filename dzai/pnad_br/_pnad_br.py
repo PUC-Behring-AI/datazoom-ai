@@ -250,7 +250,7 @@ class PNAD_BR:                  # noqa: N801
                 'task': AnswerMatch1,
                 'name': 'pnad-br:common-sense',
                 'path': _DATA_DIR_GOLD
-                / 'common-sense-value-pair-match1.csv'}]):
+                / 'common-sense-value-match1.csv'}]):
 
         @classmethod
         def _of_csv_file_patch_fallback_label(  # pyright: ignore

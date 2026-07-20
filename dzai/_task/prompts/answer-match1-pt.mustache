@@ -1,25 +1,18 @@
-Aja como um cientista de dados.  Você receberá dois pares pergunta-resposta da forma (P1, R1) e (P2, R2).  Você deve determinar o relacionamento entre as respostas R1 e R2.  Há quatro opções possíveis:
-
-1. R1 eq R2, se as repostas R1 e R2 possuem o mesmo significado; ou
-2. R1 sub R2, se a resposta R1 está contida na (é um subtipo da) resposta R2; ou
-3. R1 sup R2, se a resposta R1 contém a (é um supertipo da) resposta R2; ou
-4. R1 ne R2, se as respostas R1 e R2 não possuem o mesmo significado e R1 não está contida nem contém R2.
+Você receberá dois pares pergunta-resposta da forma (Q1, A1) e (Q2, A2). Escreva "SIM" na saída se o primeiro par (Q1, A1) implicar logicamente no segundo (Q2, A2), isto é, se a hipótese de que A1 é a resposta da pergunta Q1 implica necessariamente em A2 ser a reposta da pergunta Q2. Caso contrário, escreva "NÃO" na saída. Não inclua nenhum tipo de explicação ou sugestão adicional na saída.
 
 {{#examples}}
 EXEMPLO
-P1: "{{left_question}}"
-R1: "{{left_answer}}"
-P2: "{{right_question}}"
-R2: "{{right_answer}}"
+Pergunta Q1: {{left_question}}
+Resposta A1: {{left_answer}}
+Pergunta Q2: {{right_question}}
+Resposta A2: {{right_answer}}
 Saída: {{label}}
 
 {{/examples}}
 Sua vez.
 
-Você deve responder com exatamente um dos símbolos "eq", "sub", "sup", ou "ne" para indicar o relacionamento entre R1 e R2.  Não inclua nenhuma informação adicional ou explicação na saída.
-
-P1: "{{left_question}}"
-R1: "{{left_answer}}"
-P2: "{{right_question}}"
-R2: "{{right_answer}}"
+Pergunta Q1: {{left_question}}
+Resposta A1: {{left_answer}}
+Pergunta Q2: {{right_question}}
+Resposta A2: {{right_answer}}
 Saída:

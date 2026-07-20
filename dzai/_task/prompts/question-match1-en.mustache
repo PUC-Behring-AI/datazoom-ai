@@ -1,14 +1,18 @@
-Act like a data scientist. You're going to receive two questions A and B, each associated with a set of answer alternatives. Write "YES" in the output if the questions A and B are compatible, that is, if they ask essentially the same thing (concern the same theme) and have similar answer alternatives. Otherwise, write "NO" in the output.  Don't include any kind of explanation or additional suggestion in the output.
+You're going to receive two questions, Q1 and Q2, each associated with a set of answer alternatives, A1 and A2, respectively. Write "YES" to the output if questions Q1 and Q2 together with the answer sets A1 and A2 are compatible, that is, ask essentially the same thing about a same subject. Otherwise, write "NO" to the output.  Don't include any kind of explanation or additional suggestion in the output.
 
 {{#examples}}
 EXAMPLE
-Question A: {{left}}
-Question B: {{right}}
+Question Q1: {{left_question}}
+Answers A1: {{left_answers}}
+Question Q2: {{right_question}}
+Answers A2: {{right_answers}}
 Output: {{label}}
 
 {{/examples}}
 Your turn.
 
-Question A: {{left}}
-Question B: {{right}}
+Question Q1: {{left_question}}
+Answers A1: {{left_answers}}
+Question Q2: {{right_question}}
+Answers A2: {{right_answers}}
 Output:

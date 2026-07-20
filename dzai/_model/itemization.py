@@ -93,9 +93,17 @@ class Itemization(Object):
         return t
 
     @override
-    def to_text(self) -> str:
-        return ' '.join(itertools.chain(
-            (self.text,), ('* ' + item.text for item in self.items)))
+    def to_text(
+            self,
+            text: bool | None = True,
+            items: bool | None = True
+    ) -> str:
+        def it() -> Iterator[str]:
+            if text:
+                yield self.text
+            if items:
+                yield from ('* ' + item.text for item in self.items)
+        return ' '.join(it())
 
     #: Patterns used to parse the Markdown representation.
     _md_re_heading: typing.ClassVar[re.Pattern[str] | None] = None

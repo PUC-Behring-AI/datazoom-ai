@@ -14,8 +14,8 @@ class Test(unittest.TestCase):
     def test_run(self) -> None:
         census = CensusBR()
         examples = [
-            ((census.A('1980.2.3(2)'), census.A('1991.2.3(1)')), 'eq'),
-            ((census.A('1980.2.3(4)'), census.A('1991.2.3(5)')), 'ne')]
+            ((census.A('1980.2.3(2)'), census.A('1991.2.3(1)')), 'yes'),
+            ((census.A('1980.2.3(4)'), census.A('1991.2.3(5)')), 'no')]
         a1 = census.A('1980.2.3(0)')
         a2 = census.A('2010.2.02(9)')
         a3 = census.A('1991.2.3(3)')
@@ -23,8 +23,8 @@ class Test(unittest.TestCase):
         task = AnswerMatch(
             [(a1, a2), (a3, a4)],
             ground_truth=[
-                ((a1, a2), 'sup'),
-                ((a3, a4), 'eq'),
+                ((a1, a2), 'no'),
+                ((a3, a4), 'yes'),
             ],
             examples=examples,
             temperature=0.,
@@ -35,8 +35,8 @@ class Test(unittest.TestCase):
         self.assertIsNotNone(task.ground_truth)
         gt = task.ground_truth
         assert gt is not None
-        self.assertEqual(gt[(a1, a2)], 'sup')
-        self.assertEqual(gt[(a3, a4)], 'eq')
+        self.assertEqual(gt[(a1, a2)], 'no')
+        self.assertEqual(gt[(a3, a4)], 'yes')
         self.assertRaises(KeyError, gt.__getitem__, (a2, a3))
         self.assertIsNone(task.ground_truth_fallback_label)
 
@@ -48,7 +48,7 @@ class Test(unittest.TestCase):
         self.assertEqual(len(res.output), 2)
         self.assertIsNone(res.error)
         assert res.labels is not None
-        self.assertEqual(res.labels, ('sub', 'sup', 'eq', 'ne'))
+        self.assertEqual(res.labels, ('no', 'yes'))
         self.assertTrue(res.has_ground_truth)
         self.assertGreaterEqual(res.input_tokens, 0)
         self.assertGreaterEqual(res.output_tokens, 0)
@@ -57,7 +57,7 @@ class Test(unittest.TestCase):
         self.assertEqual(len(res.predicted_indices), 2)
         self.assertTrue(all(x in res.labels for x in res.predicted_labels))
         self.assertEqual(len(res.true_labels), 2)
-        self.assertEqual(res.true_labels, ['sup', 'eq'])
+        self.assertEqual(res.true_labels, ['no', 'yes'])
         self.assertEqual(len(res.true_indices), 2)
         self.assertGreaterEqual(res.accuracy_score(), 0)
         self.assertGreaterEqual(res.precision_score(), 0)

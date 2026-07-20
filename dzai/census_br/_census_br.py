@@ -285,7 +285,7 @@ class CensusBR:
                 'task': AnswerMatch1,
                 'name': 'census-br:common-sense',
                 'path': _DATA_DIR_GOLD
-                / 'common-sense-answer-pair-match1.csv'}]):
+                / 'common-sense-answer-match1.csv'}]):
 
         @classmethod
         def _of_csv_file_patch_fallback_label(  # pyright: ignore
