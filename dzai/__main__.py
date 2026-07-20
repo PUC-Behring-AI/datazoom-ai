@@ -515,14 +515,12 @@ def question_match(        # noqa: D103
             theme_test=(_make_theme_task_constructor(
                 theme_test,
                 theme_ground_truth=theme_ground_truth,
-                theme_ground_truth_fallback_label=\
-                theme_ground_truth_fallback_label,
+                theme_ground_truth_fallback_label=theme_ground_truth_fallback_label,
                 theme_examples=theme_examples,
                 **kwargs) if theme_test else None),
             yes_no_test=(_make_yes_no_task_constructor(
                 yes_no_ground_truth=yes_no_ground_truth,
-                yes_no_ground_truth_fallback_label=\
-                yes_no_ground_truth_fallback_label,
+                yes_no_ground_truth_fallback_label=yes_no_ground_truth_fallback_label,
                 yes_no_examples=yes_no_examples,
                 **kwargs) if yes_no_test else None),
             **kwargs),
