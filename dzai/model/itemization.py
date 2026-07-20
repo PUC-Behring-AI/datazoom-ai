@@ -115,7 +115,7 @@ class Itemization(Object):
     @classmethod
     def _md_match_item(cls, s: str) -> tuple[str, str]:
         m = cls._md_re_item.match(s)
-        if m is None:
+        if m is None or None in m.groups():
             raise cls._Skip
         return tuple(map(str.strip, m.groups()))  # type: ignore
 
