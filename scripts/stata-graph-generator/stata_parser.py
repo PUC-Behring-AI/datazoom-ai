@@ -28,18 +28,30 @@ since harmonized_dictionary.py is shared across all years and an "always
 present" hub would mix in empty hubs for variables that only exist in
 other years.
 
+Um terceiro tipo de nó, "undocumented", cobre variáveis brutas referenciadas
+por um `rename`/`recode`/`gen` cópia simples que não existem no dicionário do
+ano (uma lacuna da biblioteca `dzai`/CensusBR, não um bug do `.ado`) - em vez
+de desaparecerem em silêncio, viram um nó só com o nome da variável (sem
+valores individuais, já que o domínio real é desconhecido). Se depois, na
+mesma cadeia, um `recode` com regras explícitas operar sobre essa variável,
+os valores de DESTINO das regras já são conhecidos (mesmo sem saber a origem)
+e viram nós de verdade - a partir daí a cadeia recupera precisão total. Ver
+node_tag() e link() para os detalhes.
+
 This module only does the parsing/analysis - it never writes a graph script
 or a notes report itself. Those are separate, independent scripts
 (generate_graph.py and parser_notes.py) that both call build_chains() and
 each only write their own artifact.
 
 Usage:
-    python stata_parser.py <caminho_do_dicionario> <caminho_do_ado> <caminho_do_harmonized_dictionary> <caminho_de_saida.json>
+    python stata_parser.py <ano> <caminho_do_dicionario> <caminho_do_ado> <caminho_do_load_censo> <caminho_do_harmonized_dictionary> <caminho_de_saida.json>
 
-Todos os quatro argumentos são obrigatórios - este script nunca tenta
-descobrir sozinho qual dicionário, .ado ou dicionário harmonizado usar.
+Todos os seis argumentos são obrigatórios - este script nunca tenta
+descobrir sozinho qual ano, dicionário, .ado, load_censo.ado ou dicionário
+harmonizado usar.
 """
 
+import itertools
 import json
 import re
 import sys
@@ -71,8 +83,42 @@ _GEN_OPTION_RE = re.compile(r"\bg(?:en|enerate)?\(\s*(\w+)\s*\)")
 # Expressão regular que reconhece uma linha inteira do tipo
 # "gen novavar = variavelantiga" (uma cópia simples, sem condição nem
 # expressão aritmética) - âncoras ^ e $ garantem que a linha inteira precisa
-# bater com este padrão, e não apenas um trecho dela.
-_GEN_COPY_RE = re.compile(r"^gen(?:erate)?\s+(\w+)\s*=\s*(\w+)\s*$")
+# bater com este padrão, e não apenas um trecho dela. O Stata aceita "g" como
+# abreviação válida de "generate" (mesma lógica já usada em _GEN_OPTION_RE
+# logo acima, replicada aqui: "g(?:en|enerate)?" aceita "g", "gen" ou
+# "generate").
+_GEN_COPY_RE = re.compile(r"^g(?:en|enerate)?\s+(\w+)\s*=\s*(\w+)\s*$")
+# Expressão regular que reconhece uma linha inteira do tipo "gen VAR = ALVO
+# if COND" - uma variável nova criada com um valor CONSTANTE (ou um
+# deslocamento aritmético simples, ver _parse_target_spec), condicionado a
+# uma expressão sobre outra(s) variável(is) (ex: "gen medidor_el = 1 if
+# v217 == 2", "gen hrs_oc_habB = v048 - 4 if (v048>=5 & v048<=8)"). Isso é,
+# na prática, um "recode manual" espalhado em várias linhas de
+# gen/replace - ver _parse_condition/apply_condition_rule. O grupo do alvo
+# é propositalmente amplo (".+?", não-guloso) - _parse_target_spec decide
+# depois se o texto capturado é algo que sabemos resolver.
+_GEN_IF_RE = re.compile(r"^g(?:en|enerate)?\s+(\w+)\s*=\s*(.+?)\s+if\s+(.+)$")
+# Expressão regular que reconhece um alvo em forma de deslocamento
+# aritmético simples, ex: "v048 - 4" ou "v031 + 1" - usada por
+# _parse_target_spec para reconhecer o Sub-caso A do Padrão Novo #3
+# (PARSER_IMPROVEMENT_PLAN.md): o valor atribuído não é uma constante fixa,
+# é "outra variável rastreada, mais ou menos uma quantidade fixa".
+_TARGET_SHIFT_RE = re.compile(r"^(\w+)\s*([+-])\s*(\d+)$")
+# Expressão regular que reconhece uma linha inteira "egen VAR =
+# rowtotal(A B ...)" - soma linha-a-linha de várias variáveis (Sub-caso B
+# do Padrão Novo #3), sem nenhuma condição "if" (é sempre calculada, para
+# toda combinação de valores das variáveis somadas).
+_EGEN_ROWTOTAL_RE = re.compile(r"^egen\s+(\w+)\s*=\s*rowtotal\(([^)]*)\)\s*$")
+# Expressão regular que reconhece uma linha "by ... : gen/egen VAR = ..."
+# ou "bys ... : ..." / "bysort ... : ..." - qualquer geração de variável
+# dependente da ordem/composição das linhas dentro de um grupo (ex: um
+# índice sequencial via sum(), ou um total por grupo via total()) - Sub-
+# caso C do Padrão Novo #3: não dá para calcular isso estaticamente (não
+# temos os microdados de verdade, só o texto do .ado), então essas
+# variáveis viram um nó "unsupported" em vez de silêncio. O nome da
+# variável pode vir precedido de um tipo de armazenamento do Stata (ex:
+# "gen int num_fam = ..."), por isso o grupo opcional "(?:\w+\s+)?".
+_BY_GEN_RE = re.compile(r"^(?:by|bys|bysort)\b.*?:\s*e?gen\s+(?:\w+\s+)?(\w+)\s*=")
 # Expressão regular que reconhece uma linha "replace VAR = VAR + N" ou
 # "replace VAR = VAR - N" (um deslocamento constante, sem condição "if").
 _REPLACE_SHIFT_RE = re.compile(r"^replace\s+(\w+)\s*=\s*(\w+)\s*([+-])\s*(\d+)\s*$")
@@ -115,6 +161,152 @@ def _normalize_value(value: str) -> str:
     if digits.isdigit():
         return sign + str(int(digits))
     return value
+
+
+# Um "alvo" (o lado direito de um "gen VAR = ALVO if COND"/"replace VAR =
+# ALVO if COND") pode ser:
+#   ("const", "1")           -> um valor constante fixo
+#   ("shift", "v048", -4)    -> outra variável rastreada, mais/menos uma
+#                                quantidade fixa (Sub-caso A do Padrão Novo
+#                                #3 - ex: "v048 - 4")
+TargetSpec = tuple
+
+
+def _parse_target_spec(target_text: str) -> Optional[TargetSpec]:
+    # Interpreta o texto do alvo de um gen/replace-if, devolvendo um
+    # TargetSpec reconhecido, ou None se o texto não bate com nenhum dos
+    # formatos que este parser sabe resolver (ex: uma expressão aritmética
+    # mais complexa, ou uma referência a uma variável sem deslocamento).
+    text = target_text.strip()
+    if _CONST_RE.match(text):
+        return ("const", _normalize_value(text))
+    m = _TARGET_SHIFT_RE.match(text)
+    if m:
+        base_var, sign, amount = m.groups()
+        delta = int(amount) if sign == "+" else -int(amount)
+        return ("shift", base_var, delta)
+    return None
+
+
+# --- Parser/avaliador de condições booleanas (usado pelo padrão "gen VAR =
+# CONST if COND" / "replace VAR = CONST if COND", ver apply_condition_rule
+# em build_chains) ---
+#
+# Uma condição vira uma árvore de tuplas aninhadas:
+#   ("and", esquerda, direita)
+#   ("or", esquerda, direita)
+#   ("cmp", nome_da_variavel, operador, valor)
+# onde "esquerda"/"direita" são, recursivamente, o mesmo tipo de tupla.
+CondNode = tuple  # ("and"|"or", CondNode, CondNode) ou ("cmp", str, str, str)
+
+# Tokens reconhecidos dentro de uma condição: parênteses, "&"/"|", os
+# operadores de comparação (mais longos primeiro, para "<=" não ser
+# confundido com "<" seguido de "="), números (com sinal opcional), "." e
+# identificadores. re.findall aplica as alternativas na ordem escrita.
+_COND_TOKEN_RE = re.compile(r"\(|\)|&|\||==|~=|!=|<=|>=|<|>|-?\d+|\.|[A-Za-z_]\w*")
+
+
+class _CondParseError(Exception):
+    """Levantado quando uma condição não bate com a gramática suportada
+    (&, |, parênteses, comparações simples VAR OP VALOR) - quem chama trata
+    isso como "não dá para resolver esta linha com segurança"."""
+
+
+def _parse_condition(cond: str) -> CondNode:
+    # Parser recursivo-descendente simples, com a precedência usual (& mais
+    # forte que |), sobre a lista de tokens da condição inteira.
+    tokens = _COND_TOKEN_RE.findall(cond)
+    pos = [0]
+
+    def peek() -> Optional[str]:
+        return tokens[pos[0]] if pos[0] < len(tokens) else None
+
+    def advance() -> str:
+        tok = tokens[pos[0]]
+        pos[0] += 1
+        return tok
+
+    def parse_or() -> CondNode:
+        node = parse_and()
+        while peek() == "|":
+            advance()
+            node = ("or", node, parse_and())
+        return node
+
+    def parse_and() -> CondNode:
+        node = parse_atom()
+        while peek() == "&":
+            advance()
+            node = ("and", node, parse_atom())
+        return node
+
+    def parse_atom() -> CondNode:
+        if peek() == "(":
+            advance()
+            node = parse_or()
+            if peek() != ")":
+                raise _CondParseError(f"esperava ')' em {cond!r}")
+            advance()
+            return node
+        return parse_comparison()
+
+    def parse_comparison() -> CondNode:
+        var = advance()
+        if not _IDENTIFIER_RE.fullmatch(var):
+            raise _CondParseError(f"esperava um identificador em {cond!r}, achei {var!r}")
+        op = advance()
+        if op not in ("==", "~=", "!=", "<=", ">=", "<", ">"):
+            raise _CondParseError(f"operador de comparação inesperado {op!r} em {cond!r}")
+        value = advance()
+        return ("cmp", var, op, _normalize_value(value))
+
+    if not tokens:
+        raise _CondParseError(f"condição vazia: {cond!r}")
+    tree = parse_or()
+    if pos[0] != len(tokens):
+        raise _CondParseError(f"sobrou texto não reconhecido em {cond!r}")
+    return tree
+
+
+def _cond_vars(node: CondNode) -> set[str]:
+    # Devolve o conjunto de nomes de variável referenciados em qualquer
+    # ponto da árvore da condição (percorrendo and/or recursivamente).
+    if node[0] in ("and", "or"):
+        return _cond_vars(node[1]) | _cond_vars(node[2])
+    return {node[1]}  # ("cmp", var, op, value)
+
+
+def _cond_eval(node: CondNode, assignment: dict[str, str]) -> bool:
+    # Avalia a árvore da condição para uma atribuição concreta de valores
+    # (uma combinação específica do produto cartesiano dos domínios das
+    # variáveis envolvidas - ver apply_condition_rule).
+    if node[0] == "and":
+        return _cond_eval(node[1], assignment) and _cond_eval(node[2], assignment)
+    if node[0] == "or":
+        return _cond_eval(node[1], assignment) or _cond_eval(node[2], assignment)
+    _, var, op, value = node
+    cur = assignment[var]
+    if cur == "." or value == ".":
+        # "." (ausente) só faz sentido comparado por igualdade/diferença -
+        # comparações de ordem (<, <=, >, >=) contra um valor ausente nunca
+        # batem (não existe "menor que ausente").
+        if op == "==":
+            return cur == value
+        if op in ("~=", "!="):
+            return cur != value
+        return False
+    cur_n, value_n = int(cur), int(value)
+    if op == "==":
+        return cur_n == value_n
+    if op in ("~=", "!="):
+        return cur_n != value_n
+    if op == "<":
+        return cur_n < value_n
+    if op == "<=":
+        return cur_n <= value_n
+    if op == ">":
+        return cur_n > value_n
+    return cur_n >= value_n  # op == ">="
 
 
 @dataclass
@@ -302,7 +494,55 @@ def _gen_target(options: str) -> Optional[str]:
     return m.group(1) if m else None
 
 
-def _handle_replace(stripped: str, value_map: dict[str, dict[str, str]], notes: list[Note]) -> None:
+# Expressão regular que encontra a abertura de um bloco "if `ano' ==
+# {ano} {" (ou "else if `ano' == {ano} {") dentro de load_censo.ado - o
+# programa inteiro é organizado como um único `if`/`else if` por ano,
+# então cada ano usa só uma fatia do arquivo, não o arquivo inteiro.
+_YEAR_BLOCK_RE = re.compile(r"if\s+`ano'\s*==\s*(\d+)\s*\{")
+
+
+def _extract_year_block(load_censo_path: Path, year: int) -> list[str]:
+    # Lê load_censo.ado inteiro e devolve só as linhas do bloco `if
+    # \`ano' == {year} { ... }` correspondente (sem a linha de abertura
+    # nem a de fechamento em si) - rastreando a profundidade de chaves
+    # para encontrar o "}" que fecha exatamente esse bloco, do mesmo jeito
+    # que _split_at_top_level_comma rastreia parênteses. Comentários "//"
+    # são removidos de cada linha ANTES de contar chaves, para não confundir
+    # uma chave dentro de um comentário com uma chave de verdade do código.
+    # Devolve uma lista vazia se o ano não for encontrado no arquivo.
+    lines = [_strip_comment(line) for line in load_censo_path.read_text(encoding="utf-8", errors="replace").splitlines()]
+
+    start_idx = None
+    for i, line in enumerate(lines):
+        m = _YEAR_BLOCK_RE.search(line)
+        if m and int(m.group(1)) == year:
+            start_idx = i
+            break
+    if start_idx is None:
+        return []
+
+    block_lines: list[str] = []
+    depth = 0
+    for offset, line in enumerate(lines[start_idx:]):
+        for ch in line:
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+        if offset > 0 and depth > 0:
+            # Não inclui a própria linha de abertura "if ... {" (offset
+            # == 0, só instrução Stata de controle de fluxo, sem
+            # recode/rename/replace/gen a processar) nem a linha final que
+            # só fecha o bloco (depth chega a 0 justamente nela).
+            block_lines.append(line)
+        if depth == 0:
+            break
+    return block_lines
+
+
+def _handle_replace(
+    stripped: str, value_map: dict[str, dict[str, str]], kind: dict[str, str], notes: list[Note]
+) -> None:
     """Follows `replace VAR = ...` statements touching a tracked variable, to
     the extent that's possible from the statement's text alone:
 
@@ -327,9 +567,11 @@ def _handle_replace(stripped: str, value_map: dict[str, dict[str, str]], notes: 
         var, self_ref, sign, amount = shift_match.groups()
         # Só aplica o deslocamento se a variável do lado direito for
         # realmente a mesma do lado esquerdo (auto-referência, como em
-        # "v031 = v031 - 1") E se essa variável estiver entre as que
-        # estamos rastreando (value_map).
-        if var == self_ref and var in value_map:
+        # "v031 = v031 - 1"), se essa variável estiver entre as que estamos
+        # rastreando (value_map), e se ela não estiver no estado
+        # "undocumented"/"unsupported" (sem domínio conhecido, nada a
+        # deslocar).
+        if var == self_ref and var in value_map and kind.get(var) not in ("undocumented", "unsupported"):
             # Calcula o delta (variação) a aplicar: positivo se o sinal for
             # "+", negativo se for "-".
             delta = int(amount) if sign == "+" else -int(amount)
@@ -354,9 +596,12 @@ def _handle_replace(stripped: str, value_map: dict[str, dict[str, str]], notes: 
     # Desempacota os três grupos: variável, expressão atribuída (lado
     # direito do "="), e texto da condição (depois do "if").
     var, rhs, cond = cond_match.groups()
-    if var not in value_map:
-        # A variável afetada não é uma das que estamos rastreando: nada a
-        # fazer.
+    if var not in value_map or kind.get(var) in ("undocumented", "unsupported"):
+        # A variável afetada não é uma das que estamos rastreando, ou está
+        # no estado "undocumented"/"unsupported" (sem domínio conhecido -
+        # um `replace` sozinho, sem as regras explícitas de um `recode`,
+        # não revela nenhum valor novo, então não há nada a fazer aqui):
+        # nada a fazer.
         return
 
     # Verifica se a expressão do lado direito é uma constante simples
@@ -436,13 +681,31 @@ def _handle_replace(stripped: str, value_map: dict[str, dict[str, str]], notes: 
 
 def build_chains(
     ado_path: Path,
+    year: int,
     dict_vars: dict[str, list[str]],
     harmonized_names: frozenset[str] = frozenset(),
-) -> tuple[list[Edge], list[str], list[str], list[Note]]:
+    load_censo_path: Optional[Path] = None,
+) -> tuple[list[Edge], list[str], list[str], list[str], list[str], set[str], list[Note]]:
     # Função principal de análise: lê o arquivo .ado linha por linha e
     # constrói a lista de arestas (edges) do grafo de harmonização, a lista
     # de nós "soltos" (plain_nodes) que precisam ser declarados no script
     # gerado, e a lista de notas/ressalvas encontradas durante a análise.
+    #
+    # `load_censo_path`, se informado, aponta pro load_censo.ado
+    # compartilhado - o bloco de código específico deste `year` é extraído
+    # (ver _extract_year_block) e varrido ANTES do `ado_path` principal,
+    # alimentando o mesmo value_map/kind, para cobrir variáveis criadas
+    # nesse pré-processamento comum (ex: "num_fam" em 1970) que o
+    # `compat_censoXX.ado` do ano nunca recria sozinho. Diferente do
+    # `ado_path` principal, essa pré-varredura NÃO cria nós
+    # "undocumented" para variáveis desconhecidas (ver suppress_undocumented
+    # em _scan_lines) - a maior parte do load_censo.ado é só renomeação de
+    # nomes de coluna do arquivo bruto original pros códigos `vNNN`, sem
+    # relação com o que este grafo rastreia, e criar um nó pra cada uma
+    # inundaria o grafo com informação irrelevante.
+    #
+    # `year` só é usado para rotular os nós "undocumented" (ex:
+    # "1991.v0317") - o resto da lógica não depende do ano.
     #
     # `harmonized_names` é o conjunto de nomes já definidos em
     # harmonized_dictionary.py (ex: {"cond_ocup_1", "cond_ocup_2", ...}).
@@ -472,10 +735,24 @@ def build_chains(
     # como o nó correspondente deve ser representado no grafo (ver
     # node_tag abaixo). No início, todas as variáveis rastreadas são "dict".
     kind: dict[str, str] = {var: "dict" for var in dict_vars}
+    # Conjunto das variáveis criadas pelo padrão "gen VAR = CONST if COND"
+    # (ver apply_condition_rule) - permite que uma linha "replace VAR =
+    # CONST if COND" subsequente saiba que deve continuar contribuindo
+    # regras para essa mesma construção, em vez de cair na lógica de
+    # _handle_replace (que trata um padrão diferente: condições que
+    # referenciam a PRÓPRIA variável, não outras).
+    gen_if_vars: set[str] = set()
     # Lista de notas (achados) coletadas durante a análise, preenchida por
     # _handle_replace.
     notes: list[Note] = []
 
+    # Lista de arestas (edges) do grafo final. A maioria é preenchida no
+    # final da varredura, a partir de `pending` (ver abaixo) - mas as
+    # arestas envolvendo uma variável "undocumented" são adicionadas aqui
+    # diretamente, na hora, porque não dependem de nenhuma recodificação
+    # futura (o nó "undocumented" é sempre o mesmo, não importa quando é
+    # referenciado - ver node_tag/link).
+    edges: list[Edge] = []
     # (from_tag, to_var, orig) - the "to" side is resolved lazily, once the whole
     # file has been scanned, so that any later in-place recodes applied directly
     # to `to_var` (with no further rename/gen) are reflected in the edge. The
@@ -497,12 +774,29 @@ def build_chains(
     # (ex: "cond_ocup_1"), não o rótulo, já que esse nó vira uma referência
     # (como os nós "dict"), não uma string solta.
     harmonized_nodes: list[str] = []
+    # Lista (ordenada, sem repetição) dos nós "undocumented" - variáveis
+    # brutas referenciadas pelo .ado (via rename/recode/gen cópia) que não
+    # existem no dicionário do ano (lacuna da biblioteca dzai/CensusBR).
+    # Cada um é uma string solta no formato "{ano}.{variavel}" (sem valor
+    # específico, já que o domínio real é desconhecido).
+    undocumented_nodes: list[str] = []
+    # Lista (ordenada, sem repetição) dos nós "unsupported" - variáveis
+    # cuja construção depende da ordem/composição das linhas dentro de um
+    # grupo (ex: "bys id_dom: gen num_fam = sum(...)") e por isso não dá
+    # para calcular estaticamente, só a partir do texto do .ado (Sub-caso
+    # C do Padrão Novo #3) - mesma ideia de "undocumented" (um nó único,
+    # sem valores individuais), mas por um motivo diferente: aqui o dado
+    # de origem existe, é a LÓGICA que não é representável neste grafo.
+    unsupported_nodes: list[str] = []
     # Conjuntos auxiliares para verificar rapidamente se um nó já foi
-    # adicionado a plain_nodes/harmonized_nodes (evita duplicatas).
+    # adicionado a plain_nodes/harmonized_nodes/undocumented_nodes/
+    # unsupported_nodes (evita duplicatas).
     seen_plain: set[str] = set()
     seen_harmonized: set[str] = set()
+    seen_undocumented: set[str] = set()
+    seen_unsupported: set[str] = set()
 
-    def node_tag(var: str, var_kind: str, orig: str, cur_val: str) -> Tag:
+    def node_tag(var: str, var_kind: str, orig: Optional[str], cur_val: Optional[str]) -> Tag:
         # "dict" nodes only exist for a variable's original (never-yet-recoded)
         # values, so they must be addressed by the original value (`orig`),
         # not by whatever the value has since been recoded to (`cur_val`).
@@ -516,6 +810,27 @@ def build_chains(
             # `cur_val` (que pode já ter sido alterado por um `recode`
             # anterior, mas que ainda não gerou uma renomeação/cópia).
             return ("dict", f"{var}_{orig}")
+        if var_kind == "undocumented":
+            # Variável sem entrada no dicionário do ano: um único nó por
+            # variável (não por valor, já que não sabemos os valores
+            # possíveis), rotulado só com ano+nome. orig/cur_val não são
+            # usados aqui (por isso podem ser None).
+            label = f"{year}.{var}"
+            if label not in seen_undocumented:
+                seen_undocumented.add(label)
+                undocumented_nodes.append(label)
+            return ("undocumented", label)
+        if var_kind == "unsupported":
+            # Variável cuja construção depende da ordem/composição de
+            # linhas dentro de um grupo (ex: "bys id_dom: gen num_fam =
+            # sum(...)") - mesma ideia de nó único que "undocumented",
+            # rotulado do mesmo jeito, só que por um motivo diferente (ver
+            # unsupported_nodes acima).
+            label = f"{year}.{var}"
+            if label not in seen_unsupported:
+                seen_unsupported.add(label)
+                unsupported_nodes.append(label)
+            return ("unsupported", label)
         # Variável já renomeada/copiada: o nome que harmonized_dictionary.py
         # usaria para este valor seria "{var}_{sufixo}", com sufixo "NA"
         # para o valor ausente/missing (".") - mesma convenção usada pelos
@@ -545,6 +860,22 @@ def build_chains(
         # nova variável `newvar` (seja por rename, por `recode ..., gen()`,
         # ou por uma cópia simples via `gen novavar = velhavar`).
 
+        if kind[oldvar] in ("undocumented", "unsupported"):
+            # oldvar não tem domínio de valores conhecido (nó único, seja
+            # por falta de dado na biblioteca dzai, seja por depender de
+            # lógica de grupo/ordem de linhas incalculável): o estado só
+            # se propaga adiante, preservando qual dos dois motivos era.
+            # Diferente do caso normal (abaixo), essa aresta não depende
+            # de nenhuma recodificação futura de newvar - o nó de origem é
+            # sempre o mesmo, então a aresta é resolvida e adicionada na
+            # hora, sem passar pela fila `pending`.
+            from_tag = node_tag(oldvar, kind[oldvar], None, None)
+            to_tag = node_tag(newvar, kind[oldvar], None, None)
+            edges.append((from_tag, to_tag))
+            kind[newvar] = kind[oldvar]
+            value_map[newvar] = {}
+            return
+
         # Para cada valor bruto original rastreado em oldvar, cria uma
         # entrada pendente que, futuramente, vai gerar uma aresta no grafo:
         # do nó atual de oldvar (nesse valor original) até o nó de newvar
@@ -553,106 +884,409 @@ def build_chains(
             from_tag = node_tag(oldvar, kind[oldvar], orig, cur_val)
             pending.append((from_tag, newvar, orig))
         # A nova variável passa a ter o mapa de valores calculado
-        # (new_values), e é sempre do tipo "plain" (já que é resultado de
-        # uma renomeação/cópia, não é mais a variável bruta original).
+        # (new_values), e é do tipo "plain" (já que é resultado de uma
+        # renomeação/cópia, não é mais a variável bruta original) - ou
+        # "recovered", se oldvar já era "recovered" (ver mais abaixo): o
+        # estado "contaminado" também se propaga adiante, já que newvar
+        # herda os mesmos valores aproximados de oldvar.
         value_map[newvar] = new_values
-        kind[newvar] = "plain"
+        kind[newvar] = "recovered" if kind[oldvar] == "recovered" else "plain"
 
-    # Lê o arquivo .ado inteiro e o percorre linha por linha.
+    def apply_condition_rule(var: str, target_spec: TargetSpec, cond: str, suppress_undocumented: bool) -> bool:
+        # Tenta resolver uma regra "var = alvo if cond" (seja a linha
+        # "gen" que abre a variável, seja um "replace" seguinte) - um
+        # recode manual espalhado em várias linhas, condicionado a
+        # OUTRA(S) variável(is) (não `var` em si). `target_spec` é
+        # ("const", valor) ou ("shift", variavel_base, delta) - ver
+        # _parse_target_spec. Devolve True se conseguiu resolver (e já
+        # atualizou value_map[var] e `edges` diretamente), ou False se a
+        # condição não pôde ser calculada com segurança (sintaxe não
+        # suportada, ou depende de uma variável sem domínio conhecido) -
+        # quem chama registra uma nota de caveat nesse caso.
+        try:
+            tree = _parse_condition(cond)
+        except _CondParseError:
+            return False
+
+        # Conjunto de variáveis que precisam ter seu domínio enumerado: as
+        # citadas na condição, mais (Sub-caso A) a variável-base de um
+        # alvo em forma de deslocamento aritmético, se houver.
+        cond_vars = set(_cond_vars(tree))
+        if target_spec[0] == "shift":
+            cond_vars.add(target_spec[1])
+        cond_vars = sorted(cond_vars)
+
+        for v in cond_vars:
+            if v not in kind:
+                if suppress_undocumented:
+                    # Pré-varredura do load_censo.ado: não cria nó
+                    # "undocumented" para uma variável desconhecida - a
+                    # regra inteira fica sem resolver, igual a antes do
+                    # Padrão Novo #1 existir.
+                    return False
+                # Variável nunca vista antes: semeia como "undocumented",
+                # igual a qualquer outro rename/recode/gen-cópia - mesmo
+                # que isso torne esta regra específica não resolvível
+                # agora (ver checagem abaixo), a variável ainda passa a
+                # existir como nó no grafo.
+                kind[v] = "undocumented"
+                value_map[v] = {}
+        if any(kind[v] in ("undocumented", "unsupported") for v in cond_vars):
+            # Pelo menos uma variável citada não tem domínio de valores
+            # conhecido - não dá para calcular as combinações possíveis
+            # (não sabemos que valores ela pode assumir).
+            return False
+        if any(kind[v] == "recovered" for v in cond_vars):
+            # Pelo menos uma variável citada já é "recovered" (seu próprio
+            # histórico passou por undocumented/unsupported em algum ponto
+            # anterior) - o resultado herda essa contaminação, mesmo que
+            # calculado com precisão a partir daqui.
+            kind[var] = "recovered"
+
+        # Produto cartesiano dos pares (valor_original, valor_atual) de
+        # cada variável envolvida - percorre toda combinação possível dos
+        # domínios atuais dessas variáveis.
+        domains = [list(value_map[v].items()) for v in cond_vars]
+        for combo in itertools.product(*domains):
+            assignment = {v: cur for v, (_orig, cur) in zip(cond_vars, combo)}
+            if not _cond_eval(tree, assignment):
+                continue
+            # Esta combinação satisfaz a condição: calcula o valor de
+            # destino (constante fixa, ou variável-base +/- delta desta
+            # combinação específica).
+            if target_spec[0] == "const":
+                target = target_spec[1]
+            else:
+                _kind, base_var, delta = target_spec
+                base_cur = assignment[base_var]
+                if base_cur == ".":
+                    # Não dá para somar/subtrair de um valor ausente -
+                    # esta combinação específica não produz um alvo.
+                    continue
+                target = str(int(base_cur) + delta)
+            # Adiciona uma aresta de CADA variável envolvida (no valor
+            # desta combinação específica) até o nó de destino - várias
+            # arestas convergindo é esperado quando a condição cita mais
+            # de uma variável (ver PARSER_IMPROVEMENT_PLAN.md, decisão
+            # "(a) aresta direta").
+            to_tag = node_tag(var, "plain", target, target)
+            for v, (orig, cur) in zip(cond_vars, combo):
+                from_tag = node_tag(v, kind[v], orig, cur)
+                edges.append((from_tag, to_tag))
+            # Registra `target` como um valor alcançável por `var` -
+            # value_map[var] vai acumulando, ao longo de várias chamadas
+            # (uma por linha gen/replace) e combinações, o conjunto de
+            # valores que `var` pode assumir.
+            value_map[var][target] = target
+        return True
+
+    def apply_rowtotal_rule(var: str, source_vars: list[str], suppress_undocumented: bool) -> bool:
+        # Resolve "egen VAR = rowtotal(A B ...)" (Sub-caso B do Padrão
+        # Novo #3): soma linha-a-linha das variáveis citadas, sem nenhuma
+        # condição - toda combinação de valores das variáveis somadas
+        # produz um resultado. Mesma semântica do rowtotal de verdade:
+        # valores ausentes (".") contam como 0 na soma, em vez de tornarem
+        # o resultado ausente.
+        for v in source_vars:
+            if v not in kind:
+                if suppress_undocumented:
+                    # Pré-varredura do load_censo.ado: não cria nó
+                    # "undocumented" - a soma inteira fica sem resolver.
+                    return False
+                kind[v] = "undocumented"
+                value_map[v] = {}
+        if any(kind[v] in ("undocumented", "unsupported") for v in source_vars):
+            return False
+
+        domains = [list(value_map[v].items()) for v in source_vars]
+        value_map[var] = {}
+        for combo in itertools.product(*domains):
+            total = sum(0 if cur == "." else int(cur) for _v, (_orig, cur) in zip(source_vars, combo))
+            target = str(total)
+            to_tag = node_tag(var, "plain", target, target)
+            for v, (orig, cur) in zip(source_vars, combo):
+                from_tag = node_tag(v, kind[v], orig, cur)
+                edges.append((from_tag, to_tag))
+            value_map[var][target] = target
+        # "recovered" se alguma variável somada já era "recovered" (ver
+        # apply_condition_rule), senão "plain" normal.
+        kind[var] = "recovered" if any(kind[v] == "recovered" for v in source_vars) else "plain"
+        return True
+
+    def _scan_lines(lines: list[str], suppress_undocumented: bool) -> None:
+        # Varre uma lista de linhas (o arquivo .ado principal inteiro, ou
+        # só o bloco do ano extraído de load_censo.ado), atualizando
+        # value_map/kind/edges/pending/gen_if_vars - o mesmo estado
+        # continua acumulando entre chamadas (ver as duas chamadas logo
+        # abaixo desta função). `suppress_undocumented` decide o que
+        # acontece quando uma linha referencia uma variável nunca vista:
+        # se True, a referência é simplesmente ignorada (mesmo
+        # comportamento de antes do Padrão Novo #1 existir) em vez de
+        # virar um nó "undocumented" - usado para a pré-varredura do
+        # load_censo.ado, ver build_chains.
+        for raw_line in lines:
+            # Remove comentários "//" e espaços em branco nas pontas da linha.
+            stripped = _strip_comment(raw_line).strip()
+            if not stripped:
+                # Linha vazia (ou que só continha um comentário): ignora.
+                continue
+            # Versão em minúsculas da linha, usada só para verificar com qual
+            # comando ela começa (recode/rename/replace), já que os comandos
+            # Stata não diferenciam maiúsculas de minúsculas neste contexto.
+            low = stripped.lower()
+
+            if low.startswith("recode "):
+                # Linha é um comando `recode`: extrai a lista de variáveis
+                # afetadas, as regras de recodificação, e o texto de opções.
+                varlist, rules, options = _parse_recode(stripped)
+                # Verifica se as opções incluem uma criação de nova variável
+                # (g()/gen()/generate()); se sim, gen_target guarda o nome
+                # dela, senão fica None.
+                gen_target = _gen_target(options)
+                # Um único `recode` pode afetar várias variáveis de uma vez
+                # (ex: "recode v212 v213 (99=.)"), então a mesma lógica é
+                # aplicada a cada uma delas.
+                for var in varlist:
+                    if var not in kind:
+                        if suppress_undocumented:
+                            # Pré-varredura do load_censo.ado: ignora em
+                            # silêncio, sem criar nó (mesmo comportamento
+                            # de antes do Padrão Novo #1 existir).
+                            continue
+                        # Variável nunca vista antes (nem uma das variáveis
+                        # brutas do dicionário, nem resultado de um salto
+                        # anterior): em vez de ignorar em silêncio, semeia como
+                        # "undocumented" - ela ainda participa da cadeia, só
+                        # sem um domínio de valores conhecido.
+                        kind[var] = "undocumented"
+                        value_map[var] = {}
+
+                    if kind[var] in ("undocumented", "unsupported"):
+                        # Não sabemos o domínio real de valores de `var` (seja
+                        # por falta de dado na biblioteca dzai, seja por
+                        # depender de lógica de grupo/ordem de linhas), mas as
+                        # próprias regras do recode já revelam quais valores
+                        # de DESTINO existem (ex: "(7/9=6)(10/max=7)" menciona
+                        # os destinos 6 e 7) - cria uma aresta genérica do nó
+                        # de origem para cada um desses destinos, sem tentar
+                        # adivinhar qual valor bruto específico gerou qual
+                        # (não dá para expandir min/max sem conhecer o
+                        # domínio real, então nem tentamos - usamos os alvos
+                        # das regras diretamente, já normalizados por
+                        # _parse_recode).
+                        from_tag = node_tag(var, kind[var], None, None)
+                        targets = {target for _lhs, target in rules}
+                        # `recode ..., gen(novavar)` cria uma variável nova
+                        # (var permanece intacta, ainda undocumented); um
+                        # recode in-place resolve a própria `var`.
+                        target_var = gen_target if gen_target else var
+                        for target in targets:
+                            to_tag = node_tag(target_var, "plain", target, target)
+                            edges.append((from_tag, to_tag))
+                        # A variável de destino passa a ter um domínio
+                        # CONHECIDO = os valores de destino mencionados nas
+                        # regras (orig e cur são o próprio valor, já que não
+                        # existe mais um "código bruto original" de verdade) -
+                        # a partir daqui ela deixa de ser undocumented/
+                        # unsupported e o resto da cadeia volta a rastrear
+                        # valores normalmente. Mas o resultado ainda é só uma
+                        # APROXIMAÇÃO (só sabemos os alvos possíveis das
+                        # regras, não qual valor bruto específico gerou
+                        # qual) - por isso o kind vira "recovered", não
+                        # "plain" puro: isso marca a variável como "não
+                        # 100% confiável", usado por _harmonized_hub_edges
+                        # pra decidir se cria um hub "final" pra ela (só
+                        # variáveis nunca contaminadas por undocumented/
+                        # unsupported recebem hub quando não documentadas
+                        # em harmonized_dictionary.py).
+                        kind[target_var] = "recovered"
+                        value_map[target_var] = {t: t for t in targets}
+                        continue
+
+                    # Calcula o conjunto de valores atualmente possíveis para
+                    # esta variável (o "domínio" sobre o qual as regras serão
+                    # aplicadas).
+                    domain = set(value_map[var].values())
+                    # Aplica as regras de recodificação a esse domínio,
+                    # obtendo um mapa {valor_atual: valor_apos_esta_recode}.
+                    local_map = _apply_rules(domain, rules)
+                    # Compõe esse mapa local com o mapa já existente
+                    # (valor_bruto_original -> valor_atual), produzindo o novo
+                    # mapa completo (valor_bruto_original -> valor_apos_esta_recode).
+                    composed = {orig: local_map[cur] for orig, cur in value_map[var].items()}
+                    if gen_target:
+                        # O `recode` tinha uma opção g()/gen(): cria uma nova
+                        # variável (gen_target) com o mapa recém-calculado,
+                        # registrando o salto correspondente. A variável
+                        # original (`var`) permanece intacta (o `recode` com
+                        # essa opção não modifica a variável original, apenas
+                        # gera uma cópia recodificada).
+                        link(var, gen_target, composed)
+                    else:
+                        # `recode` "in-place" (sem g()/gen()): atualiza o mapa
+                        # de valores da própria variável, sem gerar um novo nó
+                        # no grafo ainda (só quando um rename/gen/cópia
+                        # posterior consumir este valor).
+                        value_map[var] = composed
+
+            elif low.startswith("rename "):
+                # Linha é um comando `rename oldvar newvar`.
+                tokens = stripped.split()
+                # Um `rename` válido tem pelo menos 3 palavras: "rename",
+                # nome antigo, nome novo.
+                if len(tokens) >= 3:
+                    oldvar, newvar = tokens[1], tokens[2]
+                    if oldvar not in kind:
+                        if suppress_undocumented:
+                            # Pré-varredura do load_censo.ado: ignora em
+                            # silêncio, sem criar nó nem registrar o salto
+                            # (mesmo comportamento de antes do Padrão Novo
+                            # #1 existir).
+                            continue
+                        # Variável nunca vista antes: semeia como
+                        # "undocumented" em vez de ignorar em silêncio - o
+                        # salto ainda é registrado, só que para um nó sem
+                        # domínio de valores conhecido (ver link()).
+                        kind[oldvar] = "undocumented"
+                        value_map[oldvar] = {}
+                    # Registra o salto para o novo nome, copiando o mapa de
+                    # valores atual (rename não altera valores, só o nome) -
+                    # ou, se oldvar for "undocumented", link() propaga esse
+                    # estado adiante em vez de usar este dicionário.
+                    link(oldvar, newvar, dict(value_map[oldvar]))
+
+            elif low.startswith("replace "):
+                # Linha é um comando `replace`. Primeiro verifica se é uma
+                # contribuição para uma variável criada pelo padrão "gen VAR =
+                # CONST if COND" (ex: "replace medidor_el = 0 if v217 == 4") -
+                # nesse caso, a condição é sobre OUTRA variável, não sobre
+                # `var` em si, então isso precisa ser tratado por
+                # apply_condition_rule, não por _handle_replace (que assume o
+                # padrão contrário: condição referenciando a própria
+                # variável).
+                cond_match = _REPLACE_COND_RE.match(stripped)
+                if cond_match and cond_match.group(1) in gen_if_vars:
+                    var, rhs, cond = cond_match.groups()
+                    # _parse_target_spec reconhece tanto uma constante fixa
+                    # quanto um deslocamento aritmético simples (Sub-caso A do
+                    # Padrão Novo #3, ex: "v048 - 4") - devolve None para
+                    # qualquer outra coisa (fora do escopo deste padrão).
+                    target_spec = _parse_target_spec(rhs)
+                    resolved = apply_condition_rule(var, target_spec, cond, suppress_undocumented) if target_spec else False
+                    if not resolved:
+                        notes.append(Note(
+                            "caveat", var, None, stripped,
+                            "this line contributes to a gen/replace-if construct, but its condition or "
+                            "target couldn't be resolved (depends on an undocumented variable, or the "
+                            "target isn't a fixed constant) - this rule's contribution is not represented",
+                        ))
+                else:
+                    # Não é uma contribuição gen/replace-if: delega o
+                    # tratamento (deslocamento constante, exclusão de valor
+                    # sem resposta única, ou apenas registro de ressalva) para
+                    # a função auxiliar dedicada.
+                    _handle_replace(stripped, value_map, kind, notes)
+
+            else:
+                # Não é recode/rename/replace. Primeiro verifica se é uma
+                # geração dependente de ordem/composição de linhas dentro de
+                # um grupo (ex: "bys id_dom: gen int num_fam = sum(...)",
+                # "by id_dom num_fam: egen n_homem_fam = total(v023==0)") -
+                # Sub-caso C do Padrão Novo #3: não dá para calcular isso
+                # estaticamente (não temos os microdados de verdade), então a
+                # variável vira um nó "unsupported" em vez de silêncio.
+                by_gen_match = _BY_GEN_RE.match(stripped)
+                if by_gen_match:
+                    var = by_gen_match.group(1)
+                    kind[var] = "unsupported"
+                    value_map[var] = {}
+                    node_tag(var, "unsupported", None, None)
+                    continue
+
+                # Verifica se é uma soma linha-a-linha de várias variáveis via
+                # "egen VAR = rowtotal(A B ...)" (Sub-caso B do Padrão Novo
+                # #3).
+                rowtotal_match = _EGEN_ROWTOTAL_RE.match(stripped)
+                if rowtotal_match:
+                    var, source_text = rowtotal_match.groups()
+                    source_vars = source_text.split()
+                    if not apply_rowtotal_rule(var, source_vars, suppress_undocumented):
+                        notes.append(Note(
+                            "caveat", var, None, stripped,
+                            "this rowtotal depends on an undocumented/unsupported variable - "
+                            "this variable is not represented in the graph",
+                        ))
+                    continue
+
+                # Verifica se é uma cópia simples via `gen novavar = velhavar`
+                # (sem condição nem expressão aritmética).
+                m = _GEN_COPY_RE.match(stripped)
+                if m:
+                    newvar, oldvar = m.group(1), m.group(2)
+                    if oldvar not in kind and suppress_undocumented:
+                        # Pré-varredura do load_censo.ado: ignora em
+                        # silêncio, sem criar nó nem registrar o salto.
+                        continue
+                    if oldvar not in kind:
+                        # Variável nunca vista antes: semeia como
+                        # "undocumented" em vez de ignorar em silêncio.
+                        kind[oldvar] = "undocumented"
+                        value_map[oldvar] = {}
+                    # Registra o salto de cópia: a nova variável recebe
+                    # exatamente o mesmo mapa de valores da variável de
+                    # origem (uma cópia não modifica valores) - ou, se oldvar
+                    # for "undocumented"/"unsupported", link() propaga esse
+                    # estado adiante.
+                    link(oldvar, newvar, dict(value_map[oldvar]))
+                    continue
+
+                # Verifica se é a linha que ABRE uma variável nova via "gen
+                # VAR = ALVO if COND" (ex: "gen medidor_el = 1 if v217 == 2",
+                # "gen hrs_oc_habB = v048 - 4 if (...)") - um recode manual
+                # espalhado em várias linhas de gen/replace, condicionado a
+                # outra(s) variável(is).
+                gen_if_match = _GEN_IF_RE.match(stripped)
+                if gen_if_match:
+                    var, target_raw, cond = gen_if_match.groups()
+                    target_spec = _parse_target_spec(target_raw)
+                    if target_spec is not None:
+                        if var not in kind:
+                            kind[var] = "plain"
+                            value_map[var] = {}
+                            gen_if_vars.add(var)
+                        if var in gen_if_vars:
+                            resolved = apply_condition_rule(var, target_spec, cond, suppress_undocumented)
+                            if not resolved:
+                                notes.append(Note(
+                                    "caveat", var, None, stripped,
+                                    "this line contributes to a gen/replace-if construct, but its condition "
+                                    "couldn't be resolved (depends on an undocumented variable) - this rule's "
+                                    "contribution is not represented",
+                                ))
+
+    if load_censo_path is not None:
+        # Pré-varredura do bloco deste ano em load_censo.ado, ANTES do
+        # .ado principal - alimenta o mesmo value_map/kind, mas sem criar
+        # nós "undocumented" para variáveis desconhecidas (ver docstring
+        # de build_chains e de _scan_lines).
+        prelude_lines = _extract_year_block(load_censo_path, year)
+        _scan_lines(prelude_lines, suppress_undocumented=True)
+
+    # Varredura do .ado principal - aqui sim, uma variável nunca vista
+    # vira um nó "undocumented" em vez de ser ignorada em silêncio (ver
+    # Padrão Novo #1 em PARSER_IMPROVEMENT_PLAN.md).
     # errors="replace" evita que caracteres inválidos na codificação
     # quebrem a leitura (são substituídos por um caractere de erro em vez
     # de lançar uma exceção).
-    for raw_line in ado_path.read_text(encoding="utf-8", errors="replace").splitlines():
-        # Remove comentários "//" e espaços em branco nas pontas da linha.
-        stripped = _strip_comment(raw_line).strip()
-        if not stripped:
-            # Linha vazia (ou que só continha um comentário): ignora.
-            continue
-        # Versão em minúsculas da linha, usada só para verificar com qual
-        # comando ela começa (recode/rename/replace), já que os comandos
-        # Stata não diferenciam maiúsculas de minúsculas neste contexto.
-        low = stripped.lower()
-
-        if low.startswith("recode "):
-            # Linha é um comando `recode`: extrai a lista de variáveis
-            # afetadas, as regras de recodificação, e o texto de opções.
-            varlist, rules, options = _parse_recode(stripped)
-            # Verifica se as opções incluem uma criação de nova variável
-            # (g()/gen()/generate()); se sim, gen_target guarda o nome
-            # dela, senão fica None.
-            gen_target = _gen_target(options)
-            # Um único `recode` pode afetar várias variáveis de uma vez
-            # (ex: "recode v212 v213 (99=.)"), então a mesma lógica é
-            # aplicada a cada uma delas.
-            for var in varlist:
-                if var not in value_map:
-                    # Variável não rastreada (não é uma das variáveis
-                    # brutas do dicionário, nem resultado de um salto
-                    # anterior): ignora.
-                    continue
-                # Calcula o conjunto de valores atualmente possíveis para
-                # esta variável (o "domínio" sobre o qual as regras serão
-                # aplicadas).
-                domain = set(value_map[var].values())
-                # Aplica as regras de recodificação a esse domínio,
-                # obtendo um mapa {valor_atual: valor_apos_esta_recode}.
-                local_map = _apply_rules(domain, rules)
-                # Compõe esse mapa local com o mapa já existente
-                # (valor_bruto_original -> valor_atual), produzindo o novo
-                # mapa completo (valor_bruto_original -> valor_apos_esta_recode).
-                composed = {orig: local_map[cur] for orig, cur in value_map[var].items()}
-                if gen_target:
-                    # O `recode` tinha uma opção g()/gen(): cria uma nova
-                    # variável (gen_target) com o mapa recém-calculado,
-                    # registrando o salto correspondente. A variável
-                    # original (`var`) permanece intacta (o `recode` com
-                    # essa opção não modifica a variável original, apenas
-                    # gera uma cópia recodificada).
-                    link(var, gen_target, composed)
-                else:
-                    # `recode` "in-place" (sem g()/gen()): atualiza o mapa
-                    # de valores da própria variável, sem gerar um novo nó
-                    # no grafo ainda (só quando um rename/gen/cópia
-                    # posterior consumir este valor).
-                    value_map[var] = composed
-
-        elif low.startswith("rename "):
-            # Linha é um comando `rename oldvar newvar`.
-            tokens = stripped.split()
-            # Um `rename` válido tem pelo menos 3 palavras: "rename",
-            # nome antigo, nome novo.
-            if len(tokens) >= 3:
-                oldvar, newvar = tokens[1], tokens[2]
-                if oldvar in value_map:
-                    # A variável antiga está sendo rastreada: registra o
-                    # salto para o novo nome, copiando o mapa de valores
-                    # atual (rename não altera valores, só o nome).
-                    link(oldvar, newvar, dict(value_map[oldvar]))
-
-        elif low.startswith("replace "):
-            # Linha é um comando `replace`: delega o tratamento (deslocamento
-            # constante, exclusão de valor sem resposta única, ou apenas
-            # registro de ressalva) para a função auxiliar dedicada.
-            _handle_replace(stripped, value_map, notes)
-
-        else:
-            # Não é recode/rename/replace: verifica se é uma cópia simples
-            # via `gen novavar = velhavar` (sem condição nem expressão
-            # aritmética).
-            m = _GEN_COPY_RE.match(stripped)
-            if m:
-                newvar, oldvar = m.group(1), m.group(2)
-                if oldvar in value_map:
-                    # Registra o salto de cópia: a nova variável recebe
-                    # exatamente o mesmo mapa de valores da variável de
-                    # origem (uma cópia não modifica valores).
-                    link(oldvar, newvar, dict(value_map[oldvar]))
+    main_lines = ado_path.read_text(encoding="utf-8", errors="replace").splitlines()
+    _scan_lines(main_lines, suppress_undocumented=False)
 
     # Depois de varrer o arquivo inteiro, resolve o lado de "destino" de
     # cada salto pendente, usando o estado FINAL do mapa de valores de cada
     # variável de destino (que já reflete quaisquer recodificações
-    # aplicadas depois do salto ter sido registrado).
-    edges: list[Edge] = []
+    # aplicadas depois do salto ter sido registrado). `edges` já pode
+    # conter as arestas envolvendo nós "undocumented", adicionadas
+    # diretamente por link()/pelo bloco de recode acima.
     for from_tag, to_var, orig in pending:
         if orig not in value_map[to_var]:
             # Este valor original foi excluído posteriormente (por
@@ -676,7 +1310,33 @@ def build_chains(
             seen_edges.add(edge)
             unique_edges.append(edge)
 
-    return unique_edges, plain_nodes, harmonized_nodes, notes
+    # Variáveis do padrão "gen VAR = CONST if COND" para as quais NENHUMA
+    # linha (nem a que abriu a variável, nem nenhum "replace" seguinte)
+    # conseguiu ser resolvida - value_map[var] continua vazio. Diferente
+    # do caso parcial (que já gerou uma nota "caveat" por linha, dentro do
+    # loop principal), este é o caso totalmente irrecuperável: a variável
+    # nunca aparece no grafo, e isso é registrado como "excluded" em vez
+    # de silêncio.
+    for var in sorted(gen_if_vars):
+        if not value_map[var]:
+            notes.append(Note(
+                "excluded", var, None, f"gen/replace {var} = ... if ...",
+                "every gen/replace-if line building this variable depends on an undocumented "
+                "variable or an unsupported condition - no value could be resolved, so this "
+                "variable never appears in the graph",
+            ))
+
+    # Nomes de variável cujo estado final é "recovered" - só sabemos os
+    # valores ALCANÇÁVEIS (vindos de um recode/gen-if resolvido sobre uma
+    # variável antes undocumented/unsupported), não o valor exato de cada
+    # registro. _harmonized_hub_edges usa essa lista pra NÃO criar um hub
+    # "final" pra essas variáveis quando elas não têm entrada em
+    # harmonized_dictionary.py - um hub "final" deve refletir só dado
+    # 100% confiável (rastreável até uma variável "dict" sem passar por
+    # nenhum trecho undocumented/unsupported no caminho).
+    tainted_vars = {var for var, k in kind.items() if k == "recovered"}
+
+    return unique_edges, plain_nodes, harmonized_nodes, undocumented_nodes, unsupported_nodes, tainted_vars, notes
 
 
 def _raw_hub_edges(names: list[str]) -> tuple[list[Edge], list[str]]:
@@ -721,15 +1381,15 @@ def _raw_hub_edges(names: list[str]) -> tuple[list[Edge], list[str]]:
 
 
 def _harmonized_hub_edges(
-    harmonized_nodes: list[str], plain_nodes: list[str], harmonized_names: frozenset[str]
-) -> tuple[list[Edge], list[str]]:
+    harmonized_nodes: list[str], plain_nodes: list[str], harmonized_names: frozenset[str], tainted_vars: set[str]
+) -> tuple[list[Edge], list[str], list[str]]:
     # Monta a camada "variáveis harmonizadas": uma aresta
     # CADA_VALOR_USADO -> HUB_DA_VARIAVEL. Diferente da camada bruta, só
-    # cria um hub para as variáveis harmonizadas que JÁ têm pelo menos um
-    # valor usado neste .ado especificamente - criar um hub para as ~105
-    # variáveis inteiras de harmonized_dictionary.py sempre misturaria, no
-    # grafo de um único ano, hubs "vazios" de variáveis que só aparecem em
-    # outros anos.
+    # cria um hub para as variáveis que JÁ têm pelo menos um valor usado
+    # neste .ado especificamente - criar um hub para as ~105 variáveis
+    # inteiras de harmonized_dictionary.py sempre misturaria, no grafo de
+    # um único ano, hubs "vazios" de variáveis que só aparecem em outros
+    # anos.
     #
     # Isso inclui não só os nós "harmonized" (com texto em
     # harmonized_dictionary.py), mas também os nós "plain" cuja variável
@@ -737,21 +1397,44 @@ def _harmonized_hub_edges(
     # "t_mor_UF_70.."), já que harmonized_dictionary.py nunca define uma
     # entrada de valor ausente (a planilha de origem não documenta "sem
     # declaração" para nenhuma variável), então esses valores sempre viram
-    # nós "plain" mesmo quando a variável em si é conhecida. Mas a mesma
-    # lógica vale para qualquer outro valor sem texto que ainda pertença a
-    # uma variável harmonizada já presente em harmonized_dictionary.py.
+    # nós "plain" mesmo quando a variável em si é conhecida.
+    #
+    # Além disso, um valor "plain" cuja variável NÃO existe em
+    # harmonized_dictionary.py (ex: "tot_dorm", usada pelo .ado mas fora
+    # das 105 variáveis da planilha oficial) também ganha um hub - só que,
+    # como não há uma variável Python de harmonized_dictionary.py pra
+    # referenciar, esse hub é ele mesmo um nó "plain" (string solta, ex:
+    # 'tot_dorm'), não um nó "harmonized". MAS só quando o histórico dessa
+    # variável for 100% confiável (nunca passou por um trecho
+    # undocumented/unsupported) - `tainted_vars` (vindo de build_chains)
+    # lista as que passaram, e essas NÃO ganham hub: um hub "final" só
+    # deve existir para dado real (rastreável até uma variável "dict") ou
+    # documentado em harmonized_dictionary.py, nunca para uma aproximação
+    # criada a partir de uma variável ausente da biblioteca dzai.
     seen_hub: set[str] = set()
-    new_hub_nodes: list[str] = []
+    new_harmonized_hub_nodes: list[str] = []
+    new_plain_hub_nodes: list[str] = []
 
-    def hub_tag_for(var_code: str) -> Tag:
-        # Devolve o Tag do hub desta variável, registrando-o em
-        # new_hub_nodes na primeira vez que é usado (evita duplicar a
-        # declaração do nó se ele for referenciado por um valor
-        # "harmonized" e também por um valor "plain").
+    def hub_tag_for(var_code: str) -> Optional[Tag]:
+        # Devolve o Tag do hub desta variável, registrando-o na lista
+        # certa (harmonized ou plain, dependendo se var_code tem entrada
+        # em harmonized_dictionary.py) na primeira vez que é usado - evita
+        # duplicar a declaração do nó se ele for referenciado por mais de
+        # um valor. Devolve None se var_code for "tainted" e não tiver
+        # entrada em harmonized_dictionary.py - nesse caso não existe hub
+        # nenhum (nem harmonized, nem plain), igual ao comportamento antes
+        # do hub "plain" ter sido introduzido.
+        if var_code in harmonized_names:
+            if var_code not in seen_hub:
+                seen_hub.add(var_code)
+                new_harmonized_hub_nodes.append(var_code)
+            return ("harmonized", var_code)
+        if var_code in tainted_vars:
+            return None
         if var_code not in seen_hub:
             seen_hub.add(var_code)
-            new_hub_nodes.append(var_code)
-        return ("harmonized", var_code)
+            new_plain_hub_nodes.append(var_code)
+        return ("plain", var_code)
 
     edges: list[Edge] = []
 
@@ -761,48 +1444,56 @@ def _harmonized_hub_edges(
         by_var.setdefault(var_code, []).append(name)
     for var_code, group in by_var.items():
         if var_code not in harmonized_names:
-            # harmonized_dictionary.py não define um nó "hub" (o próprio
-            # nome da variável, sem sufixo) para esta variável - sem um
-            # nome de variável Python para referenciar, não há aresta a
-            # criar.
+            # Nó "harmonized" cujo var_code (derivado do próprio nome)
+            # não bate com nenhuma entrada de harmonized_dictionary.py -
+            # não deveria acontecer (ver node_tag), mas por segurança não
+            # tenta criar um hub aqui; só os nós "plain" (abaixo) usam o
+            # caminho de hub "plain" quando a variável é desconhecida.
             continue
         hub_tag = hub_tag_for(var_code)
         for name in group:
             edges.append((("harmonized", name), hub_tag))
 
     for label in plain_nodes:
-        # label vem no formato "var.valor" (ex: "t_mor_UF_70.."); como
-        # nomes de variável nunca têm ponto, a primeira ocorrência de "."
-        # sempre separa a variável do valor.
+        # label vem no formato "var.valor" (ex: "t_mor_UF_70..",
+        # "tot_dorm.0"); como nomes de variável nunca têm ponto, a
+        # primeira ocorrência de "." sempre separa a variável do valor.
+        # Todo nó "plain" ganha um hub agora, exista ou não a variável em
+        # harmonized_dictionary.py (hub_tag_for decide o tipo certo) -
+        # exceto quando a variável é "tainted" e não documentada, caso em
+        # que hub_tag_for devolve None (sem hub, sem aresta).
         var_code = label.split(".", 1)[0]
-        if var_code not in harmonized_names:
-            # Variável nem sequer tem um hub em harmonized_dictionary.py -
-            # não há nó para apontar.
-            continue
         hub_tag = hub_tag_for(var_code)
+        if hub_tag is None:
+            continue
         edges.append((("plain", label), hub_tag))
 
-    return edges, new_hub_nodes
+    return edges, new_harmonized_hub_nodes, new_plain_hub_nodes
 
 
 def main() -> None:
     # Ponto de entrada quando o script é executado via linha de comando:
-    # "python stata_parser.py <caminho_do_dicionario> <caminho_do_ado>
-    # <caminho_do_harmonized_dictionary> <caminho_de_saida.json>". Os
-    # quatro argumentos são obrigatórios - este script nunca tenta
-    # adivinhar/procurar sozinho qual dicionário, .ado ou dicionário
-    # harmonizado usar.
-    if len(sys.argv) != 5:
+    # "python stata_parser.py <ano> <caminho_do_dicionario> <caminho_do_ado>
+    # <caminho_do_load_censo> <caminho_do_harmonized_dictionary>
+    # <caminho_de_saida.json>". Os seis argumentos são obrigatórios - este
+    # script nunca tenta adivinhar/procurar sozinho qual ano, dicionário,
+    # .ado, load_censo.ado ou dicionário harmonizado usar. O ano é usado
+    # tanto para rotular os nós "undocumented"/"unsupported" (ex:
+    # "1991.v0317") quanto para escolher o bloco certo de load_censo.ado
+    # (ver _extract_year_block).
+    if len(sys.argv) != 7:
         print(
-            "Usage: python stata_parser.py <dictionary_path> <ado_path> "
-            "<harmonized_dictionary_path> <output_json_path>"
+            "Usage: python stata_parser.py <ano> <dictionary_path> <ado_path> "
+            "<load_censo_path> <harmonized_dictionary_path> <output_json_path>"
         )
         raise SystemExit(1)
 
-    dictionary_path = Path(sys.argv[1])
-    ado_path = Path(sys.argv[2])
-    harmonized_dictionary_path = Path(sys.argv[3])
-    output_path = Path(sys.argv[4])
+    year = int(sys.argv[1])
+    dictionary_path = Path(sys.argv[2])
+    ado_path = Path(sys.argv[3])
+    load_censo_path = Path(sys.argv[4])
+    harmonized_dictionary_path = Path(sys.argv[5])
+    output_path = Path(sys.argv[6])
 
     # Lê, na ordem em que aparecem no arquivo, todos os nomes de variáveis
     # definidos no dicionário (ex: "v198_1", "v198_3", ..., "v198_NA").
@@ -821,12 +1512,16 @@ def main() -> None:
     harmonized_names = frozenset(generate_dictionary.ordered_var_names(harmonized_dictionary_path))
 
     # Roda a análise completa do arquivo .ado, obtendo a lista de arestas,
-    # a lista de nós soltos (sem entrada em harmonized_dictionary.py) e a
-    # lista de nós harmonizados (com entrada) a declarar, e as
-    # notas/ressalvas encontradas. As notas são calculadas mas DESCARTADAS
-    # aqui - quem registra achados em PARSER_NOTES.md é o script
-    # parser_notes.py.
-    edges, plain_nodes, harmonized_nodes, _notes = build_chains(ado_path, dict_vars, harmonized_names)
+    # a lista de nós soltos (sem entrada em harmonized_dictionary.py), a
+    # lista de nós harmonizados (com entrada), a lista de nós
+    # "undocumented" (variáveis brutas ausentes do dicionário do ano) e
+    # "unsupported" (lógica de grupo/ordem de linhas incalculável
+    # estaticamente) a declarar, e as notas/ressalvas encontradas. As
+    # notas são calculadas mas DESCARTADAS aqui - quem registra achados em
+    # PARSER_NOTES.md é o script parser_notes.py.
+    edges, plain_nodes, harmonized_nodes, undocumented_nodes, unsupported_nodes, tainted_vars, _notes = build_chains(
+        ado_path, year, dict_vars, harmonized_names, load_censo_path
+    )
 
     # Camada extra "variáveis originais do censo": uma aresta de cada
     # variável bruta (ex: "v198") para cada um dos seus próprios valores
@@ -841,23 +1536,30 @@ def main() -> None:
     # realmente aparecem neste arquivo específico. Também cobre valores
     # "plain" (ex: "t_mor_UF_70..", o valor ausente, que nunca tem
     # entrada em harmonized_dictionary.py) quando a variável deles já tem
-    # um hub. Os novos nós "hub" retornados precisam ser somados a
-    # harmonized_nodes para serem declarados (G.add_node(...)) no script
-    # do grafo.
-    harmonized_hub_edges, harmonized_hub_nodes = _harmonized_hub_edges(harmonized_nodes, plain_nodes, harmonized_names)
+    # um hub, E valores "plain" cuja variável nem existe em
+    # harmonized_dictionary.py (ex: "tot_dorm") - esses ganham um hub
+    # "plain" (string solta) em vez de um hub "harmonized" - a menos que a
+    # variável seja "tainted" (ver tainted_vars/build_chains), caso em que
+    # nenhum hub é criado. Os novos nós retornados precisam ser somados a
+    # harmonized_nodes/plain_nodes, respectivamente, para serem declarados
+    # (G.add_node(...)) no script do grafo.
+    harmonized_hub_edges, harmonized_hub_nodes, plain_hub_nodes = _harmonized_hub_edges(
+        harmonized_nodes, plain_nodes, harmonized_names, tainted_vars
+    )
     edges += harmonized_hub_edges
     harmonized_nodes = harmonized_nodes + harmonized_hub_nodes
+    plain_nodes = plain_nodes + plain_hub_nodes
 
     # Lista de TODOS os nós que são "hub" (representam a variável inteira,
-    # sem um valor específico) - brutos e harmonizados juntos, já que
-    # generate_graph.py trata os dois exatamente da mesma forma (desenha
-    # com "shape='box'" para diferenciar visualmente de um nó de valor).
-    # Calculada aqui, e não redescoberta a partir do nome em
+    # sem um valor específico) - brutos, harmonizados e "plain" juntos, já
+    # que generate_graph.py trata os três exatamente da mesma forma
+    # (desenha com "shape='box'" para diferenciar visualmente de um nó de
+    # valor). Calculada aqui, e não redescoberta a partir do nome em
     # generate_graph.py, porque algumas variáveis harmonizadas têm nome
     # próprio terminado em algo parecido com um sufixo de valor (ex:
     # "t_mor_UF_70", "aluguel_70") - só quem cria o hub sabe com certeza
     # quais nomes são hub.
-    hub_nodes = raw_hub_nodes + harmonized_hub_nodes
+    hub_nodes = raw_hub_nodes + harmonized_hub_nodes + plain_hub_nodes
 
     # Monta a estrutura de dados que será salva em JSON: a lista completa
     # de nós "dict" (do dicionário do ano, já incluindo os hubs de
@@ -875,6 +1577,8 @@ def main() -> None:
         "dict_nodes": names,
         "harmonized_nodes": harmonized_nodes,
         "plain_nodes": plain_nodes,
+        "undocumented_nodes": undocumented_nodes,
+        "unsupported_nodes": unsupported_nodes,
         "hub_nodes": hub_nodes,
         "edges": [{"from": list(from_tag), "to": list(to_tag)} for from_tag, to_tag in edges],
     }
@@ -885,10 +1589,11 @@ def main() -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    print(f"Parsed {ado_path} using {dictionary_path} and {harmonized_dictionary_path}")
+    print(f"Parsed {ado_path} using {dictionary_path}, {load_censo_path}, and {harmonized_dictionary_path}")
     print(
         f"Wrote {len(names)} dict nodes, {len(harmonized_nodes)} harmonized nodes, "
-        f"{len(plain_nodes)} plain nodes, {len(hub_nodes)} hub nodes, {len(edges)} edges to {output_path}"
+        f"{len(plain_nodes)} plain nodes, {len(undocumented_nodes)} undocumented nodes, "
+        f"{len(unsupported_nodes)} unsupported nodes, {len(hub_nodes)} hub nodes, {len(edges)} edges to {output_path}"
     )
 
 

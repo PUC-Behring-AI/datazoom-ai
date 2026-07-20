@@ -1,0 +1,74 @@
+Casos importantes:
+agua_canal - os valores da variável harmonizada não estão presentes no xlsx
+sit_dom5anos - alguns valores que são apontados para "missing" não devem ser considerados missing na pipeline
+raca e racaB - racaB não considera o valor "Indígena", presente nas duas variáveis originais harmonizadas
+cond_dom e cond_dom_B - alguns valores não existem no xlsx de compatibilização, fora isso, algumas harmonizações não seriam levadas em consideração na pipeline ("filho" -> "entado/filho")
+sanitario_ex - valores originais diferem dos harmonizados
+trab_semana - valores harmonizados são criados com valores de uma mesma variável e são diferentes dos originais
+pos_ocup_hab e pos_ocup_habB- valores de pos_ocup_habB levam em consideração 1970.v046, fora isso, valores parecem corretos, mas pela complexidade do grafo, vale verificação
+cond_ativ e cond_ativB e pea - mesma coisa de pos_ocup_hab e pos_ocup_habB, além disso, como lidar com pea? Valores de cond_ativB não estão presentes no xlsx
+cond_fam e cond_fam_B - cond_fam_B é a harmonização das variáveis de 1970 e 1980, além disso, há valores faltando no xlsx
+
+Possíveis divergências com pipeline:
+mais_de_um_trab - as duas variáveis são harmonizadas para os valores "sim" ou "não", mas os valores das variáveis são "Um" e "Dois ou mais".
+sanitario - valores originais são "sim" e "não" em ambos os anos, valores harmonizados são "tem acesso" e "nao tem acesso"
+agua_canal - os valores da variável harmonizada não estão presentes no xlsx
+teve_conjuge e vive_conjuge - verificar como a pipelina lida com as questões usadas nas harmonizações dessas variáveis
+sit_dom5anos - alguns valores que são apontados para "missing" não devem ser considerados missing na pipeline
+raca e racaB - racaB não considera o valor "Indígena", presente nas duas variáveis originais harmonizadas
+lavaroupa - das 3 variáveis harmonizadas, apenas uma possui os valores "tem" e "não tem" assumidos na harmonização, verificar como a pipeline lida com isso
+dest_lixo - valor "tem outro destino" da harmonização pode ser dado como "outro" pela pipeline
+previd_A - considera os valores originais "sem decalração" e "Não sabe" como missing, pipeline pode criar outro valor
+nasceu_mun e sempre_morou - mesmo caso de teve_conjuge e vive_conjuge
+cond_dom e cond_dom_B - alguns valores não existem no xlsx de compatibilização, fora isso, algumas harmonizações não seriam levadas em consideração na pipeline ("filho" -> "entado/filho")
+tv_cores - valores harmonizados são "tem", "não tem" e "missing", valores originais possuem outras opções
+sanitario_ex - valores originais diferem dos harmonizados
+cobertura - talvez a pipeline considere madeira mais geral que madeira aparelhada
+paredes - talvez a pipeline considere madeira mais geral que madeira aparelhada e talvez não coloque "Taipa revestida" como "alvenaria"
+tipo_dom e tipo_dom_B - valores parecem corretos mas precisa verificar como a pipeline lida com esses casos
+trab_semana - valores harmonizados são criados com valores de uma mesma variável e são diferentes dos originais
+pos_ocup_hab e pos_ocup_habB- valores de pos_ocup_habB levam em consideração 1970.v046, fora isso, valores parecem corretos, mas pela complexidade do grafo, vale verificação
+cond_ativ e cond_ativB e pea - mesma coisa de pos_ocup_hab e pos_ocup_habB, além disso, como lidar com pea? Valores de cond_ativB não estão presentes no xlsx
+estado_conj - valor harmonizado "desquitado/separado judicialmente" diferente dos originais
+freq_escola e rede_freq - mesma coisa que teve_conjuge e vive_conjuge
+alfabetizado - considerando as três variáveis, valores estão corretos, mas removendo 1970.v035, valores harmonizados seriam outros
+sit_mun_ant - verificar valor "nasceu" de 1980.v515
+cond_fam e cond_fam_B - cond_fam_B é a harmonização das variáveis de 1970 e 1980, além disso, há valores faltando no xlsx
+comb_fogao - valor "não tem fogo" parece ter erro de digitação e mesmo assim talvez não fosse o escolhido pela pipeline
+ilum_eletr - só faz sentido harmonizar para "tem" e "não tem" se 2000.v0213 for uma das variáveis harmonizadas
+tipo_esc_san - talvez "vala", "rio, lago ou mar" e "vala negra" não sejam considerados como "outro" na pipeline
+cond_ocup e cond_ocup_B - mesmo caso de teve_conjuge e vive_conjuge
+especie - alguns valores originais não coincidem com os valores harmonizados
+
+Variáveis criadas a partir de apenas uma variável (sem harmonização com outras variáveis):
+mun_trab
+mun_escola
+serie_freq
+curso_freq
+automovel_part
+medidor_el
+abast_agua_B
+tipo_esc_san_B
+pos_ocup_sem
+gelad_ou_fre
+terreno_prop
+trab_ult_12m
+onde_morou
+num_fam
+tv_pb
+banheiros
+tot_dorm
+hrs_todas_oc
+hrs_oc_hab e hrs_oc_habC (vieram da mesma variável)
+t_mor_mun_80
+t_mor_UF_80
+automovel
+fogao
+sit_setor_B
+t_mor_mun_70
+t_mor_UF_70
+religiao_B
+aluguel_70
+
+Outras observações:
+Encontrado erro no dataset em 2010.v0637, valores no grafo não são os corretos

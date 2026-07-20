@@ -69,13 +69,16 @@ def main() -> None:
     # Lê o JSON gerado por stata_parser.py, contendo a lista completa de
     # nós "dict" (do dicionário do ano), a lista de nós "harmonized" (com
     # texto em harmonized_dictionary.py), a lista de nós "plain" (sem
-    # texto em nenhum dicionário), a lista de arestas, e a lista de nós
-    # "hub" (que representam a variável inteira, não um valor específico -
-    # ex: "v198" ou "cond_ocup").
+    # texto em nenhum dicionário), a lista de nós "undocumented"
+    # (variáveis brutas ausentes do dicionário do ano), a lista de
+    # arestas, e a lista de nós "hub" (que representam a variável inteira,
+    # não um valor específico - ex: "v198" ou "cond_ocup").
     data = json.loads(json_path.read_text(encoding="utf-8"))
     dict_nodes: list[str] = data["dict_nodes"]
     harmonized_nodes: list[str] = data["harmonized_nodes"]
     plain_nodes: list[str] = data["plain_nodes"]
+    undocumented_nodes: list[str] = data["undocumented_nodes"]
+    unsupported_nodes: list[str] = data["unsupported_nodes"]
     edges: list[dict] = data["edges"]
     # Convertido para set só para checar pertencimento rapidamente abaixo -
     # stata_parser.py já sabe com certeza quais nomes são hub (não dá pra
@@ -138,10 +141,35 @@ def main() -> None:
         lines.append(_node_decl(name, hub_nodes))
 
     # Adiciona ao script gerado uma chamada G.add_node(...) para cada nó
-    # "solto" (sem texto em nenhum dicionário) encontrado.
+    # "solto" (sem texto em nenhum dicionário) encontrado. Alguns desses
+    # nós são, eles mesmos, o hub de uma variável sem entrada em
+    # harmonized_dictionary.py (ex: "tot_dorm") - também recebem
+    # shape='box', igual aos hubs "dict"/"harmonized".
     lines.append("")
     for label in plain_nodes:
-        lines.append(f"G.add_node({label!r})")
+        if label in hub_nodes:
+            lines.append(f"G.add_node({label!r}, shape='box')")
+        else:
+            lines.append(f"G.add_node({label!r})")
+
+    # Adiciona ao script gerado uma chamada G.add_node(...) para cada nó
+    # "undocumented" (variável bruta referenciada pelo .ado mas ausente do
+    # dicionário do ano) - shape='diamond' para ficar visualmente
+    # diferente tanto dos nós de valor quanto dos hubs (shape='box').
+    lines.append("")
+    for label in undocumented_nodes:
+        lines.append(f"G.add_node({label!r}, shape='diamond')")
+
+    # Adiciona ao script gerado uma chamada G.add_node(...) para cada nó
+    # "unsupported" (variável cuja construção depende de ordem/composição
+    # de linhas dentro de um grupo, ex: um índice sequencial via `bys ...:
+    # gen VAR = sum(...)`, incalculável estaticamente) - shape='hexagon'
+    # para ficar visualmente diferente de "undocumented" (diamond): o
+    # motivo de cada uma ser opaca é diferente (dado ausente da
+    # biblioteca vs. lógica incalculável sem os microdados de verdade).
+    lines.append("")
+    for label in unsupported_nodes:
+        lines.append(f"G.add_node({label!r}, shape='hexagon')")
 
     # Adiciona uma chamada G.add_edge(origem, destino) para cada aresta,
     # traduzindo cada lado ([kind, valor]) em código Python via _render.
@@ -149,13 +177,31 @@ def main() -> None:
     for edge in edges:
         lines.append(f"G.add_edge({_render(edge['from'])}, {_render(edge['to'])})")
 
-    # Adiciona, ao final do script, o código que converte o grafo networkx
-    # em um grafo do pydot (usando o layout do Graphviz) e salva o
-    # resultado como uma imagem PNG nomeada com o ano.
+    # Adiciona, ao final do script, uma função save_graph que converte o
+    # grafo networkx em um grafo do pydot (usando o layout do Graphviz,
+    # com orientação esquerda->direita e fonte reduzida nos nós) e salva o
+    # resultado em um arquivo - o formato da imagem (svg, png, pdf, ...) é
+    # decidido pela extensão do nome de arquivo passado, via o método
+    # write_{fmt} correspondente do pydot. Mesma função usada em
+    # graphs/conected_only_graph.py, graphs/full_graph.py e
+    # graphs/question_graph.py, para manter a mesma aparência em todos os
+    # grafos gerados.
     lines += [
         "",
-        "A = nx.nx_pydot.to_pydot(G)",
-        f'A.write_png("{year}_out.png")',
+        "def save_graph(graph, file_name):",
+        "    pydot_graph = nx.nx_pydot.to_pydot(graph)",
+        '    pydot_graph.set_rankdir("LR")',
+        "",
+        "    for node in pydot_graph.get_nodes():",
+        '        node.set_fontsize("10")',
+        "",
+        '    fmt = file_name.rsplit(".", 1)[-1].lower()',
+        '    write = getattr(pydot_graph, f"write_{fmt}", None)',
+        "    if write is None:",
+        '        raise ValueError(f"Unsupported output format {fmt} (expected e.g. pdf, png, svg)")',
+        '    write(file_name, prog="dot")',
+        "",
+        f'save_graph(G, "{year}_out.svg")',
         "",
     ]
 
@@ -167,7 +213,8 @@ def main() -> None:
 
     print(
         f"Wrote {out_path} ({len(dict_nodes)} dict nodes, {len(harmonized_nodes)} harmonized nodes, "
-        f"{len(plain_nodes)} plain nodes, {len(edges)} edges)"
+        f"{len(plain_nodes)} plain nodes, {len(undocumented_nodes)} undocumented nodes, "
+        f"{len(unsupported_nodes)} unsupported nodes, {len(edges)} edges)"
     )
 
 

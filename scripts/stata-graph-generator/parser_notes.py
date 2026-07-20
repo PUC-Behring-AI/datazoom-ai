@@ -9,9 +9,13 @@ stata_parser.py, refazendo seu próprio parsing do zero a partir do
 dicionário e do .ado informados.
 
 Usage:
-    python parser_notes.py <caminho_do_dicionario> <caminho_do_ado>
+    python parser_notes.py <ano> <caminho_do_dicionario> <caminho_do_ado> <caminho_do_load_censo>
 
-Os dois argumentos são obrigatórios.
+Os quatro argumentos são obrigatórios. O ano é repassado para
+build_chains() (usado para rotular nós "undocumented"/"unsupported", que
+este script nem grava, e para escolher o bloco certo de load_censo.ado -
+mas build_chains() sempre exige os argumentos, então precisam ser
+informados aqui também).
 """
 
 import re
@@ -107,17 +111,20 @@ def update_notes_markdown(ado_filename: str, notes: list[Note]) -> None:
 
 
 def main() -> None:
-    # Ponto de entrada via linha de comando: "python parser_notes.py
-    # <caminho_do_dicionario> <caminho_do_ado>". Ambos os argumentos são
-    # obrigatórios - este script não tenta descobrir sozinho qual
-    # dicionário ou qual .ado usar, e roda de forma independente de
-    # stata_parser.py (não lê nenhum arquivo gerado por ele).
-    if len(sys.argv) != 3:
-        print("Usage: python parser_notes.py <dictionary_path> <ado_path>")
+    # Ponto de entrada via linha de comando: "python parser_notes.py <ano>
+    # <caminho_do_dicionario> <caminho_do_ado> <caminho_do_load_censo>".
+    # Os quatro argumentos são obrigatórios - este script não tenta
+    # descobrir sozinho qual ano, dicionário, .ado ou load_censo.ado usar,
+    # e roda de forma independente de stata_parser.py (não lê nenhum
+    # arquivo gerado por ele).
+    if len(sys.argv) != 5:
+        print("Usage: python parser_notes.py <ano> <dictionary_path> <ado_path> <load_censo_path>")
         raise SystemExit(1)
 
-    dictionary_path = Path(sys.argv[1])
-    ado_path = Path(sys.argv[2])
+    year = int(sys.argv[1])
+    dictionary_path = Path(sys.argv[2])
+    ado_path = Path(sys.argv[3])
+    load_censo_path = Path(sys.argv[4])
 
     # Monta o domínio de valores rastreáveis por variável bruta a partir do
     # dicionário informado, e roda a análise completa do .ado - igual ao
@@ -126,7 +133,9 @@ def main() -> None:
     # conjunto vazio), já que isso só afeta como os nós são rotulados no
     # JSON, algo que este script nem gera.
     dict_vars = generate_dictionary.dict_vars_from_dictionary(dictionary_path)
-    _edges, _plain_nodes, _harmonized_nodes, notes = build_chains(ado_path, dict_vars)
+    _edges, _plain_nodes, _harmonized_nodes, _undocumented_nodes, _unsupported_nodes, _tainted_vars, notes = build_chains(
+        ado_path, year, dict_vars, load_censo_path=load_censo_path
+    )
 
     if notes:
         # Só atualiza o Markdown quando há notas para registrar - mantendo
