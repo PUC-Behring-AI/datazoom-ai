@@ -1,13 +1,10 @@
 left,right,label,comment
-
 1980.2.3(2),1991.2.3(1),yes,Alvenaria |- Alvenaria
-1991.2.3(1),1980.2.3(2),yes,Alvenaria |- Alvenaria
+1991.2.3(1),1980.2.3(2),yes,-|
 1980.2.3(4),1991.2.3(2),yes,Madeira preparada |- Madeira aparelhada
-1991.2.3(2),1980.2.3(4),yes,Madeira preparada |- Madeira aparelhada
+1991.2.3(2),1980.2.3(4),yes,-|
 1980.2.3(6),1991.2.3(3),yes,Taipa não revestida |- Taipa não revestida
-1991.2.3(3),1980.2.3(6),yes,Taipa não revestida |- Taipa não revestida
+1991.2.3(3),1980.2.3(6),yes,-|
 1980.2.3(7),1991.2.3(4),yes,Madeira aproveitada |- Material aproveitado
-1991.2.3(4),1980.2.3(7),yes,Madeira aproveitada |- Material aproveitado
-1991.2.3(5),1980.2.3(0),yes,Palha |- Palha
 1980.2.3(0),1991.2.3(6),yes,Outro |- Outro
-1991.2.3(6),1980.2.3(0),yes,Outro |- Outro
+1991.2.3(6),1980.2.3(0),yes,-|

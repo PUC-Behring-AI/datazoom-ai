@@ -30,22 +30,9 @@ class AnswerMatch1(
         task_name='answer-match1'):
     """Answer match."""
 
-    @dataclasses.dataclass(frozen=True)
-    class GroundTruthPair(BooleanClassification.GroundTruthPair[
-            tuple[Question.Answer, Question.Answer]]):
-
-        @classmethod
-        @override
-        def normalize_input(
-                cls,
-                input: tuple[Question.Answer, Question.Answer]
-        ) -> tuple[Question.Answer, Question.Answer]:
-            return tuple(sorted(input))  # type: ignore
-
     class GroundTruth(
             BooleanClassification.GroundTruth[
-                tuple[Question.Answer, Question.Answer]],
-            ground_truth_pair_class=GroundTruthPair):
+                tuple[Question.Answer, Question.Answer]]):
 
         @override
         def to_dataframe(self) -> pandas.DataFrame:
@@ -270,4 +257,6 @@ class AnswerMatch(
             input: Iterator[tuple[Question, Question]]
     ) -> Iterator[tuple[Question.Answer, Question.Answer]]:
         for x, y in input:
-            yield from itertools.product(x.answers, y.answers)
+            for a, b in itertools.product(x.answers, y.answers):
+                yield a, b
+                yield b, a
