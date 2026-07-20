@@ -349,6 +349,13 @@ opt_matrix = click.option(
     show_default=True,
     help='Show confusion matrix.')
 
+opt_report = click.option(
+    '--report / --no-report',
+    is_flag=True,
+    default=True,
+    show_default=True,
+    help='Show classification report.')
+
 opt_seed = click.option(
     '--seed',
     type=int,
@@ -441,9 +448,24 @@ def info(task: str | None) -> None:    # noqa: D103
 
 @task.command(help='Dump task results.')
 @arg_file1
-def results(file: pathlib.Path) -> None:  # noqa: D103
+@opt_matrix
+@opt_report
+def results(                    # noqa: D103
+        file: pathlib.Path,
+        matrix: bool,
+        report: bool
+) -> None:
     results = Task.load_results_json_file(file)
     click.echo(results.dump())
+    if (isinstance(results, BulkClassification.Results)
+            and results.has_ground_truth):
+        if report:
+            click.echo()
+            click.echo(results.classification_report(output_dict=False))
+        if matrix:
+            import matplotlib.pyplot as plt
+            results.confusion_matrix_display()
+            plt.show()
 
 
 @task.command(help='Runs answer pair match task.')
@@ -476,6 +498,7 @@ def answer_pair_match(          # noqa: D103
 @opt_matrix
 @opt_model
 @opt_output
+@opt_report
 @opt_seed
 @opt_temperature
 @opt_theme_examples
@@ -483,16 +506,17 @@ def answer_pair_match(          # noqa: D103
 @opt_theme_ground_truth_fallback_label
 @opt_theme_test
 @opt_type
-@opt_yes_no_test
 @opt_yes_no_examples
 @opt_yes_no_ground_truth
 @opt_yes_no_ground_truth_fallback_label
+@opt_yes_no_test
 def question_match(        # noqa: D103
         file: Sequence[pathlib.Path],
         dry_run: bool,
         limit: int | None,
         matrix: bool,
         output: pathlib.Path | None,
+        report: bool,
         theme_test: Sequence[str] | None,
         theme_examples: int | dict[str, int] | None,
         theme_ground_truth: str | None,
@@ -526,8 +550,9 @@ def question_match(        # noqa: D103
             **kwargs),
         dry_run=dry_run,
         format_input=lambda t: (t[0].label, t[1].label),
+        matrix=matrix,
         output=output,
-        matrix=matrix)
+        report=report)
 
 
 def _make_theme_task_constructor(
@@ -572,6 +597,7 @@ def _make_yes_no_task_constructor(
 @opt_matrix
 @opt_model
 @opt_output
+@opt_report
 @opt_seed
 @opt_temperature
 @opt_themes
@@ -582,6 +608,7 @@ def question_theme(             # noqa: D103
         limit: int | None,
         matrix: bool,
         output: pathlib.Path | None,
+        report: bool,
         themes: Sequence[str],
         type_: type[Itemization],
         **kwargs: Any
@@ -596,8 +623,9 @@ def question_theme(             # noqa: D103
             **kwargs),
         dry_run=dry_run,
         format_input=lambda q: (q.label,),
+        matrix=matrix,
         output=output,
-        matrix=matrix)
+        report=report)
 
 
 @task.command(name='question-yes-no', help='Run question yes/no task.')
@@ -613,6 +641,7 @@ def question_theme(             # noqa: D103
 @opt_matrix
 @opt_model
 @opt_output
+@opt_report
 @opt_seed
 @opt_temperature
 @opt_type
@@ -622,6 +651,7 @@ def question_yes_no(            # noqa: D103
         limit: int | None,
         matrix: bool,
         output: pathlib.Path | None,
+        report: bool,
         type_: type[Itemization],
         **kwargs: Any
 ) -> None:
@@ -634,8 +664,9 @@ def question_yes_no(            # noqa: D103
             **kwargs),
         dry_run=dry_run,
         format_input=lambda q: (q.label,),
+        matrix=matrix,
         output=output,
-        matrix=matrix)
+        report=report)
 
 
 def _make_bulk_classification_task(
@@ -715,8 +746,9 @@ def _do_run(
         task: BulkClassification[T],
         dry_run: bool | None = None,
         format_input: Callable[[T], Iterable[str]] | None = None,
+        matrix: bool | None = None,
         output: pathlib.Path | None = None,
-        matrix: bool | None = None
+        report: bool | None = None
 ) -> None:
     if dry_run:
         assert format_input is not None
@@ -736,8 +768,9 @@ def _do_run(
         click.echo(results.dump())
         if (isinstance(results, BulkClassification.Results)
                 and results.has_ground_truth):
-            click.echo()
-            click.echo(results.classification_report(output_dict=False))
+            if report:
+                click.echo()
+                click.echo(results.classification_report(output_dict=False))
             if matrix:
                 import matplotlib.pyplot as plt
                 results.confusion_matrix_display()
