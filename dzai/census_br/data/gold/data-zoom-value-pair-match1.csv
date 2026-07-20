@@ -1,0 +1,907 @@
+left,right,label,comment
+1970.v009(1),1980.v209(1),yes,PRÓPRIO JÁ PAGO - próprio – já acabou de pagar
+1970.v009(1),2000.v0205(1),yes,"PRÓPRIO JÁ PAGO - Próprio, já pago"
+1980.v209(1),2000.v0205(1),yes,"próprio – já acabou de pagar - Próprio, já pago"
+1970.v009(2),1980.v209(3),yes,PRÓPRIO EM AQUISIÇÃO - próprio – não acabou de pagar
+1970.v009(2),2000.v0205(2),yes,"PRÓPRIO EM AQUISIÇÃO - Próprio, ainda pagando"
+1980.v209(3),2000.v0205(2),yes,"próprio – não acabou de pagar - Próprio, ainda pagando"
+1970.v013(5),1980.v207(8),yes,NÃO TEM - não tem
+1970.v013(5),1991.v0206(0),yes,NÃO TEM - Não tem
+1970.v013(5),2000.v0210(2),yes,NÃO TEM - Não
+1970.v013(5),2010.v0206(2),yes,NÃO TEM - Não
+1980.v207(8),1991.v0206(0),yes,não tem - Não tem
+1980.v207(8),2000.v0210(2),yes,não tem - Não
+1980.v207(8),2010.v0206(2),yes,não tem - Não
+1991.v0206(0),2000.v0210(2),yes,Não tem - Não
+1991.v0206(0),2010.v0206(2),yes,Não tem - Não
+2000.v0210(2),2010.v0206(2),yes,Não - Não
+1970.v013(1),1980.v207(0),yes,REDE GERAL DE ESGOSTO - outro
+1970.v013(1),1980.v207(2),yes,REDE GERAL DE ESGOSTO - rede geral
+1970.v013(1),1980.v207(4),yes,REDE GERAL DE ESGOSTO - fossa séptica
+1970.v013(1),1980.v207(6),yes,REDE GERAL DE ESGOSTO - fossa rudimentar
+1970.v013(1),1980.v208(1),yes,REDE GERAL DE ESGOSTO - só do domicílio
+1970.v013(1),1980.v208(3),yes,REDE GERAL DE ESGOSTO - comum a mais de um domicílio
+1970.v013(1),1991.v0206(1),yes,REDE GERAL DE ESGOSTO - Rede geral
+1970.v013(1),1991.v0206(2),yes,REDE GERAL DE ESGOSTO - Fossa séptica ligada à rede pluvial
+1970.v013(1),1991.v0206(3),yes,REDE GERAL DE ESGOSTO - Fossa séptica sem escoadouro
+1970.v013(1),1991.v0206(4),yes,REDE GERAL DE ESGOSTO - Fossa rudimentar
+1970.v013(1),1991.v0206(5),yes,REDE GERAL DE ESGOSTO - Vala negra
+1970.v013(1),1991.v0206(6),yes,REDE GERAL DE ESGOSTO - Outro
+1970.v013(1),1991.v0206(7),yes,REDE GERAL DE ESGOSTO - Não sabe
+1970.v013(1),2000.v0210(1),yes,REDE GERAL DE ESGOSTO - Sim
+1970.v013(1),2010.v0206(1),yes,REDE GERAL DE ESGOSTO - Sim
+1970.v013(2),1980.v207(0),yes,FOSSA SÉPTICA - outro
+1970.v013(2),1980.v207(2),yes,FOSSA SÉPTICA - rede geral
+1970.v013(2),1980.v207(4),yes,FOSSA SÉPTICA - fossa séptica
+1970.v013(2),1980.v207(6),yes,FOSSA SÉPTICA - fossa rudimentar
+1970.v013(2),1980.v208(1),yes,FOSSA SÉPTICA - só do domicílio
+1970.v013(2),1980.v208(3),yes,FOSSA SÉPTICA - comum a mais de um domicílio
+1970.v013(2),1991.v0206(1),yes,FOSSA SÉPTICA - Rede geral
+1970.v013(2),1991.v0206(2),yes,FOSSA SÉPTICA - Fossa séptica ligada à rede pluvial
+1970.v013(2),1991.v0206(3),yes,FOSSA SÉPTICA - Fossa séptica sem escoadouro
+1970.v013(2),1991.v0206(4),yes,FOSSA SÉPTICA - Fossa rudimentar
+1970.v013(2),1991.v0206(5),yes,FOSSA SÉPTICA - Vala negra
+1970.v013(2),1991.v0206(6),yes,FOSSA SÉPTICA - Outro
+1970.v013(2),1991.v0206(7),yes,FOSSA SÉPTICA - Não sabe
+1970.v013(2),2000.v0210(1),yes,FOSSA SÉPTICA - Sim
+1970.v013(2),2010.v0206(1),yes,FOSSA SÉPTICA - Sim
+1970.v013(3),1980.v207(0),yes,FOSSA RUDIMENTAR - outro
+1970.v013(3),1980.v207(2),yes,FOSSA RUDIMENTAR - rede geral
+1970.v013(3),1980.v207(4),yes,FOSSA RUDIMENTAR - fossa séptica
+1970.v013(3),1980.v207(6),yes,FOSSA RUDIMENTAR - fossa rudimentar
+1970.v013(3),1980.v208(1),yes,FOSSA RUDIMENTAR - só do domicílio
+1970.v013(3),1980.v208(3),yes,FOSSA RUDIMENTAR - comum a mais de um domicílio
+1970.v013(3),1991.v0206(1),yes,FOSSA RUDIMENTAR - Rede geral
+1970.v013(3),1991.v0206(2),yes,FOSSA RUDIMENTAR - Fossa séptica ligada à rede pluvial
+1970.v013(3),1991.v0206(3),yes,FOSSA RUDIMENTAR - Fossa séptica sem escoadouro
+1970.v013(3),1991.v0206(4),yes,FOSSA RUDIMENTAR - Fossa rudimentar
+1970.v013(3),1991.v0206(5),yes,FOSSA RUDIMENTAR - Vala negra
+1970.v013(3),1991.v0206(6),yes,FOSSA RUDIMENTAR - Outro
+1970.v013(3),1991.v0206(7),yes,FOSSA RUDIMENTAR - Não sabe
+1970.v013(3),2000.v0210(1),yes,FOSSA RUDIMENTAR - Sim
+1970.v013(3),2010.v0206(1),yes,FOSSA RUDIMENTAR - Sim
+1970.v013(4),1980.v207(0),yes,OUTRO ESCOADOURO - outro
+1970.v013(4),1980.v207(2),yes,OUTRO ESCOADOURO - rede geral
+1970.v013(4),1980.v207(4),yes,OUTRO ESCOADOURO - fossa séptica
+1970.v013(4),1980.v207(6),yes,OUTRO ESCOADOURO - fossa rudimentar
+1970.v013(4),1980.v208(1),yes,OUTRO ESCOADOURO - só do domicílio
+1970.v013(4),1980.v208(3),yes,OUTRO ESCOADOURO - comum a mais de um domicílio
+1970.v013(4),1991.v0206(1),yes,OUTRO ESCOADOURO - Rede geral
+1970.v013(4),1991.v0206(2),yes,OUTRO ESCOADOURO - Fossa séptica ligada à rede pluvial
+1970.v013(4),1991.v0206(3),yes,OUTRO ESCOADOURO - Fossa séptica sem escoadouro
+1970.v013(4),1991.v0206(4),yes,OUTRO ESCOADOURO - Fossa rudimentar
+1970.v013(4),1991.v0206(5),yes,OUTRO ESCOADOURO - Vala negra
+1970.v013(4),1991.v0206(6),yes,OUTRO ESCOADOURO - Outro
+1970.v013(4),1991.v0206(7),yes,OUTRO ESCOADOURO - Não sabe
+1970.v013(4),2000.v0210(1),yes,OUTRO ESCOADOURO - Sim
+1970.v013(4),2010.v0206(1),yes,OUTRO ESCOADOURO - Sim
+1980.v207(0),1991.v0206(1),yes,outro - Rede geral
+1980.v207(0),1991.v0206(2),yes,outro - Fossa séptica ligada à rede pluvial
+1980.v207(0),1991.v0206(3),yes,outro - Fossa séptica sem escoadouro
+1980.v207(0),1991.v0206(4),yes,outro - Fossa rudimentar
+1980.v207(0),1991.v0206(5),yes,outro - Vala negra
+1980.v207(0),1991.v0206(6),yes,outro - Outro
+1980.v207(0),1991.v0206(7),yes,outro - Não sabe
+1980.v207(0),2000.v0210(1),yes,outro - Sim
+1980.v207(0),2010.v0206(1),yes,outro - Sim
+1980.v207(2),1991.v0206(1),yes,rede geral - Rede geral
+1980.v207(2),1991.v0206(2),yes,rede geral - Fossa séptica ligada à rede pluvial
+1980.v207(2),1991.v0206(3),yes,rede geral - Fossa séptica sem escoadouro
+1980.v207(2),1991.v0206(4),yes,rede geral - Fossa rudimentar
+1980.v207(2),1991.v0206(5),yes,rede geral - Vala negra
+1980.v207(2),1991.v0206(6),yes,rede geral - Outro
+1980.v207(2),1991.v0206(7),yes,rede geral - Não sabe
+1980.v207(2),2000.v0210(1),yes,rede geral - Sim
+1980.v207(2),2010.v0206(1),yes,rede geral - Sim
+1980.v207(4),1991.v0206(1),yes,fossa séptica - Rede geral
+1980.v207(4),1991.v0206(2),yes,fossa séptica - Fossa séptica ligada à rede pluvial
+1980.v207(4),1991.v0206(3),yes,fossa séptica - Fossa séptica sem escoadouro
+1980.v207(4),1991.v0206(4),yes,fossa séptica - Fossa rudimentar
+1980.v207(4),1991.v0206(5),yes,fossa séptica - Vala negra
+1980.v207(4),1991.v0206(6),yes,fossa séptica - Outro
+1980.v207(4),1991.v0206(7),yes,fossa séptica - Não sabe
+1980.v207(4),2000.v0210(1),yes,fossa séptica - Sim
+1980.v207(4),2010.v0206(1),yes,fossa séptica - Sim
+1980.v207(6),1991.v0206(1),yes,fossa rudimentar - Rede geral
+1980.v207(6),1991.v0206(2),yes,fossa rudimentar - Fossa séptica ligada à rede pluvial
+1980.v207(6),1991.v0206(3),yes,fossa rudimentar - Fossa séptica sem escoadouro
+1980.v207(6),1991.v0206(4),yes,fossa rudimentar - Fossa rudimentar
+1980.v207(6),1991.v0206(5),yes,fossa rudimentar - Vala negra
+1980.v207(6),1991.v0206(6),yes,fossa rudimentar - Outro
+1980.v207(6),1991.v0206(7),yes,fossa rudimentar - Não sabe
+1980.v207(6),2000.v0210(1),yes,fossa rudimentar - Sim
+1980.v207(6),2010.v0206(1),yes,fossa rudimentar - Sim
+1980.v208(1),1991.v0206(1),yes,só do domicílio - Rede geral
+1980.v208(1),1991.v0206(2),yes,só do domicílio - Fossa séptica ligada à rede pluvial
+1980.v208(1),1991.v0206(3),yes,só do domicílio - Fossa séptica sem escoadouro
+1980.v208(1),1991.v0206(4),yes,só do domicílio - Fossa rudimentar
+1980.v208(1),1991.v0206(5),yes,só do domicílio - Vala negra
+1980.v208(1),1991.v0206(6),yes,só do domicílio - Outro
+1980.v208(1),1991.v0206(7),yes,só do domicílio - Não sabe
+1980.v208(1),2000.v0210(1),yes,só do domicílio - Sim
+1980.v208(1),2010.v0206(1),yes,só do domicílio - Sim
+1980.v208(3),1991.v0206(1),yes,comum a mais de um domicílio - Rede geral
+1980.v208(3),1991.v0206(2),yes,comum a mais de um domicílio - Fossa séptica ligada à rede pluvial
+1980.v208(3),1991.v0206(3),yes,comum a mais de um domicílio - Fossa séptica sem escoadouro
+1980.v208(3),1991.v0206(4),yes,comum a mais de um domicílio - Fossa rudimentar
+1980.v208(3),1991.v0206(5),yes,comum a mais de um domicílio - Vala negra
+1980.v208(3),1991.v0206(6),yes,comum a mais de um domicílio - Outro
+1980.v208(3),1991.v0206(7),yes,comum a mais de um domicílio - Não sabe
+1980.v208(3),2000.v0210(1),yes,comum a mais de um domicílio - Sim
+1980.v208(3),2010.v0206(1),yes,comum a mais de um domicílio - Sim
+1991.v0206(1),2000.v0210(1),yes,Rede geral - Sim
+1991.v0206(1),2010.v0206(1),yes,Rede geral - Sim
+1991.v0206(2),2000.v0210(1),yes,Fossa séptica ligada à rede pluvial - Sim
+1991.v0206(2),2010.v0206(1),yes,Fossa séptica ligada à rede pluvial - Sim
+1991.v0206(3),2000.v0210(1),yes,Fossa séptica sem escoadouro - Sim
+1991.v0206(3),2010.v0206(1),yes,Fossa séptica sem escoadouro - Sim
+1991.v0206(4),2000.v0210(1),yes,Fossa rudimentar - Sim
+1991.v0206(4),2010.v0206(1),yes,Fossa rudimentar - Sim
+1991.v0206(5),2000.v0210(1),yes,Vala negra - Sim
+1991.v0206(5),2010.v0206(1),yes,Vala negra - Sim
+1991.v0206(6),2000.v0210(1),yes,Outro - Sim
+1991.v0206(6),2010.v0206(1),yes,Outro - Sim
+1991.v0206(7),2000.v0210(1),yes,Não sabe - Sim
+1991.v0206(7),2010.v0206(1),yes,Não sabe - Sim
+2000.v0210(1),2010.v0206(1),yes,Sim - Sim
+1970.v015(6),1980.v214(5),yes,NÃO TEM - fogareiro
+1970.v015(6),1980.v214(8),yes,NÃO TEM - não tem
+1970.v015(1),1980.v214(1),yes,LENHA - fogão
+1970.v015(1),1980.v214(3),yes,LENHA - fogão improvisado
+1970.v015(2),1980.v214(1),yes,GÁS - fogão
+1970.v015(2),1980.v214(3),yes,GÁS - fogão improvisado
+1970.v015(3),1980.v214(1),yes,CARVÃO - fogão
+1970.v015(3),1980.v214(3),yes,CARVÃO - fogão improvisado
+1970.v015(4),1980.v214(1),yes,ÓLEO OU QUEROSENE - fogão
+1970.v015(4),1980.v214(3),yes,ÓLEO OU QUEROSENE - fogão improvisado
+1970.v015(5),1980.v214(1),yes,ELÉTRICO - fogão
+1970.v015(5),1980.v214(3),yes,ELÉTRICO - fogão improvisado
+1970.v008(0),1980.v201(1),yes,DURÁVEL - particular permanente
+1970.v008(0),1991.v0201(1),yes,DURÁVEL - Particular Permanente
+1970.v008(0),2000.v0201(1),yes,DURÁVEL - Particular permanente
+1970.v008(0),2010.v4001(1),yes,DURÁVEL - Domicílio particular permanente ocupado
+1970.v008(0),2010.v4001(2),yes,DURÁVEL - Domicílio particular permanente ocupado sem entrevista realizada
+1980.v201(1),1991.v0201(1),yes,particular permanente - Particular Permanente
+1980.v201(1),2000.v0201(1),yes,particular permanente - Particular permanente
+1980.v201(1),2010.v4001(1),yes,particular permanente - Domicílio particular permanente ocupado
+1980.v201(1),2010.v4001(2),yes,particular permanente - Domicílio particular permanente ocupado sem entrevista realizada
+1991.v0201(1),2000.v0201(1),yes,Particular Permanente - Particular permanente
+1991.v0201(1),2010.v4001(1),yes,Particular Permanente - Domicílio particular permanente ocupado
+1991.v0201(1),2010.v4001(2),yes,Particular Permanente - Domicílio particular permanente ocupado sem entrevista realizada
+2000.v0201(1),2010.v4001(1),yes,Particular permanente - Domicílio particular permanente ocupado
+2000.v0201(1),2010.v4001(2),yes,Particular permanente - Domicílio particular permanente ocupado sem entrevista realizada
+1970.v008(1),1980.v201(3),yes,RÚSTICO - particular improvisado
+1970.v008(1),1991.v0201(2),yes,RÚSTICO - Particular Improvisado
+1970.v008(1),2000.v0201(2),yes,RÚSTICO - Particular improvisado
+1970.v008(1),2010.v4001(5),yes,RÚSTICO - Domicílio particular improvisado ocupado
+1980.v201(3),1991.v0201(2),yes,particular improvisado - Particular Improvisado
+1980.v201(3),2000.v0201(2),yes,particular improvisado - Particular improvisado
+1980.v201(3),2010.v4001(5),yes,particular improvisado - Domicílio particular improvisado ocupado
+1991.v0201(2),2000.v0201(2),yes,Particular Improvisado - Particular improvisado
+1991.v0201(2),2010.v4001(5),yes,Particular Improvisado - Domicílio particular improvisado ocupado
+2000.v0201(2),2010.v4001(5),yes,Particular improvisado - Domicílio particular improvisado ocupado
+1970.v008(2),1980.v201(5),yes,IMPROVISADO - coletivo permanente
+1970.v008(2),1980.v201(7),yes,IMPROVISADO - coletivo improvisado
+1970.v008(2),1991.v0201(3),yes,IMPROVISADO - Coletivo
+1970.v008(2),2000.v0201(3),yes,IMPROVISADO - Coletivo
+1970.v008(2),2010.v4001(6),yes,IMPROVISADO - Domicílio coletivo com morador
+1980.v201(5),1991.v0201(3),yes,coletivo permanente - Coletivo
+1980.v201(5),2000.v0201(3),yes,coletivo permanente - Coletivo
+1980.v201(5),2010.v4001(6),yes,coletivo permanente - Domicílio coletivo com morador
+1980.v201(7),1991.v0201(3),yes,coletivo improvisado - Coletivo
+1980.v201(7),2000.v0201(3),yes,coletivo improvisado - Coletivo
+1980.v201(7),2010.v4001(6),yes,coletivo improvisado - Domicílio coletivo com morador
+1991.v0201(3),2000.v0201(3),yes,Coletivo - Coletivo
+1991.v0201(3),2010.v4001(6),yes,Coletivo - Domicílio coletivo com morador
+2000.v0201(3),2010.v4001(6),yes,Coletivo - Domicílio coletivo com morador
+1970.v012(1),1980.v206(1),yes,REDE GERAL COM CANALIZAÇÃO INTERNA - rede geral com canalização interna
+1970.v012(1),1991.v0205(1),yes,REDE GERAL COM CANALIZAÇÃO INTERNA - Rede geral com canalização interna
+1970.v012(1),2000.v0207(1),yes,REDE GERAL COM CANALIZAÇÃO INTERNA - Rede geral
+1970.v012(1),2000.v0208(1),yes,REDE GERAL COM CANALIZAÇÃO INTERNA - Canalizada em pelo menos um cômodo
+1970.v012(1),2010.v0209(1),yes,"REDE GERAL COM CANALIZAÇÃO INTERNA - Sim, em pelo menos um cômodo"
+1980.v206(1),1991.v0205(1),yes,rede geral com canalização interna - Rede geral com canalização interna
+1980.v206(1),2000.v0207(1),yes,rede geral com canalização interna - Rede geral
+1980.v206(1),2000.v0208(1),yes,rede geral com canalização interna - Canalizada em pelo menos um cômodo
+1980.v206(1),2010.v0209(1),yes,"rede geral com canalização interna - Sim, em pelo menos um cômodo"
+1991.v0205(1),2000.v0207(1),yes,Rede geral com canalização interna - Rede geral
+1991.v0205(1),2000.v0208(1),yes,Rede geral com canalização interna - Canalizada em pelo menos um cômodo
+1991.v0205(1),2010.v0209(1),yes,"Rede geral com canalização interna - Sim, em pelo menos um cômodo"
+2000.v0207(1),2010.v0209(1),yes,"Rede geral - Sim, em pelo menos um cômodo"
+2000.v0208(1),2010.v0209(1),yes,"Canalizada em pelo menos um cômodo - Sim, em pelo menos um cômodo"
+1970.v012(2),1980.v206(6),yes,REDE GERAL SEM CANALIZAÇÃO INTERNA - rede geral sem canalização interna
+1970.v012(2),1991.v0205(4),yes,REDE GERAL SEM CANALIZAÇÃO INTERNA - Rede geral sem canalização interna
+1970.v012(2),2000.v0207(1),yes,REDE GERAL SEM CANALIZAÇÃO INTERNA - Rede geral
+1970.v012(2),2000.v0208(2),yes,REDE GERAL SEM CANALIZAÇÃO INTERNA - Canalizada só na propriedade ou terreno
+1970.v012(2),2000.v0208(3),yes,REDE GERAL SEM CANALIZAÇÃO INTERNA - Não canalizada
+1970.v012(2),2010.v0209(2),yes,"REDE GERAL SEM CANALIZAÇÃO INTERNA - Sim, só na propriedade ou terreno"
+1970.v012(2),2010.v0209(3),yes,REDE GERAL SEM CANALIZAÇÃO INTERNA - Não
+1980.v206(6),1991.v0205(4),yes,rede geral sem canalização interna - Rede geral sem canalização interna
+1980.v206(6),2000.v0207(1),yes,rede geral sem canalização interna - Rede geral
+1980.v206(6),2000.v0208(2),yes,rede geral sem canalização interna - Canalizada só na propriedade ou terreno
+1980.v206(6),2000.v0208(3),yes,rede geral sem canalização interna - Não canalizada
+1980.v206(6),2010.v0209(2),yes,"rede geral sem canalização interna - Sim, só na propriedade ou terreno"
+1980.v206(6),2010.v0209(3),yes,rede geral sem canalização interna - Não
+1991.v0205(4),2000.v0207(1),yes,Rede geral sem canalização interna - Rede geral
+1991.v0205(4),2000.v0208(2),yes,Rede geral sem canalização interna - Canalizada só na propriedade ou terreno
+1991.v0205(4),2000.v0208(3),yes,Rede geral sem canalização interna - Não canalizada
+1991.v0205(4),2010.v0209(2),yes,"Rede geral sem canalização interna - Sim, só na propriedade ou terreno"
+1991.v0205(4),2010.v0209(3),yes,Rede geral sem canalização interna - Não
+2000.v0207(1),2010.v0209(2),yes,"Rede geral - Sim, só na propriedade ou terreno"
+2000.v0207(1),2010.v0209(3),yes,Rede geral - Não
+2000.v0208(2),2010.v0209(2),yes,"Canalizada só na propriedade ou terreno - Sim, só na propriedade ou terreno"
+2000.v0208(2),2010.v0209(3),yes,Canalizada só na propriedade ou terreno - Não
+2000.v0208(3),2010.v0209(2),yes,"Não canalizada - Sim, só na propriedade ou terreno"
+2000.v0208(3),2010.v0209(3),yes,Não canalizada - Não
+1970.v012(3),1980.v206(3),yes,POÇO OU NASCENTE COM CANALIZAÇÃO INTERNA - poço ou nascente com canalização interna
+1970.v012(3),1991.v0205(2),yes,POÇO OU NASCENTE COM CANALIZAÇÃO INTERNA - Poço ou nascente com canalização interna
+1970.v012(3),2000.v0207(2),yes,POÇO OU NASCENTE COM CANALIZAÇÃO INTERNA - Poço ou nascente (na propriedade)
+1970.v012(3),2000.v0208(1),yes,POÇO OU NASCENTE COM CANALIZAÇÃO INTERNA - Canalizada em pelo menos um cômodo
+1970.v012(3),2010.v0209(1),yes,"POÇO OU NASCENTE COM CANALIZAÇÃO INTERNA - Sim, em pelo menos um cômodo"
+1980.v206(3),1991.v0205(2),yes,poço ou nascente com canalização interna - Poço ou nascente com canalização interna
+1980.v206(3),2000.v0207(2),yes,poço ou nascente com canalização interna - Poço ou nascente (na propriedade)
+1980.v206(3),2000.v0208(1),yes,poço ou nascente com canalização interna - Canalizada em pelo menos um cômodo
+1980.v206(3),2010.v0209(1),yes,"poço ou nascente com canalização interna - Sim, em pelo menos um cômodo"
+1991.v0205(2),2000.v0207(2),yes,Poço ou nascente com canalização interna - Poço ou nascente (na propriedade)
+1991.v0205(2),2000.v0208(1),yes,Poço ou nascente com canalização interna - Canalizada em pelo menos um cômodo
+1991.v0205(2),2010.v0209(1),yes,"Poço ou nascente com canalização interna - Sim, em pelo menos um cômodo"
+2000.v0207(2),2010.v0209(1),yes,"Poço ou nascente (na propriedade) - Sim, em pelo menos um cômodo"
+2000.v0208(1),2010.v0209(1),yes,"Canalizada em pelo menos um cômodo - Sim, em pelo menos um cômodo"
+1970.v012(4),1980.v206(7),yes,POÇO OU NASCENTE SEM CANALIZAÇÃO INTERNA - poço ou nascente sem canalização interna
+1970.v012(4),1991.v0205(5),yes,POÇO OU NASCENTE SEM CANALIZAÇÃO INTERNA - Poço ou nascente sem canalização interna
+1970.v012(4),2000.v0207(2),yes,POÇO OU NASCENTE SEM CANALIZAÇÃO INTERNA - Poço ou nascente (na propriedade)
+1970.v012(4),2000.v0208(2),yes,POÇO OU NASCENTE SEM CANALIZAÇÃO INTERNA - Canalizada só na propriedade ou terreno
+1970.v012(4),2000.v0208(3),yes,POÇO OU NASCENTE SEM CANALIZAÇÃO INTERNA - Não canalizada
+1970.v012(4),2010.v0209(2),yes,"POÇO OU NASCENTE SEM CANALIZAÇÃO INTERNA - Sim, só na propriedade ou terreno"
+1970.v012(4),2010.v0209(3),yes,POÇO OU NASCENTE SEM CANALIZAÇÃO INTERNA - Não
+1980.v206(7),1991.v0205(5),yes,poço ou nascente sem canalização interna - Poço ou nascente sem canalização interna
+1980.v206(7),2000.v0207(2),yes,poço ou nascente sem canalização interna - Poço ou nascente (na propriedade)
+1980.v206(7),2000.v0208(2),yes,poço ou nascente sem canalização interna - Canalizada só na propriedade ou terreno
+1980.v206(7),2000.v0208(3),yes,poço ou nascente sem canalização interna - Não canalizada
+1980.v206(7),2010.v0209(2),yes,"poço ou nascente sem canalização interna - Sim, só na propriedade ou terreno"
+1980.v206(7),2010.v0209(3),yes,poço ou nascente sem canalização interna - Não
+1991.v0205(5),2000.v0207(2),yes,Poço ou nascente sem canalização interna - Poço ou nascente (na propriedade)
+1991.v0205(5),2000.v0208(2),yes,Poço ou nascente sem canalização interna - Canalizada só na propriedade ou terreno
+1991.v0205(5),2000.v0208(3),yes,Poço ou nascente sem canalização interna - Não canalizada
+1991.v0205(5),2010.v0209(2),yes,"Poço ou nascente sem canalização interna - Sim, só na propriedade ou terreno"
+1991.v0205(5),2010.v0209(3),yes,Poço ou nascente sem canalização interna - Não
+2000.v0207(2),2010.v0209(2),yes,"Poço ou nascente (na propriedade) - Sim, só na propriedade ou terreno"
+2000.v0207(2),2010.v0209(3),yes,Poço ou nascente (na propriedade) - Não
+2000.v0208(2),2010.v0209(2),yes,"Canalizada só na propriedade ou terreno - Sim, só na propriedade ou terreno"
+2000.v0208(2),2010.v0209(3),yes,Canalizada só na propriedade ou terreno - Não
+2000.v0208(3),2010.v0209(2),yes,"Não canalizada - Sim, só na propriedade ou terreno"
+2000.v0208(3),2010.v0209(3),yes,Não canalizada - Não
+1970.v012(5),1980.v206(0),yes,OUTRA FORMA - outro sem canalização interna
+1970.v012(5),1980.v206(5),yes,OUTRA FORMA - outro com canalização interna
+1970.v012(5),1991.v0205(3),yes,OUTRA FORMA - Outra forma com canalização interna
+1970.v012(5),1991.v0205(6),yes,OUTRA FORMA - Outra forma sem canalização interna
+1970.v012(5),2000.v0207(3),yes,OUTRA FORMA - Outra
+1980.v206(0),1991.v0205(3),yes,outro sem canalização interna - Outra forma com canalização interna
+1980.v206(0),1991.v0205(6),yes,outro sem canalização interna - Outra forma sem canalização interna
+1980.v206(0),2000.v0207(3),yes,outro sem canalização interna - Outra
+1980.v206(5),1991.v0205(3),yes,outro com canalização interna - Outra forma com canalização interna
+1980.v206(5),1991.v0205(6),yes,outro com canalização interna - Outra forma sem canalização interna
+1980.v206(5),2000.v0207(3),yes,outro com canalização interna - Outra
+1991.v0205(3),2000.v0207(3),yes,Outra forma com canalização interna - Outra
+1991.v0205(6),2000.v0207(3),yes,Outra forma sem canalização interna - Outra
+1970.v013(1),1980.v207(2),yes,REDE GERAL DE ESGOSTO - rede geral
+1970.v013(1),1991.v0206(1),yes,REDE GERAL DE ESGOSTO - Rede geral
+1970.v013(1),2000.v0211(1),yes,REDE GERAL DE ESGOSTO - Rede geral de esgoto ou pluvial
+1980.v207(2),1991.v0206(1),yes,rede geral - Rede geral
+1980.v207(2),2000.v0211(1),yes,rede geral - Rede geral de esgoto ou pluvial
+1991.v0206(1),2000.v0211(1),yes,Rede geral - Rede geral de esgoto ou pluvial
+1970.v013(2),1980.v207(4),yes,FOSSA SÉPTICA - fossa séptica
+1970.v013(2),1991.v0206(2),yes,FOSSA SÉPTICA - Fossa séptica ligada à rede pluvial
+1970.v013(2),1991.v0206(3),yes,FOSSA SÉPTICA - Fossa séptica sem escoadouro
+1970.v013(2),2000.v0211(2),yes,FOSSA SÉPTICA - Fossa séptica
+1980.v207(4),1991.v0206(2),yes,fossa séptica - Fossa séptica ligada à rede pluvial
+1980.v207(4),1991.v0206(3),yes,fossa séptica - Fossa séptica sem escoadouro
+1980.v207(4),2000.v0211(2),yes,fossa séptica - Fossa séptica
+1991.v0206(2),2000.v0211(2),yes,Fossa séptica ligada à rede pluvial - Fossa séptica
+1991.v0206(3),2000.v0211(2),yes,Fossa séptica sem escoadouro - Fossa séptica
+1970.v013(3),1980.v207(6),yes,FOSSA RUDIMENTAR - fossa rudimentar
+1970.v013(3),1991.v0206(4),yes,FOSSA RUDIMENTAR - Fossa rudimentar
+1970.v013(3),2000.v0211(3),yes,FOSSA RUDIMENTAR - Fossa rudimentar
+1980.v207(6),1991.v0206(4),yes,fossa rudimentar - Fossa rudimentar
+1980.v207(6),2000.v0211(3),yes,fossa rudimentar - Fossa rudimentar
+1991.v0206(4),2000.v0211(3),yes,Fossa rudimentar - Fossa rudimentar
+1970.v013(4),1980.v207(0),yes,OUTRO ESCOADOURO - outro
+1970.v013(4),1991.v0206(5),yes,OUTRO ESCOADOURO - Vala negra
+1970.v013(4),1991.v0206(6),yes,OUTRO ESCOADOURO - Outro
+1970.v013(4),2000.v0211(4),yes,OUTRO ESCOADOURO - Vala
+1970.v013(4),2000.v0211(5),yes,"OUTRO ESCOADOURO - Rio, lago ou mar"
+1970.v013(4),2000.v0211(6),yes,OUTRO ESCOADOURO - Outro escoadouro
+1980.v207(0),1991.v0206(5),yes,outro - Vala negra
+1980.v207(0),1991.v0206(6),yes,outro - Outro
+1980.v207(0),2000.v0211(4),yes,outro - Vala
+1980.v207(0),2000.v0211(5),yes,"outro - Rio, lago ou mar"
+1980.v207(0),2000.v0211(6),yes,outro - Outro escoadouro
+1991.v0206(5),2000.v0211(4),yes,Vala negra - Vala
+1991.v0206(5),2000.v0211(5),yes,"Vala negra - Rio, lago ou mar"
+1991.v0206(5),2000.v0211(6),yes,Vala negra - Outro escoadouro
+1991.v0206(6),2000.v0211(4),yes,Outro - Vala
+1991.v0206(6),2000.v0211(5),yes,"Outro - Rio, lago ou mar"
+1991.v0206(6),2000.v0211(6),yes,Outro - Outro escoadouro
+1970.v014(1),1980.v217(2),yes,TEM - tem com medidor
+1970.v014(1),1980.v217(4),yes,TEM - tem sem medidor
+1970.v014(1),1991.v0221(1),yes,TEM - Elétrica com medidor
+1970.v014(1),1991.v0221(2),yes,TEM - Elétrica sem medidor
+1970.v014(1),2000.v0213(1),yes,TEM - Sim
+1970.v014(1),2010.v0211(1),yes,"TEM - Sim, de companhia distribuidora"
+1970.v014(1),2010.v0211(2),yes,"TEM - Sim, de outras fontes"
+1980.v217(2),1991.v0221(1),yes,tem com medidor - Elétrica com medidor
+1980.v217(2),1991.v0221(2),yes,tem com medidor - Elétrica sem medidor
+1980.v217(2),2000.v0213(1),yes,tem com medidor - Sim
+1980.v217(2),2010.v0211(1),yes,"tem com medidor - Sim, de companhia distribuidora"
+1980.v217(2),2010.v0211(2),yes,"tem com medidor - Sim, de outras fontes"
+1980.v217(4),1991.v0221(1),yes,tem sem medidor - Elétrica com medidor
+1980.v217(4),1991.v0221(2),yes,tem sem medidor - Elétrica sem medidor
+1980.v217(4),2000.v0213(1),yes,tem sem medidor - Sim
+1980.v217(4),2010.v0211(1),yes,"tem sem medidor - Sim, de companhia distribuidora"
+1980.v217(4),2010.v0211(2),yes,"tem sem medidor - Sim, de outras fontes"
+1991.v0221(1),2000.v0213(1),yes,Elétrica com medidor - Sim
+1991.v0221(1),2010.v0211(1),yes,"Elétrica com medidor - Sim, de companhia distribuidora"
+1991.v0221(1),2010.v0211(2),yes,"Elétrica com medidor - Sim, de outras fontes"
+1991.v0221(2),2000.v0213(1),yes,Elétrica sem medidor - Sim
+1991.v0221(2),2010.v0211(1),yes,"Elétrica sem medidor - Sim, de companhia distribuidora"
+1991.v0221(2),2010.v0211(2),yes,"Elétrica sem medidor - Sim, de outras fontes"
+2000.v0213(1),2010.v0211(1),yes,"Sim - Sim, de companhia distribuidora"
+2000.v0213(1),2010.v0211(2),yes,"Sim - Sim, de outras fontes"
+1970.v014(2),1980.v217(8),yes,NÃO TEM - não tem
+1970.v014(2),1991.v0221(3),yes,NÃO TEM - Óleo ou querosene
+1970.v014(2),1991.v0221(4),yes,NÃO TEM - Outra
+1970.v014(2),2000.v0213(2),yes,NÃO TEM - Não
+1970.v014(2),2010.v0211(3),yes,NÃO TEM - Não existe energia elétrica
+1980.v217(8),1991.v0221(3),yes,não tem - Óleo ou querosene
+1980.v217(8),1991.v0221(4),yes,não tem - Outra
+1980.v217(8),2000.v0213(2),yes,não tem - Não
+1980.v217(8),2010.v0211(3),yes,não tem - Não existe energia elétrica
+1991.v0221(3),2000.v0213(2),yes,Óleo ou querosene - Não
+1991.v0221(3),2010.v0211(3),yes,Óleo ou querosene - Não existe energia elétrica
+1991.v0221(4),2000.v0213(2),yes,Outra - Não
+1991.v0221(4),2010.v0211(3),yes,Outra - Não existe energia elétrica
+2000.v0213(2),2010.v0211(3),yes,Não - Não existe energia elétrica
+1970.v015(1),1991.v0210(3),yes,LENHA - Só lenha
+1970.v015(2),1991.v0210(1),yes,GÁS - Gás canalizado
+1970.v015(2),1991.v0210(2),yes,GÁS - Só gás de botijão
+1970.v015(2),1991.v0210(4),yes,GÁS - Gás de botijão e lenha
+1970.v015(3),1991.v0210(5),yes,CARVÃO - Carvão
+1970.v015(4),1991.v0210(6),yes,ÓLEO OU QUEROSENE - Outro
+1970.v015(5),1991.v0210(6),yes,ELÉTRICO - Outro
+1970.v015(6),1991.v0210(0),yes,NÃO TEM - Não tem fogão ou fogareiro
+1970.v016(1),1980.v218(1),yes,TEM - tem
+1970.v016(1),1991.v0220(1),yes,TEM - Tem
+1970.v016(1),2000.v0214(1),yes,TEM - Sim
+1970.v016(1),2010.v0213(1),yes,TEM - Sim
+1980.v218(1),1991.v0220(1),yes,tem - Tem
+1980.v218(1),2000.v0214(1),yes,tem - Sim
+1980.v218(1),2010.v0213(1),yes,tem - Sim
+1991.v0220(1),2000.v0214(1),yes,Tem - Sim
+1991.v0220(1),2010.v0213(1),yes,Tem - Sim
+2000.v0214(1),2010.v0213(1),yes,Sim - Sim
+1970.v016(2),1980.v218(8),yes,NÃO TEM - não tem
+1970.v016(2),1991.v0220(0),yes,NÃO TEM - Não tem
+1970.v016(2),2000.v0214(2),yes,NÃO TEM - Não
+1970.v016(2),2010.v0213(2),yes,NÃO TEM - Não
+1980.v218(8),1991.v0220(0),yes,não tem - Não tem
+1980.v218(8),2000.v0214(2),yes,não tem - Não
+1980.v218(8),2010.v0213(2),yes,não tem - Não
+1991.v0220(0),2000.v0214(2),yes,Não tem - Não
+1991.v0220(0),2010.v0213(2),yes,Não tem - Não
+2000.v0214(2),2010.v0213(2),yes,Não - Não
+1970.v017(1),1980.v219(1),yes,TEM - tem
+1970.v017(1),1991.v0222(1),yes,TEM - Uma porta
+1970.v017(1),1991.v0222(2),yes,TEM - Mais de uma porta
+1970.v017(1),2010.v0216(1),yes,TEM - Sim
+1980.v219(1),1991.v0222(1),yes,tem - Uma porta
+1980.v219(1),1991.v0222(2),yes,tem - Mais de uma porta
+1980.v219(1),2010.v0216(1),yes,tem - Sim
+1991.v0222(1),2010.v0216(1),yes,Uma porta - Sim
+1991.v0222(2),2010.v0216(1),yes,Mais de uma porta - Sim
+1970.v017(2),1980.v219(8),yes,NÃO TEM - não tem
+1970.v017(2),1991.v0222(0),yes,NÃO TEM - Não tem
+1970.v017(2),2010.v0216(2),yes,NÃO TEM - Não
+1980.v219(8),1991.v0222(0),yes,não tem - Não tem
+1980.v219(8),2010.v0216(2),yes,não tem - Não
+1991.v0222(0),2010.v0216(2),yes,Não tem - Não
+1970.v018(1),2010.v0214(1),yes,TEM - Sim
+1970.v018(2),2010.v0214(2),yes,NÃO TEM - Não
+1970.v019(1),1980.v221(1),yes,TEM - tem para uso particular
+1970.v019(1),1991.v0218(1),yes,TEM - Um carro
+1970.v019(1),1991.v0218(2),yes,TEM - Dois carros
+1970.v019(1),1991.v0218(3),yes,TEM - Três ou mais carros
+1980.v221(1),1991.v0218(1),yes,tem para uso particular - Um carro
+1980.v221(1),1991.v0218(2),yes,tem para uso particular - Dois carros
+1980.v221(1),1991.v0218(3),yes,tem para uso particular - Três ou mais carros
+1970.v019(2),1980.v221(3),yes,NÃO TEM - tem para trabalho
+1970.v019(2),1980.v221(8),yes,NÃO TEM - não tem
+1970.v019(2),1991.v0218(0),yes,NÃO TEM - Não tem
+1980.v221(3),1991.v0218(0),yes,tem para trabalho - Não tem
+1980.v221(8),1991.v0218(0),yes,não tem - Não tem
+1970.v023(0),1980.v501(1),yes,HOMEM - homem
+1970.v023(0),1991.v0301(1),yes,HOMEM - Masculino
+1970.v023(0),2000.v0401(1),yes,HOMEM - Masculino
+1970.v023(0),2010.v0601(1),yes,HOMEM - Masculino
+1980.v501(1),1991.v0301(1),yes,homem - Masculino
+1980.v501(1),2000.v0401(1),yes,homem - Masculino
+1980.v501(1),2010.v0601(1),yes,homem - Masculino
+1991.v0301(1),2000.v0401(1),yes,Masculino - Masculino
+1991.v0301(1),2010.v0601(1),yes,Masculino - Masculino
+2000.v0401(1),2010.v0601(1),yes,Masculino - Masculino
+1970.v023(1),1980.v501(3),yes,MULHER - mulher
+1970.v023(1),1991.v0301(2),yes,MULHER - Feminino
+1970.v023(1),2000.v0401(2),yes,MULHER - Feminino
+1970.v023(1),2010.v0601(2),yes,MULHER - Feminino
+1980.v501(3),1991.v0301(2),yes,mulher - Feminino
+1980.v501(3),2000.v0401(2),yes,mulher - Feminino
+1980.v501(3),2010.v0601(2),yes,mulher - Feminino
+1991.v0301(2),2000.v0401(2),yes,Feminino - Feminino
+1991.v0301(2),2010.v0601(2),yes,Feminino - Feminino
+2000.v0401(2),2010.v0601(2),yes,Feminino - Feminino
+1970.v025(1),1980.v504(1),yes,CHEFE DA FAMÍLIA - chefe
+1970.v025(2),1980.v504(2),yes,CÔNJUGE - cônjuge
+1970.v025(3),1980.v504(3),yes,FILHO - filho ou enteado
+1970.v025(4),1980.v504(4),yes,PAIS E SOGROS - pais ou sogros
+1970.v025(5),1980.v504(5),yes,"OUTRO PARENTE - genro, nora ou outro parente"
+1970.v025(6),1980.v504(6),yes,AGREGADO - agregado
+1970.v025(7),1980.v504(7),yes,PENSIONISTA OU HÓSPEDE - hóspede ou pensionista
+1970.v025(8),1980.v504(8),yes,EMRPEGADO DOMÉSTICO - empregado doméstico
+1970.v025(9),1980.v504(0),yes,MEMBRO GRUPO-CONVIDADO - individual
+1970.v029(0),1980.v511(2),yes,BRASILEIRO NATO - brasileiro nato
+1970.v029(0),2000.v0419(1),yes,BRASILEIRO NATO - Brasileiro nato
+1970.v029(0),2010.v0620(1),yes,BRASILEIRO NATO - Brasileiro nato
+1980.v511(2),2000.v0419(1),yes,brasileiro nato - Brasileiro nato
+1980.v511(2),2010.v0620(1),yes,brasileiro nato - Brasileiro nato
+2000.v0419(1),2010.v0620(1),yes,Brasileiro nato - Brasileiro nato
+1970.v029(1),1980.v511(4),yes,BRASILEIRO NATURALIZADO - brasileiro naturalizado
+1970.v029(1),2000.v0419(2),yes,BRASILEIRO NATURALIZADO - Naturalizado brasileiro
+1970.v029(1),2010.v0620(2),yes,BRASILEIRO NATURALIZADO - Naturalizado brasileiro
+1980.v511(4),2000.v0419(2),yes,brasileiro naturalizado - Naturalizado brasileiro
+1980.v511(4),2010.v0620(2),yes,brasileiro naturalizado - Naturalizado brasileiro
+2000.v0419(2),2010.v0620(2),yes,Naturalizado brasileiro - Naturalizado brasileiro
+1970.v029(2),1980.v511(6),yes,ESTRANGEIRO - estrangeiro
+1970.v029(2),2000.v0419(3),yes,ESTRANGEIRO - Estrangeiro
+1970.v029(2),2010.v0620(3),yes,ESTRANGEIRO - Estrangeiro
+1980.v511(6),2000.v0419(3),yes,estrangeiro - Estrangeiro
+1980.v511(6),2010.v0620(3),yes,estrangeiro - Estrangeiro
+2000.v0419(3),2010.v0620(3),yes,Estrangeiro - Estrangeiro
+1970.v034(1),1980.v515(1),yes,CIDADE OU VILA - zona urbana
+1970.v034(1),1991.v0320(1),yes,CIDADE OU VILA - Na zona urbana
+1980.v515(1),1991.v0320(1),yes,zona urbana - Na zona urbana
+1970.v034(2),1980.v515(3),yes,POVOADO RURAL 1 - zona rural
+1970.v034(2),1991.v0320(2),yes,POVOADO RURAL 1 - Na zona rural
+1970.v034(8),1980.v515(3),yes,POVOADO RURAL 2 - zona rural
+1970.v034(8),1991.v0320(2),yes,POVOADO RURAL 2 - Na zona rural
+1970.v034(9),1980.v515(3),yes,POVOADO RURAL 3 - zona rural
+1970.v034(9),1991.v0320(2),yes,POVOADO RURAL 3 - Na zona rural
+1980.v515(3),1991.v0320(2),yes,zona rural - Na zona rural
+1970.v035(1),1980.v519(2),yes,NÃO - sim
+1970.v035(1),1991.v0323(1),yes,NÃO - Sabe ler e escrever
+1970.v035(1),2000.v0428(1),yes,NÃO - Sabe ler e escrever
+1970.v035(1),2010.v0627(1),yes,NÃO - Sim
+1980.v519(2),1991.v0323(1),yes,sim - Sabe ler e escrever
+1980.v519(2),2000.v0428(1),yes,sim - Sabe ler e escrever
+1980.v519(2),2010.v0627(1),yes,sim - Sim
+1991.v0323(1),2000.v0428(1),yes,Sabe ler e escrever - Sabe ler e escrever
+1991.v0323(1),2010.v0627(1),yes,Sabe ler e escrever - Sim
+2000.v0428(1),2010.v0627(1),yes,Sabe ler e escrever - Sim
+1970.v035(2),1980.v519(4),yes,SEM DECLARAÇÃO - esqueceu
+1970.v035(2),1980.v519(6),yes,SEM DECLARAÇÃO - não sabe
+1970.v035(2),1991.v0323(2),yes,SEM DECLARAÇÃO - Não sabe
+1970.v035(2),2000.v0428(2),yes,SEM DECLARAÇÃO - Não sabe
+1970.v035(2),2010.v0627(2),yes,SEM DECLARAÇÃO - Não
+1980.v519(4),1991.v0323(2),yes,esqueceu - Não sabe
+1980.v519(4),2000.v0428(2),yes,esqueceu - Não sabe
+1980.v519(4),2010.v0627(2),yes,esqueceu - Não
+1980.v519(6),1991.v0323(2),yes,não sabe - Não sabe
+1980.v519(6),2000.v0428(2),yes,não sabe - Não sabe
+1980.v519(6),2010.v0627(2),yes,não sabe - Não
+1991.v0323(2),2000.v0428(2),yes,Não sabe - Não sabe
+1991.v0323(2),2010.v0627(2),yes,Não sabe - Não
+2000.v0428(2),2010.v0627(2),yes,Não sabe - Não
+1970.v036(1),2000.v0429(1),yes,"NÃO - Sim, rede particular"
+1970.v036(1),2000.v0429(2),yes,"NÃO - Sim, rede pública"
+1970.v036(1),2010.v0628(1),yes,"NÃO - Sim, pública"
+1970.v036(1),2010.v0628(2),yes,"NÃO - Sim, particular"
+2000.v0429(1),2010.v0628(1),yes,"Sim, rede particular - Sim, pública"
+2000.v0429(1),2010.v0628(2),yes,"Sim, rede particular - Sim, particular"
+2000.v0429(2),2010.v0628(1),yes,"Sim, rede pública - Sim, pública"
+2000.v0429(2),2010.v0628(2),yes,"Sim, rede pública - Sim, particular"
+1970.v036(2),2000.v0429(3),yes,"SEM DECLARAÇÃO - Não, já freqüentou"
+1970.v036(2),2000.v0429(4),yes,SEM DECLARAÇÃO - Nunca freqüentou
+1970.v036(2),2010.v0628(3),yes,"SEM DECLARAÇÃO - Não, já frequentou"
+1970.v036(2),2010.v0628(4),yes,"SEM DECLARAÇÃO - Não, nunca frequentou"
+2000.v0429(3),2010.v0628(3),yes,"Não, já freqüentou - Não, já frequentou"
+2000.v0429(3),2010.v0628(4),yes,"Não, já freqüentou - Não, nunca frequentou"
+2000.v0429(4),2010.v0628(3),yes,"Nunca freqüentou - Não, já frequentou"
+2000.v0429(4),2010.v0628(4),yes,"Nunca freqüentou - Não, nunca frequentou"
+1970.v040(1),1980.v526(1),yes,CASAMENTO NO CIVIL - casamento civil e religioso
+1970.v040(2),1980.v526(2),yes,CASAMENTO SÓ NO CIVIL - casamento só no civil
+1970.v040(3),1980.v526(3),yes,CASAMENTO SÓ NO RELIGIOSO - casamento só no religioso
+1970.v040(4),1980.v526(4),yes,CONSENSUAL OU OUTRO - outra
+1970.v040(5),1980.v526(5),yes,SOLTEIRO - solteiro
+1970.v040(6),1980.v526(6),yes,SEPARADO - separado
+1970.v040(7),1980.v526(7),yes,DESQUITADO - desquitado
+1970.v040(8),1980.v526(8),yes,DIVORCIADO - divorciado
+1970.v040(9),1980.v526(0),yes,VIÚVO - viúvo
+1970.v047(1),1980.v541(1),yes,SÓ A OCUPAÇÃO HABITUAL - só em um trabalho
+1970.v047(2),1980.v541(3),yes,SÓ OUTRA OCUPAÇÃO - trabalhando com dificuldade
+1970.v047(3),1980.v541(2),yes,OCUPAÇÃO HABITUAL E OUTRA OCUPAÇÃO - em vários trabalhos
+1970.v047(4),1980.v541(4),yes,DESEMPREGADO - procurando trabalho
+1970.v047(4),1980.v541(6),yes,DESEMPREGADO - não trabalhava e nem procurava
+1970.v047(5),1980.v541(4),yes,PROCURANDO O PRIMEIRO TRABALHO - procurando trabalho
+1970.v047(5),1980.v541(6),yes,PROCURANDO O PRIMEIRO TRABALHO - não trabalhava e nem procurava
+1980.v209(0),1991.v0208(6),yes,outra - Outra
+1980.v209(0),2000.v0205(6),yes,outra - Outra Condição
+1991.v0208(6),2000.v0205(6),yes,Outra - Outra Condição
+1980.v209(1),1991.v0208(1),yes,próprio – já acabou de pagar - Próprio - A construção e o terreno
+1980.v209(1),1991.v0208(2),yes,próprio – já acabou de pagar - Próprio - Só a construção
+1980.v209(1),2000.v0205(1),yes,"próprio – já acabou de pagar - Próprio, já pago"
+1980.v209(1),2000.v0205(2),yes,"próprio – já acabou de pagar - Próprio, ainda pagando"
+1980.v209(3),1991.v0208(1),yes,próprio – não acabou de pagar - Próprio - A construção e o terreno
+1980.v209(3),1991.v0208(2),yes,próprio – não acabou de pagar - Próprio - Só a construção
+1980.v209(3),2000.v0205(1),yes,"próprio – não acabou de pagar - Próprio, já pago"
+1980.v209(3),2000.v0205(2),yes,"próprio – não acabou de pagar - Próprio, ainda pagando"
+1991.v0208(1),2000.v0205(1),yes,"Próprio - A construção e o terreno - Próprio, já pago"
+1991.v0208(1),2000.v0205(2),yes,"Próprio - A construção e o terreno - Próprio, ainda pagando"
+1991.v0208(2),2000.v0205(1),yes,"Próprio - Só a construção - Próprio, já pago"
+1991.v0208(2),2000.v0205(2),yes,"Próprio - Só a construção - Próprio, ainda pagando"
+1980.v209(5),1991.v0208(3),yes,alugado - Alugado
+1980.v209(5),2000.v0205(3),yes,alugado - Alugado
+1991.v0208(3),2000.v0205(3),yes,Alugado - Alugado
+1980.v209(6),1991.v0208(4),yes,cedido por empregador - Cedido por empregador
+1980.v209(6),2000.v0205(4),yes,cedido por empregador - Cedido por empregador
+1991.v0208(4),2000.v0205(4),yes,Cedido por empregador - Cedido por empregador
+1980.v209(7),1991.v0208(5),yes,cedido por particular - Cedido por particular
+1980.v209(7),2000.v0205(5),yes,cedido por particular - Cedido de outra forma
+1991.v0208(5),2000.v0205(5),yes,Cedido por particular - Cedido de outra forma
+1980.v217(2),1991.v0221(1),yes,tem com medidor - Elétrica com medidor
+1980.v217(2),2010.v0212(1),yes,"tem com medidor - Sim, de uso exclusivo"
+1980.v217(2),2010.v0212(2),yes,"tem com medidor - Sim, de uso comum"
+1991.v0221(1),2010.v0212(1),yes,"Elétrica com medidor - Sim, de uso exclusivo"
+1991.v0221(1),2010.v0212(2),yes,"Elétrica com medidor - Sim, de uso comum"
+1980.v217(4),1991.v0221(2),yes,tem sem medidor - Elétrica sem medidor
+1980.v217(4),2010.v0212(3),yes,tem sem medidor - Não tem medidor ou relógio
+1991.v0221(2),2010.v0212(3),yes,Elétrica sem medidor - Não tem medidor ou relógio
+1980.v214(1),1991.v0210(1),yes,fogão - Gás canalizado
+1980.v214(1),1991.v0210(2),yes,fogão - Só gás de botijão
+1980.v214(1),1991.v0210(3),yes,fogão - Só lenha
+1980.v214(1),1991.v0210(4),yes,fogão - Gás de botijão e lenha
+1980.v214(1),1991.v0210(5),yes,fogão - Carvão
+1980.v214(1),1991.v0210(6),yes,fogão - Outro
+1980.v214(3),1991.v0210(1),yes,fogão improvisado - Gás canalizado
+1980.v214(3),1991.v0210(2),yes,fogão improvisado - Só gás de botijão
+1980.v214(3),1991.v0210(3),yes,fogão improvisado - Só lenha
+1980.v214(3),1991.v0210(4),yes,fogão improvisado - Gás de botijão e lenha
+1980.v214(3),1991.v0210(5),yes,fogão improvisado - Carvão
+1980.v214(3),1991.v0210(6),yes,fogão improvisado - Outro
+1980.v214(5),1991.v0210(1),yes,fogareiro - Gás canalizado
+1980.v214(5),1991.v0210(2),yes,fogareiro - Só gás de botijão
+1980.v214(5),1991.v0210(3),yes,fogareiro - Só lenha
+1980.v214(5),1991.v0210(4),yes,fogareiro - Gás de botijão e lenha
+1980.v214(5),1991.v0210(5),yes,fogareiro - Carvão
+1980.v214(5),1991.v0210(6),yes,fogareiro - Outro
+1980.v214(8),1991.v0210(0),yes,não tem - Não tem fogão ou fogareiro
+1980.v220(3),1991.v0223(1),yes,a cores e preto e branco - Tem
+1980.v220(5),1991.v0223(1),yes,preto e branco - Tem
+1980.v220(1),1991.v0223(0),yes,a cores - Não tem
+1980.v220(8),1991.v0223(0),yes,não tem - Não tem
+1980.v220(5),1991.v0224(0),yes,preto e branco - Não tem
+1980.v220(8),1991.v0224(0),yes,não tem - Não tem
+1980.v220(1),1991.v0224(1),yes,a cores - Um aparelho
+1980.v220(1),1991.v0224(2),yes,a cores - Dois aparelhos
+1980.v220(1),1991.v0224(3),yes,a cores - Três ou mais aparelhos
+1980.v220(3),1991.v0224(1),yes,a cores e preto e branco - Um aparelho
+1980.v220(3),1991.v0224(2),yes,a cores e preto e branco - Dois aparelhos
+1980.v220(3),1991.v0224(3),yes,a cores e preto e branco - Três ou mais aparelhos
+1980.v529(1),1991.v0358(1),yes,procurou trabalho ou trabalha - Procurando trabalho - Já trabalhou
+1980.v529(2),1991.v0358(2),yes,procurando trabalho ou não trabalha - Procurando trabalho - Nunca trabalhou
+1980.v529(3),1991.v0358(3),yes,aposentado ou pensionista - Aposentado
+1980.v529(3),1991.v0358(4),yes,aposentado ou pensionista - Pensionista
+1980.v529(4),1991.v0358(5),yes,vive de renda - Vive de rendas
+1980.v529(5),1991.v0358(6),yes,detento - Detento
+1980.v529(6),1991.v0358(7),yes,estudante - Estudante
+1980.v529(7),1991.v0358(8),yes,doente ou inválido - Doente ou inválido
+1980.v529(8),1991.v0358(9),yes,afazeres domésticos - Afazeres domésticos
+1980.v529(9),1991.v0358(0),yes,sem ocupação - Sem ocupação
+1980.v533(0),1991.v0349(11),yes,sem remuneração - Sem remuneração
+1980.v533(1),1991.v0349(1),yes,trabalhador agrícola volante – com intermediário - Trabalhador agrícola volante
+1980.v533(2),1991.v0349(1),yes,trabalhador agrícola volante – sem intermediário - Trabalhador agrícola volante
+1980.v533(3),1991.v0349(2),yes,parceiro ou empregado - Parceiro ou Meeiro - Empregado
+1980.v533(4),1991.v0349(10),yes,parceiro ou empregador - Empregador
+1980.v533(7),1991.v0349(10),yes,empregador - Empregador
+1980.v533(5),1991.v0349(3),yes,parceiro ou conta própria - Parceiro ou Meeiro - Conta própria
+1980.v533(6),1991.v0349(6),yes,empregado - Empregado do setor privado
+1980.v533(6),1991.v0349(7),yes,empregado - Empregado do setor público - Servidor público
+1980.v533(6),1991.v0349(8),yes,empregado - Empregado do setor público - De empresa estatal
+1980.v533(8),1991.v0349(9),yes,conta própria - Autônomo ou Conta própria
+1980.v203(0),1991.v0203(6),yes,outro - Outro
+1980.v203(0),2010.v0202(8),yes,outro - Outro material
+1991.v0203(6),2010.v0202(8),yes,Outro - Outro material
+1980.v203(2),1991.v0203(1),yes,alvenaria - Alvenaria
+1980.v203(2),2010.v0202(1),yes,alvenaria - Alvenaria com revestimento
+1980.v203(2),2010.v0202(2),yes,alvenaria - Alvenaria sem revestimento
+1980.v203(2),2010.v0202(4),yes,alvenaria - Taipa revestida
+1991.v0203(1),2010.v0202(1),yes,Alvenaria - Alvenaria com revestimento
+1991.v0203(1),2010.v0202(2),yes,Alvenaria - Alvenaria sem revestimento
+1991.v0203(1),2010.v0202(4),yes,Alvenaria - Taipa revestida
+1980.v203(4),1991.v0203(2),yes,madeira - Madeira aparelhada
+1980.v203(4),2010.v0202(3),yes,madeira - Madeira apropriada para construção (aparelhada)
+1991.v0203(2),2010.v0202(3),yes,Madeira aparelhada - Madeira apropriada para construção (aparelhada)
+1980.v203(6),1991.v0203(3),yes,taipa não revestida - Taipa não revestida
+1980.v203(6),2010.v0202(5),yes,taipa não revestida - Taipa não revestida
+1991.v0203(3),2010.v0202(5),yes,Taipa não revestida - Taipa não revestida
+1980.v203(7),1991.v0203(4),yes,material aproveitado - Material aproveitado
+1980.v203(7),2010.v0202(6),yes,material aproveitado - Madeira aproveitada
+1991.v0203(4),2010.v0202(6),yes,Material aproveitado - Madeira aproveitada
+1980.v203(8),1991.v0203(5),yes,palha - Palha
+1980.v203(8),2010.v0202(7),yes,palha - Palha
+1991.v0203(5),2010.v0202(7),yes,Palha - Palha
+1980.v205(0),1991.v0204(8),yes,outro - Outro
+1980.v205(1),1991.v0204(1),yes,laje de concreto - Laje de concreto
+1980.v205(2),1991.v0204(2),yes,telha de barro - Talha de barro
+1980.v205(3),1991.v0204(3),yes,telha de amianto - Telha de cimento-amianto
+1980.v205(4),1991.v0204(4),yes,zinco - Zinco
+1980.v205(5),1991.v0204(5),yes,madeira - Madeira aparelhada
+1980.v205(6),1991.v0204(6),yes,palha - Palha
+1980.v205(7),1991.v0204(7),yes,material aproveitado - Material aproveitado
+1980.v208(1),1991.v0207(1),yes,só do domicílio - Só do domicílio
+1980.v208(3),1991.v0207(0),yes,comum a mais de um domicílio - Não tem
+1980.v208(3),1991.v0207(2),yes,comum a mais de um domicílio - Comum a mais de um domicílio
+1980.v208(8),1991.v0207(0),yes,não tem - Não tem
+1980.v208(8),1991.v0207(2),yes,não tem - Comum a mais de um domicílio
+1980.v216(1),1991.v0217(1),yes,tem - Uma linha
+1980.v216(1),1991.v0217(2),yes,tem - Duas ou mais linhas
+1980.v216(1),2000.v0219(1),yes,tem - Sim
+1980.v216(1),2010.v0218(1),yes,tem - Sim
+1991.v0217(1),2000.v0219(1),yes,Uma linha - Sim
+1991.v0217(1),2010.v0218(1),yes,Uma linha - Sim
+1991.v0217(2),2000.v0219(1),yes,Duas ou mais linhas - Sim
+1991.v0217(2),2010.v0218(1),yes,Duas ou mais linhas - Sim
+2000.v0219(1),2010.v0218(1),yes,Sim - Sim
+1980.v216(8),1991.v0217(0),yes,não tem - Não tem
+1980.v216(8),2000.v0219(2),yes,não tem - Não
+1980.v216(8),2010.v0218(2),yes,não tem - Não
+1991.v0217(0),2000.v0219(2),yes,Não tem - Não
+1991.v0217(0),2010.v0218(2),yes,Não tem - Não
+2000.v0219(2),2010.v0218(2),yes,Não - Não
+1980.v221(1),1991.v0219(1),yes,tem para uso particular - Próprio
+1980.v221(1),1991.v0219(2),yes,tem para uso particular - Cedido
+1980.v221(1),1991.v0219(0),yes,tem para uso particular - Não tem
+1980.v221(3),1991.v0219(1),yes,tem para trabalho - Próprio
+1980.v221(3),1991.v0219(2),yes,tem para trabalho - Cedido
+1980.v221(3),1991.v0219(0),yes,tem para trabalho - Não tem
+1980.v513(1),1991.v0314(1),yes,sim - Sim e sempre morou neste
+1980.v513(1),1991.v0314(2),yes,"sim - Sim, mas já morou em outro"
+1980.v513(1),2000.v0417(1),yes,sim - Sim
+1980.v513(1),2010.v0618(1),yes,sim - Sim e sempre morou
+1980.v513(1),2010.v0618(2),yes,sim - Sim mas morou em outro município ou país estrangeiro
+1991.v0314(1),2000.v0417(1),yes,Sim e sempre morou neste - Sim
+1991.v0314(1),2010.v0618(1),yes,Sim e sempre morou neste - Sim e sempre morou
+1991.v0314(1),2010.v0618(2),yes,Sim e sempre morou neste - Sim mas morou em outro município ou país estrangeiro
+1991.v0314(2),2000.v0417(1),yes,"Sim, mas já morou em outro - Sim"
+1991.v0314(2),2010.v0618(1),yes,"Sim, mas já morou em outro - Sim e sempre morou"
+1991.v0314(2),2010.v0618(2),yes,"Sim, mas já morou em outro - Sim mas morou em outro município ou país estrangeiro"
+2000.v0417(1),2010.v0618(1),yes,Sim - Sim e sempre morou
+2000.v0417(1),2010.v0618(2),yes,Sim - Sim mas morou em outro município ou país estrangeiro
+1980.v513(8),1991.v0314(3),yes,não - Não nasceu
+1980.v513(8),2000.v0417(2),yes,não - Não
+1980.v513(8),2010.v0618(3),yes,não - Não
+1991.v0314(3),2000.v0417(2),yes,Não nasceu - Não
+1991.v0314(3),2010.v0618(3),yes,Não nasceu - Não
+2000.v0417(2),2010.v0618(3),yes,Não - Não
+1980.v534(2),1991.v0353(1),yes,federal - Sim
+1980.v534(4),1991.v0353(1),yes,estadual - Sim
+1980.v534(6),1991.v0353(1),yes,municipal - Sim
+1980.v534(8),1991.v0353(3),yes,não contribui - Não é
+1991.v0202(1),2000.v0202(1),yes,Casa isolada ou de condomínio - Casa
+1991.v0202(1),2000.v0202(2),yes,Casa isolada ou de condomínio - Apartamento
+1991.v0202(2),2000.v0202(1),yes,Casa em conjunto residencial popular - Casa
+1991.v0202(2),2000.v0202(2),yes,Casa em conjunto residencial popular - Apartamento
+1991.v0202(4),2000.v0202(1),yes,Apartamento isolado ou de condomínio - Casa
+1991.v0202(4),2000.v0202(2),yes,Apartamento isolado ou de condomínio - Apartamento
+1991.v0202(5),2000.v0202(1),yes,Apartamento em conjunto residencial popular - Casa
+1991.v0202(5),2000.v0202(2),yes,Apartamento em conjunto residencial popular - Apartamento
+1991.v0202(1),2000.v0202(1),yes,Casa isolada ou de condomínio - Casa
+1991.v0202(1),2010.v4002(11),yes,Casa isolada ou de condomínio - Casa
+1991.v0202(1),2010.v4002(12),yes,Casa isolada ou de condomínio - Casa de vila ou em condomínio
+1991.v0202(1),2010.v4002(15),yes,Casa isolada ou de condomínio - Oca ou maloca
+1991.v0202(2),2000.v0202(1),yes,Casa em conjunto residencial popular - Casa
+1991.v0202(2),2010.v4002(11),yes,Casa em conjunto residencial popular - Casa
+1991.v0202(2),2010.v4002(12),yes,Casa em conjunto residencial popular - Casa de vila ou em condomínio
+1991.v0202(2),2010.v4002(15),yes,Casa em conjunto residencial popular - Oca ou maloca
+1991.v0202(3),2000.v0202(1),yes,Casa em aglomerado subnormal - Casa
+1991.v0202(3),2010.v4002(11),yes,Casa em aglomerado subnormal - Casa
+1991.v0202(3),2010.v4002(12),yes,Casa em aglomerado subnormal - Casa de vila ou em condomínio
+1991.v0202(3),2010.v4002(15),yes,Casa em aglomerado subnormal - Oca ou maloca
+2000.v0202(1),2010.v4002(11),yes,Casa - Casa
+2000.v0202(1),2010.v4002(12),yes,Casa - Casa de vila ou em condomínio
+2000.v0202(1),2010.v4002(15),yes,Casa - Oca ou maloca
+1991.v0202(4),2000.v0202(2),yes,Apartamento isolado ou de condomínio - Apartamento
+1991.v0202(4),2010.v4002(13),yes,Apartamento isolado ou de condomínio - Apartamento
+1991.v0202(5),2000.v0202(2),yes,Apartamento em conjunto residencial popular - Apartamento
+1991.v0202(5),2010.v4002(13),yes,Apartamento em conjunto residencial popular - Apartamento
+1991.v0202(6),2000.v0202(2),yes,Apartamento em aglomerado subnormal - Apartamento
+1991.v0202(6),2010.v4002(13),yes,Apartamento em aglomerado subnormal - Apartamento
+2000.v0202(2),2010.v4002(13),yes,Apartamento - Apartamento
+1991.v0202(7),2000.v0202(3),yes,Cômodos - Cômodo
+1991.v0202(7),2010.v4002(14),yes,"Cômodos - Habitação em: casa de cômodos, cortiço ou cabeça de porco"
+2000.v0202(3),2010.v4002(14),yes,"Cômodo - Habitação em: casa de cômodos, cortiço ou cabeça de porco"
+1991.v0208(1),2000.v0206(1),yes,Próprio - A construção e o terreno - Próprio
+1991.v0208(2),2000.v0206(2),yes,Próprio - Só a construção - Cedido
+1991.v0208(2),2000.v0206(3),yes,Próprio - Só a construção - Outra condição
+1991.v0225(0),2000.v0215(2),yes,Não tem - Não
+1991.v0225(1),2000.v0215(1),yes,Tem - Sim
+1991.v0225(0),2000.v0215(1),yes,Não tem - Sim
+1991.v0302(01),2000.v0402(01),yes,Chefe - Pessoa responsável
+1991.v0302(01),2010.v0502(1),yes,Chefe - Pessoa responsável pelo domicílio
+2000.v0402(01),2010.v0502(1),yes,Pessoa responsável - Pessoa responsável pelo domicílio
+1991.v0302(02),2000.v0402(02),yes,"Cônjuge - Cônjuge, companheiro(a)"
+1991.v0302(02),2010.v0502(2),yes,Cônjuge - Cônjuge ou companheiro(a) de sexo diferente
+1991.v0302(02),2010.v0502(3),yes,Cônjuge - Cônjuge ou companheiro(a) do mesmo sexo
+2000.v0402(02),2010.v0502(2),yes,"Cônjuge, companheiro(a) - Cônjuge ou companheiro(a) de sexo diferente"
+2000.v0402(02),2010.v0502(3),yes,"Cônjuge, companheiro(a) - Cônjuge ou companheiro(a) do mesmo sexo"
+1991.v0302(03),2000.v0402(03),yes,"Filho(a) - Filho(a), enteado(a)"
+1991.v0302(03),2010.v0502(4),yes,Filho(a) - Filho(a) do responsável e do cônjuge
+1991.v0302(03),2010.v0502(5),yes,Filho(a) - Filho(a) somente do responsável
+1991.v0302(03),2010.v0502(6),yes,Filho(a) - Enteado(a)
+1991.v0302(04),2000.v0402(03),yes,"Enteado(a) - Filho(a), enteado(a)"
+1991.v0302(04),2010.v0502(4),yes,Enteado(a) - Filho(a) do responsável e do cônjuge
+1991.v0302(04),2010.v0502(5),yes,Enteado(a) - Filho(a) somente do responsável
+1991.v0302(04),2010.v0502(6),yes,Enteado(a) - Enteado(a)
+2000.v0402(03),2010.v0502(4),yes,"Filho(a), enteado(a) - Filho(a) do responsável e do cônjuge"
+2000.v0402(03),2010.v0502(5),yes,"Filho(a), enteado(a) - Filho(a) somente do responsável"
+2000.v0402(03),2010.v0502(6),yes,"Filho(a), enteado(a) - Enteado(a)"
+1991.v0302(05),2000.v0402(04),yes,"Pai ou Mãe - Pai, mãe, sogro(a)"
+1991.v0302(05),2010.v0502(8),yes,"Pai ou Mãe - Pai, mãe, padrasto ou madrasta"
+1991.v0302(05),2010.v0502(9),yes,Pai ou Mãe - Sogro(a)
+1991.v0302(06),2000.v0402(04),yes,"Sogro(a) - Pai, mãe, sogro(a)"
+1991.v0302(06),2010.v0502(8),yes,"Sogro(a) - Pai, mãe, padrasto ou madrasta"
+1991.v0302(06),2010.v0502(9),yes,Sogro(a) - Sogro(a)
+2000.v0402(04),2010.v0502(8),yes,"Pai, mãe, sogro(a) - Pai, mãe, padrasto ou madrasta"
+2000.v0402(04),2010.v0502(9),yes,"Pai, mãe, sogro(a) - Sogro(a)"
+1991.v0302(07),2000.v0402(07),yes,Avô(ó) ou Bisavô(ó) - Outro parente
+1991.v0302(07),2010.v0502(7),yes,Avô(ó) ou Bisavô(ó) - Genro ou nora
+1991.v0302(09),2000.v0402(07),yes,Sogro(a) - Outro parente
+1991.v0302(09),2010.v0502(7),yes,Sogro(a) - Genro ou nora
+1991.v0302(11),2000.v0402(07),yes,Cunhado(a) - Outro parente
+1991.v0302(11),2010.v0502(7),yes,Cunhado(a) - Genro ou nora
+1991.v0302(12),2000.v0402(07),yes,Outros parentes - Outro parente
+1991.v0302(12),2010.v0502(7),yes,Outros parentes - Genro ou nora
+2000.v0402(07),2010.v0502(7),yes,Outro parente - Genro ou nora
+1991.v0302(08),2000.v0402(05),yes,"Neto(a) ou Bisneto(a) - Neto(a), bisneto(a)"
+1991.v0302(08),2010.v0502(10),yes,Neto(a) ou Bisneto(a) - Neto(a)
+1991.v0302(08),2010.v0502(11),yes,Neto(a) ou Bisneto(a) - Bisneto(a)
+2000.v0402(05),2010.v0502(10),yes,"Neto(a), bisneto(a) - Neto(a)"
+2000.v0402(05),2010.v0502(11),yes,"Neto(a), bisneto(a) - Bisneto(a)"
+1991.v0302(10),2000.v0402(06),yes,"Irmão ou Irmã - Irmão, irmã"
+1991.v0302(13),2000.v0402(08),yes,Agregado(a) - Agregado(a)
+1991.v0303(01),2000.v0403(01),yes,Chefe - Pessoa responsável
+1991.v0303(02),2000.v0403(02),yes,"Cônjuge - Cônjuge, companheiro(a)"
+1991.v0303(03),2000.v0403(03),yes,"Filho(a) - Filho(a), enteado(a)"
+1991.v0303(04),2000.v0403(03),yes,"Enteado(a) - Filho(a), enteado(a)"
+1991.v0303(05),2000.v0403(04),yes,"Pai ou Mãe - Pai, mãe, sogro(a)"
+1991.v0303(06),2000.v0403(04),yes,"Sogro(a) - Pai, mãe, sogro(a)"
+1991.v0303(07),2000.v0403(07),yes,Avô(ó) ou Bisavô(ó) - Outro parente
+1991.v0303(09),2000.v0403(07),yes,Sogro(a) - Outro parente
+1991.v0303(11),2000.v0403(07),yes,Cunhado(a) - Outro parente
+1991.v0303(12),2000.v0403(07),yes,Outros parentes - Outro parente
+1991.v0303(08),2000.v0403(05),yes,"Neto(a) ou Bisneto(a) - Neto(a), bisneto(a)"
+1991.v0303(10),2000.v0403(06),yes,"Irmão ou Irmã - Irmão, irmã"
+1991.v0303(13),2000.v0403(08),yes,Agregado(a) - Agregado(a)
+1991.v0309(1),2000.v0408(1),yes,Branca - Branca
+1991.v0309(2),2000.v0408(2),yes,Preta - Preta
+1991.v0309(3),2000.v0408(3),yes,Amarela - Amarela
+1991.v0309(4),2000.v0408(4),yes,Parda - Parda
+1991.v0309(5),2000.v0408(5),yes,Indígena - Indígena
+1991.v0314(2),2000.v0415(2),yes,"Sim, mas já morou em outro - Não"
+1991.v0314(2),2010.v0618(2),yes,"Sim, mas já morou em outro - Sim mas morou em outro município ou país estrangeiro"
+1991.v0314(2),2010.v0618(3),yes,"Sim, mas já morou em outro - Não"
+1991.v0314(3),2000.v0415(2),yes,Não nasceu - Não
+1991.v0314(3),2010.v0618(2),yes,Não nasceu - Sim mas morou em outro município ou país estrangeiro
+1991.v0314(3),2010.v0618(3),yes,Não nasceu - Não
+2000.v0415(2),2010.v0618(2),yes,Não - Sim mas morou em outro município ou país estrangeiro
+2000.v0415(2),2010.v0618(3),yes,Não - Não
+1991.v0314(1),2000.v0415(1),yes,Sim e sempre morou neste - Sim
+1991.v0314(1),2010.v0618(1),yes,Sim e sempre morou neste - Sim e sempre morou
+2000.v0415(1),2010.v0618(1),yes,Sim - Sim e sempre morou
+1991.v0214(1),2000.v0212(1),yes,Coletado diretamente - Coletado por serviço de limpeza
+1991.v0214(1),2010.v0210(1),yes,Coletado diretamente - Coletado diretamente por serviço de limpeza
+2000.v0212(1),2010.v0210(1),yes,Coletado por serviço de limpeza - Coletado diretamente por serviço de limpeza
+1991.v0214(2),2000.v0212(2),yes,Coletado indiretamente - Colocado em caçamba de serviço de limpeza
+1991.v0214(2),2010.v0210(2),yes,Coletado indiretamente - Colocado em caçamba de serviço de limpeza
+2000.v0212(2),2010.v0210(2),yes,Colocado em caçamba de serviço de limpeza - Colocado em caçamba de serviço de limpeza
+1991.v0214(3),2000.v0212(3),yes,Queimado - Queimado(na propriedade)
+1991.v0214(3),2010.v0210(3),yes,Queimado - Queimado (na propriedade)
+2000.v0212(3),2010.v0210(3),yes,Queimado(na propriedade) - Queimado (na propriedade)
+1991.v0214(4),2000.v0212(4),yes,Enterrado - Enterrado(na propriedade)
+1991.v0214(4),2010.v0210(4),yes,Enterrado - Enterrado (na propriedade)
+2000.v0212(4),2010.v0210(4),yes,Enterrado(na propriedade) - Enterrado (na propriedade)
+1991.v0214(5),2000.v0212(5),yes,Jogado em terreno baldio - Jogado em terreno baldio ou logradouro
+1991.v0214(5),2010.v0210(5),yes,Jogado em terreno baldio - Jogado em terreno baldio ou logradouro
+2000.v0212(5),2010.v0210(5),yes,Jogado em terreno baldio ou logradouro - Jogado em terreno baldio ou logradouro
+1991.v0214(6),2000.v0212(6),yes,"Jogado em rio, lago, lagoa ou mar - Jogado em rio, lago ou mar"
+1991.v0214(6),2010.v0210(6),yes,"Jogado em rio, lago, lagoa ou mar - Jogado em rio, lago ou mar"
+2000.v0212(6),2010.v0210(6),yes,"Jogado em rio, lago ou mar - Jogado em rio, lago ou mar"
+1991.v0214(7),2000.v0212(7),yes,Outro - Tem outro destino
+1991.v0214(7),2010.v0210(7),yes,Outro - Tem outro destino
+2000.v0212(7),2010.v0210(7),yes,Tem outro destino - Tem outro destino
+1991.v0226(0),2000.v0217(2),yes,Não tem - Não
+1991.v0226(0),2010.v0215(2),yes,Não tem - Não
+2000.v0217(2),2010.v0215(2),yes,Não - Não
+1991.v0226(1),2000.v0217(1),yes,Tem - Sim
+1991.v0226(1),2010.v0215(1),yes,Tem - Sim
+2000.v0217(1),2010.v0215(1),yes,Sim - Sim
+1991.v0322(1),2000.v0424(1),yes,"Na zona urbana - Neste município, na zona urbana"
+1991.v0322(1),2000.v0424(3),yes,"Na zona urbana - Em outro município, na zona urbana"
+1991.v0330(1),2000.v0436(1),yes,Sim - Sim
+1991.v0330(1),2000.v0436(2),yes,"Sim - Não, mas viveu"
+1991.v0330(1),2010.v0637(1),yes,Sim - Neste município
+1991.v0330(1),2010.v0637(2),yes,Sim - Em outro município
+2000.v0436(1),2010.v0637(1),yes,Sim - Neste município
+2000.v0436(1),2010.v0637(2),yes,Sim - Em outro município
+2000.v0436(2),2010.v0637(1),yes,"Não, mas viveu - Neste município"
+2000.v0436(2),2010.v0637(2),yes,"Não, mas viveu - Em outro município"
+1991.v0330(2),2000.v0436(3),yes,Não - Nunca viveu
+1991.v0330(2),2010.v0637(3),yes,Não - Em país estrangeiro
+2000.v0436(3),2010.v0637(3),yes,Nunca viveu - Em país estrangeiro
+2000.v0464(2),2010.v0665(2),yes,Feminino - Feminino
+2000.v0402(12),2010.v0502(12),yes,Individual em domicílio coletivo - Irmão ou irmã
+2000.v0205(1),2010.v0201(1),yes,"Próprio, já pago - Próprio de algum morador - já pago"
+2000.v0205(2),2010.v0201(2),yes,"Próprio, ainda pagando - Próprio de algum morador - ainda pagando"
+2000.v0205(3),2010.v0201(3),yes,Alugado - Alugado
+2000.v0205(4),2010.v0201(4),yes,Cedido por empregador - Cedido por empregador
+2000.v0205(5),2010.v0201(5),yes,Cedido de outra forma - Cedido de outra forma
+2000.v0205(6),2010.v0201(6),yes,Outra Condição - Outra condição
+2000.v0211(1),2010.v0207(1),yes,Rede geral de esgoto ou pluvial - Rede geral de esgoto ou pluvial
+2000.v0211(2),2010.v0207(2),yes,Fossa séptica - Fossa séptica
+2000.v0211(3),2010.v0207(3),yes,Fossa rudimentar - Fossa rudimentar
+2000.v0211(4),2010.v0207(4),yes,Vala - Vala
+2000.v0211(5),2010.v0207(5),yes,"Rio, lago ou mar - Rio, lago ou mar"
+2000.v0211(6),2010.v0207(6),yes,Outro escoadouro - Outro
+2000.v0220(1),2010.v0219(1),yes,Sim - Sim
+2000.v0220(2),2010.v0219(2),yes,Não - Não
+2000.v0411(1),2010.v0614(1),yes,"Incapaz - Sim, não consegue de modo algum"
+2000.v0411(2),2010.v0614(2),yes,"Grande dificuldade permanente - Sim, grande dificuldade"
+2000.v0411(3),2010.v0614(3),yes,"Alguma dificuldade permanente - Sim, alguma dificuldade"
+2000.v0411(4),2010.v0614(4),yes,"Nenhuma dificuldade - Não, nenhuma dificuldade"
+2000.v0412(1),2010.v0615(1),yes,"Incapaz - Sim, não consegue de modo algum"
+2000.v0412(2),2010.v0615(2),yes,"Grande dificuldade permanente - Sim, grande dificuldade"
+2000.v0412(3),2010.v0615(3),yes,"Alguma dificuldade permanente - Sim, alguma dificuldade"
+2000.v0412(4),2010.v0615(4),yes,"Nenhuma dificuldade - Não, nenhuma dificuldade"
+2000.v0413(1),2010.v0616(1),yes,"Incapaz - Sim, não consegue de modo algum"
+2000.v0413(2),2010.v0616(2),yes,"Grande dificuldade permanente - Sim, grande dificuldade"
+2000.v0413(3),2010.v0616(3),yes,"Alguma dificuldade permanente - Sim, alguma dificuldade"
+2000.v0413(4),2010.v0616(4),yes,"Nenhuma dificuldade - Não, nenhuma dificuldade"
+2000.v0410(1),2010.v0617(1),yes,Sim - Sim
+2000.v0410(2),2010.v0617(2),yes,Não - Não
+2000.v0418(1),2010.v0619(1),yes,Sim - Sim e sempre morou
+2000.v0418(1),2010.v0619(2),yes,"Sim - Sim, mas morou em outra UF ou país estrangeiro"
+2000.v0418(2),2010.v0619(3),yes,Não - Não
+2000.v0429(1),2010.v0628(2),yes,"Sim, rede particular - Sim, particular"
+2000.v0429(2),2010.v0628(1),yes,"Sim, rede pública - Sim, pública"
+2000.v0436(1),2010.v0637(1),yes,Sim - Neste município
+2000.v0436(2),2010.v0637(2),yes,"Não, mas viveu - Em outro município"
+2000.v0436(2),2010.v0637(3),yes,"Não, mas viveu - Em país estrangeiro"
+2000.v0436(3),2010.v0637(2),yes,Nunca viveu - Em outro município
+2000.v0436(3),2010.v0637(3),yes,Nunca viveu - Em país estrangeiro
+2000.v0439(1),2010.v0641(1),yes,Sim - Sim
+2000.v0439(2),2010.v0641(2),yes,Não - Não
+2000.v0440(1),2010.v0642(1),yes,Sim - Sim
+2000.v0440(2),2010.v0642(2),yes,Não - Não
+2000.v0442(1),2010.v0643(1),yes,Sim - Sim
+2000.v0442(2),2010.v0643(2),yes,Não - Não
+2000.v0443(1),2010.v0644(1),yes,Sim - Sim
+2000.v0443(2),2010.v0644(2),yes,Não - Não
+2000.v0444(1),2010.v0645(1),yes,Um - Um
+2000.v0444(2),2010.v0645(2),yes,Dois ou mais - Dois ou mais
+2000.v0449(1),2010.v0649(1),yes,Um empregado - 1 a 5 pessoas
+2000.v0449(2),2010.v0649(1),yes,Dois empregados - 1 a 5 pessoas
+2000.v0449(3),2010.v0649(1),yes,Três a cinco empregados - 1 a 5 pessoas
+2000.v0449(4),2010.v0649(2),yes,Seis a dez empregados - 6 ou mais pessoas
+2000.v0449(5),2010.v0649(2),yes,Onze ou mais empregados - 6 ou mais pessoas
+2000.v0450(1),2010.v0650(1),yes,"Sim - Sim, no trabalho principal"
+2000.v0450(1),2010.v0650(2),yes,"Sim - Sim, em outro trabalho"
+2000.v0450(2),2010.v0650(3),yes,Não - Não
+2000.v0455(1),2010.v0654(1),yes,Sim - Sim
+2000.v0455(2),2010.v0654(2),yes,Não - Não
+2000.v0464(1),2010.v0665(1),yes,Masculino - Masculino
