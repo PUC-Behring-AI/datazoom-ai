@@ -112,8 +112,7 @@ class CensusBR:
                 num_qs += 1
                 for answer in obj.answers:
                     self.answers.add(answer)
-                    self.answers_by_label[
-                        f'{obj.label}({answer.label})'] = answer
+                    self.answers_by_label[answer.full_label] = answer
                     num_as += 1
             else:
                 _logger.warning(

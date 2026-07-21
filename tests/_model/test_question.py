@@ -187,7 +187,7 @@ class Test(unittest.TestCase):
             'a', 'b', ['c', 'd'], {'u': 1, 'v': 2}, [
                 Question.Answer('x', 'y', ['abc'], {'w': 3}),
                 Question.Answer('i', 'j')])
-        self.assertEqual(q.to_text(), 'b * y * j')
+        self.assertEqual(q.to_text(), 'b? * y * j')
 
     def test_to_json(self) -> None:
         q = Question(

@@ -10,6 +10,20 @@ from dzai import Question
 
 class Test(unittest.TestCase):
 
+    def test_parse_full_label(self) -> None:
+        s, t = Question.Answer.parse_full_label('xyz')
+        self.assertIsNone(s)
+        self.assertEqual(t, 'xyz')
+        s, t = Question.Answer.parse_full_label('abc(def)')
+        self.assertEqual(s, 'abc')
+        self.assertEqual(t, 'def')
+        s, t = Question.Answer.parse_full_label('()')
+        self.assertEqual(s, '')
+        self.assertEqual(t, '')
+        s, t = Question.Answer.parse_full_label('')
+        self.assertIsNone(s)
+        self.assertEqual(t, '')
+
     def test__init__(self) -> None:
         a = Question.Answer('x', 'xyz')
         self.assertIsNone(a.parent)
@@ -39,6 +53,13 @@ class Test(unittest.TestCase):
                 'comments': ['c'],
                 'metadata': {'u': 1, 'v': 2}}),
             Question.Answer('a', 'b', ['c']))
+
+    def test_full_label(self) -> None:
+        a = Question.Answer('abc', 'def', ['x', 'y'], {'u': 0})
+        self.assertEqual(a.full_label, a.label)
+        q = Question('xyz', 'ijk', items=[a])
+        self.assertEqual(q.items[0], a)
+        self.assertEqual(a.full_label, 'xyz(abc)')
 
     def test_of_dict(self) -> None:
         self.assertRaises(KeyError, Question.Answer.of_dict, {})

@@ -8,7 +8,7 @@ import itertools
 import re
 import typing
 
-from .._typing import Any, Iterator, Self, Sequence, cast, override
+from .._typing import Any, Callable, Iterator, Self, Sequence, cast, override
 from .object import Object
 
 
@@ -20,9 +20,34 @@ class Itemization(Object):
     class Item(Object):
         """Item in an itemization."""
 
+        @classmethod
+        def parse_full_label(
+                cls,
+                s: str,
+                _re: re.Pattern[str] = re.compile(r'^(.*?)(\(.*\))?$')
+        ) -> tuple[str | None, str]:
+            """Parses item full label."""
+            m = _re.match(s)
+            if m is None:
+                raise ValueError(f'bad full label: {s}')
+            parent_label, item_label = m.groups()
+            assert parent_label is not None
+            if item_label is None:
+                return None, parent_label
+            else:
+                return parent_label, item_label[1:-1]
+
         #: Parent itemization.
         parent: Itemization | None =\
             dataclasses.field(default_factory=lambda: None, compare=False)
+
+        @property
+        def full_label(self) -> str:
+            """The full label of item."""
+            if self.parent:
+                return f'{self.parent.label}({self.label})'
+            else:
+                return self.label
 
         @override
         def to_markdown(self, quoted: bool = False, heading: int = 1) -> str:
@@ -96,14 +121,23 @@ class Itemization(Object):
     def to_text(
             self,
             text: bool | None = True,
-            items: bool | None = True
+            items: bool | None = True,
+            question_sep: str | Callable[[str], str] = (
+                lambda s: '?' if s[-1].isalpha() else ''),
+            item_sep: str = ' '
     ) -> str:
         def it() -> Iterator[str]:
             if text:
-                yield self.text
+                if isinstance(question_sep, str):
+                    yield self.text + question_sep
+                elif callable(question_sep):
+                    yield self.text + question_sep(self.text)
+                else:
+                    raise ValueError(
+                        f'bad question separator: {question_sep}')
             if items:
                 yield from ('* ' + item.text for item in self.items)
-        return ' '.join(it())
+        return item_sep.join(it())
 
     #: Patterns used to parse the Markdown representation.
     _md_re_heading: typing.ClassVar[re.Pattern[str] | None] = None

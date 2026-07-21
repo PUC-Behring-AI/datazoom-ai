@@ -96,8 +96,7 @@ class PNAD_BR:                  # noqa: N801
                 num_vs += 1
                 for value in obj.values:
                     self.values.add(value)
-                    self.values_by_label[
-                        f'{obj.label}({value.label})'] = value
+                    self.values_by_label[value.full_label] = value
                     num_ws += 1
             else:
                 _logger.warning(
