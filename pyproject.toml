@@ -93,6 +93,8 @@ future-annotations = true
 ignore = [
     'D105',                     # undocumented-magic-method
     'E731',                     # lambda-assignment
+    'E741',                     # ambiguous-variable-name
+    'N806',                     # non-lowercase-variable-in-function
     'PYI025',                   # unaliased-collections-abc-set-import
     'RUF012',                   # mutable-class-default
 ]

@@ -6,7 +6,6 @@ from __future__ import annotations
 import abc
 import copy
 import dataclasses
-import functools
 import itertools
 import logging
 import pathlib
@@ -21,7 +20,6 @@ from .._typing import (
     Callable,
     ClassVar,
     Final,
-    Generic,
     Hashable,
     Iterable,
     Iterator,
@@ -63,76 +61,45 @@ class Classification(
     #: Classification label constructor.
     as_label = Label
 
-    @dataclasses.dataclass(frozen=True)
-    class GroundTruthPair(Generic[T]):
-        """Pair associating input to true label."""
-
-        @classmethod
-        def check(cls, value: Any) -> Self:
-            """Coerces value to ground-truth."""
-            if isinstance(value, cls):
-                return value
-            else:
-                try:
-                    return cls(*value)
-                except (TypeError, ValueError) as err:
-                    raise TypeError(f'bad {cls.__name__}: {value}') from err
-
-        @classmethod
-        def normalize_input(cls, input: T) -> T:
-            """Normalize input."""
-            return input
-
-        #: Input.
-        input: T
-
-        #: True label.
-        label: Label
-
-        def __post_init__(self) -> None:
-            object.__setattr__(
-                self, 'input', self.normalize_input(self.input))
-
-    #: Type alias for ground-truth coercible values.
-    TGroundTruthPair: TypeAlias = GroundTruthPair[T] | tuple[T, TLabel]
-
     class GroundTruth(Mapping[T, Label]):
         """Mapping of inputs to labels."""
 
-        class Spec(TypedDict):
-            """Ground-truth registry specification."""
+        class Entry(TypedDict, total=False):
+            """Ground-truth registry entry."""
+
+            #: Ground-truth class implementing _parse().
+            cls: type[Classification.GroundTruth]
+
+            #: Target task.
             task: type[Classification]
+
+            #: Name of this ground-truth collection.
             name: str
+
+            #: Path to the data file.
             path: pathlib.Path
 
-        #: The type of entries (pairs) in ground-truth.
-        ground_truth_pair_class: ClassVar[
-            type[Classification.GroundTruthPair[T]]]  # pyright: ignore
+        #: The ground-truth registry.
+        registry: ClassVar[Mapping[
+            tuple[type[Classification], str], Entry]] = {}
 
         @classmethod
         def __init_subclass__(
                 cls,
-                register: Iterable[Spec] | None = None,
-                ground_truth_pair_class: type[
-                    Classification.GroundTruthPair[T]] | None = None,
+                register: Iterable[Entry] | None = None,
                 **kwargs: Any
         ) -> None:
             super().__init_subclass__(**kwargs)
             if register is not None:
-                for spec in register:
-                    assert isinstance(spec['task'], type)
-                    assert issubclass(spec['task'], Classification)
-                    spec['task'].ground_truth_registry[    # type: ignore
-                        spec['name']] = functools.partial(
-                            cls.of_csv_file, spec['path'])
-            if ground_truth_pair_class is None:
-                ground_truth_pair_class = getattr(
-                    cls, 'ground_truth_pair_class',
-                    Classification.GroundTruthPair)
-            assert isinstance(ground_truth_pair_class, type)
-            assert issubclass(
-                ground_truth_pair_class, Classification.GroundTruthPair)
-            cls.ground_truth_pair_class = ground_truth_pair_class
+                for entry in register:
+                    assert 'task' in entry
+                    assert isinstance(entry['task'], type)
+                    assert issubclass(entry['task'], Classification)
+                    assert 'name' in entry
+                    assert isinstance(entry['name'], str)
+                    entry['cls'] = cls
+                    k = (entry['task'], entry['name'])
+                    cls.registry[k] = entry  # type: ignore
 
         @classmethod
         def check(cls, value: Any) -> Self:
@@ -142,31 +109,39 @@ class Classification(
             elif isinstance(value, Mapping):
                 value = value.items()
             try:
-                return cls(map(cls.ground_truth_pair_class.check, value))
+                return cls((input, label) for input, label in value)
             except (TypeError, ValueError) as err:
                 raise TypeError(f'bad {cls.__name__}: {value}') from err
 
         @classmethod
-        def normalize_input(cls, input: T) -> T:
-            """Normalize input."""
-            return cls.ground_truth_pair_class.normalize_input(input)
+        def _load(cls, entry: Entry, **kwargs: Any) -> Self:
+            assert 'path' in entry
+            path = entry['path']
+            delimiter = '\t' if path.suffix == '.tsv' else None
+            return cls._patch(cls.of_csv_file(
+                path, cls._parse, delimiter=delimiter), entry=entry, **kwargs)
+
+        @classmethod
+        def _parse(cls, t: list[str]) -> tuple[T, Label]:
+            raise NotImplementedError
+
+        @classmethod
+        def _patch(cls, gt: Any, **kwargs: Any) -> Self:
+            return cast(Self, gt)
 
         #: The underlying map.
         _map: dict[T, Label]
 
-        def __init__(
-                self,
-                items: Iterable[
-                    Classification.TGroundTruthPair[T]]  # pyright: ignore
-        ) -> None:
-            self._map = {gt.input: gt.label for gt in map(
-                self.ground_truth_pair_class.check, items)}
+        def __init__(self, items: Iterable[tuple[T, TLabel]]) -> None:
+            self._map = {
+                input: Classification.as_label(label)
+                for input, label in items}
 
         def __contains__(self, k: Any) -> bool:
-            return self.normalize_input(k) in self._map
+            return k in self._map
 
         def __getitem__(self, k: T) -> Label:
-            return self._map[self.normalize_input(k)]
+            return self._map[k]
 
         def __iter__(self) -> Iterator[T]:
             return iter(self._map)
@@ -177,56 +152,30 @@ class Classification(
         def __str__(self) -> str:
             return str(self._map)
 
-        def contains(self, pair: Classification.GroundTruthPair[T]) -> bool:
-            """Tests whether ground-truth pair in ground-truth map."""
-            return pair.input in self and self[pair.input] == pair.label
-
-        def pairs(self) -> Iterator[Classification.GroundTruthPair[T]]:
-            """Iterate over all ground-truth pairs in ground-truth map."""
-            return map(
-                self.ground_truth_pair_class.check, self._map.items())
-
-        def extend(
-                self,
-                items: Iterable[
-                    Classification.TGroundTruthPair[T]]  # pyright: ignore
-        ) -> Self:
+        def extend(self, items: Iterable[tuple[T, TLabel]]) -> Self:
             """Extends ground-truth with items."""
-            return type(self)(itertools.chain(self.pairs(), items))
+            return type(self)(itertools.chain(self.items(), items))
 
         @classmethod
         def of_csv_file(
                 cls,
                 path: pathlib.Path | str,
-                fallback_label: str | None = None,
+                parse: Callable[[list[str]], tuple[T, Label]] | None = None,
                 **kwargs: Any
         ) -> Self:
-            """Reads ground-truth object from CSV file."""
-            import csv
-            with open(path, 'rt', encoding='utf-8', newline='') as fp:
-                fp.readline()  # skip header
-                gt = cls(map(cls._of_csv_file_convert, filter(  # type: ignore
-                    bool, csv.reader(fp, **kwargs))))
-                if fallback_label is not None:
-                    return cls._of_csv_file_patch_fallback_label(
-                        gt, fallback_label)
-                else:
-                    return gt
+            """Reads ground-truth object from TSV file."""
+            parse = parse or cls._parse
 
-        @classmethod
-        def _of_csv_file_patch_fallback_label(
-                cls,
-                ground_truth: Self,
-                fallback_label: str
-        ) -> Self:
-            return ground_truth
-
-        @classmethod
-        def _of_csv_file_convert(
-                cls,
-                row: tuple[Any, ...]
-        ) -> Classification.TGroundTruthPair[T]:  # pyright: ignore
-            raise NotImplementedError
+            def it() -> Iterator[tuple[T, Label]]:
+                import csv
+                with open(path, 'rt', encoding='utf-8', newline='') as fp:
+                    for t in csv.reader(fp, **kwargs):
+                        try:
+                            input, label = parse(t)
+                            yield input, label
+                        except Exception as err:  # noqa
+                            pass
+            return cls(it())
 
         def to_dataframe(self) -> pandas.DataFrame:
             """Converts ground-truth to data frame."""
@@ -278,7 +227,7 @@ class Classification(
                             raise ValueError(
                                 f'not enough pairs with label: {label}')
                         yield from rng.sample(population, size)
-            res = list(map(self.ground_truth_pair_class.check, it()))
+            res = list(it())
             rng.shuffle(res)
             return type(self)(res)
 
@@ -309,7 +258,7 @@ class Classification(
                  self.label_proportions().items()}, rng=rng)
 
     #: Type alias for ground-truth map coercible values.
-    TGroundTruth: TypeAlias = Mapping[T, Label] | Iterable[TGroundTruthPair[T]]
+    TGroundTruth: TypeAlias = Mapping[T, Label] | Iterable[tuple[T, TLabel]]
 
     @dataclasses.dataclass(kw_only=True)
     class Results(Task.Results[Label]):
@@ -401,10 +350,6 @@ class Classification(
     #: Classification labels (must be set in subclass).
     labels: ClassVar[tuple[Label, ...]]
 
-    #: Ground-truth registry.
-    ground_truth_registry: Mapping[
-        str, Callable[..., Classification.GroundTruth[TInput]]]
-
     @classmethod
     def __init_subclass__(
             cls,
@@ -439,10 +384,6 @@ class Classification(
                             path, template_format='mustache')
         if labels is not None:
             cls.labels = tuple(labels)
-        if ground_truth_registry is not None:
-            cls.ground_truth_registry = copy.copy(ground_truth_registry)
-        else:
-            cls.ground_truth_registry = {}
 
     @classmethod
     @override
@@ -451,20 +392,20 @@ class Classification(
         yield 'default_language', cls.default_language
         yield 'default_prompt_templates', cls.default_prompt_templates
         yield 'labels', cls.labels
-        yield 'ground_truth_registry', cls.ground_truth_registry
 
     @classmethod
     def load_ground_truth(
             cls,
             name: str,
-            *args: Any,
             **kwargs: Any
     ) -> GroundTruth[TInput]:
         """Loads registered ground-truth."""
-        return cls.ground_truth_registry[name](*args, **kwargs)
+        entry = cls.GroundTruth.registry[(cls, name)]
+        assert 'cls' in entry
+        return entry['cls']._load(entry, **kwargs)
 
     #: Examples.
-    examples: Sequence[GroundTruthPair[TInput]]
+    examples: Sequence[tuple[TInput, Label]]
 
     #: True label (if known).
     true_label: Label | None
@@ -487,47 +428,22 @@ class Classification(
             true_label: TLabel | None = None,
             language: str | None = None,
             prompt_template: PromptTemplate | str | None = None,
-            skip_biased_examples: bool | None = None,
             llm: BaseChatModel | None = None,
             **kwargs: Any
     ) -> None:
         super().__init__(input, **kwargs)
-        self.examples = self._check_examples(examples, skip_biased_examples)
+        self.examples = list(self.GroundTruth.check(examples or ()).items())
         if true_label is None and ground_truth is not None:
             true_label = self.GroundTruth.check(ground_truth).get(
                 self.input, ground_truth_fallback_label)  # type: ignore
-        self.true_label = self._check_true_label(true_label)
-        self.language = self._check_language(language)
+        self.true_label = self.as_label(true_label) if true_label else None
+        self.language = language or self.default_language
         self.prompt_template = self._check_prompt_template(
             prompt_template, self.language)
         # These conflict with LangChain parameters:
         kwargs.pop('cache', None)
         kwargs.pop('cache_dir', None)
         self._llm = base_chat_model_of_spec(llm, **kwargs)
-
-    def _check_examples(
-            self,
-            examples: TGroundTruth[TInput] | None,
-            skip_biased: bool | None,
-    ) -> Sequence[GroundTruthPair[TInput]]:
-        if isinstance(examples, Mapping):
-            examples = examples.items()  # pyright: ignore
-        if skip_biased is False:
-            return list(examples or [])  # type: ignore
-        else:
-            return list(map(self.GroundTruthPair.check, (examples or [])))
-
-    def _check_true_label(
-            self,
-            true_label: TLabel | None
-    ) -> Label | None:
-        return Label(true_label) if true_label is not None else None
-
-    def _check_language(self, language: str | None) -> str:
-        if language is None:
-            return self.default_language
-        else:
-            return language
 
     def _check_prompt_template(
             self,
@@ -1074,7 +990,3 @@ class BulkClassification(
             with open(path, 'w', encoding='utf-8') as fp:
                 fp.write(results.to_json(indent=2))
                 fp.write('\n')
-
-
-Classification.GroundTruth.ground_truth_pair_class = (  # type: ignore
-    Classification.GroundTruthPair)

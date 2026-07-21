@@ -102,9 +102,9 @@ class QuestionYesNo1(
 
     def _generate_llm_input_format_example(
             self,
-            example: BooleanClassification.GroundTruthPair[Question]
+            example: tuple[Question, BooleanClassification.Label]
     ) -> dict[str, str]:
-        question, label = example.input, example.label
+        question, label = example
         return {'question': question.to_text(),
                 'label': self._label_to_text(label).upper()}
 

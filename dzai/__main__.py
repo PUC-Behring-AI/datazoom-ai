@@ -311,12 +311,6 @@ opt_ground_truth = click.option(
     required=False,
     help='Ground-truth.')
 
-opt_ground_truth_fallback_label = click.option(
-    '--ground-truth-fallback-label',
-    type=str,
-    required=False,
-    help='Ground-truth fallback label.')
-
 opt_language = click.option(
     '--language',
     type=click.Choice(['en', 'pt']),
@@ -350,12 +344,6 @@ opt_question_match_ground_truth = click.option(
     type=str,
     required=False,
     help='Ground-truth for question match test.')
-
-opt_question_match_ground_truth_fallback_label = click.option(
-    '--question-match-ground-truth-fallback-label',
-    type=str,
-    required=False,
-    help='Ground-truth fallback label for question match test.')
 
 opt_question_match_test = click.option(
     '--question-match-test / --no-question-match-test',
@@ -410,12 +398,6 @@ opt_theme_ground_truth = click.option(
     required=False,
     help='Ground-truth for theme test.')
 
-opt_theme_ground_truth_fallback_label = click.option(
-    '--theme-ground-truth-fallback-label',
-    type=str,
-    required=False,
-    help='Ground-truth fallback label for theme test.')
-
 opt_theme_test = click.option(
     '--theme-test',
     type=ThemesParamType(),
@@ -434,12 +416,6 @@ opt_yes_no_ground_truth = click.option(
     type=str,
     required=False,
     help='Ground-truth for yes/no test.')
-
-opt_yes_no_ground_truth_fallback_label = click.option(
-    '--yes-no-ground-truth-fallback-label',
-    type=str,
-    required=False,
-    help='Ground-truth fallback label for yes/no test.')
 
 opt_yes_no_test = click.option(
     '--yes-no-test / --no-yes-no-test',
@@ -491,7 +467,6 @@ def results(                    # noqa: D103
 @opt_dry_run
 @opt_examples
 @opt_ground_truth
-@opt_ground_truth_fallback_label
 @opt_language
 @opt_limit
 @opt_matrix
@@ -499,19 +474,16 @@ def results(                    # noqa: D103
 @opt_output
 @opt_question_match_examples
 @opt_question_match_ground_truth
-@opt_question_match_ground_truth_fallback_label
 @opt_question_match_test
 @opt_report
 @opt_seed
 @opt_temperature
 @opt_theme_examples
 @opt_theme_ground_truth
-@opt_theme_ground_truth_fallback_label
 @opt_theme_test
 @opt_type
 @opt_yes_no_examples
 @opt_yes_no_ground_truth
-@opt_yes_no_ground_truth_fallback_label
 @opt_yes_no_test
 def answer_match(               # noqa: D103
         file: Sequence[pathlib.Path],
@@ -521,17 +493,14 @@ def answer_match(               # noqa: D103
         output: pathlib.Path | None,
         question_match_examples: int | dict[str, int] | None,
         question_match_ground_truth: str | None,
-        question_match_ground_truth_fallback_label: str | None,
         question_match_test: bool,
         report: bool,
         theme_examples: int | dict[str, int] | None,
         theme_ground_truth: str | None,
-        theme_ground_truth_fallback_label: str | None,
         theme_test: Sequence[str] | None,
         type_: type[Itemization],
         yes_no_examples: int | dict[str, int] | None,
         yes_no_ground_truth: str | None,
-        yes_no_ground_truth_fallback_label: str | None,
         yes_no_test: bool,
         **kwargs: Any
 ) -> None:
@@ -546,20 +515,14 @@ def answer_match(               # noqa: D103
             question_match_test=(_make_question_match_task_constructor(
                 question_match_examples=question_match_examples,
                 question_match_ground_truth=question_match_ground_truth,
-                question_match_ground_truth_fallback_label=(
-                    question_match_ground_truth_fallback_label),
                 theme_test=(_make_theme_task_constructor(
                     theme_test,
                     theme_examples=theme_examples,
                     theme_ground_truth=theme_ground_truth,
-                    theme_ground_truth_fallback_label=(
-                        theme_ground_truth_fallback_label),
                     **kwargs) if theme_test else None),
                 yes_no_test=(_make_yes_no_task_constructor(
                     yes_no_examples=yes_no_examples,
                     yes_no_ground_truth=yes_no_ground_truth,
-                    yes_no_ground_truth_fallback_label=(
-                        yes_no_ground_truth_fallback_label),
                     **kwargs) if yes_no_test else None),
                 **kwargs) if question_match_test else None),
             **kwargs),
@@ -576,11 +539,9 @@ def _make_question_match_task_constructor(
         **kwargs: Any
 ) -> Callable[..., QuestionMatch1]:
     (kwargs['ground_truth'],
-     kwargs['ground_truth_fallback_label'],
      kwargs['examples']) = _make_ground_truth_and_examples(
          QuestionMatch1,
          kwargs.pop('question_match_ground_truth'),
-         kwargs.pop('question_match_ground_truth_fallback_label'),
          kwargs.pop('question_match_examples'),
          kwargs.get('seed', 0))
     return functools.partial(QuestionMatch1, **kwargs)
@@ -593,7 +554,6 @@ def _make_question_match_task_constructor(
 @opt_dry_run
 @opt_examples
 @opt_ground_truth
-@opt_ground_truth_fallback_label
 @opt_language
 @opt_limit
 @opt_matrix
@@ -604,12 +564,10 @@ def _make_question_match_task_constructor(
 @opt_temperature
 @opt_theme_examples
 @opt_theme_ground_truth
-@opt_theme_ground_truth_fallback_label
 @opt_theme_test
 @opt_type
 @opt_yes_no_examples
 @opt_yes_no_ground_truth
-@opt_yes_no_ground_truth_fallback_label
 @opt_yes_no_test
 def question_match(        # noqa: D103
         file: Sequence[pathlib.Path],
@@ -621,12 +579,10 @@ def question_match(        # noqa: D103
         theme_test: Sequence[str] | None,
         theme_examples: int | dict[str, int] | None,
         theme_ground_truth: str | None,
-        theme_ground_truth_fallback_label: str | None,
         type_: type[Itemization],
         yes_no_test: bool,
         yes_no_examples: int | dict[str, int] | None,
         yes_no_ground_truth: str | None,
-        yes_no_ground_truth_fallback_label: str | None,
         **kwargs: Any
 ) -> None:
     from ._task import QuestionMatch
@@ -641,14 +597,10 @@ def question_match(        # noqa: D103
                 theme_test,
                 theme_examples=theme_examples,
                 theme_ground_truth=theme_ground_truth,
-                theme_ground_truth_fallback_label=(
-                    theme_ground_truth_fallback_label),
                 **kwargs) if theme_test else None),
             yes_no_test=(_make_yes_no_task_constructor(
                 yes_no_examples=yes_no_examples,
                 yes_no_ground_truth=yes_no_ground_truth,
-                yes_no_ground_truth_fallback_label=(
-                    yes_no_ground_truth_fallback_label),
                 **kwargs) if yes_no_test else None),
             **kwargs),
         dry_run=dry_run,
@@ -663,11 +615,9 @@ def _make_theme_task_constructor(
         **kwargs: Any
 ) -> Callable[..., QuestionTheme1]:
     (kwargs['ground_truth'],
-     kwargs['ground_truth_fallback_label'],
      kwargs['examples']) = _make_ground_truth_and_examples(
          QuestionTheme1,
          kwargs.pop('theme_ground_truth'),
-         kwargs.pop('theme_ground_truth_fallback_label'),
          kwargs.pop('theme_examples'),
          kwargs.get('seed', 0))
     return functools.partial(QuestionTheme1, themes=themes, **kwargs)
@@ -677,11 +627,9 @@ def _make_yes_no_task_constructor(
         **kwargs: Any
 ) -> Callable[..., QuestionYesNo1]:
     (kwargs['ground_truth'],
-     kwargs['ground_truth_fallback_label'],
      kwargs['examples']) = _make_ground_truth_and_examples(
          QuestionYesNo1,
          kwargs.pop('yes_no_ground_truth'),
-         kwargs.pop('yes_no_ground_truth_fallback_label'),
          kwargs.pop('yes_no_examples'),
          kwargs.get('seed', 0))
     return functools.partial(QuestionYesNo1, **kwargs)
@@ -694,7 +642,6 @@ def _make_yes_no_task_constructor(
 @opt_dry_run
 @opt_examples
 @opt_ground_truth
-@opt_ground_truth_fallback_label
 @opt_language
 @opt_limit
 @opt_matrix
@@ -738,7 +685,6 @@ def question_theme(             # noqa: D103
 @opt_dry_run
 @opt_examples
 @opt_ground_truth
-@opt_ground_truth_fallback_label
 @opt_language
 @opt_limit
 @opt_matrix
@@ -780,11 +726,9 @@ def _make_bulk_classification_task(
         **kwargs: Any
 ) -> BulkClassification[T]:
     (kwargs['ground_truth'],
-     kwargs['ground_truth_fallback_label'],
      kwargs['examples']) = _make_ground_truth_and_examples(
          cls.subtask_class,     # pyright: ignore
          kwargs.pop('ground_truth'),
-         kwargs.pop('ground_truth_fallback_label'),
          kwargs.pop('examples'),
          kwargs.get('seed', 0))
     return constr(list(input), *args, **kwargs)
@@ -793,36 +737,29 @@ def _make_bulk_classification_task(
 def _make_ground_truth_and_examples(
         cls: type[Classification[T]],
         ground_truth: str | None,
-        ground_truth_fallback_label: str | None,
         examples_spec: int | Mapping[str, int] | None,
         seed: int | None
 ) -> tuple[Classification.GroundTruth[T] | None,
-           Classification.TLabel | None,
            Classification.GroundTruth[T] | None]:
     gt: Classification.GroundTruth[T] | None = None
-    fl: Classification.TLabel | None = None
     ex: Classification.GroundTruth[T] | None = None
     if ground_truth:
-        gt = _load_ground_truth(
-            cls, ground_truth, ground_truth_fallback_label)
+        gt = _load_ground_truth(cls, ground_truth)
         if examples_spec:
             ex = gt.sample(
                 examples_spec, rng=random.Random(seed))
-    if ground_truth_fallback_label:
-        fl = ground_truth_fallback_label
-    return gt, fl, ex
+    return gt, ex
 
 
 def _load_ground_truth(
         cls: type[Classification[T]],
-        ground_truth: str,
-        ground_truth_fallback_label: str | None
+        ground_truth: str
 ) -> Classification.GroundTruth[T]:
-    if ground_truth not in cls.ground_truth_registry:  # pyright: ignore
+    try:
+        return cls.load_ground_truth(ground_truth)
+    except KeyError as err:
         raise click.BadParameter(
-            f'bad --ground-truth: {ground_truth}')
-    return cls.ground_truth_registry[ground_truth](  # pyright: ignore
-        fallback_label=ground_truth_fallback_label)
+            f'bad --ground-truth: {ground_truth}') from err
 
 
 def _do_parse(

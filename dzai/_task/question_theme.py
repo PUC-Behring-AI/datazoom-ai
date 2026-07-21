@@ -63,9 +63,9 @@ class QuestionTheme1(
 
     def _generate_llm_input_format_example(
             self,
-            example: Classification.GroundTruthPair[Question]
+            example: tuple[Question, Classification.Label]
     ) -> dict[str, str]:
-        question, label = example.input, example.label
+        question, label = example
         return {'question': question.to_text(),
                 'themes': ', '.join(self.themes),
                 'label': self._text_to_label(label)}

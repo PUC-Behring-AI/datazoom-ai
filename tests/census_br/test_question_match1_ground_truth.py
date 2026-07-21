@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import itertools
 import unittest
 
 from dzai import QuestionMatch1
@@ -13,13 +14,14 @@ class Test(unittest.TestCase):
 
     def test_ground_truth_common_sense(self) -> None:
         census = CensusBR()
-        assert census
-        gt_yes = QuestionMatch1.load_ground_truth('census-br:common-sense')
-        gt = QuestionMatch1.load_ground_truth(
-            'census-br:common-sense', fallback_label='no')
-        self.assertGreater(len(gt), len(gt_yes))
-        for k, v in gt_yes.items():
-            self.assertEqual(gt[k], v)
+        gt = QuestionMatch1.load_ground_truth('census-br:common-sense')
+        total = sum(len(x) * len(y) for x, y in itertools.combinations(
+            census.questions_by_year.values(), 2))
+        self.assertGreater(len(gt), total)
+        Q = census.Q
+        self.assertEqual(gt[(Q('1970.d1'), Q('1980.4.5'))], 'yes')
+        self.assertEqual(gt[(Q('1970.d1'), Q('1991.2.22'))], 'no')
+        self.assertEqual(gt[(Q('2010.7.01'), Q('2022.16.01'))], 'yes')
 
 
 if __name__ == '__main__':

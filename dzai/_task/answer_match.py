@@ -37,7 +37,7 @@ class AnswerMatch1(
         @override
         def to_dataframe(self) -> pandas.DataFrame:
             def it() -> Iterator[dict[str, Any]]:
-                for (l, r), label in self.items():  # noqa: E741
+                for (l, r), label in self.items():
                     assert l.question is not None
                     assert r.question is not None
                     yield {
@@ -155,10 +155,11 @@ class AnswerMatch1(
 
     def _generate_llm_input_format_example(
             self,
-            example: BooleanClassification.GroundTruthPair[
-                tuple[Question.Answer, Question.Answer]]
+            example: tuple[
+                tuple[Question.Answer, Question.Answer],
+                BooleanClassification.Label]
     ) -> dict[str, str]:
-        (left, right), label = example.input, example.label
+        (left, right), label = example
         assert left.question is not None
         assert right.question is not None
         return {

@@ -23,21 +23,8 @@ class QuestionMatch1(
         task_name='question-match1'):
     """Question match."""
 
-    @dataclasses.dataclass(frozen=True)
-    class GroundTruthPair(BooleanClassification.GroundTruthPair[
-            tuple[Question, Question]]):
-
-        @classmethod
-        @override
-        def normalize_input(
-                cls,
-                input: tuple[Question, Question]
-        ) -> tuple[Question, Question]:
-            return tuple(sorted(input))  # type: ignore
-
     class GroundTruth(
-            BooleanClassification.GroundTruth[tuple[Question, Question]],
-            ground_truth_pair_class=GroundTruthPair):
+            BooleanClassification.GroundTruth[tuple[Question, Question]]):
 
         @override
         def to_dataframe(self) -> pandas.DataFrame:
@@ -199,10 +186,10 @@ class QuestionMatch1(
 
     def _generate_llm_input_format_example(
             self,
-            example: BooleanClassification.GroundTruthPair[
-                tuple[Question, Question]]
+            example: tuple[
+                tuple[Question, Question], BooleanClassification.Label]
     ) -> dict[str, str]:
-        (left, right), label = example.input, example.label
+        (left, right), label = example
         return {'left_question': left.to_text(items=False),
                 'left_answers': left.to_text(text=False),
                 'right_question': right.to_text(items=False),

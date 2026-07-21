@@ -7,20 +7,13 @@ import collections
 import dataclasses
 import functools
 import importlib.resources
-import itertools
 import logging
 import pathlib
 import re
 
 import pandas
 
-from .._model import Itemization, Question, Variable
-from .._task import (
-    AnswerMatch1,
-    QuestionMatch1,
-    QuestionTheme1,
-    QuestionYesNo1,
-)
+from .._model import Itemization, Variable
 from .._typing import (
     Any,
     Callable,
@@ -210,119 +203,119 @@ class PNAD_BR:                  # noqa: N801
         """The 1981 variables."""
         return set(self.variables_by_year[1981])
 
-    class QuestionMatch1GroundTruth(
-            QuestionMatch1.GroundTruth,
-            register=[{
-                'task': QuestionMatch1,
-                'name': 'pnad-br:common-sense',
-                'path': _DATA_DIR_GOLD
-                / 'common-sense-variable-match1.csv'}]):
+    # class QuestionMatch1GroundTruth(
+    #         QuestionMatch1.GroundTruth,
+    #         register=[{
+    #             'task': QuestionMatch1,
+    #             'name': 'pnad-br:common-sense',
+    #             'path': _DATA_DIR_GOLD
+    #             / 'common-sense-variable-match1.csv'}]):
 
-        @classmethod
-        def _of_csv_file_patch_fallback_label(  # pyright: ignore
-                cls,
-                ground_truth: Self,
-                fallback_label: str
-        ) -> Self:
-            def it() -> Iterator[tuple[Variable, Variable]]:
-                pnad = PNAD_BR()
-                for a, b in itertools.combinations([
-                    pnad.variables_by_year[y]
-                        for y in pnad.variables_by_year], 2):
-                    yield from itertools.product(a, b)
-            return type(ground_truth)(
-                (t, fallback_label) for t in it()).extend(
-                    ground_truth.pairs())
+    #     @classmethod
+    #     def _of_csv_file_patch_fallback_label(  # pyright: ignore
+    #             cls,
+    #             ground_truth: Self,
+    #             fallback_label: str
+    #     ) -> Self:
+    #         def it() -> Iterator[tuple[Variable, Variable]]:
+    #             pnad = PNAD_BR()
+    #             for a, b in itertools.combinations([
+    #                 pnad.variables_by_year[y]
+    #                     for y in pnad.variables_by_year], 2):
+    #                 yield from itertools.product(a, b)
+    #         return type(ground_truth)(
+    #             (t, fallback_label) for t in it()).extend(
+    #                 ground_truth.pairs())
 
-        @classmethod
-        def _of_csv_file_convert(
-                cls,
-                row: tuple[Any, ...]
-        ) -> QuestionMatch1.TGroundTruthPair[  # pyright: ignore
-            tuple[Question, Question]]:
-            pnad = PNAD_BR()
-            return (pnad.V(row[0]), pnad.V(row[1])), row[2]
+    #     @classmethod
+    #     def _of_csv_file_convert(
+    #             cls,
+    #             row: tuple[Any, ...]
+    #     ) -> QuestionMatch1.TGroundTruthPair[  # pyright: ignore
+    #         tuple[Question, Question]]:
+    #         pnad = PNAD_BR()
+    #         return (pnad.V(row[0]), pnad.V(row[1])), row[2]
 
-    class AnswerMatch1GroundTruth(
-            AnswerMatch1.GroundTruth,
-            register=[{
-                'task': AnswerMatch1,
-                'name': 'pnad-br:common-sense',
-                'path': _DATA_DIR_GOLD
-                / 'common-sense-value-match1.csv'}]):
+    # class AnswerMatch1GroundTruth(
+    #         AnswerMatch1.GroundTruth,
+    #         register=[{
+    #             'task': AnswerMatch1,
+    #             'name': 'pnad-br:common-sense',
+    #             'path': _DATA_DIR_GOLD
+    #             / 'common-sense-value-match1.csv'}]):
 
-        @classmethod
-        def _of_csv_file_patch_fallback_label(  # pyright: ignore
-                cls,
-                ground_truth: Self,
-                fallback_label: str
-        ) -> Self:
-            def it() -> Iterator[tuple[Variable.Value, Variable.Value]]:
-                pnad = PNAD_BR()
-                for a, b in itertools.combinations([
-                    pnad.values_by_year[y]
-                        for y in pnad.values_by_year], 2):
-                    yield from itertools.product(a, b)
-            return type(ground_truth)(
-                (t, fallback_label) for t in it()).extend(
-                    ground_truth.pairs())
+    #     @classmethod
+    #     def _of_csv_file_patch_fallback_label(  # pyright: ignore
+    #             cls,
+    #             ground_truth: Self,
+    #             fallback_label: str
+    #     ) -> Self:
+    #         def it() -> Iterator[tuple[Variable.Value, Variable.Value]]:
+    #             pnad = PNAD_BR()
+    #             for a, b in itertools.combinations([
+    #                 pnad.values_by_year[y]
+    #                     for y in pnad.values_by_year], 2):
+    #                 yield from itertools.product(a, b)
+    #         return type(ground_truth)(
+    #             (t, fallback_label) for t in it()).extend(
+    #                 ground_truth.pairs())
 
-        @classmethod
-        def _of_csv_file_convert(
-                cls,
-                row: tuple[Any, ...]
-        ) -> AnswerMatch1.TGroundTruthPair[  # pyright: ignore
-                tuple[Question.Answer, Question.Answer]]:
-            pnad = PNAD_BR()
-            return ((pnad.W(row[0]), pnad.W(row[1])),
-                    AnswerMatch1.Label(row[2]))
+    #     @classmethod
+    #     def _of_csv_file_convert(
+    #             cls,
+    #             row: tuple[Any, ...]
+    #     ) -> AnswerMatch1.TGroundTruthPair[  # pyright: ignore
+    #             tuple[Question.Answer, Question.Answer]]:
+    #         pnad = PNAD_BR()
+    #         return ((pnad.W(row[0]), pnad.W(row[1])),
+    #                 AnswerMatch1.Label(row[2]))
 
-    class QuestionTheme1GroundTruth(
-            QuestionTheme1.GroundTruth,
-            register=[
-                {'task': QuestionTheme1,
-                 'name': 'pnad-br:common-sense',
-                 'path': _DATA_DIR_GOLD
-                 / 'common-sense-variable-theme1.csv'}]):
+    # class QuestionTheme1GroundTruth(
+    #         QuestionTheme1.GroundTruth,
+    #         register=[
+    #             {'task': QuestionTheme1,
+    #              'name': 'pnad-br:common-sense',
+    #              'path': _DATA_DIR_GOLD
+    #              / 'common-sense-variable-theme1.csv'}]):
 
-        @classmethod
-        def _of_csv_file_convert(
-                cls,
-                row: tuple[Any, ...]
-        ) -> QuestionTheme1.TGroundTruthPair[Question]:  # pyright: ignore
-            return PNAD_BR().V(row[0]), row[1]
+    #     @classmethod
+    #     def _of_csv_file_convert(
+    #             cls,
+    #             row: tuple[Any, ...]
+    #     ) -> QuestionTheme1.TGroundTruthPair[Question]:  # pyright: ignore
+    #         return PNAD_BR().V(row[0]), row[1]
 
-        @classmethod
-        def _of_csv_file_patch_fallback_label(  # pyright: ignore
-                cls,
-                ground_truth: Self,
-                fallback_label: str
-        ) -> Self:
-            return type(ground_truth)(
-                (t, fallback_label) for t in PNAD_BR().variables).extend(
-                    ground_truth.pairs())
+    #     @classmethod
+    #     def _of_csv_file_patch_fallback_label(  # pyright: ignore
+    #             cls,
+    #             ground_truth: Self,
+    #             fallback_label: str
+    #     ) -> Self:
+    #         return type(ground_truth)(
+    #             (t, fallback_label) for t in PNAD_BR().variables).extend(
+    #                 ground_truth.pairs())
 
-    class QuestionYesNo1GroundTruth(
-            QuestionYesNo1.GroundTruth,
-            register=[{
-                'task': QuestionYesNo1,
-                'name': 'pnad-br:common-sense',
-                'path': _DATA_DIR_GOLD
-                / 'common-sense-variable-yes-no1.csv'}]):
+    # class QuestionYesNo1GroundTruth(
+    #         QuestionYesNo1.GroundTruth,
+    #         register=[{
+    #             'task': QuestionYesNo1,
+    #             'name': 'pnad-br:common-sense',
+    #             'path': _DATA_DIR_GOLD
+    #             / 'common-sense-variable-yes-no1.csv'}]):
 
-        @classmethod
-        def _of_csv_file_convert(
-                cls,
-                row: tuple[Any, ...]
-        ) -> QuestionYesNo1.TGroundTruthPair[Question]:  # pyright: ignore
-            return PNAD_BR().V(row[0]), row[1]
+    #     @classmethod
+    #     def _of_csv_file_convert(
+    #             cls,
+    #             row: tuple[Any, ...]
+    #     ) -> QuestionYesNo1.TGroundTruthPair[Question]:  # pyright: ignore
+    #         return PNAD_BR().V(row[0]), row[1]
 
-        @classmethod
-        def _of_csv_file_patch_fallback_label(  # pyright: ignore
-                cls,
-                ground_truth: Self,
-                fallback_label: str
-        ) -> Self:
-            return type(ground_truth)(
-                (t, fallback_label) for t in PNAD_BR().variables).extend(
-                    ground_truth.pairs())
+    #     @classmethod
+    #     def _of_csv_file_patch_fallback_label(  # pyright: ignore
+    #             cls,
+    #             ground_truth: Self,
+    #             fallback_label: str
+    #     ) -> Self:
+    #         return type(ground_truth)(
+    #             (t, fallback_label) for t in PNAD_BR().variables).extend(
+    #                 ground_truth.pairs())

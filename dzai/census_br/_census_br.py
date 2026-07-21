@@ -30,6 +30,7 @@ from .._typing import (
     Set,
     TypeVar,
     cast,
+    override,
 )
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
@@ -39,7 +40,7 @@ T = TypeVar('T')
 
 with importlib.resources.path('dzai.census_br', '') as dir:
     _DATA_DIR: Final[pathlib.Path] = dir / 'data'
-    _DATA_DIR_GOLD: Final[pathlib.Path] = _DATA_DIR / 'gold'
+    _GOLD_DIR: Final[pathlib.Path] = _DATA_DIR / 'gold'
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -280,121 +281,100 @@ class CensusBR:
 
     class AnswerMatch1GroundTruth(
             AnswerMatch1.GroundTruth,
-            register=[{
-                'task': AnswerMatch1,
-                'name': 'census-br:common-sense',
-                'path': _DATA_DIR_GOLD
-                / 'common-sense-answer-match1.csv'}]):
+            register=[
+                {'task': AnswerMatch1,
+                 'name': 'census-br:common-sense',
+                 'path': _GOLD_DIR / 'common-sense-answer-match1.tsv'}]):
 
         @classmethod
-        def _of_csv_file_patch_fallback_label(  # pyright: ignore
+        @override
+        def _parse(
                 cls,
-                ground_truth: Self,
-                fallback_label: str
-        ) -> Self:
-            def it() -> Iterator[tuple[Question.Answer, Question.Answer]]:
-                census = CensusBR()
-                for a, b in itertools.combinations([
-                    census.answers_by_year[y]
-                    for y in census.answers_by_year], 2):
-                    yield from itertools.product(a, b)
-            return type(ground_truth)(
-                (t, fallback_label) for t in it()).extend(
-                    ground_truth.pairs())
+                t: list[str]
+        ) -> tuple[tuple[Question.Answer, Question.Answer],
+                   AnswerMatch1.Label]:
+            A = CensusBR().A
+            return (A(t[0]), A(t[1])), AnswerMatch1.as_label(t[2])
 
         @classmethod
-        def _of_csv_file_convert(
-                cls,
-                row: tuple[Any, ...]
-        ) -> AnswerMatch1.TGroundTruthPair[  # pyright: ignore
-                tuple[Question.Answer, Question.Answer]]:
-            census = CensusBR()
-            return ((census.A(row[0]), census.A(row[1])),
-                    AnswerMatch1.Label(row[2]))
+        @override
+        def _patch(cls, gt: Self, **kwargs: Any) -> Self:
+            gt = gt.extend(
+                ((b, a), l) for (a, b), l in gt.items() if a.text == b.text)
+            if kwargs.get('complement', True):
+                from .._task import AnswerMatch
+                it = AnswerMatch._iterate_answer_pairs(
+                    AnswerMatch._iterate_question_pairs(
+                        CensusBR().questions_by_year.values()))
+                return gt.extend(
+                    ((a, b), 'no') for a, b in it if (a, b) not in gt)
+            else:
+                return gt
 
     class QuestionMatch1GroundTruth(
             QuestionMatch1.GroundTruth,
             register=[{
                 'task': QuestionMatch1,
                 'name': 'census-br:common-sense',
-                'path': _DATA_DIR_GOLD
-                / 'common-sense-question-match1.csv'}]):
+                'path': _GOLD_DIR / 'common-sense-question-match1.tsv'}]):
 
         @classmethod
-        def _of_csv_file_patch_fallback_label(  # pyright: ignore
+        @override
+        def _parse(
                 cls,
-                ground_truth: Self,
-                fallback_label: str
-        ) -> Self:
-            def it() -> Iterator[tuple[Question, Question]]:
-                census = CensusBR()
-                for a, b in itertools.combinations([
-                    census.questions_by_year[y]
-                    for y in census.questions_by_year], 2):
-                    yield from itertools.product(a, b)
-            return type(ground_truth)(
-                (t, fallback_label) for t in it()).extend(
-                    ground_truth.pairs())
+                t: list[str]
+        ) -> tuple[tuple[Question, Question], QuestionMatch1.Label]:
+            Q = CensusBR().Q
+            return (Q(t[0]), Q(t[1])), QuestionMatch1.as_label(t[2])
 
         @classmethod
-        def _of_csv_file_convert(
-                cls,
-                row: tuple[Any, ...]
-        ) -> QuestionMatch1.TGroundTruthPair[  # pyright: ignore
-                tuple[Question, Question]]:
-            census = CensusBR()
-            return (census.Q(row[0]), census.Q(row[1])), row[2]
+        @override
+        def _patch(cls, gt: Self, **kwargs: Any) -> Self:
+            gt = gt.extend(
+                ((b, a), l) for (a, b), l in gt.items() if a.text == b.text)
+            if kwargs.get('complement', True):
+                from .._task import QuestionMatch
+                it = QuestionMatch._iterate_question_pairs(
+                    CensusBR().questions_by_year.values())
+                return type(gt)(itertools.chain(
+                    (((a, b), 'no') for a, b in it), gt.items()))
+            else:
+                return gt
 
     class QuestionTheme1GroundTruth(
             QuestionTheme1.GroundTruth,
             register=[
                 {'task': QuestionTheme1,
                  'name': 'census-br:common-sense',
-                 'path': _DATA_DIR_GOLD
-                 / 'common-sense-question-theme1.csv'},
+                 'path': _GOLD_DIR
+                 / 'common-sense-question-theme1-2themes.tsv'},
                 {'task': QuestionTheme1,
                  'name': 'census-br:common-sense-17themes',
-                 'path': _DATA_DIR_GOLD
-                 / 'common-sense-question-theme1-17themes.csv'}]):
+                 'path': _GOLD_DIR
+                 / 'common-sense-question-theme1-17themes.tsv'}]):
 
         @classmethod
-        def _of_csv_file_convert(
-                cls,
-                row: tuple[Any, ...]
-        ) -> QuestionTheme1.TGroundTruthPair[Question]:  # pyright: ignore
-            return CensusBR().Q(row[0]), row[1]
-
-        @classmethod
-        def _of_csv_file_patch_fallback_label(  # pyright: ignore
-                cls,
-                ground_truth: Self,
-                fallback_label: str
-        ) -> Self:
-            return type(ground_truth)(
-                (t, fallback_label) for t in CensusBR().questions).extend(
-                    ground_truth.pairs())
+        @override
+        def _parse(cls, t: list[str]) -> tuple[Question, QuestionTheme1.Label]:
+            return CensusBR().Q(t[0]), QuestionTheme1.as_label(t[1])
 
     class QuestionYesNo1GroundTruth(
             QuestionYesNo1.GroundTruth,
-            register=[{
-                'task': QuestionYesNo1,
-                'name': 'census-br:common-sense',
-                'path': _DATA_DIR_GOLD
-                / 'common-sense-question-yes-no1.csv'}]):
+            register=[
+                {'task': QuestionYesNo1,
+                 'name': 'census-br:common-sense',
+                 'path': _GOLD_DIR / 'common-sense-question-yes-no1.tsv'}]):
 
         @classmethod
-        def _of_csv_file_convert(
-                cls,
-                row: tuple[Any, ...]
-        ) -> QuestionYesNo1.TGroundTruthPair[Question]:  # pyright: ignore
-            return CensusBR().Q(row[0]), row[1]
+        @override
+        def _parse(cls, t: list[str]) -> tuple[Question, QuestionYesNo1.Label]:
+            return CensusBR().Q(t[0]), QuestionYesNo1.as_label(t[1])
 
         @classmethod
-        def _of_csv_file_patch_fallback_label(  # pyright: ignore
-                cls,
-                ground_truth: Self,
-                fallback_label: str
-        ) -> Self:
-            return type(ground_truth)(
-                (t, fallback_label) for t in CensusBR().questions).extend(
-                    ground_truth.pairs())
+        @override
+        def _patch(cls, gt: Self, **kwargs: Any) -> Self:
+            if kwargs.get('complement', True):
+                return type(gt)(itertools.chain(
+                    ((q, 'no') for q in CensusBR().questions), gt.items()))
+            else:
+                return gt

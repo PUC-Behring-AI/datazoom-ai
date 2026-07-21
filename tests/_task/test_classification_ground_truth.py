@@ -27,21 +27,20 @@ class Test(unittest.TestCase):
         self.assertEqual(gt[7], 'yes')
         s = gt.sample()
         self.assertEqual(len(s), 1)
-        self.assertIsInstance(next(s.pairs()), C.GroundTruthPair)
         s = gt.sample(3)
         self.assertEqual(len(s), 3)
         s = gt.sample({'yes': 3})
-        self.assertTrue(s.contains(C.GroundTruthPair(1, C.YES)))
-        self.assertTrue(s.contains(C.GroundTruthPair(6, C.YES)))
-        self.assertTrue(s.contains(C.GroundTruthPair(7, C.YES)))
+        self.assertIn((1, C.YES), s.items())
+        self.assertIn((6, C.YES), s.items())
+        self.assertIn((7, C.YES), s.items())
         self.assertRaises(ValueError, gt.sample, {'no': 3})
         self.assertRaises(ValueError, gt.sample, {'x': 1})
         s = gt.sample({'yes': 2, 'no': 1})
         num_yes, num_no = 0, 0
-        for x in s.pairs():
-            if x.label == 'yes':
+        for label in s.values():
+            if label == 'yes':
                 num_yes += 1
-            if x.label == 'no':
+            if label == 'no':
                 num_no += 1
         self.assertEqual(num_yes, 2)
         self.assertEqual(num_no, 1)
