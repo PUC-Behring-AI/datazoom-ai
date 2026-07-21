@@ -302,12 +302,11 @@ class CensusBR:
             gt = gt.extend(
                 ((b, a), l) for (a, b), l in gt.items() if a.text == b.text)
             if kwargs.get('complement', True):
-                from .._task import AnswerMatch
-                it = AnswerMatch._iterate_answer_pairs(
-                    AnswerMatch._iterate_question_pairs(
-                        CensusBR().questions_by_year.values()))
-                return gt.extend(
-                    ((a, b), 'no') for a, b in it if (a, b) not in gt)
+                it = Question.combined_answer_product(
+                    CensusBR().questions_by_year.values(), include_swap=True)
+                return type(gt)(itertools.chain(
+                    (((a, b), 'no') for a, b in it if (a, b) not in gt),
+                    gt.items()))
             else:
                 return gt
 

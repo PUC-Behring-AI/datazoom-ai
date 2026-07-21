@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import dataclasses
-import itertools
 import logging
 
 import pandas
@@ -14,7 +13,6 @@ from .._typing import (
     Any,
     Callable,
     Final,
-    Iterable,
     Iterator,
     Self,
     override,
@@ -232,32 +230,3 @@ class AnswerMatch(
             yield 'right_question_text', results.right.question.to_text()
             yield 'right_answer_label', results.right.label
             yield 'right_answer_text', results.right.text
-
-    @classmethod
-    def of_pairwise_combination(
-            cls,
-            input: Iterable[Iterable[Question]],
-            *args: Any,
-            **kwargs: Any
-    ) -> Self:
-        """Creates task from pairwise combination of questions in input."""
-        return cls(list(cls._iterate_answer_pairs(
-            cls._iterate_question_pairs(input))), *args, **kwargs)
-
-    @classmethod
-    def _iterate_question_pairs(
-            cls,
-            input: Iterable[Iterable[Question]]
-    ) -> Iterator[tuple[Question, Question]]:
-        for x, y in itertools.combinations(input, 2):
-            yield from itertools.product(x, y)
-
-    @classmethod
-    def _iterate_answer_pairs(
-            cls,
-            input: Iterator[tuple[Question, Question]]
-    ) -> Iterator[tuple[Question.Answer, Question.Answer]]:
-        for x, y in input:
-            for a, b in itertools.product(x.answers, y.answers):
-                yield a, b
-                yield b, a

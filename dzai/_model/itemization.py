@@ -11,7 +11,6 @@ import typing
 from .._typing import (
     Any,
     Callable,
-    Iterable,
     Iterator,
     Self,
     Sequence,
@@ -105,15 +104,6 @@ class Itemization(Object):
         self.items = ()
         for item in items:
             self._add_item(self._item_class.check(item))
-
-    @classmethod
-    def combined_product(
-            cls,
-            collections: Iterable[Iterable[Self]]
-    ) -> Iterator[tuple[Self, Self]]:
-        """Computes the combined product of collections."""
-        for x, y in itertools.combinations(collections, 2):
-            yield from itertools.product(x, y)
 
     @classmethod
     @override

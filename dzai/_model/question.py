@@ -4,8 +4,9 @@
 from __future__ import annotations
 
 import dataclasses
+import itertools
 
-from .._typing import Sequence
+from .._typing import Iterable, Iterator, Sequence
 from .itemization import Itemization
 
 
@@ -22,6 +23,19 @@ class Question(Itemization, item_class='Answer'):
             """The parent question."""
             assert self.parent is None or isinstance(self.parent, Question)
             return self.parent
+
+    @classmethod
+    def combined_answer_product(
+            cls,
+            collections: Iterable[Iterable[Question]],
+            include_swap: bool = False
+    ) -> Iterator[tuple[Answer, Answer]]:
+        """Computes the combined answer product of collections."""
+        for x, y in cls.combined_product(collections):  # pyright: ignore
+            for a, b in itertools.product(x.answers, y.answers):
+                yield a, b
+                if include_swap:
+                    yield b, a
 
     @property
     def answers(self) -> Sequence[Question.Answer]:

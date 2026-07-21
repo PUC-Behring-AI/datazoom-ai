@@ -479,6 +479,7 @@ def results(                    # noqa: D103
 @opt_dry_run
 @opt_examples
 @opt_ground_truth
+@opt_ground_truth_dump
 @opt_language
 @opt_limit
 @opt_matrix
@@ -488,6 +489,7 @@ def results(                    # noqa: D103
 @opt_question_match_ground_truth
 @opt_question_match_test
 @opt_report
+@opt_sample
 @opt_seed
 @opt_temperature
 @opt_theme_examples
@@ -500,6 +502,7 @@ def results(                    # noqa: D103
 def answer_match(               # noqa: D103
         file: Sequence[pathlib.Path],
         dry_run: bool,
+        ground_truth_dump: bool,
         limit: int | None,
         matrix: bool,
         output: pathlib.Path | None,
@@ -517,11 +520,13 @@ def answer_match(               # noqa: D103
         **kwargs: Any
 ) -> None:
     from ._task import AnswerMatch
-    input = map(functools.partial(
-        _do_parse, type_=type_, limit=limit), ((f,) for f in file))
+    input = Question.combined_answer_product(
+        map(functools.partial(
+            _do_parse, type_=type_, limit=limit), ((f,) for f in file)),
+        include_swap=True)
     _do_run(
         task=_make_bulk_classification_task(
-            constr=AnswerMatch.of_pairwise_combination,
+            constr=AnswerMatch,
             cls=AnswerMatch,
             input=input,        # pyright: ignore
             question_match_test=(_make_question_match_task_constructor(
@@ -539,6 +544,7 @@ def answer_match(               # noqa: D103
                 **kwargs) if question_match_test else None),
             **kwargs),
         dry_run=dry_run,
+        ground_truth_dump=ground_truth_dump,
         format_input=(
             lambda t: (t[0].full_label, t[1].full_label)),  # pyright: ignore
         matrix=matrix,
@@ -641,6 +647,7 @@ def _make_theme_task_constructor(
          kwargs.pop('theme_examples'),
          None,
          kwargs.get('seed', 0))
+    del kwargs['sample']
     return functools.partial(QuestionTheme1, themes=themes, **kwargs)
 
 
@@ -656,6 +663,7 @@ def _make_yes_no_task_constructor(
          kwargs.pop('yes_no_examples'),
          None,
          kwargs.get('seed', 0))
+    del kwargs['sample']
     return functools.partial(QuestionYesNo1, **kwargs)
 
 

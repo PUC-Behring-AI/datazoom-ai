@@ -8,7 +8,7 @@ import itertools
 import json
 import pathlib
 
-from .._typing import Any, Iterator, Self, TypeAlias, cast
+from .._typing import Any, Iterable, Iterator, Self, TypeAlias, cast
 
 _MD: TypeAlias = str | dict[str, Any] | list[dict[str, Any]]
 
@@ -42,6 +42,15 @@ class Object:
             return cls.of_json(value)
         else:
             raise TypeError(f'bad {cls.__name__}: {value}')
+
+    @classmethod
+    def combined_product(
+            cls,
+            collections: Iterable[Iterable[Self]]
+    ) -> Iterator[tuple[Self, Self]]:
+        """Computes the combined product of collections."""
+        for x, y in itertools.combinations(collections, 2):
+            yield from itertools.product(x, y)
 
     @classmethod
     def _hexdigest(cls, arg: Any, *args: Any) -> str:
