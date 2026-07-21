@@ -272,12 +272,6 @@ class ThemesParamType(click.ParamType):
             self.fail(f'bad themes: {value}')
 
 
-arg_task = click.argument(
-    'task',
-    metavar='[TASK]',
-    type=click.Choice(list(Task.registry.keys())),
-    required=False)
-
 opt_cache = click.option(
     '--cache / --no-cache',
     is_flag=True,
@@ -310,6 +304,13 @@ opt_ground_truth = click.option(
     type=str,
     required=False,
     help='Ground-truth.')
+
+opt_ground_truth_dump = click.option(
+    '--ground-truth-dump',
+    is_flag=True,
+    default=False,
+    show_default=True,
+    help='Dump ground-truth.')
 
 opt_language = click.option(
     '--language',
@@ -358,6 +359,13 @@ opt_report = click.option(
     default=True,
     show_default=True,
     help='Show classification report.')
+
+opt_sample = click.option(
+    '--sample',
+    type=ExamplesSpecParamType(),
+    metavar='SPEC',
+    required=False,
+    help='Ground-truth sample to be used as input.')
 
 opt_seed = click.option(
     '--seed',
@@ -426,7 +434,11 @@ opt_yes_no_test = click.option(
 
 
 @task.command(help='Dump task information.')
-@arg_task
+@click.argument(
+    'task',
+    metavar='[TASK]',
+    type=click.Choice(list(Task.registry.keys())),
+    required=False)
 def info(task: str | None) -> None:    # noqa: D103
     if task is None:
         click.echo(tabulate.tabulate(
@@ -511,7 +523,7 @@ def answer_match(               # noqa: D103
         task=_make_bulk_classification_task(
             constr=AnswerMatch.of_pairwise_combination,
             cls=AnswerMatch,
-            input=input,
+            input=input,        # pyright: ignore
             question_match_test=(_make_question_match_task_constructor(
                 question_match_examples=question_match_examples,
                 question_match_ground_truth=question_match_ground_truth,
@@ -527,9 +539,8 @@ def answer_match(               # noqa: D103
                 **kwargs) if question_match_test else None),
             **kwargs),
         dry_run=dry_run,
-        format_input=lambda t: (
-            f'{t[0].question.label}({t[0].label})',  # type: ignore
-            f'{t[1].question.label}({t[1].label})'),  # type: ignore
+        format_input=(
+            lambda t: (t[0].full_label, t[1].full_label)),  # pyright: ignore
         matrix=matrix,
         output=output,
         report=report)
@@ -538,11 +549,14 @@ def answer_match(               # noqa: D103
 def _make_question_match_task_constructor(
         **kwargs: Any
 ) -> Callable[..., QuestionMatch1]:
-    (kwargs['ground_truth'],
-     kwargs['examples']) = _make_ground_truth_and_examples(
+    (_,
+     kwargs['ground_truth'],
+     kwargs['examples']) = _make_input_ground_truth_examples(
          QuestionMatch1,
+         (),
          kwargs.pop('question_match_ground_truth'),
          kwargs.pop('question_match_examples'),
+         None,
          kwargs.get('seed', 0))
     return functools.partial(QuestionMatch1, **kwargs)
 
@@ -592,7 +606,7 @@ def question_match(        # noqa: D103
         task=_make_bulk_classification_task(
             constr=QuestionMatch.of_pairwise_combination,
             cls=QuestionMatch,
-            input=input,
+            input=input,        # pyright: ignore
             theme_test=(_make_theme_task_constructor(
                 theme_test,
                 theme_examples=theme_examples,
@@ -614,11 +628,14 @@ def _make_theme_task_constructor(
         themes: Sequence[str],
         **kwargs: Any
 ) -> Callable[..., QuestionTheme1]:
-    (kwargs['ground_truth'],
-     kwargs['examples']) = _make_ground_truth_and_examples(
+    (_,
+     kwargs['ground_truth'],
+     kwargs['examples']) = _make_input_ground_truth_examples(
          QuestionTheme1,
+         (),
          kwargs.pop('theme_ground_truth'),
          kwargs.pop('theme_examples'),
+         None,
          kwargs.get('seed', 0))
     return functools.partial(QuestionTheme1, themes=themes, **kwargs)
 
@@ -626,11 +643,14 @@ def _make_theme_task_constructor(
 def _make_yes_no_task_constructor(
         **kwargs: Any
 ) -> Callable[..., QuestionYesNo1]:
-    (kwargs['ground_truth'],
-     kwargs['examples']) = _make_ground_truth_and_examples(
+    (_,
+     kwargs['ground_truth'],
+     kwargs['examples']) = _make_input_ground_truth_examples(
          QuestionYesNo1,
+         (),
          kwargs.pop('yes_no_ground_truth'),
          kwargs.pop('yes_no_examples'),
+         None,
          kwargs.get('seed', 0))
     return functools.partial(QuestionYesNo1, **kwargs)
 
@@ -642,12 +662,14 @@ def _make_yes_no_task_constructor(
 @opt_dry_run
 @opt_examples
 @opt_ground_truth
+@opt_ground_truth_dump
 @opt_language
 @opt_limit
 @opt_matrix
 @opt_model
 @opt_output
 @opt_report
+@opt_sample
 @opt_seed
 @opt_temperature
 @opt_themes
@@ -655,6 +677,7 @@ def _make_yes_no_task_constructor(
 def question_theme(             # noqa: D103
         file: Sequence[pathlib.Path],
         dry_run: bool | None,
+        ground_truth_dump: bool,
         limit: int | None,
         matrix: bool,
         output: pathlib.Path | None,
@@ -669,10 +692,12 @@ def question_theme(             # noqa: D103
             constr=QuestionTheme,
             cls=QuestionTheme,
             input=_do_parse(file, type_, limit),
+            limit=limit,
             themes=themes,
             **kwargs),
         dry_run=dry_run,
         format_input=lambda q: (q.label,),
+        ground_truth_dump=ground_truth_dump,
         matrix=matrix,
         output=output,
         report=report)
@@ -685,18 +710,21 @@ def question_theme(             # noqa: D103
 @opt_dry_run
 @opt_examples
 @opt_ground_truth
+@opt_ground_truth_dump
 @opt_language
 @opt_limit
 @opt_matrix
 @opt_model
 @opt_output
 @opt_report
+@opt_sample
 @opt_seed
 @opt_temperature
 @opt_type
 def question_yes_no(            # noqa: D103
         file: Sequence[pathlib.Path],
         dry_run: bool | None,
+        ground_truth_dump: bool,
         limit: int | None,
         matrix: bool,
         output: pathlib.Path | None,
@@ -710,9 +738,11 @@ def question_yes_no(            # noqa: D103
             constr=QuestionYesNo,
             cls=QuestionYesNo,
             input=_do_parse(file, type_, limit),
+            limit=limit,
             **kwargs),
         dry_run=dry_run,
         format_input=lambda q: (q.label,),
+        ground_truth_dump=ground_truth_dump,
         matrix=matrix,
         output=output,
         report=report)
@@ -721,34 +751,49 @@ def question_yes_no(            # noqa: D103
 def _make_bulk_classification_task(
         constr: Callable[..., BulkClassification[T]],
         cls: type[BulkClassification[T]],
-        input: Iterable[S],
+        input: Iterable[T],
         *args: Any,
         **kwargs: Any
 ) -> BulkClassification[T]:
-    (kwargs['ground_truth'],
-     kwargs['examples']) = _make_ground_truth_and_examples(
+    (input,
+     kwargs['ground_truth'],
+     kwargs['examples']) = _make_input_ground_truth_examples(
          cls.subtask_class,     # pyright: ignore
+         input,
          kwargs.pop('ground_truth'),
          kwargs.pop('examples'),
+         kwargs.pop('sample'),
          kwargs.get('seed', 0))
-    return constr(list(input), *args, **kwargs)
+    limit = kwargs.pop('limit', None)
+    if limit and limit > 0:
+        input = input[:limit]
+    return constr(input, *args, **kwargs)
 
 
-def _make_ground_truth_and_examples(
+def _make_input_ground_truth_examples(
         cls: type[Classification[T]],
+        input: Iterable[T],
         ground_truth: str | None,
         examples_spec: int | Mapping[str, int] | None,
+        sample_spec: int | Mapping[str, int] | None,
         seed: int | None
-) -> tuple[Classification.GroundTruth[T] | None,
+) -> tuple[list[T],
+           Classification.GroundTruth[T] | None,
            Classification.GroundTruth[T] | None]:
+    input = list(input)
     gt: Classification.GroundTruth[T] | None = None
     ex: Classification.GroundTruth[T] | None = None
     if ground_truth:
         gt = _load_ground_truth(cls, ground_truth)
+        if not input and sample_spec:
+            input = sorted(
+                gt.sample(sample_spec, rng=random.Random(seed)))  # type: ignore
         if examples_spec:
             ex = gt.sample(
-                examples_spec, rng=random.Random(seed))
-    return gt, ex
+                examples_spec,
+                rng=random.Random(seed),
+                exclude=input.__contains__)
+    return input, gt, ex
 
 
 def _load_ground_truth(
@@ -786,6 +831,7 @@ def _do_run(
         task: BulkClassification[T],
         dry_run: bool | None = None,
         format_input: Callable[[T], Iterable[str]] | None = None,
+        ground_truth_dump: bool | None = None,
         matrix: bool | None = None,
         output: pathlib.Path | None = None,
         report: bool | None = None
@@ -793,9 +839,15 @@ def _do_run(
     if dry_run:
         assert format_input is not None
         for i, entry in enumerate(task.input, 1):
-            input = '\t'.join(format_input(entry))
+            input: str = '\t'.join(format_input(entry))
             click.echo(f'{i}\t{input}')
-        return
+        raise SystemExit(0)
+    if ground_truth_dump and task.ground_truth:
+        assert format_input is not None
+        for i, (entry, label) in enumerate(task.ground_truth.items(), 1):
+            input = '\t'.join(format_input(entry))
+            click.echo(f'{i}\t{input}\t{label}')
+        raise SystemExit(0)
     results = task.run()
     if output:
         if str(output) == '-':
@@ -807,7 +859,7 @@ def _do_run(
     else:
         click.echo(results.dump())
         if (isinstance(results, BulkClassification.Results)
-                and results.has_ground_truth):
+                and results.output and results.has_ground_truth):
             if report:
                 click.echo()
                 click.echo(results.classification_report(output_dict=False))
