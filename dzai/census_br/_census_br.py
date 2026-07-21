@@ -323,21 +323,18 @@ class CensusBR:
         def _parse(
                 cls,
                 t: list[str]
-        ) -> tuple[tuple[Question, Question], QuestionMatch1.Label]:
+        ) -> tuple[frozenset[Question], QuestionMatch1.Label]:
             Q = CensusBR().Q
-            return (Q(t[0]), Q(t[1])), QuestionMatch1.as_label(t[2])
+            return frozenset((Q(t[0]), Q(t[1]))), QuestionMatch1.as_label(t[2])
 
         @classmethod
         @override
         def _patch(cls, gt: Self, **kwargs: Any) -> Self:
-            gt = gt.extend(
-                ((b, a), l) for (a, b), l in gt.items() if a.text == b.text)
             if kwargs.get('complement', True):
-                from .._task import QuestionMatch
-                it = QuestionMatch._iterate_question_pairs(
+                it = Question.combined_product(
                     CensusBR().questions_by_year.values())
                 return type(gt)(itertools.chain(
-                    (((a, b), 'no') for a, b in it), gt.items()))
+                    ((frozenset((a, b)), 'no') for a, b in it), gt.items()))
             else:
                 return gt
 

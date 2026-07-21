@@ -4,13 +4,12 @@
 from __future__ import annotations
 
 import dataclasses
-import itertools
 import logging
 
 import pandas
 
 from .._model import Question
-from .._typing import Any, Callable, Final, Iterable, Iterator, Self, override
+from .._typing import Any, Callable, Final, Iterator, Self, override
 from .classification import BooleanClassification, BulkClassification
 from .question_theme import QuestionTheme1
 from .question_yes_no import QuestionYesNo1
@@ -19,17 +18,17 @@ _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
 class QuestionMatch1(
-        BooleanClassification[tuple[Question, Question]],
+        BooleanClassification[frozenset[Question]],
         task_name='question-match1'):
     """Question match."""
 
-    class GroundTruth(
-            BooleanClassification.GroundTruth[tuple[Question, Question]]):
+    class GroundTruth(BooleanClassification.GroundTruth[frozenset[Question]]):
 
         @override
         def to_dataframe(self) -> pandas.DataFrame:
             def it() -> Iterator[dict[str, Any]]:
-                for (left, right), label in self.items():
+                for input, label in self.items():
+                    left, right = sorted(input)
                     yield {
                         'left_label': left.label,
                         'right_label': right.label,
@@ -155,12 +154,12 @@ class QuestionMatch1(
 
     def __init__(
             self,
-            input: tuple[Question, Question],
+            input: frozenset[Question],
             theme_test: Callable[..., QuestionTheme1] | None = None,
             yes_no_test: Callable[..., QuestionYesNo1] | None = None,
             **kwargs: Any
     ) -> None:
-        super().__init__(input, **kwargs)
+        super().__init__(frozenset(input), **kwargs)
         if not theme_test:
             self.theme_task_constr = None
         elif callable(theme_test):
@@ -174,22 +173,37 @@ class QuestionMatch1(
         else:
             raise ValueError(f'bad yes-no test: {yes_no_test}')
 
+    @property
+    def left(self) -> Question:
+        """The first input question."""
+        return self.unpack()[0]
+
+    @property
+    def right(self) -> Question:
+        """The second input question."""
+        return self.unpack()[1]
+
+    def unpack(self) -> tuple[Question, Question]:
+        """Unpacks the first and second input questions."""
+        return tuple(sorted(self.input))  # type: ignore
+
     @override
     def _generate_llm_input(self) -> str:
+        left, right = self.unpack()
         return self.prompt_template.format(
-            left_question=self.input[0].to_text(items=False),
-            left_answers=self.input[0].to_text(text=False),
-            right_question=self.input[1].to_text(items=False),
-            right_answers=self.input[1].to_text(text=False),
+            left_question=left.to_text(items=False),
+            left_answers=left.to_text(text=False),
+            right_question=right.to_text(items=False),
+            right_answers=right.to_text(text=False),
             examples=[self._generate_llm_input_format_example(ex)
                       for ex in self.examples])
 
     def _generate_llm_input_format_example(
             self,
-            example: tuple[
-                tuple[Question, Question], BooleanClassification.Label]
+            example: tuple[frozenset[Question], BooleanClassification.Label]
     ) -> dict[str, str]:
-        (left, right), label = example
+        input, label = example
+        left, right = sorted(input)
         return {'left_question': left.to_text(items=False),
                 'left_answers': left.to_text(text=False),
                 'right_question': right.to_text(items=False),
@@ -198,9 +212,10 @@ class QuestionMatch1(
 
     @override
     def _make_results(self, **kwargs: Any) -> BooleanClassification.Results:
+        left, right = self.unpack()
         return super()._make_results(
-            left=self.input[0],
-            right=self.input[1],
+            left=left,
+            right=right,
             theme_test=self.theme_task_constr is not None,
             yes_no_test=self.yes_no_task_constr is not None,
             **kwargs)
@@ -208,7 +223,7 @@ class QuestionMatch1(
     @override
     def _run(self, results: Any) -> Results:
         assert isinstance(results, QuestionMatch1.Results)
-        left, right = self.input
+        left, right = self.unpack()
         try:
             if self.theme_task_constr:
                 theme_left = self.theme_task_constr(left).run()
@@ -250,7 +265,7 @@ class QuestionMatch1(
 
 
 class QuestionMatch(
-        BulkClassification[tuple[Question, Question]],
+        BulkClassification[frozenset[Question]],
         task_name='question-match',
         subtask_class=QuestionMatch1):
     """Question match (bulk)."""
@@ -270,21 +285,3 @@ class QuestionMatch(
             yield 'right_label', results.right.label,
             yield 'left_text', results.left.to_text()
             yield 'right_text', results.right.to_text()
-
-    @classmethod
-    def of_pairwise_combination(
-            cls,
-            input: Iterable[Iterable[Question]],
-            *args: Any,
-            **kwargs: Any
-    ) -> Self:
-        """Creates task from pairwise combination of questions in input."""
-        return cls(list(cls._iterate_question_pairs(input)), *args, **kwargs)
-
-    @classmethod
-    def _iterate_question_pairs(
-            cls,
-            input: Iterable[Iterable[Question]]
-    ) -> Iterator[tuple[Question, Question]]:
-        for x, y in itertools.combinations(input, 2):
-            yield from itertools.product(x, y)

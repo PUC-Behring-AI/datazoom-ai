@@ -14,35 +14,38 @@ class Test(unittest.TestCase):
     def test_run(self) -> None:
         census = CensusBR()
         examples = [
-            ((census.Q('1970.d10'), census.Q('1991.2.25')), 'no'),
-            ((census.Q('1991.2.8'), census.Q('2022.3.01')), 'yes')]
+            (frozenset((census.Q('1970.d10'), census.Q('1991.2.25'))), 'no'),
+            (frozenset((census.Q('1991.2.8'), census.Q('2022.3.01'))), 'yes')]
         q1 = census.Q('1991.2.8')
         q2 = census.Q('2022.3.02')
         q3 = census.Q('1970.d10')
         q4 = census.Q('2022.3.01')
         task = QuestionMatch(
-            [(q1, q2), (q1, q3), (q1, q4)],
+            list(map(frozenset, [(q1, q2), (q1, q3), (q1, q4)])),
             ground_truth=[
-                ((q1, q2), 'yes'),
-                ((q1, q3), 'no'),
-                ((q1, q4), 'yes'),
+                (frozenset((q1, q2)), 'yes'),
+                (frozenset((q1, q3)), 'no'),
+                (frozenset((q1, q4)), 'yes'),
             ],
             examples=examples,
             temperature=0.,
             seed=0)
-        self.assertEqual(task.input, [(q1, q2), (q1, q3), (q1, q4)])
+        self.assertEqual(task.input, [
+            frozenset((q1, q2)),
+            frozenset((q1, q3)),
+            frozenset((q1, q4))])
         self.assertFalse(task.cache)
         self.assertIsNone(task.cache_dir)
         self.assertIsNotNone(task.ground_truth)
         gt = task.ground_truth
         assert gt is not None
-        self.assertEqual(gt[(q1, q2)], 'yes')
-        self.assertEqual(gt[(q2, q1)], 'yes')
-        self.assertEqual(gt[(q1, q3)], 'no')
-        self.assertEqual(gt[(q3, q1)], 'no')
-        self.assertEqual(gt[(q1, q4)], 'yes')
-        self.assertEqual(gt[(q4, q1)], 'yes')
-        self.assertRaises(KeyError, gt.__getitem__, (q2, q3))
+        self.assertEqual(gt[frozenset((q1, q2))], 'yes')
+        self.assertEqual(gt[frozenset((q2, q1))], 'yes')
+        self.assertEqual(gt[frozenset((q1, q3))], 'no')
+        self.assertEqual(gt[frozenset((q3, q1))], 'no')
+        self.assertEqual(gt[frozenset((q1, q4))], 'yes')
+        self.assertEqual(gt[frozenset((q4, q1))], 'yes')
+        self.assertRaises(KeyError, gt.__getitem__, frozenset((q2, q3)))
         self.assertIsNone(task.ground_truth_fallback_label)
 
         res = task.run()

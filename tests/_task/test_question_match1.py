@@ -14,7 +14,7 @@ class Test(unittest.TestCase):
     def test_run(self) -> None:
         census = CensusBR()
         task = QuestionMatch1(
-            (census.Q('1991.2.8'), census.Q('2022.3.01')),
+            frozenset((census.Q('1991.2.8'), census.Q('2022.3.01'))),
             examples=None,
             language='pt',
             true_label='yes',

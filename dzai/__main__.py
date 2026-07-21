@@ -568,12 +568,14 @@ def _make_question_match_task_constructor(
 @opt_dry_run
 @opt_examples
 @opt_ground_truth
+@opt_ground_truth_dump
 @opt_language
 @opt_limit
 @opt_matrix
 @opt_model
 @opt_output
 @opt_report
+@opt_sample
 @opt_seed
 @opt_temperature
 @opt_theme_examples
@@ -586,6 +588,7 @@ def _make_question_match_task_constructor(
 def question_match(        # noqa: D103
         file: Sequence[pathlib.Path],
         dry_run: bool,
+        ground_truth_dump: bool,
         limit: int | None,
         matrix: bool,
         output: pathlib.Path | None,
@@ -600,13 +603,13 @@ def question_match(        # noqa: D103
         **kwargs: Any
 ) -> None:
     from ._task import QuestionMatch
-    input = map(functools.partial(
-        _do_parse, type_=type_, limit=limit), ((f,) for f in file))
+    input = map(frozenset, Question.combined_product(map(functools.partial(
+        _do_parse, type_=type_, limit=limit), ((f,) for f in file))))
     _do_run(
         task=_make_bulk_classification_task(
-            constr=QuestionMatch.of_pairwise_combination,
+            constr=QuestionMatch,
             cls=QuestionMatch,
-            input=input,        # pyright: ignore
+            input=input,
             theme_test=(_make_theme_task_constructor(
                 theme_test,
                 theme_examples=theme_examples,
@@ -618,7 +621,8 @@ def question_match(        # noqa: D103
                 **kwargs) if yes_no_test else None),
             **kwargs),
         dry_run=dry_run,
-        format_input=lambda t: (t[0].label, t[1].label),
+        ground_truth_dump=ground_truth_dump,
+        format_input=lambda t: (sorted(t)[0].label, sorted(t)[1].label),
         matrix=matrix,
         output=output,
         report=report)
