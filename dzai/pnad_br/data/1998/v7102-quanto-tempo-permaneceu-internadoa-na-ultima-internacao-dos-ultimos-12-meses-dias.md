@@ -1,3 +1,33 @@
 # Variable 1998.V7102. Quanto tempo permaneceu internado(a) na última internação dos últimos 12 meses? DIAS
-* (00 a 29) Ignorado
+* (0) 0 Ignorado
+* (1) 1 Ignorado
+* (2) 2 Ignorado
+* (3) 3 Ignorado
+* (4) 4 Ignorado
+* (5) 5 Ignorado
+* (6) 6 Ignorado
+* (7) 7 Ignorado
+* (8) 8 Ignorado
+* (9) 9 Ignorado
+* (10) 10 Ignorado
+* (11) 11 Ignorado
+* (12) 12 Ignorado
+* (13) 13 Ignorado
+* (14) 14 Ignorado
+* (15) 15 Ignorado
+* (16) 16 Ignorado
+* (17) 17 Ignorado
+* (18) 18 Ignorado
+* (19) 19 Ignorado
+* (20) 20 Ignorado
+* (21) 21 Ignorado
+* (22) 22 Ignorado
+* (23) 23 Ignorado
+* (24) 24 Ignorado
+* (25) 25 Ignorado
+* (26) 26 Ignorado
+* (27) 27 Ignorado
+* (28) 28 Ignorado
+* (29) 29 Ignorado
 * (99) Não aplicável
+

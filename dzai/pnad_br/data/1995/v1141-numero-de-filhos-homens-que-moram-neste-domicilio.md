@@ -1,4 +1,35 @@
 # Variable 1995.V1141. Número de filhos – Homens que moram neste domicílio
-* (00 a 30) Filhos
+* (0) 0 Filhos
+* (1) 1 Filhos
+* (2) 2 Filhos
+* (3) 3 Filhos
+* (4) 4 Filhos
+* (5) 5 Filhos
+* (6) 6 Filhos
+* (7) 7 Filhos
+* (8) 8 Filhos
+* (9) 9 Filhos
+* (10) 10 Filhos
+* (11) 11 Filhos
+* (12) 12 Filhos
+* (13) 13 Filhos
+* (14) 14 Filhos
+* (15) 15 Filhos
+* (16) 16 Filhos
+* (17) 17 Filhos
+* (18) 18 Filhos
+* (19) 19 Filhos
+* (20) 20 Filhos
+* (21) 21 Filhos
+* (22) 22 Filhos
+* (23) 23 Filhos
+* (24) 24 Filhos
+* (25) 25 Filhos
+* (26) 26 Filhos
+* (27) 27 Filhos
+* (28) 28 Filhos
+* (29) 29 Filhos
+* (30) 30 Filhos
 * (99) Não informado
 * (-1) Não aplicável
+
