@@ -13,7 +13,16 @@ from collections.abc import (
     Sequence,
     Set,
 )
-from typing import ClassVar, Final, Generic, Literal, NewType, TypeAlias, cast
+from typing import (
+    ClassVar,
+    Final,
+    Generic,
+    Literal,
+    NewType,
+    TypeAlias,
+    Union,
+    cast,
+)
 
 from typing_extensions import (
     Any,
@@ -42,6 +51,7 @@ __all__ = (
     'TypeAlias',
     'TypeVar',
     'TypedDict',
+    'Union',
     'cast',
     'override',
 )

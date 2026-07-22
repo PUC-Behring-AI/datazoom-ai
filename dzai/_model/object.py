@@ -20,17 +20,13 @@ class Object:
         """Coerces value to object."""
         if isinstance(value, cls):
             return value
-        elif isinstance(value, dict):
-            return cls.of_dict(value)
-        elif isinstance(value, str):
-            return cls.of_json(value)
         else:
             raise TypeError(f'bad {cls.__name__}: {value}')
 
     @abc.abstractmethod
     def digest(self) -> str:
         """Computes digest identifier for object."""
-        raise NotImplementedError
+        raise NotImplementedError  # pragma: nocover
 
     @classmethod
     def _hexdigest(cls, arg: Any, *args: Any) -> str:
@@ -43,12 +39,12 @@ class Object:
     @abc.abstractmethod
     def of_dict(cls, t: dict[str, Any]) -> Self:
         """Converts dictionary to object."""
-        raise NotImplementedError
+        raise NotImplementedError  # pragma: nocover
 
     @abc.abstractmethod
     def to_dict(self) -> dict[str, Any]:
         """Converts object to dictionary."""
-        raise NotImplementedError
+        raise NotImplementedError  # pragma: nocover
 
     @classmethod
     def of_json(cls, s: str, /, **kwargs: Any) -> Self:

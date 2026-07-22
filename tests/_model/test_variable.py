@@ -31,14 +31,6 @@ class Test(unittest.TestCase):
         self.assertEqual(
             Variable.check(Variable('a', 'b')),
             Variable('a', 'b'))
-        # dict
-        self.assertEqual(
-            Variable.check({
-                'label': 'a',
-                'text': 'b',
-                'comments': ['c'],
-                'metadata': {'u': 1, 'v': 2}}),
-            Variable('a', 'b', ['c']))
 
     def test_digest(self) -> None:
         v1 = Variable(

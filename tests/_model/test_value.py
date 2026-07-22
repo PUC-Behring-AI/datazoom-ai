@@ -34,14 +34,6 @@ class Test(unittest.TestCase):
         self.assertEqual(
             Variable.Value.check(Variable.Value('a', 'b')),
             Variable.Value('a', 'b'))
-        # dict
-        self.assertEqual(
-            Variable.Value.check({
-                'label': 'a',
-                'text': 'b',
-                'comments': ['c'],
-                'metadata': {'u': 1, 'v': 2}}),
-            Variable.Value('a', 'b', ['c']))
 
     def test_of_dict(self) -> None:
         self.assertRaises(KeyError, Variable.Value.of_dict, {})

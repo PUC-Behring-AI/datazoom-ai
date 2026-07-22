@@ -14,6 +14,12 @@ with open('tests/data/census.md', encoding='utf-8') as fp:
 
 class Test(unittest.TestCase):
 
+    def test_check(self) -> None:
+        self.assertRaises(TypeError, Question.check, 0)
+        self.assertEqual(
+            Question.check(Question('a', 'b')),
+            Question('a', 'b'))
+
     def test__init__(self) -> None:
         q = Question('x', 'xyz')
         self.assertEqual(q.label, 'x')
@@ -84,27 +90,6 @@ class Test(unittest.TestCase):
             comments=['xyz'])
         self.assertEqual(q1.digest(), q2.digest())
         self.assertNotEqual(q1.digest(), q3.digest())
-
-    def test_check(self) -> None:
-        self.assertRaises(TypeError, Question.check, 0)
-        self.assertEqual(
-            Question.check(Question('a', 'b')),
-            Question('a', 'b'))
-        # dict
-        self.assertEqual(
-            Question.check({
-                'label': 'a',
-                'text': 'b',
-                'comments': ['c'],
-                'items': [{'label': 'd', 'text': 'e'}]}),
-            Question('a', 'b', ['c'], {}, [Question.Answer('d', 'e')]))
-        # json
-        self.assertEqual(
-            Question.check(
-                '{"label": "a", "text": "b",'
-                ' "comment": ["c"], "items": '
-                '[{"label": "d", "text": "e"}]}'),
-            Question('a', 'b', ['c'], {}, [Question.Answer('d', 'e')]))
 
     def test_of_dict(self) -> None:
         self.assertRaises(KeyError, Question.of_dict, {})

@@ -256,12 +256,22 @@ class Itemization(_MD_Object):
         assert self._item_class is not None
         items = self.items
         self.items = ()
-        for item in items:
-            self._add_item(self._item_class.check(item))
+        for entry in items:
+            if isinstance(entry, dict):
+                item: Itemization.Item = self._item_class.of_dict(entry)
+            else:
+                item = self._item_class.check(entry)
+            self._add_item(item)
 
     @classmethod
     @override
     def of_dict(cls, t: dict[str, Any]) -> Self:
+        type_ = t.get('type', cls.__name__)
+        if type_ != cls.__name__:
+            for constr in cls._itemization_classes:
+                if constr.__name__ == type_:
+                    return cast(Self, constr.of_dict(t))  # reroute
+            raise ValueError(f'bad type: {type_}')
         obj = super().of_dict(t)
 
         def it() -> Iterator[Itemization.Item]:

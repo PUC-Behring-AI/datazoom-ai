@@ -3,34 +3,70 @@
 
 from __future__ import annotations
 
-# import dataclasses
+import dataclasses
 
-# from .._typing import Any, Self, Set
-# from .question import Question
+from .._typing import (
+    Any,
+    Iterable,
+    Iterator,
+    Self,
+    Set,
+    TypeAlias,
+    Union,
+    override,
+)
+from .object import Object
+from .question import Question
+
+TCollection: TypeAlias = Union['Collection', Iterable[Question]]
 
 
-# @dataclasses.dataclass(order=True)
-# class QuestionSet(Set[Question]):
-#     """Question set."""
+@dataclasses.dataclass(order=True, unsafe_hash=True)
+class Collection(Object):
+    """Question collection."""
 
-#     #: The underlying question set.
-#     data: set[Question]
+    @classmethod
+    def check(cls, value: Any) -> Self:
+        if isinstance(value, cls):
+            return value
+        else:
+            try:
+                return cls(value)
+            except (TypeError, ValueError) as err:
+                raise TypeError(f'bad {cls.__name__}: {value}') from err
 
-#     @classmethod
-#     def check(cls, value: Any) -> Self:
-#         """Coerces value to question set."""
-#         if isinstance(value, cls):
-#             return value
-#         else:
-#             return cls(map(Question.check, value))
+    #: The underlying set.
+    data: Set[Question] =\
+        dataclasses.field(default_factory=frozenset)
 
-#     @classmethod
-#     def of_dict(cls, t: dict[str, Any]) -> Self:
-#         """Converts dictionary to question set."""
-#         return cls(data=t['data'])
+    # Attached metadata.
+    metadata: dict[str, Any] =\
+        dataclasses.field(default_factory=dict, compare=False)
 
-#     def to_dict(self) -> dict[str, Any]:
-#         """Converts question set to dictionary."""
-#         return {
-#             'type': type(self).__name__,
-#             'data': sorted(self.data)}
+    def __post_init__(self) -> None:
+        self.data = frozenset(map(Question.check, self.data))
+
+    def __len__(self) -> int:
+        return len(self.data)
+
+    def __iter__(self) -> Iterator[Question]:
+        return iter(self.data)
+
+    @override
+    def digest(self) -> str:
+        return self._hexdigest(
+            type(self).__name__, *(q.digest() for q in sorted(self.data)))
+
+    @classmethod
+    @override
+    def of_dict(cls, t: dict[str, Any]) -> Self:
+        return cls(
+            data=set(map(Question.of_dict, t['data'])),
+            metadata=t.get('metadata', {}))
+
+    @override
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            'type': type(self).__name__,
+            'data': [q.to_dict() for q in self.data],
+            'metadata': self.metadata}

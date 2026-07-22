@@ -45,14 +45,6 @@ class Test(unittest.TestCase):
         self.assertEqual(
             Question.Answer.check(Question.Answer('a', 'b')),
             Question.Answer('a', 'b'))
-        # dict
-        self.assertEqual(
-            Question.Answer.check({
-                'label': 'a',
-                'text': 'b',
-                'comments': ['c'],
-                'metadata': {'u': 1, 'v': 2}}),
-            Question.Answer('a', 'b', ['c']))
 
     def test_full_label(self) -> None:
         a = Question.Answer('abc', 'def', ['x', 'y'], {'u': 0})

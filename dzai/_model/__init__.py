@@ -3,10 +3,12 @@
 
 from __future__ import annotations
 
+from .collection import Collection
 from .itemization import Itemization
 from .question import Question, Variable
 
 __all__ = (
+    'Collection',
     'Itemization',
     'Question',
     'Variable',
