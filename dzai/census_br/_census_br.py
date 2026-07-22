@@ -14,7 +14,7 @@ import re
 
 import pandas
 
-from .._model import Itemization, Question, Variable
+from .._model import Collection, Itemization, Question, Variable
 from .._task import (
     AnswerMatch1,
     QuestionMatch1,
@@ -302,7 +302,7 @@ class CensusBR:
             gt = gt.extend(
                 ((b, a), l) for (a, b), l in gt.items() if a.text == b.text)
             if kwargs.get('complement', True):
-                it = Question.combined_answer_product(
+                it = Collection.combined_answer_product(
                     CensusBR().questions_by_year.values(), include_swap=True)
                 return type(gt)(itertools.chain(
                     (((a, b), 'no') for a, b in it if (a, b) not in gt),
@@ -330,7 +330,7 @@ class CensusBR:
         @override
         def _patch(cls, gt: Self, **kwargs: Any) -> Self:
             if kwargs.get('complement', True):
-                it = Question.combined_product(
+                it = Collection.combined_product(
                     CensusBR().questions_by_year.values())
                 return type(gt)(itertools.chain(
                     ((frozenset((a, b)), 'no') for a, b in it), gt.items()))

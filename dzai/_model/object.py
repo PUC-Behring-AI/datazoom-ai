@@ -5,13 +5,15 @@ from __future__ import annotations
 
 import abc
 import dataclasses
+import functools
 import itertools
 import json
 
 from .._typing import Any, Self
 
 
-@dataclasses.dataclass(order=True)
+@functools.total_ordering
+@dataclasses.dataclass(unsafe_hash=True)
 class Object:
     """Base class for model objects."""
 
@@ -22,6 +24,10 @@ class Object:
             return value
         else:
             raise TypeError(f'bad {cls.__name__}: {value}')
+
+    @abc.abstractmethod
+    def __lt__(self, other: Any) -> bool:
+        raise NotImplementedError  # pragma: nocover
 
     @abc.abstractmethod
     def digest(self) -> str:

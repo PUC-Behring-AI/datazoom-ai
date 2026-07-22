@@ -12,7 +12,6 @@ import typing
 from .._typing import (
     Any,
     Callable,
-    Iterable,
     Iterator,
     Self,
     Sequence,
@@ -25,7 +24,7 @@ from .object import Object
 _MD_Tree: TypeAlias = str | dict[str, Any] | list[dict[str, Any]]
 
 
-@dataclasses.dataclass(order=True)
+@dataclasses.dataclass(unsafe_hash=True)
 class _MD_Object(Object):
     """Base class for markdown objects."""
 
@@ -43,14 +42,14 @@ class _MD_Object(Object):
     metadata: dict[str, Any] =\
         dataclasses.field(default_factory=dict, compare=False)
 
-    @classmethod
-    def combined_product(
-            cls,
-            collections: Iterable[Iterable[Self]]
-    ) -> Iterator[tuple[Self, Self]]:
-        """Computes the combined product of collections."""
-        for x, y in itertools.combinations(collections, 2):
-            yield from itertools.product(x, y)
+    @override
+    def __lt__(self, other: Any) -> bool:
+        if not isinstance(other, type(self)):
+            return NotImplemented
+        elif type(self) is type(other):
+            return (self.label, self.text) < (other.label, other.text)
+        else:
+            return not issubclass(type(self), type(other))
 
     @override
     def digest(self) -> str:
@@ -174,11 +173,11 @@ class _MD_Object(Object):
         return self.text
 
 
-@dataclasses.dataclass(order=True, unsafe_hash=True)
+@dataclasses.dataclass(unsafe_hash=True)
 class Itemization(_MD_Object):
     """Itemization object."""
 
-    @dataclasses.dataclass(order=True, unsafe_hash=True)
+    @dataclasses.dataclass
     class Item(_MD_Object):
         """Item in an itemization."""
 
@@ -243,12 +242,6 @@ class Itemization(_MD_Object):
         cls._item_class = getattr(cls, item_class)
         cls._md_re_heading = re.compile(rf'{cls.__name__}\s+(\S+)\.(.*)')
 
-    def _add_item(self, item: Item) -> None:
-        assert self._item_class is not None
-        assert isinstance(item, self._item_class)
-        item.parent = self
-        self.items = tuple(itertools.chain(self.items, (item,)))
-
     #: Itemization items (children).
     items: Sequence[Item] = dataclasses.field(default_factory=tuple)
 
@@ -257,11 +250,21 @@ class Itemization(_MD_Object):
         items = self.items
         self.items = ()
         for entry in items:
+            item: Itemization.Item
             if isinstance(entry, dict):
-                item: Itemization.Item = self._item_class.of_dict(entry)
+                item = self._item_class.of_dict(entry)
             else:
                 item = self._item_class.check(entry)
             self._add_item(item)
+
+    def _add_item(self, item: Item) -> None:
+        assert self._item_class is not None
+        assert isinstance(item, self._item_class)
+        item.parent = self
+        self.items = tuple(itertools.chain(self.items, (item,)))
+
+    def __getitem__(self, key: int) -> Item:
+        return self.items[key]
 
     @classmethod
     @override

@@ -4,13 +4,14 @@
 from __future__ import annotations
 
 import dataclasses
+import itertools
 
 from .._typing import (
     Any,
     Iterable,
     Iterator,
     Self,
-    Set,
+    Sequence,
     TypeAlias,
     Union,
     override,
@@ -21,7 +22,7 @@ from .question import Question
 TCollection: TypeAlias = Union['Collection', Iterable[Question]]
 
 
-@dataclasses.dataclass(order=True, unsafe_hash=True)
+@dataclasses.dataclass
 class Collection(Object):
     """Question collection."""
 
@@ -35,22 +36,53 @@ class Collection(Object):
             except (TypeError, ValueError) as err:
                 raise TypeError(f'bad {cls.__name__}: {value}') from err
 
+    @classmethod
+    def combined_product(
+            cls,
+            collections: Iterable[TCollection]
+    ) -> Iterator[tuple[Question, Question]]:
+        """Computes the combined product of collections."""
+        for x, y in itertools.combinations(collections, 2):
+            yield from itertools.product(x, y)
+
+    @classmethod
+    def combined_answer_product(
+            cls,
+            collections: Iterable[TCollection],
+            include_swap: bool = False
+    ) -> Iterator[tuple[Question.Answer, Question.Answer]]:
+        """Computes the combined answer product of collections."""
+        for x, y in cls.combined_product(collections):
+            for a, b in itertools.product(x.answers, y.answers):
+                yield a, b
+                if include_swap:
+                    yield b, a
+
     #: The underlying set.
-    data: Set[Question] =\
-        dataclasses.field(default_factory=frozenset)
+    data: Sequence[Question] =\
+        dataclasses.field(default_factory=list)
 
     # Attached metadata.
     metadata: dict[str, Any] =\
         dataclasses.field(default_factory=dict, compare=False)
 
     def __post_init__(self) -> None:
-        self.data = frozenset(map(Question.check, self.data))
+        self.data = sorted(set(map(Question.check, self.data)))
 
     def __len__(self) -> int:
         return len(self.data)
 
     def __iter__(self) -> Iterator[Question]:
         return iter(self.data)
+
+    @override
+    def __lt__(self, other: Any) -> bool:
+        if not isinstance(other, type(self)):
+            return NotImplemented  # pragma: nocover
+        elif type(self) is type(other):
+            return self.data < other.data  # type: ignore
+        else:
+            return not issubclass(type(self), type(other))
 
     @override
     def digest(self) -> str:
@@ -61,7 +93,7 @@ class Collection(Object):
     @override
     def of_dict(cls, t: dict[str, Any]) -> Self:
         return cls(
-            data=set(map(Question.of_dict, t['data'])),
+            data=map(Question.of_dict, t['data']),  # type: ignore
             metadata=t.get('metadata', {}))
 
     @override

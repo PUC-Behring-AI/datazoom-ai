@@ -17,7 +17,7 @@ import click
 import tabulate
 
 from . import __description__, __version__
-from ._model import Itemization, Question, Variable
+from ._model import Collection, Itemization, Question, Variable
 from ._task import QuestionMatch1, QuestionTheme1, QuestionYesNo1, Task
 from ._task.classification import BulkClassification, Classification
 from ._typing import (
@@ -520,7 +520,7 @@ def answer_match(               # noqa: D103
         **kwargs: Any
 ) -> None:
     from ._task import AnswerMatch
-    input = Question.combined_answer_product(
+    input = Collection.combined_answer_product(
         map(functools.partial(
             _do_parse, type_=type_, limit=limit), ((f,) for f in file)),
         include_swap=True)
@@ -609,7 +609,7 @@ def question_match(        # noqa: D103
         **kwargs: Any
 ) -> None:
     from ._task import QuestionMatch
-    input = map(frozenset, Question.combined_product(map(functools.partial(
+    input = map(frozenset, Collection.combined_product(map(functools.partial(
         _do_parse, type_=type_, limit=limit), ((f,) for f in file))))
     _do_run(
         task=_make_bulk_classification_task(
