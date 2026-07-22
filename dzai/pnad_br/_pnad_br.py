@@ -37,7 +37,7 @@ with importlib.resources.path('dzai.pnad_br', '') as dir:
 
 
 @dataclasses.dataclass(kw_only=True)
-class PNAD_BR:                  # noqa: N801
+class PNAD_BR:
     """The PNAD BR dataset."""
 
     #: Singleton instance.

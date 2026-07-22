@@ -5,27 +5,181 @@ from __future__ import annotations
 
 import dataclasses
 import itertools
+import pathlib
 import re
 import typing
 
 from .._typing import (
     Any,
     Callable,
+    Iterable,
     Iterator,
     Self,
     Sequence,
+    TypeAlias,
     cast,
     override,
 )
 from .object import Object
 
+_MD_Tree: TypeAlias = str | dict[str, Any] | list[dict[str, Any]]
+
+
+@dataclasses.dataclass(order=True)
+class _MD_Object(Object):
+    """Base class for markdown objects."""
+
+    #: Object label.
+    label: str
+
+    #: Object text.
+    text: str
+
+    #: Attached comments.
+    comments: list[str] =\
+        dataclasses.field(default_factory=list, compare=False)
+
+    #: Attached metadata.
+    metadata: dict[str, Any] =\
+        dataclasses.field(default_factory=dict, compare=False)
+
+    @classmethod
+    def combined_product(
+            cls,
+            collections: Iterable[Iterable[Self]]
+    ) -> Iterator[tuple[Self, Self]]:
+        """Computes the combined product of collections."""
+        for x, y in itertools.combinations(collections, 2):
+            yield from itertools.product(x, y)
+
+    @override
+    def digest(self) -> str:
+        return self._hexdigest(type(self).__name__, self.label, self.text)
+
+    @classmethod
+    @override
+    def of_dict(cls, t: dict[str, Any]) -> Self:
+        return cls(
+            label=t['label'],
+            text=t['text'],
+            comments=t.get('comments', []),
+            metadata=t.get('metadata', {}))
+
+    @override
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            'type': type(self).__name__,
+            'label': self.label,
+            'text': self.text,
+            'comments': self.comments,
+            'metadata': self.metadata}
+
+    @dataclasses.dataclass
+    class _Markdown:
+        """Markdown tree."""
+
+        #: The underlying tree.
+        tree: _MD_Tree
+
+        @classmethod
+        def parse(cls, text: str) -> Self:
+            import mistune as mt
+            return cls(mt.create_markdown(
+                renderer=None, plugins=['footnotes'])(text))
+
+        @property
+        def footnotes(self) -> _MD_Tree:
+            if (isinstance(self.tree, list) and
+                self.tree[-1]['type'] == 'footnotes'):
+                return cast(_MD_Tree, self.tree[-1]['children'])
+            return []
+
+        def dfs(
+                self,
+                tree: _MD_Tree | None = None
+        ) -> Iterator[dict[str, Any]]:
+            tree = tree if tree is not None else self.tree
+            assert tree is not None
+            if isinstance(tree, list):
+                for t in tree:
+                    if 'children' in t:
+                        yield from self.dfs(t['children'])
+                    else:
+                        yield t
+            elif isinstance(tree, dict):
+                yield from self.dfs([tree])
+
+        def raw(self, tree: _MD_Tree | None = None) -> Iterator[str]:
+            return (t['raw'] for t in self.dfs(tree)
+                    if 'type' in t and t['type'] == 'text' and 'raw' in t)
+
+        def resolve_footnote(self, key: _MD_Tree) -> _MD_Tree:
+            try:
+                if isinstance(key, dict):
+                    key = key['raw']
+                for t in self.footnotes:
+                    if isinstance(t, dict) and t['attrs']['key'] == key:
+                        return t
+            except BaseException:  # noqa
+                pass
+            return ''
+
+        def resolve_footnotes(self, tree: _MD_Tree) -> _MD_Tree:
+            if isinstance(tree, str):
+                return tree
+            else:
+                return [
+                    self.resolve_footnote(t)  # type: ignore
+                    for t in self.dfs(tree)
+                    if 'type' in t and t['type'] == 'footnote_ref']
+
+        def resolve_footnotes_raw(self, tree: _MD_Tree) -> Iterator[str]:
+            return self.raw(self.resolve_footnotes(tree))
+
+    @classmethod
+    def _of_markdown(cls, md: _Markdown) -> Iterator[Self]:
+        raise NotImplementedError  # pragma: nocover
+
+    @classmethod
+    def of_markdown(cls, text: str) -> Iterator[Self]:
+        """Loads objects from Markdown string."""
+        yield from cls._of_markdown(cls._Markdown.parse(text))
+
+    @classmethod
+    def of_markdown_file(cls, path: pathlib.Path | str) -> Iterator[Self]:
+        """Loads objects from Markdown file."""
+        with open(path, 'r', encoding='utf-8') as fp:
+            try:
+                for obj in cls.of_markdown(fp.read()):
+                    obj.metadata['file'] = str(path)
+                    yield obj
+            except ValueError as err:
+                raise ValueError(f'{path}: {err.args[0]}')
+
+    @classmethod
+    def of_markdown_dir(cls, path: pathlib.Path | str) -> Iterator[Self]:
+        """Loads objects from Markdown files in directory."""
+        yield from itertools.chain(*map(
+            cls.of_markdown_file, sorted(pathlib.Path(path).rglob('*.md'))))
+
+    def to_markdown(self, quoted: bool = False, heading: int = 1) -> str:
+        """Converts object to Markdown string."""
+        raise NotImplementedError  # pragma: nocover
+
+    def _repr_markdown_(self) -> str:
+        return self.to_markdown(quoted=False, heading=0)
+
+    def to_text(self) -> str:
+        """Converts object to plain text string."""
+        return self.text
+
 
 @dataclasses.dataclass(order=True, unsafe_hash=True)
-class Itemization(Object):
+class Itemization(_MD_Object):
     """Itemization object."""
 
     @dataclasses.dataclass(order=True, unsafe_hash=True)
-    class Item(Object):
+    class Item(_MD_Object):
         """Item in an itemization."""
 
         @classmethod
@@ -180,7 +334,7 @@ class Itemization(Object):
 
     @classmethod
     @override
-    def _of_markdown(cls, md: Object._Markdown) -> Iterator[Self]:
+    def _of_markdown(cls, md: _MD_Object._Markdown) -> Iterator[Self]:
         assert isinstance(md.tree, list)
         seen: list[tuple[int, type[Itemization], str]] = []  # seen sections
         it = iter(md.tree)

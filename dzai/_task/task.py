@@ -71,8 +71,8 @@ class Task(Generic[TInput, TOutput]):
 
         @classmethod
         def _hexdigest(cls, arg: Any, *args: Any) -> str:
-            from .._model import Object
-            return Object._hexdigest(arg, *args)
+            from .._model import Question
+            return Question._hexdigest(arg, *args)
 
         def digest(self) -> str:
             """Computes digest identifier for results."""
