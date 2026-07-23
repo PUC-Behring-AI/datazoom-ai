@@ -89,6 +89,7 @@ class Test(unittest.TestCase):
             Variable('b', 'b'),
             Question('c', 'c'),
             Variable('d', 'd')])
+        self.assertEqual(len(x), 6)
         self.assertEqual(
             x.questions,
             Collection([
@@ -194,6 +195,90 @@ class Test(unittest.TestCase):
         v = Variable('v', 'vv')
         x = Collection([a, v, b, v], metadata={'x': 1})
         self.assertEqual(x.to_json(), json.dumps(x.to_dict()))
+
+    def test_Q(self) -> None:   # noqa: N802
+        a, b, c = Question('a', 'a'), Variable('b', 'b'), Question('c', 'c')
+        x = Collection([a, b, c])
+        self.assertEqual(x.Q('a'), a)
+        self.assertRaises(KeyError, x.Q, 'b')
+        self.assertEqual(x.Q('c'), c)
+        self.assertRaises(KeyError, x.Q, 'z')
+
+    def test_Qs(self) -> None:  # noqa: N802
+        a, b, c = Question('a', 'a'), Variable('b', 'b'), Question('c', 'c')
+        x = Collection([a, b, c])
+        self.assertEqual(list(x.Qs('a', 'c')), [a, c])
+        self.assertRaises(KeyError, list, x.Qs('b'))
+        self.assertRaises(KeyError, list, x.Qs('z'))
+
+    def test_A(self) -> None:   # noqa: N802
+        a, b, c = (
+            Question('a', 'a', [
+                Question.Answer('a1', 'a1'),
+                Question.Answer('a2', 'a2')]),
+            Variable('b', 'b', [Variable.Value('b1', 'b1')]),
+            Question('c', 'c', [Question.Answer('c1', 'c1')]))
+        x = Collection([a, b, c])
+        self.assertEqual(x.A('a(a2)'), a[1])
+        self.assertRaises(KeyError, x.A, 'b(b1)')
+        self.assertEqual(x.A('c(c1)'), c[0])
+        self.assertRaises(KeyError, x.A, 'z(z0)')
+        self.assertRaises(ValueError, x.A, 'z')
+
+    def test_As(self) -> None:  # noqa: N802
+        a, b, c = (
+            Question('a', 'a', [
+                Question.Answer('a1', 'a1'),
+                Question.Answer('a2', 'a2')]),
+            Variable('b', 'b', [Variable.Value('b1', 'b1')]),
+            Question('c', 'c', [Question.Answer('c1', 'c1')]))
+        x = Collection([a, b, c])
+        self.assertEqual(list(x.As('a(a2)', 'c(c1)')), [a[1], c[0]])
+        self.assertRaises(KeyError, list, x.As('b(b1)'))
+        self.assertRaises(KeyError, list, x.As('z(z0)'))
+        self.assertRaises(ValueError, list, x.As('z'))
+
+    def test_V(self) -> None:   # noqa: N802
+        a, b, c = Variable('a', 'a'), Question('b', 'b'), Variable('c', 'c')
+        x = Collection([a, b, c])
+        self.assertEqual(x.V('a'), a)
+        self.assertRaises(KeyError, x.V, 'b')
+        self.assertEqual(x.V('c'), c)
+        self.assertRaises(KeyError, x.V, 'z')
+
+    def test_Vs(self) -> None:  # noqa: N802
+        a, b, c = Variable('a', 'a'), Question('b', 'b'), Variable('c', 'c')
+        x = Collection([a, b, c])
+        self.assertEqual(list(x.Vs('a', 'c')), [a, c])
+        self.assertRaises(KeyError, list, x.Vs('b'))
+        self.assertRaises(KeyError, list, x.Vs('z'))
+
+    def test_W(self) -> None:   # noqa: N802
+        a, b, c = (
+            Variable('a', 'a', [
+                Variable.Value('a1', 'a1'),
+                Variable.Value('a2', 'a2')]),
+            Question('b', 'b', [Question.Answer('b1', 'b1')]),
+            Variable('c', 'c', [Variable.Value('c1', 'c1')]))
+        x = Collection([a, b, c])
+        self.assertEqual(x.W('a(a2)'), a[1])
+        self.assertRaises(KeyError, x.W, 'b(b1)')
+        self.assertEqual(x.W('c(c1)'), c[0])
+        self.assertRaises(KeyError, x.W, 'z(z0)')
+        self.assertRaises(ValueError, x.W, 'z')
+
+    def test_Ws(self) -> None:  # noqa: N802
+        a, b, c = (
+            Variable('a', 'a', [
+                Variable.Value('a1', 'a1'),
+                Variable.Value('a2', 'a2')]),
+            Question('b', 'b', [Question.Answer('b1', 'b1')]),
+            Variable('c', 'c', [Variable.Value('c1', 'c1')]))
+        x = Collection([a, b, c])
+        self.assertEqual(list(x.Ws('a(a2)', 'c(c1)')), [a[1], c[0]])
+        self.assertRaises(KeyError, list, x.Ws('b(b1)'))
+        self.assertRaises(KeyError, list, x.Ws('z(z0)'))
+        self.assertRaises(ValueError, list, x.Ws('z'))
 
 
 if __name__ == '__main__':

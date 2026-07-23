@@ -19,6 +19,8 @@ class Test(unittest.TestCase):
         self.assertFalse(v.metadata)
         self.assertFalse(v.children)
         self.assertFalse(v.values)
+        self.assertRaises(
+            TypeError, Variable, 'a', 'b', [Question.Answer('a', 'b')])
 
     def test__eq__(self) -> None:
         self.assertEqual(Variable('a', 'b'), Variable('a', 'b'))

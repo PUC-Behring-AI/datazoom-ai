@@ -22,6 +22,12 @@ class Test(unittest.TestCase):
         self.assertEqual(
             Question.check({'label': 'a', 'text': 'b'}),
             Question('a', 'b'))
+        ###
+        # TODO: It is possible to add a Value child to a Question.  Is this
+        # a problem?  Note that we cannot add an Answer child to Variable
+        # though.
+        ###
+        self.assertTrue(Question('a', 'b', [Variable.Value('a', 'b')]))
 
     def test__init__(self) -> None:
         q = Question('x', 'xyz')
@@ -46,9 +52,9 @@ class Test(unittest.TestCase):
         self.assertEqual(q.children[0], Question.Answer('a', 'aa'))
         self.assertEqual(q[1], Question.Answer('b', 'bb'))
         self.assertEqual(q[2], Question.Answer('c', 'cc'))
-        self.assertEqual(q[0].parent, q)
-        self.assertEqual(q[1].parent, q)
-        self.assertEqual(q[2].parent, q)
+        self.assertEqual(q[0].parent, q)  # pyright: ignore
+        self.assertEqual(q[1].parent, q)  # pyright: ignore
+        self.assertEqual(q[2].parent, q)  # pyright: ignore
         assert isinstance(q[0], Question.Answer)
         self.assertEqual(q[0].question, q)  # pyright: ignore
 
@@ -95,6 +101,91 @@ class Test(unittest.TestCase):
         self.assertGreaterEqual(v, q)  # type: ignore
         self.assertNotEqual(q, v)
         self.assertNotEqual(v, q)
+
+    def test_copy(self) -> None:
+        q = Question(
+            'a', 'a', [
+                Question.Answer('a1', 'a1', metadata={'i': 0}),
+                Question.Answer('a2', 'a2', metadata={'i': 1})],
+            metadata={'abc': 'def'})
+        p = q.copy()
+        self.assertEqual(p, q)
+        self.assertIsNot(p, q)
+        self.assertIsNot(p.children, q.children)
+        self.assertIs(p.children[0], q.children[0])
+        self.assertIs(p.children[1], q.children[1])
+        self.assertIs(p.metadata, q.metadata)
+        # replace
+        p = q.copy(label='b')
+        self.assertEqual(
+            p, Question('b', 'a', q.children, metadata=q.metadata))
+        self.assertIsNot(p.children, q.children)
+        self.assertIs(p.children[0], q.children[0])
+        p = q.copy(metadata={'def': 'ghi'})
+        self.assertEqual(
+            p, Question(q.label, q.text, q.children, metadata=p.metadata))
+        self.assertIsNot(p.metadata, q.metadata)
+        self.assertIsNot(p.children, q.children)
+        self.assertIs(p.children[0], q.children[0])
+        p = q.copy(children=[Question.Answer('a3', 'a3')])
+        self.assertEqual(
+            p, Question(q.label, q.text, p.children, metadata=p.metadata))
+        self.assertIs(p.metadata, q.metadata)
+        self.assertIsNot(p.children, q.children)
+        self.assertIsNot(p.children[0], q.children[0])
+        # update
+        q = Question('a', 'a', [
+            Question.Answer('a1', 'a1', metadata={'x': 0})])
+        self.assertEqual(q[0].metadata['x'], 0)
+        p = q.copy()
+        p[0].metadata['x'] = 1
+        self.assertEqual(p[0].metadata['x'], 1)
+        self.assertEqual(q[0].metadata['x'], 1)
+
+    def test_deepcopy(self) -> None:
+        q = Question(
+            'a', 'a', [
+                Question.Answer('a1', 'a1', metadata={'i': 0}),
+                Question.Answer('a2', 'a2', metadata={'i': 1})],
+            metadata={'abc': 'def'})
+        p = q.deepcopy()
+        self.assertEqual(p, q)
+        self.assertIsNot(p, q)
+        self.assertEqual(p.children, q.children)
+        self.assertIsNot(p.children, q.children)
+        self.assertEqual(p.children[0], q.children[0])
+        self.assertIsNot(p.children[0], q.children[0])
+        self.assertIsNot(p.children[0].metadata, q.children[0].metadata)
+        self.assertEqual(p.children[1], q.children[1])
+        self.assertIsNot(p.children[1], q.children[1])
+        self.assertEqual(p.metadata, q.metadata)
+        self.assertIsNot(p.metadata, q.metadata)
+        # replace
+        p = q.deepcopy(label='b')
+        self.assertEqual(
+            p, Question('b', 'a', q.children, metadata=q.metadata))
+        self.assertIsNot(p.children, q.children)
+        self.assertIsNot(p.children[0], q.children[0])
+        p = q.deepcopy(metadata={'def': 'ghi'})
+        self.assertEqual(
+            p, Question(q.label, q.text, q.children, metadata=p.metadata))
+        self.assertIsNot(p.metadata, q.metadata)
+        self.assertIsNot(p.children, q.children)
+        self.assertIsNot(p.children[0], q.children[0])
+        p = q.deepcopy(children=[Question.Answer('a3', 'a3')])
+        self.assertEqual(
+            p, Question(q.label, q.text, p.children, metadata=p.metadata))
+        self.assertIsNot(p.metadata, q.metadata)
+        self.assertIsNot(p.children, q.children)
+        self.assertIsNot(p.children[0], q.children[0])
+        # update
+        q = Question('a', 'a', [
+            Question.Answer('a1', 'a1', metadata={'x': 0})])
+        self.assertEqual(q[0].metadata['x'], 0)
+        p = q.deepcopy()
+        p[0].metadata['x'] = 1
+        self.assertEqual(p[0].metadata['x'], 1)
+        self.assertEqual(q[0].metadata['x'], 0)
 
     def test_digest(self) -> None:
         q1 = Question('abc', 'def', metadata={'b': 2, 'a': 1})

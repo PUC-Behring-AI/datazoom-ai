@@ -85,7 +85,7 @@ class Collection(Object, Sequence[TChildren]):
         self.children = sorted(set(
             filter(lambda x: x is not None, map(  # type: ignore
                 self.preprocess, map(             # type: ignore
-                    Question.check, self.children)))))
+                    Question.check, self.children)))))  # type: ignore
         questions = [q for q in self.children if type(q) is Question]
         if len(questions) == len(self.children):
             self.questions = self  # type: ignore
@@ -154,3 +154,41 @@ class Collection(Object, Sequence[TChildren]):
             'type': type(self).__name__,
             'children': [q.to_dict() for q in self.children],
             'metadata': self.metadata}
+
+    def Q(self, label: str) -> Question:  # noqa: N802
+        """Gets question by label."""
+        return self.questions[label]
+
+    def Qs(self, *labels: str) -> Iterator[Question]:  # noqa: N802
+        """Gets questions by label."""
+        return map(self.questions.__getitem__, labels)
+
+    def A(self, full_label: str) -> Question.Answer:  # noqa: N802
+        """Gets answer by full label."""
+        x, y = Question.Answer.parse_full_label(full_label)
+        if x is None:
+            raise ValueError(f'bad full label: {full_label}')
+        return self.Q(x)[y]
+
+    def As(self, *full_labels: str) -> Iterator[Question.Answer]:  # noqa: N802
+        """Gets answers by full label."""
+        return map(self.A, full_labels)
+
+    def V(self, label: str) -> Variable:  # noqa: N802
+        """Gets variable by label."""
+        return self.variables[label]
+
+    def Vs(self, *labels: str) -> Iterator[Variable]:  # noqa: N802
+        """Gets variables by label."""
+        return map(self.variables.__getitem__, labels)
+
+    def W(self, full_label: str) -> Variable.Value:  # noqa: N802
+        """Gets value by full label."""
+        x, y = Variable.Value.parse_full_label(full_label)
+        if x is None:
+            raise ValueError(f'bad full label: {full_label}')
+        return self.V(x)[y]
+
+    def Ws(self, *full_labels: str) -> Iterator[Variable.Value]:  # noqa: N802
+        """Gets values by full label."""
+        return map(self.W, full_labels)

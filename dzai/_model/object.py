@@ -10,7 +10,7 @@ import functools
 import itertools
 import json
 
-from .._typing import Any, Self
+from .._typing import Any, Iterable, Self
 
 
 @functools.total_ordering
@@ -25,8 +25,10 @@ class Object:
             return value
         elif isinstance(value, dict):
             return cls(**value)
-        else:
+        elif isinstance(value, Iterable):
             return cls(*value)
+        else:
+            raise TypeError(f'bad {cls.__name__}: {value}')
 
     #: Attached metadata.
     metadata: dict[str, Any] =\
@@ -70,8 +72,8 @@ class Object:
 
     def copy(self, /, **kwargs: Any) -> Self:
         """Copies object replacing fields."""
-        return copy.replace(self, **kwargs)  # type: ignore
+        return dataclasses.replace(self, **kwargs)
 
     def deepcopy(self, /, **kwargs: Any) -> Self:
         """Deep-copies object replacing fields."""
-        return copy.deepcopy(self)
+        return dataclasses.replace(copy.deepcopy(self), **kwargs)

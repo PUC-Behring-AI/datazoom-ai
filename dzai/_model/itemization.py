@@ -16,6 +16,7 @@ from .._typing import (
     Self,
     Sequence,
     TypeAlias,
+    TypeVar,
     cast,
     override,
 )
@@ -159,8 +160,12 @@ class _MD_Object(Object):
         return self.text
 
 
+TItem = TypeVar(
+    'TItem', bound='Itemization.Item', covariant=True)  # pyright: ignore
+
+
 @dataclasses.dataclass(unsafe_hash=True)
-class Itemization(_MD_Object, Sequence['Itemization.Item']):  # pyright: ignore
+class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
     """Itemization object."""
 
     @dataclasses.dataclass
@@ -224,7 +229,7 @@ class Itemization(_MD_Object, Sequence['Itemization.Item']):  # pyright: ignore
     _itemization_classes: typing.ClassVar[set[Any]] = set()
 
     #: Concrete class to be used for items.
-    _item_class: typing.ClassVar[type[Item] | None] = None
+    _item_class: typing.ClassVar[type[TItem] | None] = None  # pyright: ignore
 
     @classmethod
     def __init_subclass__(cls, /, item_class: str) -> None:
@@ -233,7 +238,7 @@ class Itemization(_MD_Object, Sequence['Itemization.Item']):  # pyright: ignore
         cls._md_re_heading = re.compile(rf'{cls.__name__}\s+(\S+)\.(.*)')
 
     #: Itemization children (items).
-    children: Sequence[Item] = dataclasses.field(default_factory=tuple)
+    children: Sequence[TItem] = dataclasses.field(default_factory=tuple)
 
     def __post_init__(self) -> None:
         assert self._item_class is not None
@@ -246,18 +251,18 @@ class Itemization(_MD_Object, Sequence['Itemization.Item']):  # pyright: ignore
         return len(self.children)
 
     @typing.overload
-    def __getitem__(self, key: int) -> Item:
+    def __getitem__(self, key: int) -> TItem:
         ...
 
     @typing.overload
-    def __getitem__(self, key: slice) -> Sequence[Item]:
+    def __getitem__(self, key: slice) -> Sequence[TItem]:
         ...
 
     @typing.overload
-    def __getitem__(self, key: str) -> Item:
+    def __getitem__(self, key: str) -> TItem:
         ...
 
-    def __getitem__(self, key: int | slice | str) -> Sequence[Item] | Item:
+    def __getitem__(self, key: int | slice | str) -> Sequence[TItem] | TItem:
         if isinstance(key, str):
             for child in self.children:
                 if child.label == key:
@@ -266,10 +271,10 @@ class Itemization(_MD_Object, Sequence['Itemization.Item']):  # pyright: ignore
         else:
             return self.children[key]
 
-    def __iter__(self) -> Iterator[Item]:
+    def __iter__(self) -> Iterator[TItem]:
         return iter(self.children)
 
-    def _add(self, child: Item) -> None:
+    def _add(self, child: Any) -> None:
         assert self._item_class is not None
         assert isinstance(child, self._item_class)
         child.parent = self
@@ -292,7 +297,7 @@ class Itemization(_MD_Object, Sequence['Itemization.Item']):  # pyright: ignore
             raise ValueError(f'bad type: {type_}')
         obj = super().of_dict(t)
 
-        def it() -> Iterator[Itemization.Item]:
+        def it() -> Iterator[TItem]:
             for x in t.get('children', []):
                 assert cls._item_class is not None
                 item = cls._item_class.of_dict(x)
@@ -403,11 +408,11 @@ class Itemization(_MD_Object, Sequence['Itemization.Item']):  # pyright: ignore
                                     if len(seen) > 1:
                                         v = f'{seen[-2][2]}({v})'
                                     metadata['maps-to'] = v
-                            assert ty._item_class is not None
+                            assert ty._item_class is not None  # pyright: ignore
                             fns = list(md.resolve_footnotes_raw(x))
                             if fns:
                                 metadata['footnotes'] = fns
-                            obj._add(ty._item_class(
+                            obj._add(ty._item_class(  # pyright: ignore
                                 label=label, text=text, metadata=metadata))
                     except (KeyError, IndexError, cls._Skip):
                         it = saved_it

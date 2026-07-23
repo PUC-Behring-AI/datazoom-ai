@@ -5,12 +5,16 @@ from __future__ import annotations
 
 import dataclasses
 
-from .._typing import Sequence
+from .._typing import Sequence, TypeVar
 from .itemization import Itemization
+
+TAnswer = TypeVar(
+    'TAnswer', bound='Question.Answer',  # pyright: ignore
+    default='Question.Answer', covariant=True)  # pyright: ignore
 
 
 @dataclasses.dataclass(unsafe_hash=True)
-class Question(Itemization, item_class='Answer'):
+class Question(Itemization[TAnswer], item_class='Answer'):
     """Question object."""
 
     @dataclasses.dataclass(unsafe_hash=True)
@@ -24,13 +28,18 @@ class Question(Itemization, item_class='Answer'):
             return self.parent
 
     @property
-    def answers(self) -> Sequence[Question.Answer]:
+    def answers(self) -> Sequence[TAnswer]:
         """The question answers."""
-        return self.children    # type: ignore
+        return self.children
+
+
+TValue = TypeVar(
+    'TValue', bound='Variable.Value',         # pyright: ignore
+    default='Variable.Value', covariant=True)  # pyright: ignore
 
 
 @dataclasses.dataclass(unsafe_hash=True)
-class Variable(Question, item_class='Value'):
+class Variable(Question[TValue], item_class='Value'):
     """Variable object."""
 
     @dataclasses.dataclass(unsafe_hash=True)
@@ -44,6 +53,6 @@ class Variable(Question, item_class='Value'):
             return self.parent
 
     @property
-    def values(self) -> Sequence[Variable.Value]:
+    def values(self) -> Sequence[TValue]:
         """The variable values."""
-        return self.children    # type: ignore
+        return self.children

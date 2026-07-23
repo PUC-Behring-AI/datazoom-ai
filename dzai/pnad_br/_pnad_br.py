@@ -82,7 +82,7 @@ class PNAD_BR:
         self.values_by_label = {}
         self.values_by_year = collections.defaultdict(set)
         num_vs, num_ws = 0, 0
-        for obj in Itemization.of_markdown_dir(_DATA_DIR):
+        for obj in Itemization.of_markdown_dir(_DATA_DIR):  # type: ignore
             if isinstance(obj, Variable):
                 self.variables.add(obj)
                 self.variables_by_label[obj.label] = obj
