@@ -160,7 +160,7 @@ class _MD_Object(Object):
 
 
 @dataclasses.dataclass(unsafe_hash=True)
-class Itemization(_MD_Object):
+class Itemization(_MD_Object, Sequence['Itemization.Item']):  # pyright: ignore
     """Itemization object."""
 
     @dataclasses.dataclass
@@ -259,9 +259,9 @@ class Itemization(_MD_Object):
 
     def __getitem__(self, key: int | slice | str) -> Sequence[Item] | Item:
         if isinstance(key, str):
-            for item in self.children:
-                if item.label == key:
-                    return item
+            for child in self.children:
+                if child.label == key:
+                    return child
             raise KeyError(key)
         else:
             return self.children[key]

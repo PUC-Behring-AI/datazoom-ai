@@ -73,7 +73,7 @@ class Test(unittest.TestCase):
 
     def test__init__(self) -> None:
         x = Collection()
-        self.assertEqual(x.questions, [])
+        self.assertEqual(x.children, [])
         self.assertEqual(len(x), 0)
         self.assertEqual(list(x), [])
 
@@ -110,7 +110,7 @@ class Test(unittest.TestCase):
         v = Variable('v', 'vv')
         self.assertEqual(
             Collection.of_dict(
-                {'questions': [
+                {'children': [
                     a.to_dict(), b.to_dict(), v.to_dict(), a.to_dict()]}),
             Collection.check([v, b, a]))
 
@@ -121,7 +121,7 @@ class Test(unittest.TestCase):
         self.assertDictEqual(
             x.to_dict(),
             {'type': 'Collection',
-             'questions': [
+             'children': [
                  {'type': 'Question',
                   'label': 'a',
                   'text': 'aa',

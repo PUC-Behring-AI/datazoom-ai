@@ -5,13 +5,13 @@ from __future__ import annotations
 
 import dataclasses
 import itertools
+import typing
 
 from .._typing import (
     Any,
     Callable,
     Iterable,
     Iterator,
-    Mapping,
     Self,
     Sequence,
     TypeAlias,
@@ -25,7 +25,7 @@ TCollection: TypeAlias = Union['Collection', Iterable[Question]]
 
 
 @dataclasses.dataclass
-class Collection(Object):
+class Collection(Object, Sequence[Question]):
     """Question collection."""
 
     @classmethod
@@ -61,8 +61,8 @@ class Collection(Object):
                 if include_swap:
                     yield b, a
 
-    #: The underlying questions.
-    questions: Sequence[Question] =\
+    #: The child questions.
+    children: Sequence[Question] =\
         dataclasses.field(default_factory=list)
 
     # Preprocess callback.
@@ -70,50 +70,80 @@ class Collection(Object):
         dataclasses.field(compare=False, default_factory=lambda: None)
 
     #: Proper questions by label.
-    proper_questions_by_label: Mapping[str, Question] =\
+    questions: Self =\
         dataclasses.field(compare=False, init=False, repr=False)
 
     #: Proper variables by label.
-    proper_variables_by_label: Mapping[str, Variable] =\
+    variables: Self =\
         dataclasses.field(compare=False, init=False, repr=False)
 
     def __post_init__(self) -> None:
-        self.questions = sorted(set(map(Question.check, self.questions)))
-        self.proper_questions_by_label = {
-            q.label: q for q in self.questions if type(q) is Question}
-        self.proper_variables_by_label = {
-            v.label: v for v in self.questions if type(v) is Variable}
+        self.children = sorted(set(map(Question.check, self.children)))
+        questions = [q for q in self.children if type(q) is Question]
+        if len(questions) == len(self.children):
+            self.questions = self  # type: ignore
+        else:
+            self.questions = type(self)(questions)  # type: ignore
+        variables = [v for v in self.children if type(v) is Variable]
+        if len(variables) == len(self.children):
+            self.variables = self  # type: ignore
+        else:
+            self.variables = type(self)(variables)  # type: ignore
 
     def __len__(self) -> int:
-        return len(self.questions)
+        return len(self.children)
+
+    @typing.overload
+    def __getitem__(self, key: int) -> Question:
+        ...
+
+    @typing.overload
+    def __getitem__(self, key: slice) -> Sequence[Question]:
+        ...
+
+    @typing.overload
+    def __getitem__(self, key: str) -> Question:
+        ...
+
+    def __getitem__(
+            self,
+            key: int | slice | str
+    ) -> Sequence[Question] | Question:
+        if isinstance(key, str):
+            for child in self.children:
+                if child.label == key:
+                    return child
+            raise KeyError(key)
+        else:
+            return self.children[key]
 
     def __iter__(self) -> Iterator[Question]:
-        return iter(self.questions)
+        return iter(self.children)
 
     @override
     def __lt__(self, other: Any) -> bool:
         if not isinstance(other, type(self)):
             return NotImplemented  # pragma: nocover
         elif type(self) is type(other):
-            return self.questions < other.questions  # type: ignore
+            return self.children < other.children  # type: ignore
         else:
             return not issubclass(type(self), type(other))
 
     @override
     def digest(self) -> str:
         return self._hexdigest(
-            type(self).__name__, *(q.digest() for q in sorted(self.questions)))
+            type(self).__name__, *(q.digest() for q in sorted(self.children)))
 
     @classmethod
     @override
     def of_dict(cls, t: dict[str, Any]) -> Self:
         return cls(
-            list(map(Question.of_dict, t['questions'])),
+            list(map(Question.of_dict, t['children'])),
             metadata=t.get('metadata', {}))
 
     @override
     def to_dict(self) -> dict[str, Any]:
         return {
             'type': type(self).__name__,
-            'questions': [q.to_dict() for q in self.questions],
+            'children': [q.to_dict() for q in self.children],
             'metadata': self.metadata}
