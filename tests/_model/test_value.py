@@ -34,6 +34,16 @@ class Test(unittest.TestCase):
             Variable.Value.check(Variable.Value('a', 'b')),
             Variable.Value('a', 'b'))
 
+    def test_digest(self) -> None:
+        a = Variable.Value('a', 'a')
+        b = Variable.Value('a', 'b')
+        c = Variable.Value('a', 'a', metadata={'x': 'y'})
+        q = Variable('a', 'b', [Variable.Value('a', 'a')])
+        self.assertEqual(a.digest(), a.digest())
+        self.assertEqual(a.digest(), c.digest())
+        self.assertNotEqual(b.digest(), c.digest())
+        self.assertEqual(a.digest(), q[0].digest())
+
     def test_of_dict(self) -> None:
         self.assertRaises(KeyError, Variable.Value.of_dict, {})
         self.assertEqual(

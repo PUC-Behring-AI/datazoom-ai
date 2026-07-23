@@ -100,8 +100,17 @@ class Test(unittest.TestCase):
         q1 = Question('abc', 'def', metadata={'b': 2, 'a': 1})
         q2 = Question('abc', 'def')
         q3 = Question('abX', 'def')
+        q4 = Question('abc', 'def', [('a', 'b')])  # type: ignore
+        q5 = Question('abc', 'def', [('b', 'a'), ('a', 'b')])  # type: ignore
+        q6 = Question('abc', 'def', [('a', 'b'), ('b', 'a')])  # type: ignore
+        q7 = Question('abc', 'def', [
+            ('a', 'b'),                                      # type: ignore
+            Question.Answer('b', 'a', metadata={'x': 'z'})])
         self.assertEqual(q1.digest(), q2.digest())
         self.assertNotEqual(q1.digest(), q3.digest())
+        self.assertNotEqual(q1.digest(), q4.digest())
+        self.assertNotEqual(q5.digest(), q6.digest())
+        self.assertEqual(q6.digest(), q7.digest())
 
     def test_of_dict(self) -> None:
         self.assertRaises(KeyError, Question.of_dict, {})
