@@ -56,20 +56,21 @@ class Test(unittest.TestCase):
         self.assertEqual(Question('a', 'b'), Question('a', 'b'))
         self.assertNotEqual(Question('b', 'a'), Question('a', 'b'))
         q1 = Question(
-            'a', 'b', ['c', 'd'], {'u': 1, 'v': 2}, [
-                Question.Answer('x', 'y', [], {'w': 3}),
-                Question.Answer('i', 'j')])
+            'a', 'b', [
+                Question.Answer('x', 'y', comments=[], metadata={'w': 3}),
+                Question.Answer('i', 'j')],
+            comments=['c', 'd'], metadata={'u': 1, 'v': 2})
         q2 = Question('a', 'b', items=[
             Question.Answer('x', 'y'),
             Question.Answer('i', 'j')])
         self.assertEqual(q1, q2)
-        q3 = Question('a', 'b', items=[Question.Answer('i', 'j')])
+        q3 = Question('a', 'b', [Question.Answer('i', 'j')])
         self.assertNotEqual(q1, q3)
 
     def test__hash__(self) -> None:
         self.assertIsInstance(hash(Question('a', 'b')), int)
-        q1 = Question('a', 'b', ['c'])
-        q2 = Question('a', 'b', ['d'], {'u': 1}, [])
+        q1 = Question('a', 'b', comments=['c'])
+        q2 = Question('a', 'b', [], metadata={'u': 1}, comments=['d'])
         self.assertEqual(hash(q1), hash(q2))
         q3 = Question('a', 'b', items=[Question.Answer('c', 'd')])
         self.assertNotEqual(hash(q1), hash(q3))
@@ -169,16 +170,19 @@ class Test(unittest.TestCase):
 
     def test_to_text(self) -> None:
         q = Question(
-            'a', 'b', ['c', 'd'], {'u': 1, 'v': 2}, [
-                Question.Answer('x', 'y', ['abc'], {'w': 3}),
-                Question.Answer('i', 'j')])
+            'a', 'b', [
+                Question.Answer('x', 'y', comments=['abc'], metadata={'w': 3}),
+                Question.Answer('i', 'j')],
+            comments=['c', 'd'], metadata={'u': 1, 'v': 2})
         self.assertEqual(q.to_text(), 'b? * y * j')
 
     def test_to_json(self) -> None:
         q = Question(
-            'a', 'b', ['c', 'd'], {'u': 1, 'v': 2}, [
-                Question.Answer('x', 'y', ['abc'], {'w': 3}),
-                Question.Answer('i', 'j')])
+            'a', 'b', [
+                Question.Answer('x', 'y', comments=['abc'], metadata={'w': 3}),
+                Question.Answer('i', 'j')],
+            comments=['c', 'd'],
+            metadata={'u': 1, 'v': 2})
         self.assertEqual(q.to_json(), json.dumps(q.to_dict()))
 
     def test_of_markdown(self) -> None:
@@ -217,9 +221,11 @@ class Test(unittest.TestCase):
         self.assertEqual(len(qs), 2)
 
     def test_to_markdown(self) -> None:
-        q = Question('a', 'b', ['c'], {'u': 1, 'v': 2}, [
-            Question.Answer('x', 'y', ['a'], {'w': 3}),
-            Question.Answer('z', 'w', [], {'k': -1})])
+        q = Question(
+            'a', 'b', [
+                Question.Answer('x', 'y', comments=['a'], metadata={'w': 3}),
+                Question.Answer('z', 'w', comments=[], metadata={'k': -1})],
+            comments=['c'], metadata={'u': 1, 'v': 2})
         self.assertEqual(q.to_markdown(), '''\
 # Question a. b [^1]
 * (x) y [^2]

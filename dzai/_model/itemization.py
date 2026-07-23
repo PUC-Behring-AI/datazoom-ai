@@ -34,14 +34,6 @@ class _MD_Object(Object):
     #: Object text.
     text: str
 
-    #: Attached comments.
-    comments: list[str] =\
-        dataclasses.field(default_factory=list, compare=False)
-
-    #: Attached metadata.
-    metadata: dict[str, Any] =\
-        dataclasses.field(default_factory=dict, compare=False)
-
     @override
     def __lt__(self, other: Any) -> bool:
         if not isinstance(other, type(self)):
@@ -200,7 +192,7 @@ class Itemization(_MD_Object):
 
         #: Parent itemization.
         parent: Itemization | None =\
-            dataclasses.field(default_factory=lambda: None, compare=False)
+            dataclasses.field(compare=False, default_factory=lambda: None)
 
         @property
         def full_label(self) -> str:
@@ -257,14 +249,14 @@ class Itemization(_MD_Object):
                 item = self._item_class.check(entry)
             self._add_item(item)
 
+    def __getitem__(self, key: int) -> Item:
+        return self.items[key]
+
     def _add_item(self, item: Item) -> None:
         assert self._item_class is not None
         assert isinstance(item, self._item_class)
         item.parent = self
         self.items = tuple(itertools.chain(self.items, (item,)))
-
-    def __getitem__(self, key: int) -> Item:
-        return self.items[key]
 
     @classmethod
     @override

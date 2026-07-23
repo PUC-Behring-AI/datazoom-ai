@@ -73,7 +73,7 @@ class Test(unittest.TestCase):
 
     def test__init__(self) -> None:
         x = Collection()
-        self.assertEqual(x.data, [])
+        self.assertEqual(x.questions, [])
         self.assertEqual(len(x), 0)
         self.assertEqual(list(x), [])
 
@@ -97,7 +97,7 @@ class Test(unittest.TestCase):
         a = Question('a', 'abc')
         b = Question('b', 'def')
         x = Collection([a, b])
-        y = Collection([b, a, Question('a', 'abc', ['def'])])
+        y = Collection([b, a, Question('a', 'abc', comments=['def'])])
         self.assertEqual(x, y)
         self.assertEqual(x.digest(), y.digest())
 
@@ -107,17 +107,18 @@ class Test(unittest.TestCase):
         v = Variable('v', 'vv')
         self.assertEqual(
             Collection.of_dict(
-                {'data': [
+                {'questions': [
                     a.to_dict(), b.to_dict(), v.to_dict(), a.to_dict()]}),
             Collection.check([v, b, a]))
 
     def test_to_dict(self) -> None:
-        a = Question('a', 'aa', items=[Question.Answer('u', 'uu')])
-        x = Collection([a], metadata={'abc': 33, 'def': [1, 2, 3]})
+        a = Question('a', 'aa', [Question.Answer('u', 'uu')])
+        x = Collection(
+            [a], comments=['xyz'], metadata={'abc': 33, 'def': [1, 2, 3]})
         self.assertDictEqual(
             x.to_dict(),
             {'type': 'Collection',
-             'data': [
+             'questions': [
                  {'type': 'Question',
                   'label': 'a',
                   'text': 'aa',
@@ -129,6 +130,7 @@ class Test(unittest.TestCase):
                        'metadata': {}}],
                   'comments': [],
                   'metadata': {}}],
+             'comments': ['xyz'],
              'metadata': {
                  'abc': 33,
                  'def': [1, 2, 3],

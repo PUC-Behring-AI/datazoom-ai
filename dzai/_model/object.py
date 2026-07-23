@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import abc
+import copy
 import dataclasses
 import functools
 import itertools
@@ -24,6 +25,14 @@ class Object:
             return value
         else:
             raise TypeError(f'bad {cls.__name__}: {value}')
+
+    #: Attached comments.
+    comments: list[str] =\
+        dataclasses.field(compare=False, default_factory=list, kw_only=True)
+
+    #: Attached metadata.
+    metadata: dict[str, Any] =\
+        dataclasses.field(compare=False, default_factory=dict, kw_only=True)
 
     @abc.abstractmethod
     def __lt__(self, other: Any) -> bool:
@@ -60,3 +69,11 @@ class Object:
     def to_json(self, /, **kwargs: Any) -> str:
         """Converts object to JSON string."""
         return json.dumps(self.to_dict(), **kwargs)
+
+    def copy(self, /, **kwargs: Any) -> Self:
+        """Copies object replacing fields."""
+        return copy.replace(self, **kwargs)  # type: ignore
+
+    def deepcopy(self, /, **kwargs: Any) -> Self:
+        """Deep-copies object replacing fields."""
+        return copy.deepcopy(self)

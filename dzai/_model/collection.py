@@ -8,8 +8,10 @@ import itertools
 
 from .._typing import (
     Any,
+    Callable,
     Iterable,
     Iterator,
+    Mapping,
     Self,
     Sequence,
     TypeAlias,
@@ -17,7 +19,7 @@ from .._typing import (
     override,
 )
 from .object import Object
-from .question import Question
+from .question import Question, Variable
 
 TCollection: TypeAlias = Union['Collection', Iterable[Question]]
 
@@ -58,47 +60,61 @@ class Collection(Object):
                 if include_swap:
                     yield b, a
 
-    #: The underlying set.
-    data: Sequence[Question] =\
+    #: The underlying questions.
+    questions: Sequence[Question] =\
         dataclasses.field(default_factory=list)
 
-    # Attached metadata.
-    metadata: dict[str, Any] =\
-        dataclasses.field(default_factory=dict, compare=False)
+    # Preprocess callback.
+    preprocess: Callable[[Question], Question] | None =\
+        dataclasses.field(compare=False, default_factory=lambda: None)
+
+    #: Proper questions by label.
+    proper_questions_by_label: Mapping[str, Question] =\
+        dataclasses.field(compare=False, init=False)
+
+    #: Proper variables by label.
+    proper_variables_by_label: Mapping[str, Variable] =\
+        dataclasses.field(compare=False, init=False)
 
     def __post_init__(self) -> None:
-        self.data = sorted(set(map(Question.check, self.data)))
+        self.questions = sorted(set(map(Question.check, self.questions)))
+        self.proper_questions_by_label = {
+            q.label: q for q in self.questions if type(q) is Question}
+        self.proper_variables_by_label = {
+            v.label: v for v in self.questions if type(v) is Variable}
 
     def __len__(self) -> int:
-        return len(self.data)
+        return len(self.questions)
 
     def __iter__(self) -> Iterator[Question]:
-        return iter(self.data)
+        return iter(self.questions)
 
     @override
     def __lt__(self, other: Any) -> bool:
         if not isinstance(other, type(self)):
             return NotImplemented  # pragma: nocover
         elif type(self) is type(other):
-            return self.data < other.data  # type: ignore
+            return self.questions < other.questions  # type: ignore
         else:
             return not issubclass(type(self), type(other))
 
     @override
     def digest(self) -> str:
         return self._hexdigest(
-            type(self).__name__, *(q.digest() for q in sorted(self.data)))
+            type(self).__name__, *(q.digest() for q in sorted(self.questions)))
 
     @classmethod
     @override
     def of_dict(cls, t: dict[str, Any]) -> Self:
         return cls(
-            data=map(Question.of_dict, t['data']),  # type: ignore
+            list(map(Question.of_dict, t['questions'])),
+            comments=t.get('comments', []),
             metadata=t.get('metadata', {}))
 
     @override
     def to_dict(self) -> dict[str, Any]:
         return {
             'type': type(self).__name__,
-            'data': [q.to_dict() for q in self.data],
+            'questions': [q.to_dict() for q in self.questions],
+            'comments': self.comments,
             'metadata': self.metadata}
