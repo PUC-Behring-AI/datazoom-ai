@@ -43,10 +43,6 @@ class _MD_Object(Object):
         else:
             return not issubclass(type(self), type(other))
 
-    @override
-    def digest(self) -> str:
-        return self._hexdigest(type(self).__name__, self.label, self.text)
-
     @classmethod
     @override
     def of_dict(cls, t: dict[str, Any]) -> Self:
@@ -192,6 +188,10 @@ class Itemization(_MD_Object):
         parent: Itemization | None =\
             dataclasses.field(compare=False, default_factory=lambda: None)
 
+        @override
+        def digest(self) -> str:
+            return self._hexdigest(type(self).__name__, self.label, self.text)
+
         @property
         def full_label(self) -> str:
             """The full label of item."""
@@ -274,6 +274,12 @@ class Itemization(_MD_Object):
         assert isinstance(child, self._item_class)
         child.parent = self
         self.children = tuple(itertools.chain(self.children, (child,)))
+
+    @override
+    def digest(self) -> str:
+        return self._hexdigest(
+            type(self).__name__, self.label, self.text, *(
+                item.digest() for item in self.children))
 
     @classmethod
     @override
