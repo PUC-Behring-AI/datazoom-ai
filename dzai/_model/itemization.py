@@ -232,29 +232,35 @@ class Itemization(_MD_Object):
         cls._item_class = getattr(cls, item_class)
         cls._md_re_heading = re.compile(rf'{cls.__name__}\s+(\S+)\.(.*)')
 
-    #: Itemization items (children).
-    items: Sequence[Item] = dataclasses.field(default_factory=tuple)
+    #: Itemization children (items).
+    children: Sequence[Item] = dataclasses.field(default_factory=tuple)
 
     def __post_init__(self) -> None:
         assert self._item_class is not None
-        items = self.items
-        self.items = ()
-        for entry in items:
+        children = self.children
+        self.children = ()
+        for child in children:
             item: Itemization.Item
-            if isinstance(entry, dict):
-                item = self._item_class.of_dict(entry)
+            if isinstance(child, dict):
+                item = self._item_class.of_dict(child)
             else:
-                item = self._item_class.check(entry)
-            self._add_item(item)
+                item = self._item_class.check(child)
+            self._add(item)
+
+    def __len__(self) -> int:
+        return len(self.children)
 
     def __getitem__(self, key: int) -> Item:
-        return self.items[key]
+        return self.children[key]
 
-    def _add_item(self, item: Item) -> None:
+    def __iter__(self) -> Iterator[Item]:
+        return iter(self.children)
+
+    def _add(self, child: Item) -> None:
         assert self._item_class is not None
-        assert isinstance(item, self._item_class)
-        item.parent = self
-        self.items = tuple(itertools.chain(self.items, (item,)))
+        assert isinstance(child, self._item_class)
+        child.parent = self
+        self.children = tuple(itertools.chain(self.children, (child,)))
 
     @classmethod
     @override
@@ -268,25 +274,25 @@ class Itemization(_MD_Object):
         obj = super().of_dict(t)
 
         def it() -> Iterator[Itemization.Item]:
-            for x in t.get('items', []):
+            for x in t.get('children', []):
                 assert cls._item_class is not None
                 item = cls._item_class.of_dict(x)
                 item.parent = obj
                 yield item
-        obj.items = tuple(it())
+        obj.children = tuple(it())
         return obj
 
     @override
     def to_dict(self) -> dict[str, Any]:
         t = super().to_dict()
-        t['items'] = [x.to_dict() for x in self.items]
+        t['children'] = [x.to_dict() for x in self.children]
         return t
 
     @override
     def to_text(
             self,
             text: bool | None = True,
-            items: bool | None = True,
+            children: bool | None = True,
             question_sep: str | Callable[[str], str] = (
                 lambda s: '?' if s[-1].isalpha() else ''),
             item_sep: str = ' '
@@ -297,8 +303,8 @@ class Itemization(_MD_Object):
                     yield self.text + question_sep(self.text)
                 else:
                     yield self.text + question_sep
-            if items:
-                yield from ('* ' + item.text for item in self.items)
+            if children:
+                yield from ('* ' + item.text for item in self.children)
         return item_sep.join(it())
 
     #: Patterns used to parse the Markdown representation.
@@ -382,7 +388,7 @@ class Itemization(_MD_Object):
                             fns = list(md.resolve_footnotes_raw(x))
                             if fns:
                                 metadata['footnotes'] = fns
-                            obj._add_item(ty._item_class(
+                            obj._add(ty._item_class(
                                 label=label, text=text, metadata=metadata))
                     except (KeyError, IndexError, cls._Skip):
                         it = saved_it
@@ -410,7 +416,7 @@ class Itemization(_MD_Object):
             for cmt in self.metadata.get('footnotes', ()):
                 yield f' [^{len(footnotes) + 1}]'
                 footnotes.append(cmt)
-            for item in self.items:
+            for item in self.children:
                 yield '\n'
                 if quoted:
                     yield '> '

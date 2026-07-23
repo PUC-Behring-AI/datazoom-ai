@@ -191,9 +191,9 @@ class QuestionMatch1(
     def _generate_llm_input(self) -> str:
         left, right = self.unpack()
         return self.prompt_template.format(
-            left_question=left.to_text(items=False),
+            left_question=left.to_text(children=False),
             left_answers=left.to_text(text=False),
-            right_question=right.to_text(items=False),
+            right_question=right.to_text(children=False),
             right_answers=right.to_text(text=False),
             examples=[self._generate_llm_input_format_example(ex)
                       for ex in self.examples])
@@ -204,9 +204,9 @@ class QuestionMatch1(
     ) -> dict[str, str]:
         input, label = example
         left, right = sorted(input)
-        return {'left_question': left.to_text(items=False),
+        return {'left_question': left.to_text(children=False),
                 'left_answers': left.to_text(text=False),
-                'right_question': right.to_text(items=False),
+                'right_question': right.to_text(children=False),
                 'right_answers': right.to_text(text=False),
                 'label': self._label_to_text(label).upper()}
 

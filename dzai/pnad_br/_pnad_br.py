@@ -132,7 +132,7 @@ class PNAD_BR:
             for year in self.variables_by_year:
                 vs = self.variables_by_year[year]
                 num_vs = len(vs)
-                num_ws = sum(len(v.items) for v in vs)
+                num_ws = sum(len(v) for v in vs)
                 yield {
                     'year': year,
                     'variables': num_vs,

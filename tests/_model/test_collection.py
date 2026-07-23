@@ -41,15 +41,15 @@ class Test(unittest.TestCase):
                 (c, e)]))
 
     def test_combined_answer_product(self) -> None:
-        a = Question('a', 'a', items=[
+        a = Question('a', 'a', [
             Question.Answer('a1', 'a1'),
             Question.Answer('a2', 'a2')])
-        b = Variable('b', 'b', items=[
+        b = Variable('b', 'b', [
             Variable.Value('b1', 'b1'),
             Variable.Value('b2', 'b2'),
             Variable.Value('b3', 'b3')])
-        c = Variable('c', 'c', items=[Variable.Value('c1', 'c1')])
-        d = Variable('d', 'd', items=[Variable.Value('d1', 'd1')])
+        c = Variable('c', 'c', children=[Variable.Value('c1', 'c1')])
+        d = Variable('d', 'd', [Variable.Value('d1', 'd1')])
         x = Collection([a, b])
         y = Collection([c])
         z = Collection([d])
@@ -125,7 +125,7 @@ class Test(unittest.TestCase):
                  {'type': 'Question',
                   'label': 'a',
                   'text': 'aa',
-                  'items': [
+                  'children': [
                       {'type': 'Answer',
                        'label': 'u',
                        'text': 'uu',

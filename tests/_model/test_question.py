@@ -24,30 +24,30 @@ class Test(unittest.TestCase):
         q = Question('x', 'xyz')
         self.assertEqual(q.label, 'x')
         self.assertEqual(q.text, 'xyz')
+        self.assertFalse(q.children)
         self.assertFalse(q.metadata)
-        self.assertFalse(q.items)
         q = Question(
             label='x',
             text='xyz',
-            metadata={'u': 1, 'v': 2, 'w': 3},
-            items=[
+            children=[
                 Question.Answer('a', 'aa'),
                 {'label': 'b', 'text': 'bb'},  # type: ignore
-                Question.Answer('c', 'cc')])
+                Question.Answer('c', 'cc')],
+            metadata={'u': 1, 'v': 2, 'w': 3})
         self.assertEqual(q.label, 'x')
         self.assertEqual(q.text, 'xyz')
         self.assertEqual(q.metadata, {'u': 1, 'v': 2, 'w': 3})
         self.assertEqual(len(q.answers), 3)
-        self.assertEqual(q.answers, q.items)
-        self.assertIsInstance(q.items, tuple)
-        self.assertEqual(q.items[0], Question.Answer('a', 'aa'))
-        self.assertEqual(q.items[1], Question.Answer('b', 'bb'))
-        self.assertEqual(q.items[2], Question.Answer('c', 'cc'))
-        self.assertEqual(q.items[0].parent, q)
-        self.assertEqual(q.items[1].parent, q)
-        self.assertEqual(q.items[2].parent, q)
-        assert isinstance(q.items[0], Question.Answer)
-        self.assertEqual(q.items[0].question, q)
+        self.assertEqual(q.answers, q.children)
+        self.assertIsInstance(q.children, tuple)
+        self.assertEqual(q.children[0], Question.Answer('a', 'aa'))
+        self.assertEqual(q[1], Question.Answer('b', 'bb'))
+        self.assertEqual(q[2], Question.Answer('c', 'cc'))
+        self.assertEqual(q[0].parent, q)
+        self.assertEqual(q[1].parent, q)
+        self.assertEqual(q[2].parent, q)
+        assert isinstance(q[0], Question.Answer)
+        self.assertEqual(q[0].question, q)  # pyright: ignore
 
     def test__eq__(self) -> None:
         self.assertEqual(Question('a', 'b'), Question('a', 'b'))
@@ -68,7 +68,7 @@ class Test(unittest.TestCase):
         q1 = Question('a', 'b')
         q2 = Question('a', 'b', [], metadata={'u': 1})
         self.assertEqual(hash(q1), hash(q2))
-        q3 = Question('a', 'b', items=[Question.Answer('c', 'd')])
+        q3 = Question('a', 'b', [Question.Answer('c', 'd')])
         self.assertNotEqual(hash(q1), hash(q3))
 
     def test_digest(self) -> None:
@@ -91,15 +91,15 @@ class Test(unittest.TestCase):
                 {'label': 'abc',
                  'text': 'def',
                  'metadata': {'a': 1, 'b': 2}}))
-        q._add_item(Question.Answer('1', 'first', metadata={'i': 1}))
-        q._add_item(Question.Answer('2', 'second'))
+        q._add(Question.Answer('1', 'first', metadata={'i': 1}))
+        q._add(Question.Answer('2', 'second'))
         self.assertEqual(
             q,
             Question.of_dict(
                 {'label': 'abc',
                  'text': 'def',
                  'metadata': {'b': 2, 'a': 1},
-                 'items': [
+                 'children': [
                      {'label': '1',
                       'text': 'first'},
                      {'label': '2',
@@ -116,16 +116,16 @@ class Test(unittest.TestCase):
              'label': 'abc',
              'text': 'def',
              'metadata': {'b': 2, 'a': 1},
-             'items': []})
-        q._add_item(Question.Answer('1', 'first'))
-        q._add_item(Question.Answer('2', 'second'))
+             'children': []})
+        q._add(Question.Answer('1', 'first'))
+        q._add(Question.Answer('2', 'second'))
         self.assertEqual(
             q.to_dict(),
             {'type': 'Question',
              'label': 'abc',
              'text': 'def',
              'metadata': {'b': 2, 'a': 1},
-             'items': [
+             'children': [
                  {'type': 'Answer',
                   'metadata': {},
                   'label': '1',
@@ -144,11 +144,11 @@ class Test(unittest.TestCase):
             metadata={'u': 1, 'v': 2})
         self.assertEqual(q.to_text(), 'b? * y * j')
         self.assertEqual(q.to_text(text=False), '* y * j')
-        self.assertEqual(q.to_text(items=False), 'b?')
-        self.assertEqual(q.to_text(text=False, items=False), '')
+        self.assertEqual(q.to_text(children=False), 'b?')
+        self.assertEqual(q.to_text(text=False, children=False), '')
         self.assertEqual(q.to_text(question_sep='|'), 'b| * y * j')
         self.assertEqual(q.to_text(
-            items=False, question_sep=lambda s: '#'), 'b#')
+            children=False, question_sep=lambda s: '#'), 'b#')
 
     def test_to_json(self) -> None:
         q = Question(
@@ -164,27 +164,27 @@ class Test(unittest.TestCase):
         self.assertIsInstance(q1, Question)
         self.assertEqual(q1.label, '1.6')
         self.assertEqual(q1.text, 'SITUAÇÃO DO DOMICÍLIO')
-        self.assertEqual(len(q1.items), 3)
-        self.assertEqual(q1.items[0].parent, q1)
-        self.assertIsInstance(q1.items[0], Question.Answer)
-        self.assertEqual(q1.items[1].parent, q1)
-        self.assertIsInstance(q1.items[1], Question.Answer)
-        self.assertEqual(q1.items[1].label, '3')
-        self.assertEqual(q1.items[1].text, 'Suburbana')
-        self.assertFalse(q1.items[1].metadata)
-        self.assertEqual(q1.items[2].parent, q1)
-        self.assertIsInstance(q1.items[2], Question.Answer)
-        self.assertEqual(q1.items[2].label, '5')
-        self.assertEqual(q1.items[2].text, 'Rural')
+        self.assertEqual(len(q1), 3)
+        self.assertEqual(q1[0].parent, q1)
+        self.assertIsInstance(q1[0], Question.Answer)
+        self.assertEqual(q1[1].parent, q1)
+        self.assertIsInstance(q1[1], Question.Answer)
+        self.assertEqual(q1[1].label, '3')
+        self.assertEqual(q1[1].text, 'Suburbana')
+        self.assertFalse(q1[1].metadata)
+        self.assertEqual(q1[2].parent, q1)
+        self.assertIsInstance(q1[2], Question.Answer)
+        self.assertEqual(q1[2].label, '5')
+        self.assertEqual(q1[2].text, 'Rural')
         self.assertEqual(
-            q1.items[2].metadata['footnotes'],
+            q1[2].metadata['footnotes'],
             ['Características do domicílio'])
         self.assertIsInstance(q2, Question)
         self.assertEqual(q2.label, '4.55')
         self.assertTrue(q2.text.startswith('NO PERÍODO DE 30 DE JUNHO'))
-        self.assertEqual(len(q2.items), 2)
-        self.assertEqual(q2.items[1].label, '2')
-        self.assertEqual(q2.items[1].text, 'NÃO')
+        self.assertEqual(len(q2), 2)
+        self.assertEqual(q2[1].label, '2')
+        self.assertEqual(q2[1].text, 'NÃO')
         self.assertEqual(
             q2.metadata['footnotes'][0], 'CARACTERÍSTICAS DO MORADOR')
 

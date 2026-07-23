@@ -159,8 +159,8 @@ class CensusBR:
                 vs = self.variables_by_year[year]
                 num_qs = len(qs)
                 num_vs = len(vs)
-                num_as = sum(len(q.items) for q in qs)
-                num_ws = sum(len(v.items) for v in vs)
+                num_as = sum(len(q) for q in qs)
+                num_ws = sum(len(v) for v in vs)
                 yield {
                     'year': year,
                     'questions': num_qs,

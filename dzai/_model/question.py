@@ -26,7 +26,7 @@ class Question(Itemization, item_class='Answer'):
     @property
     def answers(self) -> Sequence[Question.Answer]:
         """The question answers."""
-        return self.items       # type: ignore
+        return self.children    # type: ignore
 
 
 @dataclasses.dataclass(unsafe_hash=True)
@@ -46,4 +46,4 @@ class Variable(Question, item_class='Value'):
     @property
     def values(self) -> Sequence[Variable.Value]:
         """The variable values."""
-        return self.items       # type: ignore
+        return self.children    # type: ignore

@@ -17,7 +17,7 @@ class Test(unittest.TestCase):
         self.assertIsInstance(v, Question)
         self.assertIsInstance(v, Variable)
         self.assertFalse(v.metadata)
-        self.assertFalse(v.items)
+        self.assertFalse(v.children)
         self.assertFalse(v.values)
 
     def test__eq__(self) -> None:
@@ -44,18 +44,16 @@ class Test(unittest.TestCase):
         self.assertEqual(a1.label, 'v198')
         self.assertEqual(a1.text, 'Situação no domicílio')
         self.assertFalse(a1.metadata)
-        self.assertEqual(len(a1.items), 4)
-        self.assertEqual(
-            a1.items[0], Variable.Value('1', 'cidade ou vila'))
-        self.assertEqual(a1.items[0].parent, a1)
-        self.assertEqual(
-            a1.items[3], Variable.Value('7', 'zona rural'))
-        self.assertEqual(a1.items[3].parent, a1)
+        self.assertEqual(len(a1), 4)
+        self.assertEqual(a1[0], Variable.Value('1', 'cidade ou vila'))
+        self.assertEqual(a1[0].parent, a1)
+        self.assertEqual(a1[3], Variable.Value('7', 'zona rural'))
+        self.assertEqual(a1[3].parent, a1)
         self.assertEqual(a2.label, 'v533')
         self.assertEqual(a2.text, 'Posição no estabelecimento')
         self.assertFalse(a2.metadata)
-        self.assertEqual(len(a2.items), 10)
-        assert isinstance(a2.items[0], Question.Answer)
+        self.assertEqual(len(a2), 10)
+        assert isinstance(a2[0], Question.Answer)
         self.assertEqual(a2.answers[0].question, a2)
         self.assertEqual(a2.values[0].variable, a2)
 
