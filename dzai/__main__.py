@@ -564,6 +564,7 @@ def _make_question_match_task_constructor(
          kwargs.pop('question_match_examples'),
          None,
          kwargs.get('seed', 0))
+    del kwargs['sample']
     return functools.partial(QuestionMatch1, **kwargs)
 
 

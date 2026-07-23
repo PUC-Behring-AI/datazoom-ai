@@ -114,6 +114,7 @@ class QuestionTheme(
             self,
             results: Task.Results[Sequence[Classification.Results]]
     ) -> Task.Results[Sequence[Classification.Results]]:
+        results = super()._post_run(results)
         assert isinstance(results, BulkClassification.Results)
         results.labels = self.themes
         return results

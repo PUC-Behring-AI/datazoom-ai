@@ -196,9 +196,11 @@ class Task(Generic[TInput, TOutput]):
         raise NotImplementedError
 
     def _pre_run(self, results: Results[TOutput]) -> Results[TOutput]:
+        _logger.debug('STARTING %s', self.task_name)
         return results
 
     def _post_run(self, results: Results[TOutput]) -> Results[TOutput]:
+        _logger.debug('ENDING %s', self.task_name)
         return results
 
     def _make_results(self, /, **kwargs: Any) -> Results[TOutput]:
