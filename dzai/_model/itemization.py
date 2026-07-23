@@ -237,21 +237,34 @@ class Itemization(_MD_Object):
 
     def __post_init__(self) -> None:
         assert self._item_class is not None
-        children = self.children
-        self.children = ()
-        for child in children:
-            item: Itemization.Item
-            if isinstance(child, dict):
-                item = self._item_class.of_dict(child)
-            else:
-                item = self._item_class.check(child)
-            self._add(item)
+        saved_children = self.children
+        self.children = ()      # reset children
+        for child in saved_children:
+            self._add(self._item_class.check(child))
 
     def __len__(self) -> int:
         return len(self.children)
 
+    @typing.overload
     def __getitem__(self, key: int) -> Item:
-        return self.children[key]
+        ...
+
+    @typing.overload
+    def __getitem__(self, key: slice) -> Sequence[Item]:
+        ...
+
+    @typing.overload
+    def __getitem__(self, key: str) -> Item:
+        ...
+
+    def __getitem__(self, key: int | slice | str) -> Sequence[Item] | Item:
+        if isinstance(key, str):
+            for item in self.children:
+                if item.label == key:
+                    return item
+            raise KeyError(key)
+        else:
+            return self.children[key]
 
     def __iter__(self) -> Iterator[Item]:
         return iter(self.children)

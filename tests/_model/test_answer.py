@@ -25,7 +25,7 @@ class Test(unittest.TestCase):
         self.assertEqual(t, '')
 
     def test__init__(self) -> None:
-        a = Question.Answer('x', 'xyz')
+        a = Question.Answer.check(['x', 'xyz'])
         self.assertIsNone(a.parent)
         self.assertEqual(a.label, 'x')
         self.assertEqual(a.text, 'xyz')

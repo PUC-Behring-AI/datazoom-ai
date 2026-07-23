@@ -6,7 +6,7 @@ from __future__ import annotations
 import json
 import unittest
 
-from dzai import Question
+from dzai import Question, Variable
 
 with open('tests/data/census.md', encoding='utf-8') as fp:
     MD = fp.read()
@@ -17,7 +17,10 @@ class Test(unittest.TestCase):
     def test_check(self) -> None:
         self.assertRaises(TypeError, Question.check, 0)
         self.assertEqual(
-            Question.check(Question('a', 'b')),
+            Question.check(Question('a', 'b')), Question('a', 'b'))
+        self.assertEqual(Question.check(['a', 'b']), Question('a', 'b'))
+        self.assertEqual(
+            Question.check({'label': 'a', 'text': 'b'}),
             Question('a', 'b'))
 
     def test__init__(self) -> None:
@@ -32,7 +35,7 @@ class Test(unittest.TestCase):
             children=[
                 Question.Answer('a', 'aa'),
                 {'label': 'b', 'text': 'bb'},  # type: ignore
-                Question.Answer('c', 'cc')],
+                ['c', 'cc']],                  # type: ignore
             metadata={'u': 1, 'v': 2, 'w': 3})
         self.assertEqual(q.label, 'x')
         self.assertEqual(q.text, 'xyz')
@@ -63,6 +66,13 @@ class Test(unittest.TestCase):
         q3 = Question('a', 'b', [Question.Answer('i', 'j')])
         self.assertNotEqual(q1, q3)
 
+    def test__getitem__(self) -> None:
+        q = Question('a', 'b', [('x', 'y'), ('z', 'w')])  # type: ignore
+        self.assertEqual(q[0], q.children[0])
+        self.assertEqual(q[-1], q.children[1])
+        self.assertEqual(q['x'], q.children[0])
+        self.assertRaises(KeyError, q.__getitem__, 'w')
+
     def test__hash__(self) -> None:
         self.assertIsInstance(hash(Question('a', 'b')), int)
         q1 = Question('a', 'b')
@@ -70,6 +80,21 @@ class Test(unittest.TestCase):
         self.assertEqual(hash(q1), hash(q2))
         q3 = Question('a', 'b', [Question.Answer('c', 'd')])
         self.assertNotEqual(hash(q1), hash(q3))
+
+    def test__iter__(self) -> None:
+        q = Question('a', 'b', [('x', 'y'), ('z', 'w')])  # type: ignore
+        it = iter(q)
+        self.assertEqual(list(it), list(q.children))
+
+    def test__lt__(self) -> None:
+        q = Question('a', 'b')
+        v = Variable('c', 'd')
+        self.assertLess(q, v)
+        self.assertLessEqual(q, v)  # type: ignore
+        self.assertGreater(v, q)
+        self.assertGreaterEqual(v, q)  # type: ignore
+        self.assertNotEqual(q, v)
+        self.assertNotEqual(v, q)
 
     def test_digest(self) -> None:
         q1 = Question('abc', 'def', metadata={'b': 2, 'a': 1})

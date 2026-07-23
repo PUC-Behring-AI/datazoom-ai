@@ -23,8 +23,10 @@ class Object:
         """Coerces value to object."""
         if isinstance(value, cls):
             return value
+        elif isinstance(value, dict):
+            return cls(**value)
         else:
-            raise TypeError(f'bad {cls.__name__}: {value}')
+            return cls(*value)
 
     #: Attached metadata.
     metadata: dict[str, Any] =\

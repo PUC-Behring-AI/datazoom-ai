@@ -29,13 +29,14 @@ class Collection(Object):
     """Question collection."""
 
     @classmethod
+    @override
     def check(cls, value: Any) -> Self:
         if isinstance(value, cls):
             return value
         else:
             try:
                 return cls(value)
-            except (TypeError, ValueError) as err:
+            except TypeError as err:
                 raise TypeError(f'bad {cls.__name__}: {value}') from err
 
     @classmethod
@@ -70,11 +71,11 @@ class Collection(Object):
 
     #: Proper questions by label.
     proper_questions_by_label: Mapping[str, Question] =\
-        dataclasses.field(compare=False, init=False)
+        dataclasses.field(compare=False, init=False, repr=False)
 
     #: Proper variables by label.
     proper_variables_by_label: Mapping[str, Variable] =\
-        dataclasses.field(compare=False, init=False)
+        dataclasses.field(compare=False, init=False, repr=False)
 
     def __post_init__(self) -> None:
         self.questions = sorted(set(map(Question.check, self.questions)))
