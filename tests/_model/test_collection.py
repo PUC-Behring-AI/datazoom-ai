@@ -6,6 +6,8 @@ from __future__ import annotations
 import json
 import unittest
 
+from typing_extensions import assert_type
+
 from dzai import Collection, Question, Variable
 
 
@@ -76,6 +78,35 @@ class Test(unittest.TestCase):
         self.assertEqual(x.children, [])
         self.assertEqual(len(x), 0)
         self.assertEqual(list(x), [])
+        self.assertIs(x, x.questions)
+        assert_type(x.questions, Collection[Question])
+        self.assertIs(x, x.variables)
+        assert_type(x.variables, Collection[Variable])
+        x = Collection([
+            Question('a', 'a'),
+            Question('a', 'b'),
+            Variable('a', 'a'),
+            Variable('b', 'b'),
+            Question('c', 'c'),
+            Variable('d', 'd')])
+        self.assertEqual(
+            x.questions,
+            Collection([
+                Question('a', 'a'),
+                Question('a', 'b'),
+                Question('c', 'c')]))
+        self.assertEqual(
+            x.variables,
+            Collection([
+                Variable('a', 'a'),
+                Variable('b', 'b'),
+                Variable('d', 'd')]))
+        # preprocess
+        x = Collection(
+            [Question('a', 'a'), Variable('a', 'b')],
+            preprocess=lambda x: None)
+        self.assertEqual(len(x), 0)
+        self.assertEqual(x, Collection([]))
 
     def test__eq__(self) -> None:
         self.assertEqual(
@@ -95,6 +126,20 @@ class Test(unittest.TestCase):
         self.assertGreater(
             Collection([Variable('a', 'a'), Question('b', 'b')]),
             Collection([Question('b', 'b')]))
+
+    def test__getitem__(self) -> None:
+        a, b = Question('a', 'a'), Variable('b', 'b')
+        x = Collection([a, b, a])
+        self.assertEqual(x[0], a)
+        self.assertEqual(x[-1], b)
+        self.assertEqual(x[:1], [a])
+        self.assertEqual(x['a'], a)
+        self.assertEqual(x['b'], b)
+        self.assertRaises(KeyError, x.__getitem__, 'c')
+        self.assertEqual(x.questions['a'], a)
+        self.assertRaises(KeyError, x.questions.__getitem__, 'b')
+        self.assertEqual(x.variables['b'], b)
+        self.assertRaises(KeyError, x.variables.__getitem__, 'a')
 
     def test_digest(self) -> None:
         a = Question('a', 'abc')

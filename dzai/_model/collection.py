@@ -15,17 +15,21 @@ from .._typing import (
     Self,
     Sequence,
     TypeAlias,
+    TypeVar,
     Union,
     override,
 )
 from .object import Object
 from .question import Question, Variable
 
-TCollection: TypeAlias = Union['Collection', Iterable[Question]]
+TChildren = TypeVar('TChildren', bound=Question, default=Question)
+TChildrenChildren = TypeVar(
+    'TChildrenChildren', bound=Question.Answer, default=Question.Answer)
+TCollection: TypeAlias = Union['Collection[TChildren]', Iterable[TChildren]]
 
 
 @dataclasses.dataclass
-class Collection(Object, Sequence[Question]):
+class Collection(Object, Sequence[TChildren]):
     """Question collection."""
 
     @classmethod
@@ -43,42 +47,45 @@ class Collection(Object, Sequence[Question]):
     def combined_product(
             cls,
             collections: Iterable[TCollection]
-    ) -> Iterator[tuple[Question, Question]]:
+    ) -> Iterator[tuple[TChildren, TChildren]]:
         """Computes the combined product of collections."""
         for x, y in itertools.combinations(collections, 2):
-            yield from itertools.product(x, y)
+            yield from itertools.product(x, y)  # pyright: ignore
 
     @classmethod
     def combined_answer_product(
             cls,
             collections: Iterable[TCollection],
             include_swap: bool = False
-    ) -> Iterator[tuple[Question.Answer, Question.Answer]]:
+    ) -> Iterator[tuple[TChildrenChildren, TChildrenChildren]]:
         """Computes the combined answer product of collections."""
         for x, y in cls.combined_product(collections):
             for a, b in itertools.product(x.answers, y.answers):
-                yield a, b
+                yield a, b      # type: ignore
                 if include_swap:
-                    yield b, a
+                    yield b, a  # type: ignore
 
     #: The child questions.
-    children: Sequence[Question] =\
+    children: Sequence[TChildren] =\
         dataclasses.field(default_factory=list)
 
     # Preprocess callback.
-    preprocess: Callable[[Question], Question] | None =\
-        dataclasses.field(compare=False, default_factory=lambda: None)
+    preprocess: Callable[[TChildren], TChildren | None] =\
+        dataclasses.field(compare=False, default=lambda x: x)
 
     #: Proper questions by label.
-    questions: Self =\
+    questions: Collection[Question] =\
         dataclasses.field(compare=False, init=False, repr=False)
 
     #: Proper variables by label.
-    variables: Self =\
+    variables: Collection[Variable] =\
         dataclasses.field(compare=False, init=False, repr=False)
 
     def __post_init__(self) -> None:
-        self.children = sorted(set(map(Question.check, self.children)))
+        self.children = sorted(set(
+            filter(lambda x: x is not None, map(  # type: ignore
+                self.preprocess, map(             # type: ignore
+                    Question.check, self.children)))))
         questions = [q for q in self.children if type(q) is Question]
         if len(questions) == len(self.children):
             self.questions = self  # type: ignore
@@ -94,21 +101,21 @@ class Collection(Object, Sequence[Question]):
         return len(self.children)
 
     @typing.overload
-    def __getitem__(self, key: int) -> Question:
+    def __getitem__(self, key: int) -> TChildren:
         ...
 
     @typing.overload
-    def __getitem__(self, key: slice) -> Sequence[Question]:
+    def __getitem__(self, key: slice) -> Sequence[TChildren]:
         ...
 
     @typing.overload
-    def __getitem__(self, key: str) -> Question:
+    def __getitem__(self, key: str) -> TChildren:
         ...
 
     def __getitem__(
             self,
             key: int | slice | str
-    ) -> Sequence[Question] | Question:
+    ) -> Sequence[TChildren] | TChildren:
         if isinstance(key, str):
             for child in self.children:
                 if child.label == key:
@@ -117,7 +124,7 @@ class Collection(Object, Sequence[Question]):
         else:
             return self.children[key]
 
-    def __iter__(self) -> Iterator[Question]:
+    def __iter__(self) -> Iterator[TChildren]:
         return iter(self.children)
 
     @override
@@ -138,7 +145,7 @@ class Collection(Object, Sequence[Question]):
     @override
     def of_dict(cls, t: dict[str, Any]) -> Self:
         return cls(
-            list(map(Question.of_dict, t['children'])),
+            list(map(Question.of_dict, t['children'])),  # type: ignore
             metadata=t.get('metadata', {}))
 
     @override
