@@ -26,10 +26,6 @@ class Object:
         else:
             raise TypeError(f'bad {cls.__name__}: {value}')
 
-    #: Attached comments.
-    comments: list[str] =\
-        dataclasses.field(compare=False, default_factory=list, kw_only=True)
-
     #: Attached metadata.
     metadata: dict[str, Any] =\
         dataclasses.field(compare=False, default_factory=dict, kw_only=True)

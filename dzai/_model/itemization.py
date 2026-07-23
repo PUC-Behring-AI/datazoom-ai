@@ -53,7 +53,6 @@ class _MD_Object(Object):
         return cls(
             label=t['label'],
             text=t['text'],
-            comments=t.get('comments', []),
             metadata=t.get('metadata', {}))
 
     @override
@@ -62,7 +61,6 @@ class _MD_Object(Object):
             'type': type(self).__name__,
             'label': self.label,
             'text': self.text,
-            'comments': self.comments,
             'metadata': self.metadata}
 
     @dataclasses.dataclass
@@ -158,7 +156,7 @@ class _MD_Object(Object):
         raise NotImplementedError  # pragma: nocover
 
     def _repr_markdown_(self) -> str:
-        return self.to_markdown(quoted=False, heading=0)
+        return self.to_markdown(quoted=False, heading=0)  # pragma: nocover
 
     def to_text(self) -> str:
         """Converts object to plain text string."""
@@ -182,7 +180,7 @@ class Itemization(_MD_Object):
             """Parses item full label."""
             m = _re.match(s)
             if m is None:
-                raise ValueError(f'bad full label: {s}')
+                raise ValueError(f'bad full label: {s}')  # pragma: nocover
             parent_label, item_label = m.groups()
             assert parent_label is not None
             if item_label is None:
@@ -210,7 +208,7 @@ class Itemization(_MD_Object):
                 if quoted:
                     yield '> '
                 yield f'* ({self.label}) {self.text}'
-                for cmt in self.comments:
+                for cmt in self.metadata.get('footnotes', ()):
                     yield f' [^{len(footnotes) + 1}]'
                     footnotes.append(cmt)
                 for i, text in enumerate(footnotes, 1):
@@ -295,13 +293,10 @@ class Itemization(_MD_Object):
     ) -> str:
         def it() -> Iterator[str]:
             if text:
-                if isinstance(question_sep, str):
-                    yield self.text + question_sep
-                elif callable(question_sep):
+                if callable(question_sep):
                     yield self.text + question_sep(self.text)
                 else:
-                    raise ValueError(
-                        f'bad question separator: {question_sep}')
+                    yield self.text + question_sep
             if items:
                 yield from ('* ' + item.text for item in self.items)
         return item_sep.join(it())
@@ -357,8 +352,11 @@ class Itemization(_MD_Object):
                     seen.append((level, ty, label))
                     if cls is not Itemization and cls != ty:
                         raise cls._Skip
-                    obj = ty(label=label, text=text, comments=list(
-                        md.resolve_footnotes_raw(t['children'])))
+                    fns = list(md.resolve_footnotes_raw(t['children']))
+                    obj = ty(
+                        label=label,
+                        text=text,
+                        metadata={'footnotes': fns} if fns else {})
                     saved_it, it = itertools.tee(it, 2)
                     t = next(it)
                     try:
@@ -379,12 +377,13 @@ class Itemization(_MD_Object):
                                 if v:
                                     if len(seen) > 1:
                                         v = f'{seen[-2][2]}({v})'
-                                    metadata['map'] = v
+                                    metadata['maps-to'] = v
                             assert ty._item_class is not None
+                            fns = list(md.resolve_footnotes_raw(x))
+                            if fns:
+                                metadata['footnotes'] = fns
                             obj._add_item(ty._item_class(
-                                label=label, text=text, comments=list(
-                                    md.resolve_footnotes_raw(x)),
-                                metadata=metadata))
+                                label=label, text=text, metadata=metadata))
                     except (KeyError, IndexError, cls._Skip):
                         it = saved_it
                         continue
@@ -408,7 +407,7 @@ class Itemization(_MD_Object):
             yield self.text
             if not heading:
                 yield '**'
-            for cmt in self.comments:
+            for cmt in self.metadata.get('footnotes', ()):
                 yield f' [^{len(footnotes) + 1}]'
                 footnotes.append(cmt)
             for item in self.items:
@@ -416,7 +415,7 @@ class Itemization(_MD_Object):
                 if quoted:
                     yield '> '
                 yield f'* ({item.label or ""}) {item.text}'
-                for cmt in item.comments:
+                for cmt in item.metadata.get('footnotes', ()):
                     yield f' [^{len(footnotes) + 1}]'
                     footnotes.append(cmt)
             for i, text in enumerate(footnotes, 1):

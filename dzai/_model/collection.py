@@ -108,7 +108,6 @@ class Collection(Object):
     def of_dict(cls, t: dict[str, Any]) -> Self:
         return cls(
             list(map(Question.of_dict, t['questions'])),
-            comments=t.get('comments', []),
             metadata=t.get('metadata', {}))
 
     @override
@@ -116,5 +115,4 @@ class Collection(Object):
         return {
             'type': type(self).__name__,
             'questions': [q.to_dict() for q in self.questions],
-            'comments': self.comments,
             'metadata': self.metadata}

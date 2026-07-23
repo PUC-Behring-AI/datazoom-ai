@@ -89,6 +89,9 @@ class Test(unittest.TestCase):
         self.assertLess(
             Collection([Question('a', 'a'), Question('b', 'b')]),
             Collection([Question('b', 'b')]))
+        self.assertLess(
+            Collection([Question('b', 'b'), Question('b', 'b')]),
+            Collection([Variable('a', 'a')]))
         self.assertGreater(
             Collection([Variable('a', 'a'), Question('b', 'b')]),
             Collection([Question('b', 'b')]))
@@ -97,7 +100,7 @@ class Test(unittest.TestCase):
         a = Question('a', 'abc')
         b = Question('b', 'def')
         x = Collection([a, b])
-        y = Collection([b, a, Question('a', 'abc', comments=['def'])])
+        y = Collection([b, a, Question('a', 'abc', metadata={'a': 'b'})])
         self.assertEqual(x, y)
         self.assertEqual(x.digest(), y.digest())
 
@@ -114,7 +117,7 @@ class Test(unittest.TestCase):
     def test_to_dict(self) -> None:
         a = Question('a', 'aa', [Question.Answer('u', 'uu')])
         x = Collection(
-            [a], comments=['xyz'], metadata={'abc': 33, 'def': [1, 2, 3]})
+            [a], metadata={'abc': 33, 'def': [1, 2, 3]})
         self.assertDictEqual(
             x.to_dict(),
             {'type': 'Collection',
@@ -126,11 +129,8 @@ class Test(unittest.TestCase):
                       {'type': 'Answer',
                        'label': 'u',
                        'text': 'uu',
-                       'comments': [],
                        'metadata': {}}],
-                  'comments': [],
                   'metadata': {}}],
-             'comments': ['xyz'],
              'metadata': {
                  'abc': 33,
                  'def': [1, 2, 3],
@@ -138,14 +138,14 @@ class Test(unittest.TestCase):
 
     def test_of_json(self) -> None:
         a = Question('a', 'aa', metadata={'x': 123})
-        b = Question('b', 'bb', comments=['aaa'])
+        b = Question('b', 'bb')
         v = Variable('v', 'vv')
         x = Collection([a, v, b, v], metadata={'x': 1})
         self.assertEqual(x, Collection.of_json(json.dumps(x.to_dict())))
 
     def test_to_json(self) -> None:
         a = Question('a', 'aa', metadata={'x': 123})
-        b = Question('b', 'bb', comments=['aaa'])
+        b = Question('b', 'bb')
         v = Variable('v', 'vv')
         x = Collection([a, v, b, v], metadata={'x': 1})
         self.assertEqual(x.to_json(), json.dumps(x.to_dict()))

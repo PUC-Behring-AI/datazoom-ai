@@ -24,13 +24,11 @@ class Test(unittest.TestCase):
         q = Question('x', 'xyz')
         self.assertEqual(q.label, 'x')
         self.assertEqual(q.text, 'xyz')
-        self.assertFalse(q.comments)
         self.assertFalse(q.metadata)
         self.assertFalse(q.items)
         q = Question(
             label='x',
             text='xyz',
-            comments=['a', 'b', 'c'],
             metadata={'u': 1, 'v': 2, 'w': 3},
             items=[
                 Question.Answer('a', 'aa'),
@@ -38,7 +36,6 @@ class Test(unittest.TestCase):
                 Question.Answer('c', 'cc')])
         self.assertEqual(q.label, 'x')
         self.assertEqual(q.text, 'xyz')
-        self.assertEqual(q.comments, ['a', 'b', 'c'])
         self.assertEqual(q.metadata, {'u': 1, 'v': 2, 'w': 3})
         self.assertEqual(len(q.answers), 3)
         self.assertEqual(q.answers, q.items)
@@ -57,10 +54,9 @@ class Test(unittest.TestCase):
         self.assertNotEqual(Question('b', 'a'), Question('a', 'b'))
         q1 = Question(
             'a', 'b', [
-                Question.Answer('x', 'y', comments=[], metadata={'w': 3}),
-                Question.Answer('i', 'j')],
-            comments=['c', 'd'], metadata={'u': 1, 'v': 2})
-        q2 = Question('a', 'b', items=[
+                Question.Answer('x', 'y', metadata={'w': 3}),
+                Question.Answer('i', 'j')], metadata={'u': 1, 'v': 2})
+        q2 = Question('a', 'b', [
             Question.Answer('x', 'y'),
             Question.Answer('i', 'j')])
         self.assertEqual(q1, q2)
@@ -69,61 +65,43 @@ class Test(unittest.TestCase):
 
     def test__hash__(self) -> None:
         self.assertIsInstance(hash(Question('a', 'b')), int)
-        q1 = Question('a', 'b', comments=['c'])
-        q2 = Question('a', 'b', [], metadata={'u': 1}, comments=['d'])
+        q1 = Question('a', 'b')
+        q2 = Question('a', 'b', [], metadata={'u': 1})
         self.assertEqual(hash(q1), hash(q2))
         q3 = Question('a', 'b', items=[Question.Answer('c', 'd')])
         self.assertNotEqual(hash(q1), hash(q3))
 
     def test_digest(self) -> None:
-        q1 = Question(
-            label='abc',
-            text='def',
-            comments=['xyz', 'ijk'],
-            metadata={'b': 2, 'a': 1})
-        q2 = Question(
-            label='abc',
-            text='def',
-            comments=['uwx'])
-        q3 = Question(
-            label='abX',
-            text='def',
-            comments=['xyz'])
+        q1 = Question('abc', 'def', metadata={'b': 2, 'a': 1})
+        q2 = Question('abc', 'def')
+        q3 = Question('abX', 'def')
         self.assertEqual(q1.digest(), q2.digest())
         self.assertNotEqual(q1.digest(), q3.digest())
 
     def test_of_dict(self) -> None:
         self.assertRaises(KeyError, Question.of_dict, {})
+        self.assertRaises(ValueError, Question.of_dict, {'type': 'xyz'})
         q = Question(
             label='abc',
             text='def',
-            comments=['xyz', 'ijk'],
             metadata={'b': 2, 'a': 1})
         self.assertEqual(
             q,
             Question.of_dict(
                 {'label': 'abc',
                  'text': 'def',
-                 'comments': ['xyz', 'ijk'],
                  'metadata': {'a': 1, 'b': 2}}))
-        q._add_item(Question.Answer(  # pyright: ignore
-            label='1',
-            text='first',
-            comments=['1.1', '2.2']))
-        q._add_item(Question.Answer(  # pyright: ignore
-            label='2',
-            text='second'))
+        q._add_item(Question.Answer('1', 'first', metadata={'i': 1}))
+        q._add_item(Question.Answer('2', 'second'))
         self.assertEqual(
             q,
             Question.of_dict(
                 {'label': 'abc',
                  'text': 'def',
-                 'comments': ['xyz', 'ijk'],
                  'metadata': {'b': 2, 'a': 1},
                  'items': [
                      {'label': '1',
-                      'text': 'first',
-                      'comments': ['1.1', '2.2']},
+                      'text': 'first'},
                      {'label': '2',
                       'text': 'second'}]}))
 
@@ -131,57 +109,52 @@ class Test(unittest.TestCase):
         q = Question(
             label='abc',
             text='def',
-            comments=['xyz', 'ijk'],
             metadata={'a': 1, 'b': 2})
         self.assertEqual(
             q.to_dict(),
             {'type': 'Question',
              'label': 'abc',
              'text': 'def',
-             'comments': ['xyz', 'ijk'],
              'metadata': {'b': 2, 'a': 1},
              'items': []})
-        q._add_item(Question.Answer(  # pyright: ignore
-            label='1',
-            text='first',
-            comments=['1.1', '2.2']))
-        q._add_item(Question.Answer(  # pyright: ignore
-            label='2',
-            text='second'))
+        q._add_item(Question.Answer('1', 'first'))
+        q._add_item(Question.Answer('2', 'second'))
         self.assertEqual(
             q.to_dict(),
             {'type': 'Question',
              'label': 'abc',
              'text': 'def',
-             'comments': ['xyz', 'ijk'],
              'metadata': {'b': 2, 'a': 1},
              'items': [
                  {'type': 'Answer',
                   'metadata': {},
                   'label': '1',
-                  'text': 'first',
-                  'comments': ['1.1', '2.2']},
+                  'text': 'first'},
                  {'type': 'Answer',
                   'label': '2',
                   'metadata': {},
-                  'comments': [],
                   'text': 'second'}]})
         self.assertEqual(q, Question.of_dict(q.to_dict()))
 
     def test_to_text(self) -> None:
         q = Question(
             'a', 'b', [
-                Question.Answer('x', 'y', comments=['abc'], metadata={'w': 3}),
+                Question.Answer('x', 'y', metadata={'w': 3}),
                 Question.Answer('i', 'j')],
-            comments=['c', 'd'], metadata={'u': 1, 'v': 2})
+            metadata={'u': 1, 'v': 2})
         self.assertEqual(q.to_text(), 'b? * y * j')
+        self.assertEqual(q.to_text(text=False), '* y * j')
+        self.assertEqual(q.to_text(items=False), 'b?')
+        self.assertEqual(q.to_text(text=False, items=False), '')
+        self.assertEqual(q.to_text(question_sep='|'), 'b| * y * j')
+        self.assertEqual(q.to_text(
+            items=False, question_sep=lambda s: '#'), 'b#')
 
     def test_to_json(self) -> None:
         q = Question(
             'a', 'b', [
-                Question.Answer('x', 'y', comments=['abc'], metadata={'w': 3}),
+                Question.Answer('x', 'y', metadata={'w': 3}),
                 Question.Answer('i', 'j')],
-            comments=['c', 'd'],
             metadata={'u': 1, 'v': 2})
         self.assertEqual(q.to_json(), json.dumps(q.to_dict()))
 
@@ -198,12 +171,13 @@ class Test(unittest.TestCase):
         self.assertIsInstance(q1.items[1], Question.Answer)
         self.assertEqual(q1.items[1].label, '3')
         self.assertEqual(q1.items[1].text, 'Suburbana')
+        self.assertFalse(q1.items[1].metadata)
         self.assertEqual(q1.items[2].parent, q1)
         self.assertIsInstance(q1.items[2], Question.Answer)
         self.assertEqual(q1.items[2].label, '5')
         self.assertEqual(q1.items[2].text, 'Rural')
         self.assertEqual(
-            q1.items[2].comments,
+            q1.items[2].metadata['footnotes'],
             ['Características do domicílio'])
         self.assertIsInstance(q2, Question)
         self.assertEqual(q2.label, '4.55')
@@ -211,7 +185,8 @@ class Test(unittest.TestCase):
         self.assertEqual(len(q2.items), 2)
         self.assertEqual(q2.items[1].label, '2')
         self.assertEqual(q2.items[1].text, 'NÃO')
-        self.assertEqual(q2.comments[0], 'CARACTERÍSTICAS DO MORADOR')
+        self.assertEqual(
+            q2.metadata['footnotes'][0], 'CARACTERÍSTICAS DO MORADOR')
 
     def test_of_markdown_file(self) -> None:
         self.assertRaises(
@@ -220,12 +195,17 @@ class Test(unittest.TestCase):
         qs = list(Question.of_markdown_file('tests/data/census.md'))
         self.assertEqual(len(qs), 2)
 
+    def test_of_markdown_dir(self) -> None:
+        qs = list(Question.of_markdown_dir('tests/data'))
+        self.assertEqual(len(qs), 3)
+
     def test_to_markdown(self) -> None:
         q = Question(
             'a', 'b', [
-                Question.Answer('x', 'y', comments=['a'], metadata={'w': 3}),
-                Question.Answer('z', 'w', comments=[], metadata={'k': -1})],
-            comments=['c'], metadata={'u': 1, 'v': 2})
+                Question.Answer(
+                    'x', 'y', metadata={'w': 3, 'footnotes': ['a']}),
+                Question.Answer('z', 'w', metadata={'k': -1})],
+            metadata={'u': 1, 'footnotes': ['c'], 'v': 2})
         self.assertEqual(q.to_markdown(), '''\
 # Question a. b [^1]
 * (x) y [^2]

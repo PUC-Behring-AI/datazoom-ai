@@ -29,7 +29,6 @@ class Test(unittest.TestCase):
         self.assertIsNone(a.parent)
         self.assertEqual(a.label, 'x')
         self.assertEqual(a.text, 'xyz')
-        self.assertFalse(a.comments)
         self.assertFalse(a.metadata)
 
     def test__eq__(self) -> None:
@@ -48,7 +47,7 @@ class Test(unittest.TestCase):
 
     def test_full_label(self) -> None:
         a = Question.Answer(
-            'abc', 'def', comments=['x', 'y'], metadata={'u': 0})
+            'abc', 'def', metadata={'u': 0})
         self.assertEqual(a.full_label, a.label)
         q = Question('xyz', 'ijk', items=[a])
         self.assertEqual(q.items[0], a)
@@ -57,36 +56,29 @@ class Test(unittest.TestCase):
     def test_of_dict(self) -> None:
         self.assertRaises(KeyError, Question.Answer.of_dict, {})
         self.assertEqual(
-            Question.Answer(
-                'abc', 'def', comments=['x', 'y'], metadata={'u': 0}),
+            Question.Answer('abc', 'def', metadata={'u': 0}),
             Question.Answer.of_dict(
                 {'label': 'abc',
                  'text': 'def',
-                 'comments': ['x', 'y'],
                  'metadata': {'u': 0}}))
 
     def test_to_dict(self) -> None:
         self.assertEqual(
-            Question.Answer(
-                'abc', 'def',
-                comments=['x', 'y'], metadata={'u': 0}).to_dict(),
+            Question.Answer('abc', 'def', metadata={'u': 0}).to_dict(),
             {'type': 'Answer',
              'label': 'abc',
              'text': 'def',
-             'comments': ['x', 'y'],
              'metadata': {'u': 0}})
 
     def test_to_text(self) -> None:
         self.assertEqual(
-            Question.Answer(
-                'abc', 'def',
-                comments=['x', 'y'], metadata={'u': 0}).to_text(),
+            Question.Answer('abc', 'def', metadata={'u': 0}).to_text(),
             'def')
 
     def test_to_markdown(self) -> None:
         self.assertEqual(Question.Answer(
-            'abc', 'def',
-            comments=['x', 'y'], metadata={'u': 0}).to_markdown(), '''\
+            'abc', 'def', metadata={
+                'footnotes': ['x', 'y'], 'u': 0}).to_markdown(), '''\
 * (abc) def [^1] [^2]
 
 [^1]: x
@@ -95,9 +87,9 @@ class Test(unittest.TestCase):
 ''')
         self.assertEqual(
             Question.Answer(
-                'abc', 'def',
-                comments=['x', 'y'],
-                metadata={'u': 0}).to_markdown(quoted=True), '''\
+                'abc', 'def', metadata={
+                    'footnotes': ['x', 'y'],
+                    'u': 0}).to_markdown(quoted=True), '''\
 > * (abc) def [^1] [^2]
 >
 > [^1]: x

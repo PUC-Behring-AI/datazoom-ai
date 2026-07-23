@@ -16,7 +16,6 @@ class Test(unittest.TestCase):
         v = Variable('x', 'xyz')
         self.assertIsInstance(v, Question)
         self.assertIsInstance(v, Variable)
-        self.assertFalse(v.comments)
         self.assertFalse(v.metadata)
         self.assertFalse(v.items)
         self.assertFalse(v.values)
@@ -33,19 +32,9 @@ class Test(unittest.TestCase):
             Variable('a', 'b'))
 
     def test_digest(self) -> None:
-        v1 = Variable(
-            label='abc',
-            text='def',
-            comments=['xyz', 'ijk'],
-            metadata={'b': 2, 'a': 1})
-        v2 = Variable(
-            label='abc',
-            text='def',
-            comments=['uwx'])
-        q3 = Question(
-            label='abc',
-            text='def',
-            comments=['uwx'])
+        v1 = Variable('abc', 'def', metadata={'b': 2, 'a': 1})
+        v2 = Variable('abc', 'def')
+        q3 = Question('abc', 'def', metadata={'x': 'y'})
         self.assertEqual(v1.digest(), v2.digest())
         self.assertNotEqual(v1.digest(), q3.digest())
 
@@ -54,7 +43,6 @@ class Test(unittest.TestCase):
         a1, a2 = Variable.of_markdown(MD)
         self.assertEqual(a1.label, 'v198')
         self.assertEqual(a1.text, 'Situação no domicílio')
-        self.assertFalse(a1.comments)
         self.assertFalse(a1.metadata)
         self.assertEqual(len(a1.items), 4)
         self.assertEqual(
@@ -65,7 +53,6 @@ class Test(unittest.TestCase):
         self.assertEqual(a1.items[3].parent, a1)
         self.assertEqual(a2.label, 'v533')
         self.assertEqual(a2.text, 'Posição no estabelecimento')
-        self.assertFalse(a2.comments)
         self.assertFalse(a2.metadata)
         self.assertEqual(len(a2.items), 10)
         assert isinstance(a2.items[0], Question.Answer)
