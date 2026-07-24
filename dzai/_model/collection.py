@@ -161,7 +161,7 @@ class Collection(Object, Sequence[TQuestion]):
                 else:
                     yield y
 
-    def _dump(self) -> None:
+    def _dump(self) -> None:    # pragma: no cover
         print('-- children --')
         print(', '.join(x.full_label for x in self.children))
         print('-- questions --')

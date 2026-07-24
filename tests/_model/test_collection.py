@@ -142,6 +142,30 @@ class Test(unittest.TestCase):
         self.assertEqual(x.variables['b'], b)
         self.assertRaises(KeyError, x.variables.__getitem__, 'a')
 
+    def test_maps_to(self) -> None:
+        a = Question(
+            'a', 'a', [
+                Question.Answer('1', '1', metadata={'maps-to': ['a(2)', 'c']}),
+                Question.Answer('2', '2', metadata={'maps-to': ['a(1)']})])
+        b = Variable(
+            'b', 'b', [Variable.Value('1', '1', metadata={
+                'maps-from': ['c'], 'maps-to': 'a(2)'})],
+            metadata={'maps-to': ['a', 'b(1)', 'w']})
+        c = Question('c', 'c', metadata={'maps-from': 'c'})
+        x = Collection([a, b, c])
+        self.assertDictEqual(x.maps_to, {
+            a['1']: {a['2'], c},
+            a['2']: {a['1']},
+            c: {b['1'], c},
+            b: {b['1'], a},
+            b['1']: {a['2']}})
+        self.assertDictEqual(x.questions.maps_to, {
+            a['1']: {a['2'], c},
+            a['2']: {a['1']},
+            c: {c}})
+        self.assertDictEqual(x.variables.maps_to, {b: {b['1']}})
+        self.assertRaises(KeyError, Collection, [a, b, c], strict=True)
+
     def test_digest(self) -> None:
         a = Question('a', 'abc')
         b = Question('b', 'def')
@@ -195,6 +219,20 @@ class Test(unittest.TestCase):
         v = Variable('v', 'vv')
         x = Collection([a, v, b, v], metadata={'x': 1})
         self.assertEqual(x.to_json(), json.dumps(x.to_dict()))
+
+    def test_lookup(self) -> None:
+        a, b, c = (
+            Question('a', 'a', [
+                Question.Answer('a1', 'a1'),
+                Question.Answer('a2', 'a2')]),
+            Variable('b', 'b', [Variable.Value('b1', 'b1')]),
+            Question('c', 'c', [Question.Answer('c1', 'c1')]))
+        x = Collection([a, b, c])
+        self.assertEqual(x.lookup('a'), a)
+        self.assertEqual(x.lookup('a(a1)'), a['a1'])
+        self.assertRaises(KeyError, x.lookup, 'x')
+        self.assertRaises(KeyError, x.lookup, 'x(y)')
+        self.assertEqual(x.lookup('b(b1)'), b['b1'])
 
     def test_Q(self) -> None:   # noqa: N802
         a, b, c = Question('a', 'a'), Variable('b', 'b'), Question('c', 'c')
