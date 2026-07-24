@@ -220,6 +220,59 @@ class Test(unittest.TestCase):
         x = Collection([a, v, b, v], metadata={'x': 1})
         self.assertEqual(x.to_json(), json.dumps(x.to_dict()))
 
+    def test_of_markdown(self) -> None:
+        from .test_question import MD
+        x = Collection.of_markdown(MD)
+        self.assertEqual(len(x), 4)
+        self.assertEqual(len(x.questions), 2)
+        self.assertEqual(len(x.variables), 2)
+        self.assertEqual(x[0].label, '1.6')
+        self.assertEqual(
+            x.A('1.6(5)').metadata['footnotes'],
+            ['Características do domicílio'])
+        self.assertEqual(x[-1].label, 'v533')
+        # file
+        self.assertRaises(
+            FileNotFoundError, Collection.of_markdown, path='-nonexistent-')
+        x = Collection.of_markdown(path='tests/data/census.md')
+        self.assertEqual(len(x), 4)
+        # dir
+        x = Collection.of_markdown(path='tests/data')
+        self.assertEqual(len(x), 6)
+
+    def test_to_markdown(self) -> None:
+        x = Collection()
+        self.assertEqual(x.to_markdown(), '')
+        a, b, c = (
+            Question('a', 'a', [
+                Question.Answer('a1', 'a1', metadata={'footnotes': ['aaa']}),
+                Question.Answer('a2', 'a2')]),
+            Variable('b', 'b', [Variable.Value('b1', 'b1')]),
+            Question('c', 'c', [Question.Answer('c1', 'c1')],
+                     metadata={'footnotes': ['bbb', 'ccc']}))
+        x = Collection([a, b, c])
+        self.assertEqual(x.to_markdown(), '''\
+# Question a. a
+* (a1) a1 [^1]
+* (a2) a2
+
+[^1]: aaa
+
+# Question c. c [^2] [^3]
+* (c1) c1
+
+[^2]: bbb
+
+[^3]: ccc
+
+# Variable b. b
+* (b1) b1
+''')
+        self.assertEqual(Collection([b]).to_markdown(), '''\
+# Variable b. b
+* (b1) b1
+''')
+
     def test_lookup(self) -> None:
         a, b, c = (
             Question('a', 'a', [

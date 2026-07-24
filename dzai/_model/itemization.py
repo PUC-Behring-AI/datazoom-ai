@@ -139,7 +139,7 @@ class _MD_Object(Object):
             path: pathlib.Path | str | None = None,
             exclusive: bool | None = None
     ) -> Iterator[Self]:
-        """Loads objects from Markdown text."""
+        """Loads objects from Markdown."""
         if data is not None:
             if isinstance(data, str):
                 yield from cls._of_markdown_data(data, exclusive=exclusive)
@@ -156,7 +156,6 @@ class _MD_Object(Object):
             path: pathlib.Path | str,
             exclusive: bool | None = None
     ) -> Iterator[Self]:
-        """Loads objects from Markdown file."""
         path = pathlib.Path(path)
         if path.is_dir():
             f = functools.partial(cls._of_markdown_path, exclusive=exclusive)
@@ -194,14 +193,14 @@ class _MD_Object(Object):
             heading: int | None = None,
             offset: int | None = None
     ) -> str:
-        """Converts object to Markdown string."""
+        """Converts object to Markdown."""
         raise NotImplementedError  # pragma: nocover
 
     def _repr_markdown_(self) -> str:
         return self.to_markdown(quoted=False, heading=0)  # pragma: nocover
 
     def to_text(self) -> str:
-        """Converts object to plain text string."""
+        """Converts object to plain text."""
         return self.text
 
 
@@ -294,11 +293,11 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
     children: Sequence[TItem] =\
         dataclasses.field(
             ###
-            # IMPORTANT: We do not compare children are when testing
-            # `Itemization` for equality.  This is done to avoid cycles, as
-            # `Itemization.Item` checks if the parents are equal when
-            # testing for equality.  A more expensive alternative would be
-            # to define custom `__eq__()` and `__hash__()` dunders.
+            # IMPORTANT: We do not compare children when testing
+            # `Itemization` for equality.  We do this to avoid cycles, as
+            # `Itemization.Item.__eq__()` calls `Itemization.__eq__()`.  A
+            # more expensive alternative would be to define custom
+            # `__eq__()` and `__hash__()` dunders.
             ###
             compare=False, default_factory=tuple)
 
@@ -338,7 +337,8 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
     @override
     def digest(self) -> str:
         ###
-        # See the IMPORTANT comment above.
+        # See the IMPORTANT comment above.  The same policy applies for
+        # digest().
         ###
         return self._hexdigest(type(self).__name__, self.label, self.text)
 
@@ -508,17 +508,17 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
             yield self.text
             if not heading:
                 yield '**'
-            for cmt in self.metadata.get('footnotes', ()):
+            for fn in self.metadata.get('footnotes', ()):
                 yield f' [^{len(footnotes) + offset + 1}]'
-                footnotes.append(cmt)
+                footnotes.append(fn)
             for item in self.children:
                 yield '\n'
                 if quoted:
                     yield '> '
                 yield f'* ({item.label or ""}) {item.text}'
-                for cmt in item.metadata.get('footnotes', ()):
+                for fn in item.metadata.get('footnotes', ()):
                     yield f' [^{len(footnotes) + offset + 1}]'
-                    footnotes.append(cmt)
+                    footnotes.append(fn)
             for i, text in enumerate(footnotes, 1):
                 if quoted:
                     yield '\n>\n> '

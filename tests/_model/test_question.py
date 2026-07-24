@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import pathlib
 import unittest
 
 from dzai import Question, Variable
@@ -325,6 +326,9 @@ class Test(unittest.TestCase):
             Question.of_markdown(path='-nonexistent-'))
         qs = list(Question.of_markdown(path='tests/data/census.md'))
         self.assertEqual(len(qs), 2)
+        self.assertEqual(list(Question.of_markdown(
+            pathlib.Path('tests/data/census.md'))), qs)
+        self.assertRaises(TypeError, list, Question.of_markdown, {})
         # dir
         qs = list(Question.of_markdown(path='tests/data'))
         self.assertEqual(len(qs), 3)

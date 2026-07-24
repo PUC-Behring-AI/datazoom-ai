@@ -66,14 +66,14 @@ class Collection(Object, Sequence[TQuestion]):
             collections: Iterable[TCollection],
             include_swap: bool = False
     ) -> Iterator[tuple[TAnswer, TAnswer]]:
-        """Computes the combined answer product of collections."""
+        """Computes the combined answer-product of collections."""
         for x, y in cls.combined_product(collections):
             for a, b in itertools.product(x.answers, y.answers):
                 yield a, b
                 if include_swap:
                     yield b, a
 
-    #: The child questions.
+    #: Child questions.
     children: Sequence[TQuestion] =\
         dataclasses.field(compare=True, default_factory=list)
 
@@ -90,15 +90,15 @@ class Collection(Object, Sequence[TQuestion]):
     children_by_label: Mapping[str, TQuestion] =\
         dataclasses.field(compare=False, init=False, repr=False)
 
-    #: Proper questions by label.
+    #: Proper questions.
     questions: Collection[Question] =\
         dataclasses.field(compare=False, init=False, repr=False)
 
-    #: Proper variables by label.
+    #: Proper variables.
     variables: Collection[Variable] =\
         dataclasses.field(compare=False, init=False, repr=False)
 
-    #: The maps-to graph.
+    #: Maps-to graph.
     maps_to: Mapping[TObject, Set[TObject]] =\
         dataclasses.field(compare=False, init=False, repr=False)
 
@@ -255,11 +255,12 @@ class Collection(Object, Sequence[TQuestion]):
             for x in self.children:
                 yield x.to_markdown(
                     quoted=quoted, heading=heading, offset=off, **kwargs)
-                off += len(x.metadata.get('footnotes', ()))
+                off += sum(len(y.metadata.get('footnotes', ()))  # type: ignore
+                        for y in itertools.chain((x,), x))
         return '\n'.join(it())
 
     def lookup(self, label: str) -> TObject:
-        """Looks up label or full label."""
+        """Looks up object by label or full label."""
         x, y = Question.Answer.parse_full_label(label)
         return self[y] if x is None else self[x][y]
 
