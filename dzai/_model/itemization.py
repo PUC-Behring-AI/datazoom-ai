@@ -44,6 +44,15 @@ class _MD_Object(Object):
         else:
             return not issubclass(type(self), type(other))
 
+    @property
+    def full_label(self) -> str:
+        """The full label of object."""
+        return self.get_full_label()
+
+    def get_full_label(self) -> str:
+        """Gets the full label of object."""
+        return self.label
+
     @classmethod
     @override
     def of_dict(cls, t: dict[str, Any]) -> Self:
@@ -197,13 +206,12 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
         def digest(self) -> str:
             return self._hexdigest(type(self).__name__, self.label, self.text)
 
-        @property
-        def full_label(self) -> str:
-            """The full label of item."""
+        @override
+        def get_full_label(self) -> str:
             if self.parent:
                 return f'{self.parent.label}({self.label})'
             else:
-                return self.label
+                return super().get_full_label()
 
         @override
         def to_markdown(self, quoted: bool = False, heading: int = 1) -> str:

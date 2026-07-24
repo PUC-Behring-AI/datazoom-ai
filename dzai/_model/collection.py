@@ -3,17 +3,22 @@
 
 from __future__ import annotations
 
+import collections
 import dataclasses
 import itertools
+import logging
 import typing
 
 from .._typing import (
     Any,
     Callable,
+    Final,
     Iterable,
     Iterator,
+    Mapping,
     Self,
     Sequence,
+    Set,
     TypeAlias,
     TypeVar,
     Union,
@@ -22,14 +27,16 @@ from .._typing import (
 from .object import Object
 from .question import Question, Variable
 
-TChildren = TypeVar('TChildren', bound=Question, default=Question)
-TChildrenChildren = TypeVar(
-    'TChildrenChildren', bound=Question.Answer, default=Question.Answer)
-TCollection: TypeAlias = Union['Collection[TChildren]', Iterable[TChildren]]
+TQuestion = TypeVar('TQuestion', bound=Question, default=Question)
+TAnswer: TypeAlias = Question.Answer
+TObject: TypeAlias = Union[TQuestion, TAnswer]
+TCollection: TypeAlias = Union['Collection[TQuestion]', Iterable[TQuestion]]
+
+_logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
 @dataclasses.dataclass
-class Collection(Object, Sequence[TChildren]):
+class Collection(Object, Sequence[TQuestion]):
     """Question collection."""
 
     @classmethod
@@ -47,7 +54,7 @@ class Collection(Object, Sequence[TChildren]):
     def combined_product(
             cls,
             collections: Iterable[TCollection]
-    ) -> Iterator[tuple[TChildren, TChildren]]:
+    ) -> Iterator[tuple[TQuestion, TQuestion]]:
         """Computes the combined product of collections."""
         for x, y in itertools.combinations(collections, 2):
             yield from itertools.product(x, y)  # pyright: ignore
@@ -57,21 +64,30 @@ class Collection(Object, Sequence[TChildren]):
             cls,
             collections: Iterable[TCollection],
             include_swap: bool = False
-    ) -> Iterator[tuple[TChildrenChildren, TChildrenChildren]]:
+    ) -> Iterator[tuple[TAnswer, TAnswer]]:
         """Computes the combined answer product of collections."""
         for x, y in cls.combined_product(collections):
             for a, b in itertools.product(x.answers, y.answers):
-                yield a, b      # type: ignore
+                yield a, b
                 if include_swap:
-                    yield b, a  # type: ignore
+                    yield b, a
 
     #: The child questions.
-    children: Sequence[TChildren] =\
+    children: Sequence[TQuestion] =\
         dataclasses.field(default_factory=list)
 
     # Preprocess callback.
-    preprocess: Callable[[TChildren], TChildren | None] =\
+    preprocess: Callable[[TQuestion], TQuestion | None] =\
         dataclasses.field(compare=False, default=lambda x: x)
+
+    #: Whether the constructor was called by __init__ (used internally).
+    _nested: bool =\
+        dataclasses.field(compare=False, default=False,
+                          init=True, kw_only=True, repr=False)
+
+    #: Children indexed by label.
+    children_by_label: Mapping[str, TQuestion] =\
+        dataclasses.field(compare=False, init=False, repr=False)
 
     #: Proper questions by label.
     questions: Collection[Question] =\
@@ -81,50 +97,106 @@ class Collection(Object, Sequence[TChildren]):
     variables: Collection[Variable] =\
         dataclasses.field(compare=False, init=False, repr=False)
 
+    #: The maps-to graph.
+    maps_to: Mapping[TObject, Set[TObject]] =\
+        dataclasses.field(compare=False, init=False, repr=False)
+
+    #: Whether to treat invalid maps-to references as errors.
+    strict: bool =\
+        dataclasses.field(compare=False, default=False,
+                          init=True, kw_only=True, repr=False)
+
     def __post_init__(self) -> None:
         self.children = sorted(set(
             filter(lambda x: x is not None, map(  # type: ignore
                 self.preprocess, map(             # type: ignore
                     Question.check, self.children)))))  # type: ignore
+        self.children_by_label = {x.label: x for x in self.children}
         questions = [q for q in self.children if type(q) is Question]
-        if len(questions) == len(self.children):
+        if self._nested or len(questions) == len(self.children):
             self.questions = self  # type: ignore
         else:
-            self.questions = type(self)(questions)  # type: ignore
+            self.questions = type(self)(
+                questions, _nested=True)  # type: ignore
         variables = [v for v in self.children if type(v) is Variable]
-        if len(variables) == len(self.children):
+        if self._nested or len(variables) == len(self.children):
             self.variables = self  # type: ignore
         else:
-            self.variables = type(self)(variables)  # type: ignore
+            self.variables = type(self)(
+                variables, _nested=True)  # type: ignore
+        self.maps_to = collections.defaultdict(set)
+        for child in self.children:
+            self._update_maps(child)
+
+    def _update_maps(self, x: TObject) -> None:
+        for y in self._update_maps_iter_targets(x, 'maps-to'):
+            self.maps_to[x].add(y)   # type: ignore
+        for y in self._update_maps_iter_targets(x, 'maps-from'):
+            self.maps_to[y].add(x)  # type: ignore
+        if isinstance(x, Question):
+            for y in x:
+                self._update_maps(y)
+
+    def _update_maps_iter_targets(
+            self,
+            x: TObject,
+            key: str
+    ) -> Iterator[TObject]:
+        if key in x.metadata:
+            mt = x.metadata[key]
+            if isinstance(mt, str):
+                it: Iterable[str] = (mt,)
+            else:
+                it = mt
+            for label in it:
+                try:
+                    y = self.lookup(label)
+                except KeyError as err:
+                    if not self._nested:
+                        errmsg = f'no such {key} target: {label}'
+                        if self.strict:
+                            raise KeyError(errmsg) from err
+                        else:
+                            _logger.warning(errmsg)
+                else:
+                    yield y
+
+    def _dump(self) -> None:
+        print('-- children --')
+        print(', '.join(x.full_label for x in self.children))
+        print('-- questions --')
+        print(', '.join(x.full_label for x in self.questions))
+        print('-- variables --')
+        print(', '.join(x.full_label for x in self.variables))
+        print('-- maps_to --')
+        for k, v in self.maps_to.items():
+            print(k.full_label, '->', ', '.join(x.full_label for x in v))
 
     def __len__(self) -> int:
         return len(self.children)
 
     @typing.overload
-    def __getitem__(self, key: int) -> TChildren:
+    def __getitem__(self, key: int) -> TQuestion:
         ...
 
     @typing.overload
-    def __getitem__(self, key: slice) -> Sequence[TChildren]:
+    def __getitem__(self, key: slice) -> Sequence[TQuestion]:
         ...
 
     @typing.overload
-    def __getitem__(self, key: str) -> TChildren:
+    def __getitem__(self, key: str) -> TQuestion:
         ...
 
     def __getitem__(
             self,
             key: int | slice | str
-    ) -> Sequence[TChildren] | TChildren:
+    ) -> Sequence[TQuestion] | TQuestion:
         if isinstance(key, str):
-            for child in self.children:
-                if child.label == key:
-                    return child
-            raise KeyError(key)
+            return self.children_by_label[key]
         else:
             return self.children[key]
 
-    def __iter__(self) -> Iterator[TChildren]:
+    def __iter__(self) -> Iterator[TQuestion]:
         return iter(self.children)
 
     @override
@@ -154,6 +226,11 @@ class Collection(Object, Sequence[TChildren]):
             'type': type(self).__name__,
             'children': [q.to_dict() for q in self.children],
             'metadata': self.metadata}
+
+    def lookup(self, label: str) -> TObject:
+        """Looks up label or full label."""
+        x, y = Question.Answer.parse_full_label(label)
+        return self[y] if x is None else self[x][y]
 
     def Q(self, label: str) -> Question:  # noqa: N802
         """Gets question by label."""
