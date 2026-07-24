@@ -230,30 +230,32 @@ class Collection(Object, Sequence[TQuestion]):
             'metadata': self.metadata}
 
     @classmethod
-    def of_markdown(cls, text: str, **kwargs: Any) -> Self:
-        """Loads collection from Markdown text."""
+    def of_markdown(
+            cls,
+            data: pathlib.Path | str | None = None, *,
+            path: pathlib.Path | str | None = None,
+            exclusive: bool | None = None,
+            **kwargs: Any) -> Self:
+        """Loads collection from Markdown."""
         return cls(Question.of_markdown(
-            text, exclusive=False), **kwargs)  # type: ignore
+            data=data, path=path,
+            exclusive=False if exclusive is None else exclusive),  # type: ignore
+                   **kwargs)
 
-    @classmethod
-    def of_markdown_file(cls, file: pathlib.Path | str, **kwargs: Any) -> Self:
-        """Loads collection from Markdown file."""
-        return cls(Question.of_markdown_file(
-            file, exclusive=False), **kwargs)  # type: ignore
-
-    @classmethod
-    def of_markdown_dir(cls, dir: pathlib.Path | str, **kwargs: Any) -> Self:
-        """Loads collection from Markdown files in directory."""
-        return cls(Question.of_markdown_dir(
-            dir, exclusive=False), **kwargs)  # type: ignore
-
-    def to_markdown(self, **kwargs: Any) -> str:
-        """Converts collection to Markdown string."""
+    def to_markdown(
+            self, /,
+            quoted: bool | None = None,
+            heading: int | None = None,
+            offset: int | None = None,
+            **kwargs: Any
+    ) -> str:
+        """Converts collection to Markdown."""
         def it() -> Iterator[str]:
-            offset = 0
+            off: int = offset if offset is not None else 0
             for x in self.children:
-                yield x.to_markdown(offset=offset, **kwargs)
-                offset += len(x.metadata.get('footnotes', ()))
+                yield x.to_markdown(
+                    quoted=quoted, heading=heading, offset=off, **kwargs)
+                off += len(x.metadata.get('footnotes', ()))
         return '\n'.join(it())
 
     def lookup(self, label: str) -> TObject:

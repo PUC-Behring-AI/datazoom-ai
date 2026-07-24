@@ -102,7 +102,7 @@ class CensusBR:
         self.variables_by_label = {}
         self.variables_by_year = collections.defaultdict(set)
         num_qs, num_as, num_vs = 0, 0, 0
-        for obj in Question.of_markdown_dir(_DATA_DIR, exclusive=False):
+        for obj in Question.of_markdown(path=_DATA_DIR, exclusive=False):
             if isinstance(obj, Variable):
                 self.variables.add(obj)
                 self.variables_by_label[obj.label] = obj

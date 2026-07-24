@@ -133,50 +133,67 @@ class _MD_Object(Object):
             return self.raw(self.resolve_footnotes(tree))
 
     @classmethod
+    def of_markdown(
+            cls,
+            data: pathlib.Path | str | None = None, *,
+            path: pathlib.Path | str | None = None,
+            exclusive: bool | None = None
+    ) -> Iterator[Self]:
+        """Loads objects from Markdown text."""
+        if data is not None:
+            if isinstance(data, str):
+                yield from cls._of_markdown_data(data, exclusive=exclusive)
+            elif isinstance(data, pathlib.Path):
+                yield from cls._of_markdown_path(data, exclusive=exclusive)
+            else:
+                raise TypeError(f'bad data: {data}')
+        if path is not None:
+            yield from cls._of_markdown_path(path, exclusive=exclusive)
+
+    @classmethod
+    def _of_markdown_path(
+            cls,
+            path: pathlib.Path | str,
+            exclusive: bool | None = None
+    ) -> Iterator[Self]:
+        """Loads objects from Markdown file."""
+        path = pathlib.Path(path)
+        if path.is_dir():
+            f = functools.partial(cls._of_markdown_path, exclusive=exclusive)
+            yield from itertools.chain(*map(f, sorted(path.rglob('*.md'))))
+        else:
+            with open(path, 'r', encoding='utf-8') as fp:
+                try:
+                    for obj in cls._of_markdown_data(
+                            fp.read(), exclusive=exclusive):
+                        obj.metadata['path'] = str(path)
+                        yield obj
+                except ValueError as err:
+                    raise ValueError(f'{path}: {err.args[0]}')
+
+    @classmethod
+    def _of_markdown_data(
+            cls,
+            data: str,
+            exclusive: bool | None = None
+    ) -> Iterator[Self]:
+        yield from cls._of_markdown(
+            cls._Markdown.parse(data), exclusive=exclusive)
+
+    @classmethod
     def _of_markdown(
             cls,
-            md: _Markdown, /,
+            md: _Markdown,
             exclusive: bool | None = None
     ) -> Iterator[Self]:
         raise NotImplementedError  # pragma: nocover
 
-    @classmethod
-    def of_markdown(
-            cls,
-            text: str, /,
-            exclusive: bool | None = None
-    ) -> Iterator[Self]:
-        """Loads objects from Markdown text."""
-        yield from cls._of_markdown(
-            cls._Markdown.parse(text), exclusive=exclusive)
-
-    @classmethod
-    def of_markdown_file(
-            cls,
-            file: pathlib.Path | str, /,
-            exclusive: bool | None = None
-    ) -> Iterator[Self]:
-        """Loads objects from Markdown file."""
-        with open(file, 'r', encoding='utf-8') as fp:
-            try:
-                for obj in cls.of_markdown(fp.read(), exclusive=exclusive):
-                    obj.metadata['file'] = str(file)
-                    yield obj
-            except ValueError as err:
-                raise ValueError(f'{file}: {err.args[0]}')
-
-    @classmethod
-    def of_markdown_dir(
-            cls,
-            dir: pathlib.Path | str, /,
-            exclusive: bool | None = None
-    ) -> Iterator[Self]:
-        """Loads objects from Markdown files in directory."""
-        f = functools.partial(cls.of_markdown_file, exclusive=exclusive)
-        yield from itertools.chain(*map(
-            f, sorted(pathlib.Path(dir).rglob('*.md'))))
-
-    def to_markdown(self, quoted: bool = False, heading: int = 1) -> str:
+    def to_markdown(
+            self, /,
+            quoted: bool | None = None,
+            heading: int | None = None,
+            offset: int | None = None
+    ) -> str:
         """Converts object to Markdown string."""
         raise NotImplementedError  # pragma: nocover
 
@@ -235,7 +252,14 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
                 return super().get_full_label()
 
         @override
-        def to_markdown(self, quoted: bool = False, heading: int = 1) -> str:
+        def to_markdown(
+                self, /,
+                quoted: bool | None = None,
+                heading: int | None = None,
+                offset: int | None = None
+        ) -> str:
+            quoted = quoted if quoted is not None else False
+            heading = heading if heading is not None else 1
             footnotes: list[str] = []
 
             def it() -> Iterator[str]:
@@ -463,11 +487,14 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
 
     @override
     def to_markdown(
-            self,
-            quoted: bool = False,
-            heading: int = 1,
-            offset: int = 0
+            self, /,
+            quoted: bool | None = None,
+            heading: int | None = None,
+            offset: int | None = None
     ) -> str:
+        quoted = quoted if quoted is not None else False
+        heading = heading if heading is not None else 1
+        offset = offset if offset is not None else 0
         footnotes: list[str] = []
 
         def it() -> Iterator[str]:

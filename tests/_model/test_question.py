@@ -319,16 +319,14 @@ class Test(unittest.TestCase):
         self.assertEqual(q2[1].text, 'NÃO')
         self.assertEqual(
             q2.metadata['footnotes'][0], 'CARACTERÍSTICAS DO MORADOR')
-
-    def test_of_markdown_file(self) -> None:
+        # file
         self.assertRaises(
             FileNotFoundError, list,
-            Question.of_markdown_file('-nonexistent-'))
-        qs = list(Question.of_markdown_file('tests/data/census.md'))
+            Question.of_markdown(path='-nonexistent-'))
+        qs = list(Question.of_markdown(path='tests/data/census.md'))
         self.assertEqual(len(qs), 2)
-
-    def test_of_markdown_dir(self) -> None:
-        qs = list(Question.of_markdown_dir('tests/data'))
+        # dir
+        qs = list(Question.of_markdown(path='tests/data'))
         self.assertEqual(len(qs), 3)
 
     def test_to_markdown(self) -> None:

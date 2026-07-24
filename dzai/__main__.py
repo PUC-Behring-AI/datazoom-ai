@@ -249,7 +249,7 @@ class QuestionParamType(click.ParamType):
             ctx: click.Context | None
     ) -> Question:
         try:
-            return next(Question.of_markdown_file(value))
+            return next(Question.of_markdown(path=value))
         except ValueError:
             self.fail(f'bad question: {value}')
 
