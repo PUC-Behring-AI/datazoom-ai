@@ -14,7 +14,7 @@ import re
 
 import pandas
 
-from .._model import Collection, Itemization, Question, Variable
+from .._model import Collection, Question, Variable
 from .._task import (
     AnswerMatch1,
     QuestionMatch1,
@@ -102,7 +102,7 @@ class CensusBR:
         self.variables_by_label = {}
         self.variables_by_year = collections.defaultdict(set)
         num_qs, num_as, num_vs = 0, 0, 0
-        for obj in Itemization.of_markdown_dir(_DATA_DIR):  # type: ignore
+        for obj in Question.of_markdown_dir(_DATA_DIR, exclusive=False):
             if isinstance(obj, Variable):
                 self.variables.add(obj)
                 self.variables_by_label[obj.label] = obj
@@ -116,7 +116,7 @@ class CensusBR:
                     self.answers_by_label[answer.full_label] = answer
                     num_as += 1
             else:
-                _logger.warning(
+                _logger.warning(  # type: ignore
                     'unexpected itemization type: %s', type(obj))
                 continue
             m = self._re_split_label.match(obj.label)

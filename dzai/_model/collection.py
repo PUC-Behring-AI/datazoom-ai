@@ -227,6 +227,12 @@ class Collection(Object, Sequence[TQuestion]):
             'children': [q.to_dict() for q in self.children],
             'metadata': self.metadata}
 
+    @classmethod
+    def of_markdown(cls, text: str, **kwargs: Any) -> Self:
+        """Loads questions from Markdown text."""
+        return cls(Question.of_markdown(
+            text, exclusive=False), **kwargs)  # type: ignore
+
     def lookup(self, label: str) -> TObject:
         """Looks up label or full label."""
         x, y = Question.Answer.parse_full_label(label)

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import dataclasses
+import functools
 import itertools
 import pathlib
 import re
@@ -132,30 +133,48 @@ class _MD_Object(Object):
             return self.raw(self.resolve_footnotes(tree))
 
     @classmethod
-    def _of_markdown(cls, md: _Markdown) -> Iterator[Self]:
+    def _of_markdown(
+            cls,
+            md: _Markdown, /,
+            exclusive: bool | None = None
+    ) -> Iterator[Self]:
         raise NotImplementedError  # pragma: nocover
 
     @classmethod
-    def of_markdown(cls, text: str) -> Iterator[Self]:
-        """Loads objects from Markdown string."""
-        yield from cls._of_markdown(cls._Markdown.parse(text))
+    def of_markdown(
+            cls,
+            text: str, /,
+            exclusive: bool | None = None
+    ) -> Iterator[Self]:
+        """Loads objects from Markdown text."""
+        yield from cls._of_markdown(
+            cls._Markdown.parse(text), exclusive=exclusive)
 
     @classmethod
-    def of_markdown_file(cls, path: pathlib.Path | str) -> Iterator[Self]:
+    def of_markdown_file(
+            cls,
+            path: pathlib.Path | str, /,
+            exclusive: bool | None = None
+    ) -> Iterator[Self]:
         """Loads objects from Markdown file."""
         with open(path, 'r', encoding='utf-8') as fp:
             try:
-                for obj in cls.of_markdown(fp.read()):
+                for obj in cls.of_markdown(fp.read(), exclusive=exclusive):
                     obj.metadata['file'] = str(path)
                     yield obj
             except ValueError as err:
                 raise ValueError(f'{path}: {err.args[0]}')
 
     @classmethod
-    def of_markdown_dir(cls, path: pathlib.Path | str) -> Iterator[Self]:
+    def of_markdown_dir(
+            cls,
+            path: pathlib.Path | str, /,
+            exclusive: bool | None = None
+    ) -> Iterator[Self]:
         """Loads objects from Markdown files in directory."""
+        f = functools.partial(cls.of_markdown_file, exclusive=exclusive)
         yield from itertools.chain(*map(
-            cls.of_markdown_file, sorted(pathlib.Path(path).rglob('*.md'))))
+            f, sorted(pathlib.Path(path).rglob('*.md'))))
 
     def to_markdown(self, quoted: bool = False, heading: int = 1) -> str:
         """Converts object to Markdown string."""
@@ -372,8 +391,13 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
 
     @classmethod
     @override
-    def _of_markdown(cls, md: _MD_Object._Markdown) -> Iterator[Self]:
+    def _of_markdown(
+            cls,
+            md: _MD_Object._Markdown,
+            exclusive: bool | None = None
+    ) -> Iterator[Self]:
         assert isinstance(md.tree, list)
+        exclusive = True if exclusive is None else bool(exclusive)
         seen: list[tuple[int, type[Itemization], str]] = []  # seen sections
         it = iter(md.tree)
         for t in it:
@@ -388,7 +412,8 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
                     s = t['children'][0]['raw']
                     ty, label, text = cls._md_match_heading(s)
                     seen.append((level, ty, label))
-                    if cls is not Itemization and cls != ty:
+                    if (not issubclass(ty, cls)
+                            or (exclusive and ty != cls)):
                         raise cls._Skip
                     fns = list(md.resolve_footnotes_raw(t['children']))
                     obj = ty(
@@ -426,7 +451,7 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
                         it = saved_it
                         continue
                     else:
-                        yield cast(Self, obj)
+                        yield obj
             except (KeyError, IndexError, cls._Skip):
                 continue
 
