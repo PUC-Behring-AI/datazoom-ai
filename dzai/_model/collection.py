@@ -7,6 +7,7 @@ import collections
 import dataclasses
 import itertools
 import logging
+import pathlib
 import typing
 
 from .._typing import (
@@ -35,7 +36,7 @@ TCollection: TypeAlias = Union['Collection[TQuestion]', Iterable[TQuestion]]
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
-@dataclasses.dataclass
+@dataclasses.dataclass(frozen=True)
 class Collection(Object, Sequence[TQuestion]):
     """Question collection."""
 
@@ -74,7 +75,7 @@ class Collection(Object, Sequence[TQuestion]):
 
     #: The child questions.
     children: Sequence[TQuestion] =\
-        dataclasses.field(default_factory=list)
+        dataclasses.field(compare=True, default_factory=list)
 
     # Preprocess callback.
     preprocess: Callable[[TQuestion], TQuestion | None] =\
@@ -107,24 +108,25 @@ class Collection(Object, Sequence[TQuestion]):
                           init=True, kw_only=True, repr=False)
 
     def __post_init__(self) -> None:
-        self.children = sorted(set(
+        object.__setattr__(self, 'children', sorted(set(
             filter(lambda x: x is not None, map(  # type: ignore
                 self.preprocess, map(             # type: ignore
-                    Question.check, self.children)))))  # type: ignore
-        self.children_by_label = {x.label: x for x in self.children}
+                    Question.check, self.children))))))  # type: ignore
+        object.__setattr__(
+            self, 'children_by_label', {x.label: x for x in self.children})
         questions = [q for q in self.children if type(q) is Question]
         if self._nested or len(questions) == len(self.children):
-            self.questions = self  # type: ignore
+            object.__setattr__(self, 'questions', self)
         else:
-            self.questions = type(self)(
-                questions, _nested=True)  # type: ignore
+            object.__setattr__(self, 'questions', type(self)(
+                questions, _nested=True))
         variables = [v for v in self.children if type(v) is Variable]
         if self._nested or len(variables) == len(self.children):
-            self.variables = self  # type: ignore
+            object.__setattr__(self, 'variables', self)
         else:
-            self.variables = type(self)(
-                variables, _nested=True)  # type: ignore
-        self.maps_to = collections.defaultdict(set)
+            object.__setattr__(self, 'variables', type(self)(
+                variables, _nested=True))
+        object.__setattr__(self, 'maps_to', collections.defaultdict(set))
         for child in self.children:
             self._update_maps(child)
 
@@ -229,9 +231,30 @@ class Collection(Object, Sequence[TQuestion]):
 
     @classmethod
     def of_markdown(cls, text: str, **kwargs: Any) -> Self:
-        """Loads questions from Markdown text."""
+        """Loads collection from Markdown text."""
         return cls(Question.of_markdown(
             text, exclusive=False), **kwargs)  # type: ignore
+
+    @classmethod
+    def of_markdown_file(cls, file: pathlib.Path | str, **kwargs: Any) -> Self:
+        """Loads collection from Markdown file."""
+        return cls(Question.of_markdown_file(
+            file, exclusive=False), **kwargs)  # type: ignore
+
+    @classmethod
+    def of_markdown_dir(cls, dir: pathlib.Path | str, **kwargs: Any) -> Self:
+        """Loads collection from Markdown files in directory."""
+        return cls(Question.of_markdown_dir(
+            dir, exclusive=False), **kwargs)  # type: ignore
+
+    def to_markdown(self, **kwargs: Any) -> str:
+        """Converts collection to Markdown string."""
+        def it() -> Iterator[str]:
+            offset = 0
+            for x in self.children:
+                yield x.to_markdown(offset=offset, **kwargs)
+                offset += len(x.metadata.get('footnotes', ()))
+        return '\n'.join(it())
 
     def lookup(self, label: str) -> TObject:
         """Looks up label or full label."""

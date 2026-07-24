@@ -70,10 +70,12 @@ class AnswerMatch1(
         @override
         def _of_kwargs(cls, /, **kwargs: Any) -> Self:
             question_match = kwargs.pop('question_match')
-            left = Question.Answer.of_dict(kwargs.pop('left_answer'))
-            left.parent = Question.of_dict(kwargs.pop('left_question'))
-            right = Question.Answer.of_dict(kwargs.pop('right_answer'))
-            right.parent = Question.of_dict(kwargs.pop('right_question'))
+            left_parent = Question.of_dict(kwargs.pop('left_question'))
+            left = Question.Answer.of_dict(kwargs.pop('left_answer')).copy(
+                parent=left_parent)
+            right_parent = Question.of_dict(kwargs.pop('right_question'))
+            right = Question.Answer.of_dict(kwargs.pop('right_answer')).copy(
+                parent=right_parent)
             return super()._of_kwargs(
                 left=left,
                 right=right,

@@ -26,7 +26,7 @@ from .object import Object
 _MD_Tree: TypeAlias = str | dict[str, Any] | list[dict[str, Any]]
 
 
-@dataclasses.dataclass(unsafe_hash=True)
+@dataclasses.dataclass(frozen=True)
 class _MD_Object(Object):
     """Base class for markdown objects."""
 
@@ -153,28 +153,28 @@ class _MD_Object(Object):
     @classmethod
     def of_markdown_file(
             cls,
-            path: pathlib.Path | str, /,
+            file: pathlib.Path | str, /,
             exclusive: bool | None = None
     ) -> Iterator[Self]:
         """Loads objects from Markdown file."""
-        with open(path, 'r', encoding='utf-8') as fp:
+        with open(file, 'r', encoding='utf-8') as fp:
             try:
                 for obj in cls.of_markdown(fp.read(), exclusive=exclusive):
-                    obj.metadata['file'] = str(path)
+                    obj.metadata['file'] = str(file)
                     yield obj
             except ValueError as err:
-                raise ValueError(f'{path}: {err.args[0]}')
+                raise ValueError(f'{file}: {err.args[0]}')
 
     @classmethod
     def of_markdown_dir(
             cls,
-            path: pathlib.Path | str, /,
+            dir: pathlib.Path | str, /,
             exclusive: bool | None = None
     ) -> Iterator[Self]:
         """Loads objects from Markdown files in directory."""
         f = functools.partial(cls.of_markdown_file, exclusive=exclusive)
         yield from itertools.chain(*map(
-            f, sorted(pathlib.Path(path).rglob('*.md'))))
+            f, sorted(pathlib.Path(dir).rglob('*.md'))))
 
     def to_markdown(self, quoted: bool = False, heading: int = 1) -> str:
         """Converts object to Markdown string."""
@@ -192,11 +192,11 @@ TItem = TypeVar(
     'TItem', bound='Itemization.Item', covariant=True)  # pyright: ignore
 
 
-@dataclasses.dataclass(unsafe_hash=True)
+@dataclasses.dataclass(frozen=True)
 class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
     """Itemization object."""
 
-    @dataclasses.dataclass
+    @dataclasses.dataclass(frozen=True)
     class Item(_MD_Object):
         """Item in an itemization."""
 
@@ -219,11 +219,13 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
 
         #: Parent itemization.
         parent: Itemization | None =\
-            dataclasses.field(compare=False, default_factory=lambda: None)
+            dataclasses.field(compare=True, default=None)
 
         @override
         def digest(self) -> str:
-            return self._hexdigest(type(self).__name__, self.label, self.text)
+            return self._hexdigest(
+                type(self).__name__, self.label, self.text,
+                self.parent.digest() if self.parent is not None else '')
 
         @override
         def get_full_label(self) -> str:
@@ -265,14 +267,22 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
         cls._md_re_heading = re.compile(rf'{cls.__name__}\s+(\S+)\.(.*)')
 
     #: Itemization children (items).
-    children: Sequence[TItem] = dataclasses.field(default_factory=tuple)
+    children: Sequence[TItem] =\
+        dataclasses.field(
+            ###
+            # IMPORTANT: We do not compare children are when testing
+            # `Itemization` for equality.  This is done to avoid cycles, as
+            # `Itemization.Item` checks if the parents are equal when
+            # testing for equality.  A more expensive alternative would be
+            # to define custom `__eq__()` and `__hash__()` dunders.
+            ###
+            compare=False, default_factory=tuple)
 
     def __post_init__(self) -> None:
         assert self._item_class is not None
-        saved_children = self.children
-        self.children = ()      # reset children
-        for child in saved_children:
-            self._add(self._item_class.check(child))
+        object.__setattr__(self, 'children', tuple(
+            self._item_class.check(x).copy(parent=self)
+            for x in self.children))
 
     def __len__(self) -> int:
         return len(self.children)
@@ -301,17 +311,12 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
     def __iter__(self) -> Iterator[TItem]:
         return iter(self.children)
 
-    def _add(self, child: Any) -> None:
-        assert self._item_class is not None
-        assert isinstance(child, self._item_class)
-        child.parent = self
-        self.children = tuple(itertools.chain(self.children, (child,)))
-
     @override
     def digest(self) -> str:
-        return self._hexdigest(
-            type(self).__name__, self.label, self.text, *(
-                item.digest() for item in self.children))
+        ###
+        # See the IMPORTANT comment above.
+        ###
+        return self._hexdigest(type(self).__name__, self.label, self.text)
 
     @classmethod
     @override
@@ -328,10 +333,8 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
             for x in t.get('children', []):
                 assert cls._item_class is not None
                 item = cls._item_class.of_dict(x)
-                item.parent = obj
                 yield item
-        obj.children = tuple(it())
-        return obj
+        return obj.copy(children=it())
 
     @override
     def to_dict(self) -> dict[str, Any]:
@@ -420,6 +423,7 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
                         label=label,
                         text=text,
                         metadata={'footnotes': fns} if fns else {})
+                    children: list[Itemization.Item] = []
                     saved_it, it = itertools.tee(it, 2)
                     t = next(it)
                     try:
@@ -438,25 +442,32 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
                                 k, v = m.groups()
                                 label = k
                                 if v:
-                                    if len(seen) > 1:
-                                        v = f'{seen[-2][2]}({v})'
-                                    metadata['maps-to'] = v
+                                    metadata['maps-to'] = []
+                                    for ref in v.split(','):
+                                        if len(seen) > 1:
+                                            ref = f'{seen[-2][2]}({ref})'
+                                        metadata['maps-to'].append(ref)
                             assert ty._item_class is not None  # pyright: ignore
                             fns = list(md.resolve_footnotes_raw(x))
                             if fns:
                                 metadata['footnotes'] = fns
-                            obj._add(ty._item_class(  # pyright: ignore
+                            children.append(ty._item_class(  # pyright: ignore
                                 label=label, text=text, metadata=metadata))
                     except (KeyError, IndexError, cls._Skip):
                         it = saved_it
                         continue
                     else:
-                        yield obj
+                        yield obj.copy(children=children)
             except (KeyError, IndexError, cls._Skip):
                 continue
 
     @override
-    def to_markdown(self, quoted: bool = False, heading: int = 1) -> str:
+    def to_markdown(
+            self,
+            quoted: bool = False,
+            heading: int = 1,
+            offset: int = 0
+    ) -> str:
         footnotes: list[str] = []
 
         def it() -> Iterator[str]:
@@ -471,7 +482,7 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
             if not heading:
                 yield '**'
             for cmt in self.metadata.get('footnotes', ()):
-                yield f' [^{len(footnotes) + 1}]'
+                yield f' [^{len(footnotes) + offset + 1}]'
                 footnotes.append(cmt)
             for item in self.children:
                 yield '\n'
@@ -479,13 +490,13 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
                     yield '> '
                 yield f'* ({item.label or ""}) {item.text}'
                 for cmt in item.metadata.get('footnotes', ()):
-                    yield f' [^{len(footnotes) + 1}]'
+                    yield f' [^{len(footnotes) + offset + 1}]'
                     footnotes.append(cmt)
             for i, text in enumerate(footnotes, 1):
                 if quoted:
                     yield '\n>\n> '
                 else:
                     yield '\n\n'
-                yield f'[^{i}]: {text}'
+                yield f'[^{i + offset}]: {text}'
             yield '\n'
         return ''.join(it())

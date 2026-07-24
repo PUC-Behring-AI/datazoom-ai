@@ -47,9 +47,11 @@ class Test(unittest.TestCase):
         self.assertEqual(a1.text, 'Situação no domicílio')
         self.assertFalse(a1.metadata)
         self.assertEqual(len(a1), 4)
-        self.assertEqual(a1[0], Variable.Value('1', 'cidade ou vila'))
+        self.assertEqual(
+            a1[0].copy(parent=None), Variable.Value('1', 'cidade ou vila'))
         self.assertEqual(a1[0].parent, a1)
-        self.assertEqual(a1[3], Variable.Value('7', 'zona rural'))
+        self.assertEqual(
+            a1[3].copy(parent=None), Variable.Value('7', 'zona rural'))
         self.assertEqual(a1[3].parent, a1)
         self.assertEqual(a2.label, 'v533')
         self.assertEqual(a2.text, 'Posição no estabelecimento')

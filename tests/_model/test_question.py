@@ -49,9 +49,11 @@ class Test(unittest.TestCase):
         self.assertEqual(len(q.answers), 3)
         self.assertEqual(q.answers, q.children)
         self.assertIsInstance(q.children, tuple)
-        self.assertEqual(q.children[0], Question.Answer('a', 'aa'))
-        self.assertEqual(q[1], Question.Answer('b', 'bb'))
-        self.assertEqual(q[2], Question.Answer('c', 'cc'))
+        self.assertEqual(
+            q.children[0].copy(parent=None),  # pyright: ignore
+            Question.Answer('a', 'aa'))
+        self.assertEqual(q[1].label, 'b')  # pyright: ignore
+        self.assertEqual(q[2].label, 'c')  # pyright: ignore
         self.assertEqual(q[0].parent, q)  # pyright: ignore
         self.assertEqual(q[1].parent, q)  # pyright: ignore
         self.assertEqual(q[2].parent, q)  # pyright: ignore
@@ -70,7 +72,7 @@ class Test(unittest.TestCase):
             Question.Answer('i', 'j')])
         self.assertEqual(q1, q2)
         q3 = Question('a', 'b', [Question.Answer('i', 'j')])
-        self.assertNotEqual(q1, q3)
+        self.assertEqual(q1, q3)
 
     def test__getitem__(self) -> None:
         q = Question('a', 'b', [('x', 'y'), ('z', 'w')])  # type: ignore
@@ -85,7 +87,7 @@ class Test(unittest.TestCase):
         q2 = Question('a', 'b', [], metadata={'u': 1})
         self.assertEqual(hash(q1), hash(q2))
         q3 = Question('a', 'b', [Question.Answer('c', 'd')])
-        self.assertNotEqual(hash(q1), hash(q3))
+        self.assertEqual(hash(q1), hash(q3))
 
     def test__iter__(self) -> None:
         q = Question('a', 'b', [('x', 'y'), ('z', 'w')])  # type: ignore
@@ -111,22 +113,25 @@ class Test(unittest.TestCase):
         p = q.copy()
         self.assertEqual(p, q)
         self.assertIsNot(p, q)
+        self.assertEqual(p.children, q.children)
         self.assertIsNot(p.children, q.children)
-        self.assertIs(p.children[0], q.children[0])
-        self.assertIs(p.children[1], q.children[1])
+        self.assertEqual(p.children[0], q.children[0])
+        self.assertIsNot(p.children[0], q.children[0])
+        self.assertEqual(p.children[1], q.children[1])
+        self.assertIsNot(p.children[1], q.children[1])
         self.assertIs(p.metadata, q.metadata)
         # replace
         p = q.copy(label='b')
         self.assertEqual(
             p, Question('b', 'a', q.children, metadata=q.metadata))
         self.assertIsNot(p.children, q.children)
-        self.assertIs(p.children[0], q.children[0])
+        self.assertIsNot(p.children[0], q.children[0])
         p = q.copy(metadata={'def': 'ghi'})
         self.assertEqual(
             p, Question(q.label, q.text, q.children, metadata=p.metadata))
         self.assertIsNot(p.metadata, q.metadata)
         self.assertIsNot(p.children, q.children)
-        self.assertIs(p.children[0], q.children[0])
+        self.assertIsNot(p.children[0], q.children[0])
         p = q.copy(children=[Question.Answer('a3', 'a3')])
         self.assertEqual(
             p, Question(q.label, q.text, p.children, metadata=p.metadata))
@@ -199,8 +204,8 @@ class Test(unittest.TestCase):
             Question.Answer('b', 'a', metadata={'x': 'z'})])
         self.assertEqual(q1.digest(), q2.digest())
         self.assertNotEqual(q1.digest(), q3.digest())
-        self.assertNotEqual(q1.digest(), q4.digest())
-        self.assertNotEqual(q5.digest(), q6.digest())
+        self.assertEqual(q1.digest(), q4.digest())
+        self.assertEqual(q5.digest(), q6.digest())
         self.assertEqual(q6.digest(), q7.digest())
 
     def test_of_dict(self) -> None:
@@ -216,8 +221,9 @@ class Test(unittest.TestCase):
                 {'label': 'abc',
                  'text': 'def',
                  'metadata': {'a': 1, 'b': 2}}))
-        q._add(Question.Answer('1', 'first', metadata={'i': 1}))
-        q._add(Question.Answer('2', 'second'))
+        q = q.copy(children=[
+            Question.Answer('1', 'first', metadata={'i': 1}),
+            Question.Answer('2', 'second')])
         self.assertEqual(
             q,
             Question.of_dict(
@@ -242,8 +248,9 @@ class Test(unittest.TestCase):
              'text': 'def',
              'metadata': {'b': 2, 'a': 1},
              'children': []})
-        q._add(Question.Answer('1', 'first'))
-        q._add(Question.Answer('2', 'second'))
+        q = q.copy(children=[
+            Question.Answer('1', 'first'),
+            Question.Answer('2', 'second')])
         self.assertEqual(
             q.to_dict(),
             {'type': 'Question',

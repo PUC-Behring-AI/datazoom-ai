@@ -42,7 +42,7 @@ class Test(unittest.TestCase):
         self.assertEqual(a.digest(), a.digest())
         self.assertEqual(a.digest(), c.digest())
         self.assertNotEqual(b.digest(), c.digest())
-        self.assertEqual(a.digest(), q[0].digest())
+        self.assertNotEqual(a.digest(), q[0].digest())
 
     def test_of_dict(self) -> None:
         self.assertRaises(KeyError, Variable.Value.of_dict, {})

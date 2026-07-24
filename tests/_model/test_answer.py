@@ -50,8 +50,9 @@ class Test(unittest.TestCase):
             'abc', 'def', metadata={'u': 0})
         self.assertEqual(a.full_label, a.label)
         q = Question('xyz', 'ijk', [a])
-        self.assertEqual(q[0], a)
-        self.assertEqual(a.full_label, 'xyz(abc)')
+        self.assertNotEqual(q[0], a)
+        self.assertEqual(a.full_label, 'abc')
+        self.assertEqual(q[0].full_label, 'xyz(abc)')
 
     def test_of_dict(self) -> None:
         self.assertRaises(KeyError, Question.Answer.of_dict, {})

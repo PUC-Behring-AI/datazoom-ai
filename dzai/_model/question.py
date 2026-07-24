@@ -13,11 +13,11 @@ TAnswer = TypeVar(
     default='Question.Answer', covariant=True)  # pyright: ignore
 
 
-@dataclasses.dataclass(unsafe_hash=True)
+@dataclasses.dataclass(frozen=True)
 class Question(Itemization[TAnswer], item_class='Answer'):
     """Question object."""
 
-    @dataclasses.dataclass(unsafe_hash=True)
+    @dataclasses.dataclass(frozen=True)
     class Answer(Itemization.Item):
         """Answer object."""
 
@@ -38,11 +38,11 @@ TValue = TypeVar(
     default='Variable.Value', covariant=True)  # pyright: ignore
 
 
-@dataclasses.dataclass(unsafe_hash=True)
+@dataclasses.dataclass(frozen=True)
 class Variable(Question[TValue], item_class='Value'):
     """Variable object."""
 
-    @dataclasses.dataclass(unsafe_hash=True)
+    @dataclasses.dataclass(frozen=True)
     class Value(Question.Answer):
         """Value object."""
 

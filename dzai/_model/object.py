@@ -14,7 +14,7 @@ from .._typing import Any, Iterable, Self
 
 
 @functools.total_ordering
-@dataclasses.dataclass(unsafe_hash=True)
+@dataclasses.dataclass(frozen=True)
 class Object:
     """Base class for model objects."""
 
