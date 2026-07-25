@@ -818,27 +818,21 @@ def _make_input_ground_truth_examples(
     gt: Classification.GroundTruth[T] | None = None
     ex: Classification.GroundTruth[T] | None = None
     if ground_truth:
-        gt = _load_ground_truth(cls, ground_truth)
-        if not input and sample_spec:
-            input = sorted(
-                gt.sample(sample_spec, rng=random.Random(seed)))  # type: ignore
-        if examples_spec:
-            ex = gt.sample(
-                examples_spec,
-                rng=random.Random(seed),
-                exclude=input.__contains__)
+        try:
+            gt = cls.load_ground_truth(ground_truth)
+        except KeyError as err:
+            raise click.BadParameter(
+                f'bad --ground-truth: {ground_truth}') from err
+        else:
+            if not input and sample_spec:
+                input = sorted(
+                    gt.sample(sample_spec, rng=random.Random(seed)))  # type: ignore
+            if examples_spec:
+                ex = gt.sample(
+                    examples_spec,
+                    rng=random.Random(seed),
+                    exclude=input.__contains__)
     return input, gt, ex
-
-
-def _load_ground_truth(
-        cls: type[Classification[T]],
-        ground_truth: str
-) -> Classification.GroundTruth[T]:
-    try:
-        return cls.load_ground_truth(ground_truth)
-    except KeyError as err:
-        raise click.BadParameter(
-            f'bad --ground-truth: {ground_truth}') from err
 
 
 def _do_parse(

@@ -122,6 +122,39 @@ class Classification(
             return str(input)
 
         @classmethod
+        def load(
+                cls,
+                task: type[Classification],
+                name: str, /,
+                patch: bool | None = None,
+                **kwargs: Any
+        ) -> Self:
+            """Loads ground-truth from registry."""
+            name, flags = cls._load_parse_name_flags(name)
+            patch = flags.get('patch', patch)
+            try:
+                entry = cls.registry[(task, name)]
+            except KeyError as err:
+                raise KeyError(f'no such ground-truth: {name}') from err
+            else:
+                assert 'cls' in entry
+                return entry['cls']._load(
+                    entry, patch=patch, **kwargs)  # type: ignore
+
+        @classmethod
+        def _load_parse_name_flags(
+                cls,
+                name: str, /,
+                _re: re.Pattern[str] = re.compile(
+                    r'^(.*?)(?:\[(patch|)\])?$')
+        ) -> tuple[str, dict[str, Any]]:
+            m = _re.match(name)
+            if m is None:
+                raise ValueError(f'invalid ground-truth name: {name}')
+            name, patch = m.groups()
+            return name, {'patch': bool(patch)}
+
+        @classmethod
         def _load(
                 cls,
                 entry: Entry,
@@ -399,13 +432,7 @@ class Classification(
             **kwargs: Any
     ) -> GroundTruth[TInput]:
         """Loads registered ground-truth."""
-        try:
-            entry = cls.GroundTruth.registry[(cls, name)]
-        except KeyError as err:
-            raise KeyError(f'no such ground-truth: {name}') from err
-        else:
-            assert 'cls' in entry
-            return entry['cls']._load(entry, patch=patch, **kwargs)
+        return cls.GroundTruth.load(cls, name, patch=patch, **kwargs)
 
     #: Examples.
     examples: Sequence[tuple[TInput, Label]]
