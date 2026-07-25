@@ -131,7 +131,6 @@ class Classification(
         ) -> Self:
             """Loads ground-truth from registry."""
             name, flags = cls._load_parse_name_flags(name)
-            patch = flags.get('patch', patch)
             try:
                 entry = cls.registry[(task, name)]
             except KeyError as err:
@@ -139,7 +138,7 @@ class Classification(
             else:
                 assert 'cls' in entry
                 return entry['cls']._load(
-                    entry, patch=patch, **kwargs)  # type: ignore
+                    entry, patch=flags['patch'] or patch, **kwargs)  # type: ignore
 
         @classmethod
         def _load_parse_name_flags(
