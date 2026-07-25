@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import collections
 import dataclasses
 import itertools
 import logging
@@ -19,18 +18,14 @@ from .._typing import (
     Mapping,
     Self,
     Sequence,
-    Set,
     TypeAlias,
-    TypeVar,
     Union,
     override,
 )
+from .graph import Graph, TAnswer, TObject, TQuestion
 from .object import Object
 from .question import Question, Variable
 
-TQuestion = TypeVar('TQuestion', bound=Question, default=Question)
-TAnswer: TypeAlias = Question.Answer
-TObject: TypeAlias = TQuestion | TAnswer
 TCollection: TypeAlias = Union['Collection[TQuestion]', Iterable[TQuestion]]
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
@@ -99,7 +94,7 @@ class Collection(Object, Sequence[TQuestion]):
         dataclasses.field(compare=False, init=False, repr=False)
 
     #: Maps-to graph.
-    maps_to: Mapping[TObject, Set[TObject]] =\
+    maps_to: Graph =\
         dataclasses.field(compare=False, init=False, repr=False)
 
     def __post_init__(self) -> None:
@@ -121,7 +116,7 @@ class Collection(Object, Sequence[TQuestion]):
         else:
             object.__setattr__(self, 'variables', type(self)(
                 variables, _called_from_post_init=True))
-        object.__setattr__(self, 'maps_to', collections.defaultdict(set))
+        object.__setattr__(self, 'maps_to', Graph())
 
     def _dump(self) -> None:    # pragma: no cover
         for name in ('children', 'questions', 'variables'):
@@ -133,8 +128,8 @@ class Collection(Object, Sequence[TQuestion]):
                 print(i, type(x).__name__, x.full_label, x.text)
         if self.maps_to:
             print(f'-- maps_to ({len(self.maps_to)}) --')
-            for k, v in self.maps_to.items():
-                print(k.full_label, '->', ', '.join(x.full_label for x in v))
+            for k, vs in self.maps_to.adj.items():
+                print(k.full_label, '->', ', '.join(v.full_label for v in vs))
 
     def __len__(self) -> int:
         return len(self.children)
@@ -248,13 +243,14 @@ class Collection(Object, Sequence[TQuestion]):
             self.questions.resolve_maps_to(mode)
         if self.variables is not self:
             self.variables.resolve_maps_to(mode)
+        self.maps_to._refresh()
         return self
 
     def _resolve_maps_to(self, x: TObject, mode: str) -> None:
         for y in self._resolve_maps_to_iter_targets(x, 'maps-to', mode):
-            self.maps_to[x].add(y)   # type: ignore
+            self.maps_to._add_edge(x, y)
         for y in self._resolve_maps_to_iter_targets(x, 'maps-from', mode):
-            self.maps_to[y].add(x)  # type: ignore
+            self.maps_to._add_edge(y, x)
         if isinstance(x, Question):
             for y in x:
                 self._resolve_maps_to(y, mode)

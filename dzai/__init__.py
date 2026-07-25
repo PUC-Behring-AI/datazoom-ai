@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import os
 
-from ._model import Collection, Itemization, Question, Variable
+from ._model import Collection, Graph, Itemization, Question, Variable
 from ._task import (
     AnswerMatch,
     AnswerMatch1,
@@ -32,6 +32,7 @@ __all__ = (
     'AnswerMatch',
     'AnswerMatch1',
     'Collection',
+    'Graph',
     'Itemization',
     'Question',
     'QuestionMatch',

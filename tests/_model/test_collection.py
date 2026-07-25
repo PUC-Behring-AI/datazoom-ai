@@ -8,7 +8,7 @@ import unittest
 
 from typing_extensions import assert_type
 
-from dzai import Collection, Question, Variable
+from dzai import Collection, Graph, Question, Variable
 
 
 class Test(unittest.TestCase):
@@ -153,17 +153,17 @@ class Test(unittest.TestCase):
             metadata={'maps-to': ['a', 'b(1)', 'w']})
         c = Question('c', 'c', metadata={'maps-from': 'c'})
         x = Collection([a, b, c]).resolve_maps_to()
-        self.assertDictEqual(x.maps_to, {
+        self.assertEqual(x.maps_to, Graph({
             a['1']: {a['2'], c},
             a['2']: {a['1']},
             c: {b['1'], c},
             b: {b['1'], a},
-            b['1']: {a['2']}})
-        self.assertDictEqual(x.questions.maps_to, {
+            b['1']: {a['2']}}))
+        self.assertEqual(x.questions.maps_to, Graph({
             a['1']: {a['2'], c},
             a['2']: {a['1']},
-            c: {c}})
-        self.assertDictEqual(x.variables.maps_to, {b: {b['1']}})
+            c: {c}}))
+        self.assertEqual(x.variables.maps_to, Graph({b: {b['1']}}))
         self.assertTrue(x.resolve_maps_to(mode='strict', force=False))
         self.assertRaises(
             KeyError, x.resolve_maps_to, mode='strict', force=True)
