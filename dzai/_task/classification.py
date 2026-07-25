@@ -12,8 +12,6 @@ import pathlib
 import random
 import re
 
-import pandas
-
 from .._langchain import BaseChatModel, PromptTemplate, base_chat_model_of_spec
 from .._typing import (
     Any,
@@ -191,21 +189,6 @@ class Classification(
                         except Exception as err:  # noqa
                             pass
             return cls(it())
-
-        def to_dataframe(self) -> pandas.DataFrame:
-            """Converts ground-truth to data frame."""
-            raise NotImplementedError
-
-        def to_summary_dataframe(self) -> pandas.DataFrame:
-            """Converts ground-truth to summary data frame."""
-            df = self.to_dataframe()
-            return pandas.concat(
-                [df['label'].value_counts(),
-                 df['label'].value_counts(normalize=True)],
-                axis=1)
-
-        def _repr_markdown_(self) -> Any:
-            return self.to_summary_dataframe().to_markdown()
 
         def label_counts(self) -> dict[Label, int]:
             """Gets the total counts of distinct labels."""
@@ -402,8 +385,8 @@ class Classification(
 
     @classmethod
     @override
-    def _dump(cls) -> Iterator[tuple[str, Any]]:
-        yield from super()._dump()
+    def _describe(cls) -> Iterator[tuple[str, Any]]:
+        yield from super()._describe()
         yield 'default_language', cls.default_language
         yield 'default_prompt_templates', cls.default_prompt_templates
         yield 'labels', cls.labels
@@ -636,48 +619,6 @@ class BulkClassification(
             t['has_ground_truth'] = self.has_ground_truth
             return t
 
-        def to_dataframe(self) -> Any:
-            """Converts results to data frame."""
-            assert self.output is not None
-            return pandas.DataFrame(
-                dict(self._to_dataframe_helper(t)) for t in self.output)
-
-        def _to_dataframe_helper(
-                self,
-                results: Classification.Results
-        ) -> Iterator[tuple[str, Any]]:
-            yield 'model_name', results.model_name
-            yield 'model_provider', results.model_provider
-            yield from self._to_dataframe(results)
-            yield 'predicted_label', results.output
-            yield 'true_label', results.true_label
-            yield 'error', results.error
-            yield 'input_tokens', results.input_tokens
-            yield 'output_tokens', results.output_tokens
-            yield 'total_tokens', results.total_tokens
-
-        def _to_dataframe(
-                self,
-                results: Classification.Results
-        ) -> Iterator[tuple[str, Any]]:
-            return iter([])
-
-        def _repr_markdown_(self) -> str:
-            if self.output is None:
-                assert self.error
-                return self.error
-            else:
-                def it() -> Iterator[str]:
-                    df = self.to_dataframe()
-                    df_sum = df[[
-                        'input_tokens',
-                        'output_tokens',
-                        'total_tokens']].sum().to_frame(name='sum')
-                    yield df.to_markdown()
-                    yield ''
-                    yield df_sum.to_markdown()
-                return '\n'.join(it())
-
         @override
         def digest(self) -> str:
             return self._hexdigest(
@@ -872,8 +813,8 @@ class BulkClassification(
 
     @classmethod
     @override
-    def _dump(cls) -> Iterator[tuple[str, Any]]:
-        yield from super()._dump()
+    def _describe(cls) -> Iterator[tuple[str, Any]]:
+        yield from super()._describe()
         yield 'subtask_class', cls.subtask_class.task_name
 
     #: Ground-truth map.

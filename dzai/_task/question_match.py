@@ -7,8 +7,6 @@ import dataclasses
 import functools
 import logging
 
-import pandas
-
 from .._model import Question
 from .._typing import Any, Callable, Final, Iterator, Self, TypeAlias, override
 from .classification import BooleanClassification, BulkClassification
@@ -39,19 +37,6 @@ class QuestionMatch1(
                 return '\n'.join(q.to_text(sep=' ') for q in input)
             else:
                 return ', '.join(q.full_label for q in input)
-
-        @override
-        def to_dataframe(self) -> pandas.DataFrame:
-            def it() -> Iterator[dict[str, Any]]:
-                for input, label in self.items():
-                    left, right = sorted(input)
-                    yield {
-                        'left_label': left.label,
-                        'right_label': right.label,
-                        'left_text': left.to_text(),
-                        'right_text': right.to_text(),
-                        'label': label}
-            return pandas.DataFrame(list(it()))
 
     @dataclasses.dataclass(kw_only=True)
     class Results(BooleanClassification.Results):
@@ -290,14 +275,4 @@ class QuestionMatch(
     class Results(
             BulkClassification.Results,
             subtask_results_class=QuestionMatch1.Results):
-
-        @override
-        def _to_dataframe(
-                self,
-                results: BooleanClassification.Results
-        ) -> Iterator[tuple[str, Any]]:
-            assert isinstance(results, QuestionMatch1.Results)
-            yield 'left_label', results.left.label,
-            yield 'right_label', results.right.label,
-            yield 'left_text', results.left.to_text()
-            yield 'right_text', results.right.to_text()
+        pass

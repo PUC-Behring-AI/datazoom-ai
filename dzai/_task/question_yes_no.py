@@ -6,8 +6,6 @@ from __future__ import annotations
 import dataclasses
 import functools
 
-import pandas
-
 from .._model import Question
 from .._typing import Any, Callable, Iterable, Iterator, Self, override
 from .classification import BooleanClassification, BulkClassification
@@ -32,16 +30,6 @@ class QuestionYesNo1(
                 return input.to_text(**kwargs)
             else:
                 return input.full_label
-
-        @override
-        def to_dataframe(self) -> pandas.DataFrame:
-            def it() -> Iterator[dict[str, Any]]:
-                for question, label in self.items():
-                    yield {
-                        'question': question.label,
-                        'question_text': question.to_text(),
-                        'label': label}
-            return pandas.DataFrame(list(it()))
 
     @dataclasses.dataclass(kw_only=True)
     class Results(BooleanClassification.Results):
@@ -142,12 +130,4 @@ class QuestionYesNo(
     class Results(
             BulkClassification.Results,
             subtask_results_class=QuestionYesNo1.Results):
-
-        @override
-        def _to_dataframe(
-                self,
-                results: BooleanClassification.Results
-        ) -> Iterator[tuple[str, Any]]:
-            assert isinstance(results, QuestionYesNo1.Results)
-            yield 'question_label', results.question.label,
-            yield 'question_text', results.question.to_text()
+        pass

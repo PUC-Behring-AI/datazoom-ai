@@ -11,12 +11,9 @@ import logging
 import pathlib
 import re
 
-import pandas
-
 from .._model import Question, Variable
 from .._typing import (
     Any,
-    Callable,
     ClassVar,
     Final,
     Iterator,
@@ -111,56 +108,6 @@ class PNAD_BR:
             'loaded %d variables, %d values from %s',
             num_vs, num_ws, _DATA_DIR)
         type(self)._instance_init_called = True
-
-    def __str__(self) -> str:
-        f: Callable[[float], str] = (lambda x: f'{x:.1f}')
-
-        def it() -> Iterator[str]:
-            stats, count, mean = self.to_summary_dataframes()
-            yield stats.to_string(index=False, float_format=f)
-            yield ''
-            yield count.to_string(float_format=f)
-            yield ''
-            yield mean.to_string(float_format=f)
-        return '\n'.join(it())
-
-    def to_summary_dataframes(
-            self
-    ) -> tuple[pandas.DataFrame, pandas.DataFrame, pandas.DataFrame]:
-        """PNAD BR summary dataframes."""
-        def it() -> Iterator[dict[str, int | float]]:
-            for year in self.variables_by_year:
-                vs = self.variables_by_year[year]
-                num_vs = len(vs)
-                num_ws = sum(len(v) for v in vs)
-                yield {
-                    'year': year,
-                    'variables': num_vs,
-                    'values': num_ws,
-                    'values/variable': (num_ws / num_vs
-                                        if num_vs > 0 else float('nan'))}
-        df = pandas.DataFrame(list(it()))
-        df_sum = df[[
-            'variables', 'values']].sum().to_frame(name='sum')
-        df_mean = df[[
-            'variables', 'values', 'values/variable']].mean().to_frame(
-                name='mean')
-        return df, df_sum, df_mean
-
-    def to_markdown(self) -> str:
-        def it() -> Iterator[str]:
-            stats, count, mean = self.to_summary_dataframes()
-            yield stats.to_markdown(
-                index=False,
-                floatfmt=('.0f', '.0f', '.0f', '.1f', '.0f', '.0f', '.1f'))
-            yield ''
-            yield count.to_markdown()
-            yield ''
-            yield mean.to_markdown(floatfmt=(None, '.1f'))
-        return '\n'.join(it())
-
-    def _repr_markdown_(self) -> str:
-        return self.to_markdown()
 
     def V(self, label: str) -> Variable:
         """The variable with the given label."""

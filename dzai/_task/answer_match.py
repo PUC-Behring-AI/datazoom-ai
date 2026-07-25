@@ -7,8 +7,6 @@ import dataclasses
 import functools
 import logging
 
-import pandas
-
 from .._model import Question
 from .._typing import (
     Any,
@@ -49,24 +47,6 @@ class AnswerMatch1(
                     for a in input)
             else:
                 return ', '.join(a.full_label for a in input)
-
-        @override
-        def to_dataframe(self) -> pandas.DataFrame:
-            def it() -> Iterator[dict[str, Any]]:
-                for (l, r), label in self.items():
-                    assert l.question is not None
-                    assert r.question is not None
-                    yield {
-                        'left_question_label': l.question.label,
-                        'left_question_text': l.question.to_text(),
-                        'left_answer_label': l.label,
-                        'left_answer_text': l.text,
-                        'right_question_label': r.question.label,
-                        'right_question_text': r.question.to_text(),
-                        'right_answer_label': r.label,
-                        'right_answer_text': r.text,
-                        'label': label}
-            return pandas.DataFrame(list(it()))
 
     @dataclasses.dataclass(kw_only=True)
     class Results(BooleanClassification.Results):
@@ -233,20 +213,4 @@ class AnswerMatch(
     class Results(
             BulkClassification.Results,
             subtask_results_class=AnswerMatch1.Results):
-
-        @override
-        def _to_dataframe(
-                self,
-                results: BooleanClassification.Results
-        ) -> Iterator[tuple[str, Any]]:
-            assert isinstance(results, AnswerMatch1.Results)
-            assert results.left.question is not None
-            assert results.right.question is not None
-            yield 'left_question_label', results.left.question.label
-            yield 'left_question_text', results.left.question.to_text()
-            yield 'left_answer_label', results.left.label
-            yield 'left_answer_text', results.left.text
-            yield 'right_question_label', results.right.question.label
-            yield 'right_question_text', results.right.question.to_text()
-            yield 'right_answer_label', results.right.label
-            yield 'right_answer_text', results.right.text
+        pass

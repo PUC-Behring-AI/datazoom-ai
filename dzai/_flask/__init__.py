@@ -8,7 +8,7 @@ import os
 import flask
 import mistune
 
-from .._typing import Final, cast
+from .._typing import Final
 from ..census_br import CensusBR
 
 #: The Flask application.
@@ -29,8 +29,5 @@ def index() -> str:
 
 @app.route('/census-br')
 def census_br() -> str:
-    census = CensusBR()
-    questions = '\n<hr/>'.join(
-        cast(str, mistune.html(q.to_markdown()))
-        for q in census.questions)
-    return flask.render_template('census-br.html', questions=questions)
+    return flask.render_template(
+        'census-br.html', questions=mistune.html(CensusBR().to_markdown()))

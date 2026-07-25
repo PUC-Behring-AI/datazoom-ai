@@ -14,7 +14,6 @@ import random
 import sys
 
 import click
-import tabulate
 
 from . import __description__, __version__
 from ._model import Collection, Itemization, Question, Variable
@@ -454,13 +453,15 @@ opt_yes_no_test = click.option(
     required=False)
 def info(task: str | None) -> None:    # noqa: D103
     if task is None:
-        click.echo(tabulate.tabulate(
-            [(cls.task_name, cls.task_description)
-             for cls in Task.registry.values()],
-            headers=('task', 'description')))
+        name, descr = map(list, zip(
+            *((cls.task_name, cls.task_description)
+              for cls in Task.registry.values())))
+        n = max(map(len, name))
+        click.echo_via_pager('\n'.join(
+            f'{name[i]:<{n}} : {descr[i]}' for i in range(len(name))))
     else:
         import pprint
-        click.echo(pprint.pformat(Task.registry[task].dump()))
+        click.echo(pprint.pformat(Task.registry[task].describe()))
 
 
 @task.command(help='Dump task results.')
