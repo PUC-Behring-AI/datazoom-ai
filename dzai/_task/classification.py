@@ -35,8 +35,6 @@ from .._typing import (
 )
 from .task import Task
 
-_logger: Final[logging.Logger] = logging.getLogger(__name__)
-
 T = TypeVar('T', bound=Hashable)
 TInput = TypeVar('TInput', bound=Hashable)
 
@@ -45,6 +43,8 @@ Label = NewType('Label', str)
 
 #: Type of classification-label coercible values.
 TLabel: TypeAlias = Label | str
+
+_logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
 class Classification(
@@ -114,12 +114,27 @@ class Classification(
                 raise TypeError(f'bad {cls.__name__}: {value}') from err
 
         @classmethod
-        def _load(cls, entry: Entry, **kwargs: Any) -> Self:
+        def format(
+                cls,
+                input: T, /,
+                verbose: bool | None = None,
+                **kwargs: Any
+        ) -> str:
+            """Formats input for pretty-printing."""
+            return str(input)
+
+        @classmethod
+        def _load(
+                cls,
+                entry: Entry,
+                patch: bool | None = None,
+                **kwargs: Any
+        ) -> Self:
             assert 'path' in entry
             path = entry['path']
             delimiter = '\t' if path.suffix == '.tsv' else None
-            return cls._patch(cls.of_csv_file(
-                path, cls._parse, delimiter=delimiter), entry=entry, **kwargs)
+            gt = cls.of_csv_file(path, cls._parse, delimiter=delimiter)
+            return cls._patch(gt, entry=entry, **kwargs) if patch else gt
 
         @classmethod
         def _parse(cls, t: list[str]) -> tuple[T, Label]:
@@ -396,13 +411,18 @@ class Classification(
     @classmethod
     def load_ground_truth(
             cls,
-            name: str,
+            name: str, /,
+            patch: bool | None = None,
             **kwargs: Any
     ) -> GroundTruth[TInput]:
         """Loads registered ground-truth."""
-        entry = cls.GroundTruth.registry[(cls, name)]
-        assert 'cls' in entry
-        return entry['cls']._load(entry, **kwargs)
+        try:
+            entry = cls.GroundTruth.registry[(cls, name)]
+        except KeyError as err:
+            raise KeyError(f'no such ground-truth: {name}') from err
+        else:
+            assert 'cls' in entry
+            return entry['cls']._load(entry, patch=patch, **kwargs)
 
     #: Examples.
     examples: Sequence[tuple[TInput, Label]]

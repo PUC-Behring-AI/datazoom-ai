@@ -30,7 +30,7 @@ from .question import Question, Variable
 
 TQuestion = TypeVar('TQuestion', bound=Question, default=Question)
 TAnswer: TypeAlias = Question.Answer
-TObject: TypeAlias = Union[TQuestion, TAnswer]
+TObject: TypeAlias = TQuestion | TAnswer
 TCollection: TypeAlias = Union['Collection[TQuestion]', Iterable[TQuestion]]
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)

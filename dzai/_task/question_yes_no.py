@@ -4,11 +4,12 @@
 from __future__ import annotations
 
 import dataclasses
+import functools
 
 import pandas
 
 from .._model import Question
-from .._typing import Any, Iterable, Iterator, Self, override
+from .._typing import Any, Callable, Iterable, Iterator, Self, override
 from .classification import BooleanClassification, BulkClassification
 
 
@@ -18,6 +19,19 @@ class QuestionYesNo1(
     """Yes/no test."""
 
     class GroundTruth(BooleanClassification.GroundTruth[Question]):
+
+        @classmethod
+        @override
+        def format(
+                cls,
+                input: Question, /,
+                verbose: bool | None = None,
+                **kwargs: Any
+        ) -> str:
+            if verbose:
+                return input.to_text(**kwargs)
+            else:
+                return input.full_label
 
         @override
         def to_dataframe(self) -> pandas.DataFrame:
@@ -67,13 +81,14 @@ class QuestionYesNo1(
         ) -> Iterator[str]:
             for obj in objects:
                 if isinstance(obj, Question):
-                    yield f'{obj.label}. {obj.to_text()}'
+                    yield obj.to_text()
                 elif isinstance(obj, Question.Answer):
-                    if obj.question:
-                        yield (f'{obj.question.label}({obj.label}). '
-                               f'{obj.to_text()} : {obj.question.text}')
+                    if obj.parent is not None:
+                        yield (
+                            obj.to_text(label='full') + ' : ' +
+                            obj.parent.to_text(label=False, children=False))
                     else:
-                        yield obj.to_text()
+                        yield obj.to_text(label='full')
                 else:
                     raise TypeError(f'bad object: {obj}')
             for test in tests:
@@ -95,17 +110,19 @@ class QuestionYesNo1(
 
     @override
     def _generate_llm_input(self) -> str:
+        fmt = functools.partial(Question.to_text, labels=False, sep=' ')
         return self.prompt_template.format(
-            question=self.input.to_text(),
-            examples=[self._generate_llm_input_format_example(ex)
+            question=fmt(self.input),
+            examples=[self._generate_llm_input_format_example(ex, fmt)
                       for ex in self.examples])
 
     def _generate_llm_input_format_example(
             self,
-            example: tuple[Question, BooleanClassification.Label]
+            example: tuple[Question, BooleanClassification.Label],
+            fmt: Callable[[Question], str]
     ) -> dict[str, str]:
         question, label = example
-        return {'question': question.to_text(),
+        return {'question': fmt(question),
                 'label': self._label_to_text(label).upper()}
 
     @override

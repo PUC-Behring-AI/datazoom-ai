@@ -26,10 +26,10 @@ from .._typing import (
     cast,
 )
 
+T = TypeVar('T')
+
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
-
-T = TypeVar('T')
 
 with importlib.resources.path('dzai.pnad_br', '') as dir:
     _DATA_DIR: Final[pathlib.Path] = dir / 'data'

@@ -4,25 +4,41 @@
 from __future__ import annotations
 
 import dataclasses
+import functools
 import logging
 
 import pandas
 
 from .._model import Question
-from .._typing import Any, Callable, Final, Iterator, Self, override
+from .._typing import Any, Callable, Final, Iterator, Self, TypeAlias, override
 from .classification import BooleanClassification, BulkClassification
 from .question_theme import QuestionTheme1
 from .question_yes_no import QuestionYesNo1
+
+TInput: TypeAlias = frozenset[Question]
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
 class QuestionMatch1(
-        BooleanClassification[frozenset[Question]],
+        BooleanClassification[TInput],
         task_name='question-match1'):
     """Question match."""
 
-    class GroundTruth(BooleanClassification.GroundTruth[frozenset[Question]]):
+    class GroundTruth(BooleanClassification.GroundTruth[TInput]):
+
+        @classmethod
+        @override
+        def format(
+                cls,
+                input: TInput, /,
+                verbose: bool | None = None,
+                **kwargs: Any
+        ) -> str:
+            if verbose:
+                return '\n'.join(q.to_text(sep=' ') for q in input)
+            else:
+                return ', '.join(q.full_label for q in input)
 
         @override
         def to_dataframe(self) -> pandas.DataFrame:
@@ -124,23 +140,25 @@ class QuestionMatch1(
 
         def _dump_test_helper(self) -> Iterator[
                 tuple[str, str | None, str | None, str | None]]:
+            left = f' ({self.left.full_label})'
+            right = f' ({self.right.full_label})'
             if self.theme_left:
-                yield (self.theme_left.task_name + ' (left)',
+                yield (self.theme_left.task_name + left,
                        self.theme_left.output,
                        self.theme_left.error,
                        self.theme_left.true_label)
             if self.theme_right:
-                yield (self.theme_right.task_name + ' (right)',
+                yield (self.theme_right.task_name + right,
                        self.theme_right.output,
                        self.theme_right.error,
                        self.theme_right.true_label)
             if self.yes_no_left:
-                yield (self.yes_no_left.task_name + ' (left)',
+                yield (self.yes_no_left.task_name + left,
                        self.yes_no_left.output,
                        self.yes_no_left.error,
                        self.yes_no_left.true_label)
             if self.yes_no_right:
-                yield (self.yes_no_right.task_name + ' (right)',
+                yield (self.yes_no_right.task_name + right,
                        self.yes_no_right.output,
                        self.yes_no_right.error,
                        self.yes_no_right.true_label)
@@ -154,7 +172,7 @@ class QuestionMatch1(
 
     def __init__(
             self,
-            input: frozenset[Question],
+            input: TInput,
             theme_test: Callable[..., QuestionTheme1] | None = None,
             yes_no_test: Callable[..., QuestionYesNo1] | None = None,
             **kwargs: Any
@@ -189,25 +207,23 @@ class QuestionMatch1(
 
     @override
     def _generate_llm_input(self) -> str:
+        fmt = functools.partial(Question.to_text, labels=False, sep=' ')
         left, right = self.unpack()
         return self.prompt_template.format(
-            left_question=left.to_text(children=False),
-            left_answers=left.to_text(text=False),
-            right_question=right.to_text(children=False),
-            right_answers=right.to_text(text=False),
-            examples=[self._generate_llm_input_format_example(ex)
+            left=fmt(left),
+            right=fmt(right),
+            examples=[self._generate_llm_input_format_example(ex, fmt)
                       for ex in self.examples])
 
     def _generate_llm_input_format_example(
             self,
-            example: tuple[frozenset[Question], BooleanClassification.Label]
+            example: tuple[TInput, BooleanClassification.Label],
+            fmt: Callable[[Question], str]
     ) -> dict[str, str]:
         input, label = example
         left, right = sorted(input)
-        return {'left_question': left.to_text(children=False),
-                'left_answers': left.to_text(text=False),
-                'right_question': right.to_text(children=False),
-                'right_answers': right.to_text(text=False),
+        return {'left': fmt(left),
+                'right': fmt(right),
                 'label': self._label_to_text(label).upper()}
 
     @override
@@ -265,7 +281,7 @@ class QuestionMatch1(
 
 
 class QuestionMatch(
-        BulkClassification[frozenset[Question]],
+        BulkClassification[TInput],
         task_name='question-match',
         subtask_class=QuestionMatch1):
     """Question match (bulk)."""

@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import itertools
 import unittest
 
 from dzai.census_br import CensusBR
@@ -35,6 +34,7 @@ class Test(unittest.TestCase):
             self.assertEqual(
                 len(getattr(x, 'V' + str(year))),
                 len([v for v in x.variables if v.metadata['year'] == year]))
+
 
 if __name__ == '__main__':
     unittest.main()

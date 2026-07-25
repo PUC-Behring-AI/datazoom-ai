@@ -14,6 +14,7 @@ from .._typing import (
     Any,
     Callable,
     Iterator,
+    Literal,
     Self,
     Sequence,
     TypeAlias,
@@ -199,17 +200,17 @@ class _MD_Object(Object):
     def _repr_markdown_(self) -> str:
         return self.to_markdown(quoted=False, heading=0)  # pragma: nocover
 
-    def to_text(self) -> str:
+    def to_text(self, /, **kwargs: Any) -> str:
         """Converts object to plain text."""
         return self.text
 
 
-TItem = TypeVar(
-    'TItem', bound='Itemization.Item', covariant=True)  # pyright: ignore
+TItem_co = TypeVar(
+    'TItem_co', bound='Itemization.Item', covariant=True)  # pyright: ignore
 
 
 @dataclasses.dataclass(frozen=True)
-class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
+class Itemization(_MD_Object, Sequence[TItem_co]):  # pyright: ignore
     """Itemization object."""
 
     @dataclasses.dataclass(frozen=True)
@@ -251,6 +252,36 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
                 return super().get_full_label()
 
         @override
+        def to_text(
+                self, /,
+                label: bool | Literal['short', 'full', 'none'] | None = None,
+                text: bool | None = None,
+                text_suffix: str | Callable[[str], str] = '',
+                **kwargs: Any,
+        ) -> str:
+            if label is None:
+                label = 'short'
+            elif not isinstance(label, str):
+                label = bool(label)
+            if isinstance(label, bool):
+                label = 'none' if not label else 'short'
+            assert isinstance(label, str)
+            prefix: str
+            if label == 'short':
+                prefix = f'({self.label}) '
+            elif label == 'full':
+                prefix = f'{self.full_label}. '
+            else:
+                prefix = ''
+            text = text if text is not None else True
+            if text:
+                suffix = (text_suffix(self.text)
+                      if callable(text_suffix) else text_suffix)
+                return prefix + self.text + suffix
+            else:
+                return prefix
+
+        @override
         def to_markdown(
                 self, /,
                 quoted: bool | None = None,
@@ -281,7 +312,7 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
     _itemization_classes: typing.ClassVar[set[Any]] = set()
 
     #: Concrete class to be used for items.
-    _item_class: typing.ClassVar[type[TItem] | None] = None  # pyright: ignore
+    _item_class: typing.ClassVar[type[TItem_co] | None] = None  # pyright: ignore
 
     @classmethod
     def __init_subclass__(cls, /, item_class: str) -> None:
@@ -290,7 +321,7 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
         cls._md_re_heading = re.compile(rf'{cls.__name__}\s+(\S+)\.(.*)')
 
     #: Itemization children (items).
-    children: Sequence[TItem] =\
+    children: Sequence[TItem_co] =\
         dataclasses.field(
             ###
             # IMPORTANT: We do not compare children when testing
@@ -311,18 +342,21 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
         return len(self.children)
 
     @typing.overload
-    def __getitem__(self, key: int) -> TItem:
+    def __getitem__(self, key: int) -> TItem_co:
         ...
 
     @typing.overload
-    def __getitem__(self, key: slice) -> Sequence[TItem]:
+    def __getitem__(self, key: slice) -> Sequence[TItem_co]:
         ...
 
     @typing.overload
-    def __getitem__(self, key: str) -> TItem:
+    def __getitem__(self, key: str) -> TItem_co:
         ...
 
-    def __getitem__(self, key: int | slice | str) -> Sequence[TItem] | TItem:
+    def __getitem__(
+            self,
+            key: int | slice | str
+    ) -> Sequence[TItem_co] | TItem_co:
         if isinstance(key, str):
             for child in self.children:
                 if child.label == key:
@@ -331,7 +365,7 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
         else:
             return self.children[key]
 
-    def __iter__(self) -> Iterator[TItem]:
+    def __iter__(self) -> Iterator[TItem_co]:
         return iter(self.children)
 
     @override
@@ -353,7 +387,7 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
             raise ValueError(f'bad type: {type_}')
         obj = super().of_dict(t)
 
-        def it() -> Iterator[TItem]:
+        def it() -> Iterator[TItem_co]:
             for x in t.get('children', []):
                 assert cls._item_class is not None
                 item = cls._item_class.of_dict(x)
@@ -368,22 +402,40 @@ class Itemization(_MD_Object, Sequence[TItem]):  # pyright: ignore
 
     @override
     def to_text(
-            self,
-            text: bool | None = True,
-            children: bool | None = True,
-            question_sep: str | Callable[[str], str] = (
-                lambda s: '?' if s[-1].isalpha() else ''),
-            item_sep: str = ' '
+            self, /,
+            label: bool | None = None,
+            text: bool | None = None,
+            children: bool | None = None,
+            children_labels: bool | None = None,
+            labels: bool | None = None,
+            text_suffix: str | Callable[[str], str] = (
+                lambda s: '?' if s[-1].isalnum() else ''),
+            sep: str | None = None,
+            **kwargs: Any,
     ) -> str:
+        if labels is not None:
+            label, children_labels = labels, labels
+        else:
+            label = label if label is not None else True
+            children_labels = children_labels if label is not None else True
+        text = text if text is not None else True
+        children = children if children is not None else True
+        sep = sep or '\n'
+
         def it() -> Iterator[str]:
+            nonlocal label, text, children, children_labels, labels, sep
             if text:
-                if callable(question_sep):
-                    yield self.text + question_sep(self.text)
-                else:
-                    yield self.text + question_sep
+                prefix = self.label + '. ' if label else ''
+                suffix = (text_suffix(self.text)
+                          if callable(text_suffix) else text_suffix)
+                yield prefix + self.text + suffix
             if children:
-                yield from ('* ' + item.text for item in self.children)
-        return item_sep.join(it())
+                for child in self.children:
+                    prefix = '* ' + (
+                        f'({child.label}) ' if children_labels else '')
+                    suffix = ''
+                    yield prefix + child.text + suffix
+        return sep.join(it())
 
     #: Patterns used to parse the Markdown representation.
     _md_re_heading: typing.ClassVar[re.Pattern[str] | None] = None

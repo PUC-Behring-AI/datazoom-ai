@@ -93,7 +93,7 @@ class ItemizationTypeParamType(click.ParamType):
     name: str = 'type'
 
     @override
-    def convert(                # noqa: D102
+    def convert(
             self,
             value: Any,
             param: click.Parameter | None,
@@ -200,7 +200,7 @@ class ExamplesSpecParamType(click.ParamType):
     name: str = 'examples'
 
     @override
-    def convert(                # noqa: D102
+    def convert(
             self,
             value: Any,
             param: click.Parameter | None,
@@ -223,7 +223,7 @@ class ModelParamType(click.ParamType):
     name: str = 'model'
 
     @override
-    def convert(                # noqa: D102
+    def convert(
             self,
             value: Any,
             param: click.Parameter | None,
@@ -242,7 +242,7 @@ class QuestionParamType(click.ParamType):
     name: str = 'question'
 
     @override
-    def convert(                # noqa: D102
+    def convert(
             self,
             value: Any,
             param: click.Parameter | None,
@@ -260,7 +260,7 @@ class ThemesParamType(click.ParamType):
     name: str = 'themes'
 
     @override
-    def convert(                # noqa: D102
+    def convert(
             self,
             value: Any,
             param: click.Parameter | None,
@@ -290,6 +290,7 @@ opt_dry_run = click.option(
     '--dry-run / --no-dry-run',
     is_flag=True,
     default=False,
+    show_default=True,
     help='Dry run.')
 
 opt_examples = click.option(
@@ -301,12 +302,14 @@ opt_examples = click.option(
 
 opt_ground_truth = click.option(
     '--ground-truth',
+    '--gt',
     type=str,
     required=False,
     help='Ground-truth.')
 
 opt_ground_truth_dump = click.option(
-    '--ground-truth-dump',
+    '--ground-truth-dump / --no-ground-truth-dump',
+    '--gt-dump / --no-gt-dump',
     is_flag=True,
     default=False,
     show_default=True,
@@ -342,6 +345,7 @@ opt_question_match_examples = click.option(
 
 opt_question_match_ground_truth = click.option(
     '--question-match-ground-truth',
+    '--question-match-gt',
     type=str,
     required=False,
     help='Ground-truth for question match test.')
@@ -402,6 +406,7 @@ opt_theme_examples = click.option(
 
 opt_theme_ground_truth = click.option(
     '--theme-ground-truth',
+    '--theme-gt',
     type=str,
     required=False,
     help='Ground-truth for theme test.')
@@ -412,6 +417,13 @@ opt_theme_test = click.option(
     required=False,
     help='Theme test.')
 
+opt_verbose = click.option(
+    '--verbose / --no-verbose',
+    is_flag=True,
+    default=False,
+    show_default=True,
+    help='Be verbose.')
+
 opt_yes_no_examples = click.option(
     '--yes-no-examples',
     type=ExamplesSpecParamType(),
@@ -421,6 +433,7 @@ opt_yes_no_examples = click.option(
 
 opt_yes_no_ground_truth = click.option(
     '--yes-no-ground-truth',
+    '--yes-no-gt',
     type=str,
     required=False,
     help='Ground-truth for yes/no test.')
@@ -496,6 +509,7 @@ def results(                    # noqa: D103
 @opt_theme_ground_truth
 @opt_theme_test
 @opt_type
+@opt_verbose
 @opt_yes_no_examples
 @opt_yes_no_ground_truth
 @opt_yes_no_test
@@ -514,6 +528,7 @@ def answer_match(               # noqa: D103
         theme_ground_truth: str | None,
         theme_test: Sequence[str] | None,
         type_: type[Itemization],
+        verbose: bool,
         yes_no_examples: int | dict[str, int] | None,
         yes_no_ground_truth: str | None,
         yes_no_test: bool,
@@ -545,11 +560,10 @@ def answer_match(               # noqa: D103
             **kwargs),
         dry_run=dry_run,
         ground_truth_dump=ground_truth_dump,
-        format_input=(
-            lambda t: (t[0].full_label, t[1].full_label)),  # pyright: ignore
         matrix=matrix,
         output=output,
-        report=report)
+        report=report,
+        verbose=verbose)
 
 
 def _make_question_match_task_constructor(
@@ -589,6 +603,7 @@ def _make_question_match_task_constructor(
 @opt_theme_ground_truth
 @opt_theme_test
 @opt_type
+@opt_verbose
 @opt_yes_no_examples
 @opt_yes_no_ground_truth
 @opt_yes_no_test
@@ -604,6 +619,7 @@ def question_match(        # noqa: D103
         theme_examples: int | dict[str, int] | None,
         theme_ground_truth: str | None,
         type_: type[Itemization],
+        verbose: bool,
         yes_no_test: bool,
         yes_no_examples: int | dict[str, int] | None,
         yes_no_ground_truth: str | None,
@@ -629,10 +645,10 @@ def question_match(        # noqa: D103
             **kwargs),
         dry_run=dry_run,
         ground_truth_dump=ground_truth_dump,
-        format_input=lambda t: (sorted(t)[0].label, sorted(t)[1].label),
         matrix=matrix,
         output=output,
-        report=report)
+        report=report,
+        verbose=verbose)
 
 
 def _make_theme_task_constructor(
@@ -686,10 +702,11 @@ def _make_yes_no_task_constructor(
 @opt_seed
 @opt_temperature
 @opt_themes
+@opt_verbose
 @opt_type
 def question_theme(             # noqa: D103
         file: Sequence[pathlib.Path],
-        dry_run: bool | None,
+        dry_run: bool,
         ground_truth_dump: bool,
         limit: int | None,
         matrix: bool,
@@ -697,6 +714,7 @@ def question_theme(             # noqa: D103
         report: bool,
         themes: Sequence[str],
         type_: type[Itemization],
+        verbose: bool,
         **kwargs: Any
 ) -> None:
     from ._task import QuestionTheme
@@ -709,11 +727,11 @@ def question_theme(             # noqa: D103
             themes=themes,
             **kwargs),
         dry_run=dry_run,
-        format_input=lambda q: (q.label,),
         ground_truth_dump=ground_truth_dump,
         matrix=matrix,
         output=output,
-        report=report)
+        report=report,
+        verbose=verbose)
 
 
 @task.command(name='question-yes-no', help='Run question yes/no task.')
@@ -734,15 +752,17 @@ def question_theme(             # noqa: D103
 @opt_seed
 @opt_temperature
 @opt_type
+@opt_verbose
 def question_yes_no(            # noqa: D103
         file: Sequence[pathlib.Path],
-        dry_run: bool | None,
+        dry_run: bool,
         ground_truth_dump: bool,
         limit: int | None,
         matrix: bool,
         output: pathlib.Path | None,
         report: bool,
         type_: type[Itemization],
+        verbose: bool,
         **kwargs: Any
 ) -> None:
     from ._task import QuestionYesNo
@@ -754,11 +774,11 @@ def question_yes_no(            # noqa: D103
             limit=limit,
             **kwargs),
         dry_run=dry_run,
-        format_input=lambda q: (q.label,),
         ground_truth_dump=ground_truth_dump,
         matrix=matrix,
         output=output,
-        report=report)
+        report=report,
+        verbose=verbose)
 
 
 def _make_bulk_classification_task(
@@ -843,23 +863,27 @@ def _do_parse(
 def _do_run(
         task: BulkClassification[T],
         dry_run: bool | None = None,
-        format_input: Callable[[T], Iterable[str]] | None = None,
         ground_truth_dump: bool | None = None,
         matrix: bool | None = None,
         output: pathlib.Path | None = None,
-        report: bool | None = None
+        report: bool | None = None,
+        verbose: bool | None = None
 ) -> None:
     if dry_run:
-        assert format_input is not None
-        for i, entry in enumerate(task.input, 1):
-            input: str = '\t'.join(format_input(entry))
-            click.echo(f'{i}\t{input}')
+        fmt = task.subtask_class.GroundTruth.format
+        for input in task.input:
+            click.echo(fmt(input, verbose=verbose))
+            click.echo()
         raise SystemExit(0)
     if ground_truth_dump and task.ground_truth:
-        assert format_input is not None
-        for i, (entry, label) in enumerate(task.ground_truth.items(), 1):
-            input = '\t'.join(format_input(entry))
-            click.echo(f'{i}\t{input}\t{label}')
+        fmt = task.subtask_class.GroundTruth.format
+        for input, label in task.ground_truth.items():
+            if verbose:
+                click.echo(click.style(f'-- {label} --', bold=True))
+                click.echo(fmt(input, verbose=True))
+                click.echo()
+            else:
+                click.echo(fmt(input) + '\t' + label)
         raise SystemExit(0)
     results = task.run()
     if output:

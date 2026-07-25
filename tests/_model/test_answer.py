@@ -72,9 +72,16 @@ class Test(unittest.TestCase):
              'metadata': {'u': 0}})
 
     def test_to_text(self) -> None:
-        self.assertEqual(
-            Question.Answer('abc', 'def', metadata={'u': 0}).to_text(),
-            'def')
+        a = Question.Answer('abc', 'def', metadata={'u': 0})
+        q = Question('x', 'y', [a])
+        self.assertEqual(a.to_text(), '(abc) def')
+        self.assertEqual(a.to_text(label=False), 'def')
+        self.assertEqual(a.to_text(label=False, text=False), '')
+        self.assertEqual(a.to_text(label='full'), 'abc. def')
+        self.assertEqual(q[0].to_text(), '(abc) def')
+        self.assertEqual(q[0].to_text(label=False), 'def')
+        self.assertEqual(q[0].to_text(label=False, text=False), '')
+        self.assertEqual(q[0].to_text(label='full'), 'x(abc). def')
 
     def test_to_markdown(self) -> None:
         self.assertEqual(Question.Answer(

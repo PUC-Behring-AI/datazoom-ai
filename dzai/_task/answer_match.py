@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import dataclasses
+import functools
 import logging
 
 import pandas
@@ -15,22 +16,39 @@ from .._typing import (
     Final,
     Iterator,
     Self,
+    TypeAlias,
     override,
 )
 from .classification import BooleanClassification, BulkClassification
 from .question_match import QuestionMatch1
 
+TInput: TypeAlias = tuple[Question.Answer, Question.Answer]
+
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
 class AnswerMatch1(
-        BooleanClassification[tuple[Question.Answer, Question.Answer]],
+        BooleanClassification[TInput],
         task_name='answer-match1'):
     """Answer match."""
 
-    class GroundTruth(
-            BooleanClassification.GroundTruth[
-                tuple[Question.Answer, Question.Answer]]):
+    class GroundTruth(BooleanClassification.GroundTruth[TInput]):
+
+        @classmethod
+        @override
+        def format(
+                cls,
+                input: TInput, /,
+                verbose: bool | None = None,
+                **kwargs: Any
+        ) -> str:
+            if verbose:
+                return '\n'.join(
+                    a.to_text(label=False) +
+                    (' : ' + a.parent.to_text(sep=" ")) if a.parent else ''
+                    for a in input)
+            else:
+                return ', '.join(a.full_label for a in input)
 
         @override
         def to_dataframe(self) -> pandas.DataFrame:
@@ -127,7 +145,7 @@ class AnswerMatch1(
 
     def __init__(
             self,
-            input: tuple[Question.Answer, Question.Answer],
+            input: TInput,
             question_match_test: Callable[..., QuestionMatch1] | None = None,
             **kwargs: Any
     ) -> None:
@@ -145,27 +163,27 @@ class AnswerMatch1(
         left, right = self.input
         assert left.question is not None
         assert right.question is not None
+        fmt = functools.partial(Question.to_text, labels=False, sep=' ')
         return self.prompt_template.format(
-            left_question=left.question.to_text(),
+            left_question=fmt(left.question),
             left_answer=left.text,
-            right_question=right.question.to_text(),
+            right_question=fmt(right.question),
             right_answer=right.text,
-            examples=[self._generate_llm_input_format_example(ex)
+            examples=[self._generate_llm_input_format_example(ex, fmt)
                       for ex in self.examples])
 
     def _generate_llm_input_format_example(
             self,
-            example: tuple[
-                tuple[Question.Answer, Question.Answer],
-                BooleanClassification.Label]
+            example: tuple[TInput, BooleanClassification.Label],
+            fmt: Callable[[Question], str]
     ) -> dict[str, str]:
         (left, right), label = example
         assert left.question is not None
         assert right.question is not None
         return {
-            'left_question': left.question.to_text(),
+            'left_question': fmt(left.question),
             'left_answer': left.text,
-            'right_question': right.question.to_text(),
+            'right_question': fmt(right.question),
             'right_answer': right.text,
             'label': label}
 
@@ -206,7 +224,7 @@ class AnswerMatch1(
 
 
 class AnswerMatch(
-        BulkClassification[tuple[Question.Answer, Question.Answer]],
+        BulkClassification[TInput],
         task_name='answer-match',
         subtask_class=AnswerMatch1):
     """Answer match (bulk)."""

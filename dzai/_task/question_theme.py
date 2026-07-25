@@ -4,9 +4,10 @@
 from __future__ import annotations
 
 import dataclasses
+import functools
 
 from .._model import Question
-from .._typing import Any, Sequence, override
+from .._typing import Any, Callable, Sequence, override
 from .classification import BulkClassification, Classification
 from .question_yes_no import QuestionYesNo, QuestionYesNo1
 from .task import Task
@@ -55,18 +56,20 @@ class QuestionTheme1(
 
     @override
     def _generate_llm_input(self) -> str:
+        fmt = functools.partial(Question.to_text, labels=False, sep=' ')
         return self.prompt_template.format(
-            question=self.input.to_text(),
+            question=fmt(self.input),
             themes=', '.join(self.themes),
-            examples=[self._generate_llm_input_format_example(ex)
+            examples=[self._generate_llm_input_format_example(ex, fmt)
                       for ex in self.examples])
 
     def _generate_llm_input_format_example(
             self,
-            example: tuple[Question, Classification.Label]
+            example: tuple[Question, Classification.Label],
+            fmt: Callable[[Question], str]
     ) -> dict[str, str]:
         question, label = example
-        return {'question': question.to_text(),
+        return {'question': fmt(question),
                 'themes': ', '.join(self.themes),
                 'label': self._text_to_label(label)}
 

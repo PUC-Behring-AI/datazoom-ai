@@ -275,13 +275,15 @@ class Test(unittest.TestCase):
                 Question.Answer('x', 'y', metadata={'w': 3}),
                 Question.Answer('i', 'j')],
             metadata={'u': 1, 'v': 2})
-        self.assertEqual(q.to_text(), 'b? * y * j')
-        self.assertEqual(q.to_text(text=False), '* y * j')
-        self.assertEqual(q.to_text(children=False), 'b?')
+        self.assertEqual(q.to_text(), 'a. b?\n* y\n* j')
+        self.assertEqual(q.to_text(text=False), '* y\n* j')
+        self.assertEqual(q.to_text(text=False, sep=' '), '* y * j')
+        self.assertEqual(q.to_text(children=False), 'a. b?')
+        self.assertEqual(q.to_text(label=False, children=False), 'b?')
         self.assertEqual(q.to_text(text=False, children=False), '')
-        self.assertEqual(q.to_text(question_sep='|'), 'b| * y * j')
+        self.assertEqual(q.to_text(text_suffix='|'), 'a. b|\n* y\n* j')
         self.assertEqual(q.to_text(
-            children=False, question_sep=lambda s: '#'), 'b#')
+            labels=False, children=False, text_suffix=lambda s: '#'), 'b#')
 
     def test_to_json(self) -> None:
         q = Question(

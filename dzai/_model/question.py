@@ -8,13 +8,13 @@ import dataclasses
 from .._typing import Sequence, TypeVar
 from .itemization import Itemization
 
-TAnswer = TypeVar(
-    'TAnswer', bound='Question.Answer',  # pyright: ignore
+TAnswer_co = TypeVar(
+    'TAnswer_co', bound='Question.Answer',  # pyright: ignore
     default='Question.Answer', covariant=True)  # pyright: ignore
 
 
 @dataclasses.dataclass(frozen=True)
-class Question(Itemization[TAnswer], item_class='Answer'):
+class Question(Itemization[TAnswer_co], item_class='Answer'):
     """Question object."""
 
     @dataclasses.dataclass(frozen=True)
@@ -28,18 +28,18 @@ class Question(Itemization[TAnswer], item_class='Answer'):
             return self.parent
 
     @property
-    def answers(self) -> Sequence[TAnswer]:
+    def answers(self) -> Sequence[TAnswer_co]:
         """The question answers."""
         return self.children
 
 
-TValue = TypeVar(
-    'TValue', bound='Variable.Value',         # pyright: ignore
+TValue_co = TypeVar(
+    'TValue_co', bound='Variable.Value',      # pyright: ignore
     default='Variable.Value', covariant=True)  # pyright: ignore
 
 
 @dataclasses.dataclass(frozen=True)
-class Variable(Question[TValue], item_class='Value'):
+class Variable(Question[TValue_co], item_class='Value'):
     """Variable object."""
 
     @dataclasses.dataclass(frozen=True)
@@ -53,6 +53,6 @@ class Variable(Question[TValue], item_class='Value'):
             return self.parent
 
     @property
-    def values(self) -> Sequence[TValue]:
+    def values(self) -> Sequence[TValue_co]:
         """The variable values."""
         return self.children

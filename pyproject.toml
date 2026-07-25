@@ -104,6 +104,9 @@ exclude = [
     '*.ipynb',
     'scripts/*',
 ]
+typing-modules = [
+    'dzai._typing',
+]
 
 [tool.ruff.lint.per-file-ignores]
 'evals/**' = ['D']

@@ -65,7 +65,7 @@ class Test(unittest.TestCase):
         self.assertEqual(
             Variable.Value(
                 'abc', 'def', metadata={'u': 0}).to_text(),
-            'def')
+            '(abc) def')
 
     def test_to_markdown(self) -> None:
         self.assertEqual(Variable.Value(
