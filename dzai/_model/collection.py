@@ -81,8 +81,8 @@ class Collection(Object, Sequence[TQuestion]):
     preprocess: Callable[[TQuestion], TQuestion | None] =\
         dataclasses.field(compare=False, default=lambda x: x)
 
-    #: Whether the constructor was called by __init__ (used internally).
-    _nested: bool =\
+    #: Whether the `__post_init__()` was called by itself (used internally).
+    _called_from_post_init: bool =\
         dataclasses.field(compare=False, default=False,
                           init=True, kw_only=True, repr=False)
 
@@ -102,11 +102,6 @@ class Collection(Object, Sequence[TQuestion]):
     maps_to: Mapping[TObject, Set[TObject]] =\
         dataclasses.field(compare=False, init=False, repr=False)
 
-    #: Whether to treat invalid maps-to references as errors.
-    strict: bool =\
-        dataclasses.field(compare=False, default=False,
-                          init=True, kw_only=True, repr=False)
-
     def __post_init__(self) -> None:
         object.__setattr__(self, 'children', sorted(set(
             filter(lambda x: x is not None, map(  # type: ignore
@@ -115,64 +110,31 @@ class Collection(Object, Sequence[TQuestion]):
         object.__setattr__(
             self, 'children_by_label', {x.label: x for x in self.children})
         questions = [q for q in self.children if type(q) is Question]
-        if self._nested or len(questions) == len(self.children):
+        if self._called_from_post_init or len(questions) == len(self.children):
             object.__setattr__(self, 'questions', self)
         else:
             object.__setattr__(self, 'questions', type(self)(
-                questions, _nested=True))
+                questions, _called_from_post_init=True))
         variables = [v for v in self.children if type(v) is Variable]
-        if self._nested or len(variables) == len(self.children):
+        if self._called_from_post_init or len(variables) == len(self.children):
             object.__setattr__(self, 'variables', self)
         else:
             object.__setattr__(self, 'variables', type(self)(
-                variables, _nested=True))
+                variables, _called_from_post_init=True))
         object.__setattr__(self, 'maps_to', collections.defaultdict(set))
-        for child in self.children:
-            self._update_maps(child)
-
-    def _update_maps(self, x: TObject) -> None:
-        for y in self._update_maps_iter_targets(x, 'maps-to'):
-            self.maps_to[x].add(y)   # type: ignore
-        for y in self._update_maps_iter_targets(x, 'maps-from'):
-            self.maps_to[y].add(x)  # type: ignore
-        if isinstance(x, Question):
-            for y in x:
-                self._update_maps(y)
-
-    def _update_maps_iter_targets(
-            self,
-            x: TObject,
-            key: str
-    ) -> Iterator[TObject]:
-        if key in x.metadata:
-            mt = x.metadata[key]
-            if isinstance(mt, str):
-                it: Iterable[str] = (mt,)
-            else:
-                it = mt
-            for label in it:
-                try:
-                    y = self.lookup(label)
-                except KeyError as err:
-                    if not self._nested:
-                        errmsg = f'no such {key} target: {label}'
-                        if self.strict:
-                            raise KeyError(errmsg) from err
-                        else:
-                            _logger.warning(errmsg)
-                else:
-                    yield y
 
     def _dump(self) -> None:    # pragma: no cover
-        print('-- children --')
-        print(', '.join(x.full_label for x in self.children))
-        print('-- questions --')
-        print(', '.join(x.full_label for x in self.questions))
-        print('-- variables --')
-        print(', '.join(x.full_label for x in self.variables))
-        print('-- maps_to --')
-        for k, v in self.maps_to.items():
-            print(k.full_label, '->', ', '.join(x.full_label for x in v))
+        for name in ('children', 'questions', 'variables'):
+            attr = getattr(self, name)
+            if not attr:
+                continue
+            print(f'-- {name} ({len(attr)}) --')
+            for i, x in enumerate(attr, 1):
+                print(i, type(x).__name__, x.full_label, x.text)
+        if self.maps_to:
+            print(f'-- maps_to ({len(self.maps_to)}) --')
+            for k, v in self.maps_to.items():
+                print(k.full_label, '->', ', '.join(x.full_label for x in v))
 
     def __len__(self) -> int:
         return len(self.children)
@@ -209,6 +171,19 @@ class Collection(Object, Sequence[TQuestion]):
             return self.children < other.children  # type: ignore
         else:
             return not issubclass(type(self), type(other))
+
+    @property
+    def by_label(self) -> Mapping[str, TQuestion]:
+        """Alias for `children_by_label`."""
+        return self.children_by_label
+
+    def answers(self) -> Iterator[Question.Answer]:
+        """Iterates over all answers in collection."""
+        return itertools.chain(*(x.children for x in self.children))
+
+    def values(self) -> Iterator[Variable.Value]:
+        """Iterates over all values in collection."""
+        return itertools.chain(*(x.children for x in self.variables))
 
     @override
     def digest(self) -> str:
@@ -259,45 +234,95 @@ class Collection(Object, Sequence[TQuestion]):
                         for y in itertools.chain((x,), x))
         return '\n'.join(it())
 
+    def resolve_maps_to(
+            self, /,
+            mode: str = 'relaxed',
+            force: bool = False
+    ) -> Self:
+        """Resolves the maps-to metadata entry of children."""
+        if self.maps_to and not force:
+            return self         # nothing to do
+        for child in self.children:
+            self._resolve_maps_to(child, mode)
+        if self.questions is not self:
+            self.questions.resolve_maps_to(mode)
+        if self.variables is not self:
+            self.variables.resolve_maps_to(mode)
+        return self
+
+    def _resolve_maps_to(self, x: TObject, mode: str) -> None:
+        for y in self._resolve_maps_to_iter_targets(x, 'maps-to', mode):
+            self.maps_to[x].add(y)   # type: ignore
+        for y in self._resolve_maps_to_iter_targets(x, 'maps-from', mode):
+            self.maps_to[y].add(x)  # type: ignore
+        if isinstance(x, Question):
+            for y in x:
+                self._resolve_maps_to(y, mode)
+
+    def _resolve_maps_to_iter_targets(
+            self,
+            x: TObject,
+            key: str,
+            mode: str
+    ) -> Iterator[TObject]:
+        if key in x.metadata:
+            mt = x.metadata[key]
+            if isinstance(mt, str):
+                it: Iterable[str] = (mt,)
+            else:
+                it = mt
+            for label in it:
+                try:
+                    y = self.lookup(label)
+                except KeyError as err:
+                    if not self._called_from_post_init:
+                        errmsg = f'no such {key} target: {label}'
+                        if mode == 'strict':
+                            raise KeyError(errmsg) from err
+                        else:
+                            _logger.warning(errmsg)
+                else:
+                    yield y
+
     def lookup(self, label: str) -> TObject:
         """Looks up object by label or full label."""
         x, y = Question.Answer.parse_full_label(label)
         return self[y] if x is None else self[x][y]
 
-    def Q(self, label: str) -> Question:  # noqa: N802
+    def Q(self, label: str) -> Question:
         """Gets question by label."""
         return self.questions[label]
 
-    def Qs(self, *labels: str) -> Iterator[Question]:  # noqa: N802
+    def Qs(self, *labels: str) -> Iterator[Question]:
         """Gets questions by label."""
         return map(self.questions.__getitem__, labels)
 
-    def A(self, full_label: str) -> Question.Answer:  # noqa: N802
+    def A(self, full_label: str) -> Question.Answer:
         """Gets answer by full label."""
         x, y = Question.Answer.parse_full_label(full_label)
         if x is None:
             raise ValueError(f'bad full label: {full_label}')
         return self.Q(x)[y]
 
-    def As(self, *full_labels: str) -> Iterator[Question.Answer]:  # noqa: N802
+    def As(self, *full_labels: str) -> Iterator[Question.Answer]:
         """Gets answers by full label."""
         return map(self.A, full_labels)
 
-    def V(self, label: str) -> Variable:  # noqa: N802
+    def V(self, label: str) -> Variable:
         """Gets variable by label."""
         return self.variables[label]
 
-    def Vs(self, *labels: str) -> Iterator[Variable]:  # noqa: N802
+    def Vs(self, *labels: str) -> Iterator[Variable]:
         """Gets variables by label."""
         return map(self.variables.__getitem__, labels)
 
-    def W(self, full_label: str) -> Variable.Value:  # noqa: N802
+    def W(self, full_label: str) -> Variable.Value:
         """Gets value by full label."""
         x, y = Variable.Value.parse_full_label(full_label)
         if x is None:
             raise ValueError(f'bad full label: {full_label}')
         return self.V(x)[y]
 
-    def Ws(self, *full_labels: str) -> Iterator[Variable.Value]:  # noqa: N802
+    def Ws(self, *full_labels: str) -> Iterator[Variable.Value]:
         """Gets values by full label."""
         return map(self.W, full_labels)

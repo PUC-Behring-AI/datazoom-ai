@@ -152,7 +152,7 @@ class Test(unittest.TestCase):
                 'maps-from': ['c'], 'maps-to': 'a(2)'})],
             metadata={'maps-to': ['a', 'b(1)', 'w']})
         c = Question('c', 'c', metadata={'maps-from': 'c'})
-        x = Collection([a, b, c])
+        x = Collection([a, b, c]).resolve_maps_to()
         self.assertDictEqual(x.maps_to, {
             a['1']: {a['2'], c},
             a['2']: {a['1']},
@@ -164,7 +164,9 @@ class Test(unittest.TestCase):
             a['2']: {a['1']},
             c: {c}})
         self.assertDictEqual(x.variables.maps_to, {b: {b['1']}})
-        self.assertRaises(KeyError, Collection, [a, b, c], strict=True)
+        self.assertTrue(x.resolve_maps_to(mode='strict', force=False))
+        self.assertRaises(
+            KeyError, x.resolve_maps_to, mode='strict', force=True)
 
     def test_digest(self) -> None:
         a = Question('a', 'abc')
@@ -287,7 +289,7 @@ class Test(unittest.TestCase):
         self.assertRaises(KeyError, x.lookup, 'x(y)')
         self.assertEqual(x.lookup('b(b1)'), b['b1'])
 
-    def test_Q(self) -> None:   # noqa: N802
+    def test_Q(self) -> None:
         a, b, c = Question('a', 'a'), Variable('b', 'b'), Question('c', 'c')
         x = Collection([a, b, c])
         self.assertEqual(x.Q('a'), a)
@@ -295,14 +297,14 @@ class Test(unittest.TestCase):
         self.assertEqual(x.Q('c'), c)
         self.assertRaises(KeyError, x.Q, 'z')
 
-    def test_Qs(self) -> None:  # noqa: N802
+    def test_Qs(self) -> None:
         a, b, c = Question('a', 'a'), Variable('b', 'b'), Question('c', 'c')
         x = Collection([a, b, c])
         self.assertEqual(list(x.Qs('a', 'c')), [a, c])
         self.assertRaises(KeyError, list, x.Qs('b'))
         self.assertRaises(KeyError, list, x.Qs('z'))
 
-    def test_A(self) -> None:   # noqa: N802
+    def test_A(self) -> None:
         a, b, c = (
             Question('a', 'a', [
                 Question.Answer('a1', 'a1'),
@@ -316,7 +318,7 @@ class Test(unittest.TestCase):
         self.assertRaises(KeyError, x.A, 'z(z0)')
         self.assertRaises(ValueError, x.A, 'z')
 
-    def test_As(self) -> None:  # noqa: N802
+    def test_As(self) -> None:
         a, b, c = (
             Question('a', 'a', [
                 Question.Answer('a1', 'a1'),
@@ -329,7 +331,7 @@ class Test(unittest.TestCase):
         self.assertRaises(KeyError, list, x.As('z(z0)'))
         self.assertRaises(ValueError, list, x.As('z'))
 
-    def test_V(self) -> None:   # noqa: N802
+    def test_V(self) -> None:
         a, b, c = Variable('a', 'a'), Question('b', 'b'), Variable('c', 'c')
         x = Collection([a, b, c])
         self.assertEqual(x.V('a'), a)
@@ -337,14 +339,14 @@ class Test(unittest.TestCase):
         self.assertEqual(x.V('c'), c)
         self.assertRaises(KeyError, x.V, 'z')
 
-    def test_Vs(self) -> None:  # noqa: N802
+    def test_Vs(self) -> None:
         a, b, c = Variable('a', 'a'), Question('b', 'b'), Variable('c', 'c')
         x = Collection([a, b, c])
         self.assertEqual(list(x.Vs('a', 'c')), [a, c])
         self.assertRaises(KeyError, list, x.Vs('b'))
         self.assertRaises(KeyError, list, x.Vs('z'))
 
-    def test_W(self) -> None:   # noqa: N802
+    def test_W(self) -> None:
         a, b, c = (
             Variable('a', 'a', [
                 Variable.Value('a1', 'a1'),
@@ -358,7 +360,7 @@ class Test(unittest.TestCase):
         self.assertRaises(KeyError, x.W, 'z(z0)')
         self.assertRaises(ValueError, x.W, 'z')
 
-    def test_Ws(self) -> None:  # noqa: N802
+    def test_Ws(self) -> None:
         a, b, c = (
             Variable('a', 'a', [
                 Variable.Value('a1', 'a1'),

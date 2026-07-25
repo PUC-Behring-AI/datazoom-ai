@@ -95,6 +95,7 @@ ignore = [
     'E731',                     # lambda-assignment
     'E741',                     # ambiguous-variable-name
     'N801',                     # invalid-class-name
+    'N802',                     # invalid-function-name
     'N806',                     # non-lowercase-variable-in-function
     'PYI025',                   # unaliased-collections-abc-set-import
     'RUF012',                   # mutable-class-default

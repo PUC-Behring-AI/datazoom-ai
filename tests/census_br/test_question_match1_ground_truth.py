@@ -16,7 +16,7 @@ class Test(unittest.TestCase):
         census = CensusBR()
         gt = QuestionMatch1.load_ground_truth('census-br:common-sense')
         total = sum(len(x) * len(y) for x, y in itertools.combinations(
-            census.questions_by_year.values(), 2))
+            census.by_year.values(), 2))
         self.assertEqual(len(gt), total)
         Q = census.Q
         self.assertEqual(gt[frozenset((Q('1970.d1'), Q('1980.4.5')))], 'yes')

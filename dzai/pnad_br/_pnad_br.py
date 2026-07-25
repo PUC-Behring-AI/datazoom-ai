@@ -162,44 +162,44 @@ class PNAD_BR:
     def _repr_markdown_(self) -> str:
         return self.to_markdown()
 
-    def V(self, label: str) -> Variable:  # noqa: N802
+    def V(self, label: str) -> Variable:
         """The variable with the given label."""
         return self.variables_by_label[label]
 
-    def Vs(self, *labels: str) -> Iterator[Variable]:  # noqa: N802
+    def Vs(self, *labels: str) -> Iterator[Variable]:
         """The variables with the given labels."""
         return map(self.V, labels)
 
-    def W(self, label: str) -> Variable.Value:  # noqa: N802
+    def W(self, label: str) -> Variable.Value:
         """The value with the given label."""
         return self.values_by_label[label]
 
-    def Ws(self, *labels: str) -> Iterator[Variable.Value]:  # noqa: N802
+    def Ws(self, *labels: str) -> Iterator[Variable.Value]:
         """The values with the given labels."""
         return map(self.W, labels)
 
     @functools.cached_property
-    def V1976(self) -> Set[Variable]:  # noqa: N802
+    def V1976(self) -> Set[Variable]:
         """The 1976 variables."""
         return set(self.variables_by_year[1976])
 
     @functools.cached_property
-    def V1977(self) -> Set[Variable]:  # noqa: N802
+    def V1977(self) -> Set[Variable]:
         """The 1977 variables."""
         return set(self.variables_by_year[1977])
 
     @functools.cached_property
-    def V1978(self) -> Set[Variable]:  # noqa: N802
+    def V1978(self) -> Set[Variable]:
         """The 1978 variables."""
         return set(self.variables_by_year[1978])
 
     @functools.cached_property
-    def V1979(self) -> Set[Variable]:  # noqa: N802
+    def V1979(self) -> Set[Variable]:
         """The 1979 variables."""
         return set(self.variables_by_year[1979])
 
     @functools.cached_property
-    def V1981(self) -> Set[Variable]:  # noqa: N802
+    def V1981(self) -> Set[Variable]:
         """The 1981 variables."""
         return set(self.variables_by_year[1981])
 
