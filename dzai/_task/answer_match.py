@@ -72,6 +72,17 @@ class AnswerMatch1(
             super().__init__(itertools.chain(saved_entries, (
                 ((u, v), 'yes') for u, v in g.edges)))
 
+        @classmethod
+        def of_graph(
+                cls,
+                g: Graph[Question.Answer],
+                label: AnswerMatch1.TLabel | None = None
+        ) -> Self:
+            """Converts answer graph to ground-truth."""
+            label = (AnswerMatch1.check_label(
+                label) if label is not None else AnswerMatch1.YES)
+            return cls(((u, v), label) for u, v in g.edges)
+
         def to_graph(self) -> Graph[Question.Answer]:
             """Converts ground-truth to answer graph."""
             return self._to_graph(self.items())
@@ -116,7 +127,8 @@ class AnswerMatch1(
                     rankdir='LR')
                 cluster_by_obj = {}
                 for cluster in self._to_pydot_clusterize_by_question(r, tr):
-                    label = ', '.join(sorted([q.label for q in cluster]))
+                    label = ', '.join(sorted([
+                        type(q).__name__[0] + q.label for q in cluster]))
                     tooltip = '\n\n'.join(q.to_text() for q in cluster)
                     cl = pydot.Cluster(label, label=label, tooltip=tooltip)
                     dot.add_subgraph(cl)  # type: ignore
@@ -161,12 +173,14 @@ class AnswerMatch1(
                 yield '<TABLE border="0" cellborder="1" cellspacing="0">'
                 for a in vs:
                     assert a.parent is not None
-                    tooltip = a.parent.to_text(sep=' ')
                     yield '<TR align="left">'
                     ###
                     # TODO: Add href!
                     ###
-                    yield f'<TD align="left" tooltip="{tooltip}">'
+                    tooltip = a.parent.to_text(sep=' ')
+                    path = a.parent.metadata.get('path')
+                    href = f' href="{path}"' if path else ''
+                    yield f'<TD align="left" tooltip="{tooltip}"{href}>'
                     yield f(a)
                     yield '</TD></TR>'
                 yield '</TABLE>'
@@ -177,7 +191,7 @@ class AnswerMatch1(
         def _to_pydot_mk_label_typeset(cls, a: Question.Answer) -> str:
             assert a.parent is not None
             label, text, question = (
-                a.full_label,
+                type(a.parent).__name__[0] + a.full_label,
                 cls._to_pydot_mk_label_wrap(a.to_text(label=False)),
                 cls._to_pydot_mk_label_wrap(
                     a.parent.to_text(label=False, children=False)))
