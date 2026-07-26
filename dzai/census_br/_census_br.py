@@ -173,13 +173,12 @@ class _CensusBR(Collection[TQuestion]):
         @classmethod
         @override
         def _patch(cls, gt: Self, **kwargs: Any) -> Self:
-            gt = gt.extend(
-                ((b, a), l) for (a, b), l in gt.items() if a.text == b.text)
             if kwargs.get('complement', True):
                 it = Collection.combined_answer_product(
                     _CensusBR.instance().by_year.values(), include_swap=True)
                 return type(gt)(itertools.chain(
-                    (((a, b), 'no') for a, b in it if (a, b) not in gt),
+                    (((a, b), AnswerMatch1.as_label('no'))
+                     for a, b in it if (a, b) not in gt),
                     gt.items()))
             else:
                 return gt

@@ -501,6 +501,7 @@ def results(                    # noqa: D103
 @opt_examples
 @opt_ground_truth
 @opt_ground_truth_dump
+@opt_ground_truth_graph
 @opt_language
 @opt_limit
 @opt_matrix
@@ -525,6 +526,7 @@ def answer_match(               # noqa: D103
         file: Sequence[pathlib.Path],
         dry_run: bool,
         ground_truth_dump: bool,
+        ground_truth_graph: pathlib.Path | None,
         limit: int | None,
         matrix: bool,
         output: pathlib.Path | None,
@@ -568,6 +570,7 @@ def answer_match(               # noqa: D103
             **kwargs),
         dry_run=dry_run,
         ground_truth_dump=ground_truth_dump,
+        ground_truth_graph=ground_truth_graph,
         matrix=matrix,
         output=output,
         report=report,

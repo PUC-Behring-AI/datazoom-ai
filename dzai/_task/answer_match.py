@@ -5,13 +5,15 @@ from __future__ import annotations
 
 import dataclasses
 import functools
+import itertools
 import logging
 
-from .._model import Question
+from .._model import Graph, Question
 from .._typing import (
     Any,
     Callable,
     Final,
+    Iterable,
     Iterator,
     Self,
     TypeAlias,
@@ -47,6 +49,42 @@ class AnswerMatch1(
                     for a in input)
             else:
                 return ', '.join(a.full_label for a in input)
+
+        def __init__(
+                self,
+                entries: Iterable[
+                    tuple[TInput, BooleanClassification.Label]],
+                transitive_closure: bool | None = None
+        ) -> None:
+            it, saved_entries = itertools.tee(entries, 2)
+
+            def it_with_invs() -> Iterator[
+                    tuple[TInput, BooleanClassification.Label]]:
+                for (a, b), l in it:
+                    yield (a, b), l
+                    if l == AnswerMatch1.YES and a.text == b.text:
+                        yield (b, a), l
+            g = self._to_graph(it_with_invs()).transitive_closure()
+            transitive_closure =\
+                transitive_closure if transitive_closure is not None else True
+            super().__init__(itertools.chain(saved_entries, (
+                ((u, v), 'yes') for u, v in g.edges)))
+
+        @classmethod
+        def _to_graph(
+                cls,
+                entries: Iterable[tuple[TInput, BooleanClassification.TLabel]]
+        ) -> Graph[Question.Answer]:
+            def it() -> Iterator[tuple[Question.Answer, Question.Answer]]:
+                for (left, right), label in entries:
+                    if (BooleanClassification.as_label(label)
+                            == QuestionMatch1.YES):
+                        yield left, right
+            return Graph[Question.Answer].of_edges(it())
+
+        def to_graph(self) -> Graph[Question.Answer]:
+            """Converts ground-truth to answer graph."""
+            return self._to_graph(self.items())
 
     @dataclasses.dataclass(kw_only=True)
     class Results(BooleanClassification.Results):

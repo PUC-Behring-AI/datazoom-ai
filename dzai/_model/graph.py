@@ -214,5 +214,6 @@ class Graph(Object, Mapping[TObject, Set[TObject]]):
 
     def transitive_closure(self) -> Self:
         """Computes the transitive closure of graph."""
-        g = networkx.transitive_closure(self.to_nx_digraph())
+        g = networkx.transitive_closure(
+            self.to_nx_digraph(), reflexive=None)           # pyright: ignore
         return Graph.of_edges(edges=g.edges, nodes=g.nodes)  # type: ignore

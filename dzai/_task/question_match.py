@@ -48,8 +48,25 @@ class QuestionMatch1(
             else:
                 return ', '.join(q.full_label for q in input)
 
+        def __init__(
+                self,
+                entries: Iterable[
+                    tuple[TInput, BooleanClassification.Label]],
+                transitive_closure: bool | None = None
+        ) -> None:
+            it, saved_entries = itertools.tee(entries, 2)
+            g = self._to_graph(it).transitive_closure()
+            transitive_closure =\
+                transitive_closure if transitive_closure is not None else True
+            super().__init__(itertools.chain(saved_entries, (
+                (frozenset((u, v)), 'yes') for u, v in g.edges)))
+
+        def to_graph(self) -> Graph[Question]:
+            """Converts ground-truth to question graph."""
+            return self._to_graph(self.items())
+
         @classmethod
-        def _entries_to_graph(
+        def _to_graph(
                 cls,
                 entries: Iterable[tuple[TInput, BooleanClassification.TLabel]]
         ) -> Graph[Question]:
@@ -61,23 +78,6 @@ class QuestionMatch1(
                         for tgt in rest:
                             yield src, tgt
             return Graph[Question].of_edges(it())
-
-        def __init__(
-                self,
-                entries: Iterable[
-                    tuple[TInput, BooleanClassification.Label]],
-                transitive_closure: bool | None = None
-        ) -> None:
-            it, saved_entries = itertools.tee(entries, 2)
-            g = self._entries_to_graph(it).transitive_closure()
-            transitive_closure =\
-                transitive_closure if transitive_closure is not None else True
-            super().__init__(itertools.chain(saved_entries, (
-                (frozenset((u, v)), 'yes') for u, v in g.edges)))
-
-        def to_graph(self) -> Graph[Question]:
-            """Converts ground-truth to question graph."""
-            return self._entries_to_graph(self.items())
 
     @dataclasses.dataclass(kw_only=True)
     class Results(BooleanClassification.Results):
