@@ -68,10 +68,11 @@ class QuestionMatch1(
                     tuple[TInput, BooleanClassification.Label]],
                 transitive_closure: bool | None = None
         ) -> None:
-            g = self._entries_to_graph(entries).transitive_closure()
+            it, saved_entries = itertools.tee(entries, 2)
+            g = self._entries_to_graph(it).transitive_closure()
             transitive_closure =\
                 transitive_closure if transitive_closure is not None else True
-            super().__init__(itertools.chain(entries, (
+            super().__init__(itertools.chain(saved_entries, (
                 (frozenset((u, v)), 'yes') for u, v in g.edges)))
 
         def to_graph(self) -> Graph[Question]:
