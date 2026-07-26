@@ -392,6 +392,16 @@ class Classification(
     labels: ClassVar[tuple[Label, ...]]
 
     @classmethod
+    def check_label(cls, value: Any) -> Label:
+        if isinstance(value, str):
+            if value in cls.labels:
+                return cls.as_label(value)
+            else:
+                raise ValueError(f'bad classification label: {value}')
+        else:
+            raise TypeError(f'bad classification label: {value}')
+
+    @classmethod
     def __init_subclass__(
             cls,
             task_name: str,

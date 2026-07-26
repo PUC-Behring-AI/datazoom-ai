@@ -172,9 +172,11 @@ class _CensusBR(Collection[TQuestion]):
             try:
                 left_label, right_label, label, *rest = t
                 left, right = As(left_label, right_label)
-                yield (left, right), AnswerMatch1.as_label(label)
-                if rest and rest[0] == 'yes':  # converse?
-                    yield (right, left), AnswerMatch1.as_label(label)
+                yield (left, right), AnswerMatch1.check_label(label)
+                if rest:
+                    converse = AnswerMatch1.check_label(rest[0])
+                    if converse == AnswerMatch1.YES:
+                        yield (right, left), AnswerMatch1.YES
             except KeyError as err:
                 raise ValueError(f'no such answer: {err}') from err
 
@@ -185,7 +187,7 @@ class _CensusBR(Collection[TQuestion]):
                 it = Collection.combined_answer_product(
                     _CensusBR.instance().by_year.values(), include_swap=True)
                 return type(gt)(itertools.chain(
-                    (((a, b), AnswerMatch1.as_label('no'))
+                    (((a, b), AnswerMatch1.NO)
                      for a, b in it if (a, b) not in gt),
                     gt.items()))
             else:
@@ -207,7 +209,7 @@ class _CensusBR(Collection[TQuestion]):
             Q = _CensusBR.instance().Q
             try:
                 yield (frozenset((Q(t[0]), Q(t[1]))),
-                       QuestionMatch1.as_label(t[2]))
+                       QuestionMatch1.check_label(t[2]))
             except KeyError as err:
                 raise ValueError(f'no such question: {err}') from err
 
@@ -218,7 +220,7 @@ class _CensusBR(Collection[TQuestion]):
                 it = Collection.combined_product(
                     _CensusBR.instance().by_year.values())
                 return type(gt)(itertools.chain(
-                    ((frozenset((a, b)), QuestionMatch1.as_label('no'))
+                    ((frozenset((a, b)), QuestionMatch1.NO)
                      for a, b in it), gt.items()))
             else:
                 return gt
@@ -261,7 +263,7 @@ class _CensusBR(Collection[TQuestion]):
         ) -> Iterator[tuple[Question, QuestionYesNo1.Label]]:
             try:
                 Q = _CensusBR.instance().Q
-                yield Q(t[0]), QuestionYesNo1.as_label(t[1])
+                yield Q(t[0]), QuestionYesNo1.check_label(t[1])
             except KeyError as err:
                 raise ValueError(f'no such question: {err}') from err
 

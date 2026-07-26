@@ -72,7 +72,7 @@ class QuestionMatch1(
         ) -> Graph[Question]:
             def it() -> Iterator[tuple[Question, Question]]:
                 for input, label in entries:
-                    if (BooleanClassification.as_label(label)
+                    if (BooleanClassification.check_label(label)
                             == QuestionMatch1.YES):
                         src, *rest = sorted(input, key=lambda x: x.label)
                         for tgt in rest:

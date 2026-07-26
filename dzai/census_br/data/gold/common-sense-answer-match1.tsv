@@ -1,8 +1,0 @@
-left	right	label	converse	comment
-1980.2.3(2)	1991.2.3(1)	yes	yes	Alvenaria ⊨ Alvenaria
-1980.2.3(4)	1991.2.3(2)	yes	Madeira preparada ⊨ Madeira aparelhada
-1991.2.3(2)	1980.2.3(4)	yes	Madeira aparelhada ⊨ Madeira preparada
-1980.2.3(6)	1991.2.3(3)	yes	Taipa não revestida ⊨ Taipa não revestida
-1980.2.3(7)	1991.2.3(4)	yes	Madeira aproveitada ⊨ Material aproveitado
-1980.2.3(0)	1991.2.3(6)	yes	Outro ⊨ Outro
-1991.2.3(5)	1980.2.3(0)	yes	Palha ⊨ Outro
