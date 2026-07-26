@@ -189,18 +189,20 @@ class Graph(Object, Mapping[TObject, Set[TObject]]):
                  else f'{v.digest()}:_')))
         return g
 
-    def _mk_pydot_label(self, obj: Question) -> str:
+    @classmethod
+    def _mk_pydot_label(cls, obj: Question) -> str:
         assert isinstance(obj, Question)
 
         def it() -> Iterator[str]:
-            yield '<_>' + self._mk_pydot_label_fmt(
+            yield '<_>' + cls._mk_pydot_label_fmt(
                 obj.to_text(children=False))
             for i, child in enumerate(obj):
-                yield f'<{i}>' + self._mk_pydot_label_fmt(
+                yield f'<{i}>' + cls._mk_pydot_label_fmt(
                     child.to_text(label='short'))
         return ' | '.join(it())
 
-    def _mk_pydot_label_fmt(self, text: str) -> str:
+    @classmethod
+    def _mk_pydot_label_fmt(cls, text: str) -> str:
         import textwrap
         return textwrap.fill(text, width=35).replace('\n', r'\l') + r'\l'
 
@@ -216,4 +218,9 @@ class Graph(Object, Mapping[TObject, Set[TObject]]):
         """Computes the transitive closure of graph."""
         g = networkx.transitive_closure(
             self.to_nx_digraph(), reflexive=None)           # pyright: ignore
+        return Graph.of_edges(edges=g.edges, nodes=g.nodes)  # type: ignore
+
+    def transitive_reduction(self) -> Self:
+        """Computes the transitive reduction of graph."""
+        g = networkx.transitive_reduction(self.to_nx_digraph())
         return Graph.of_edges(edges=g.edges, nodes=g.nodes)  # type: ignore

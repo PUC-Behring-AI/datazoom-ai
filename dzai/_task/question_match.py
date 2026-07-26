@@ -79,6 +79,15 @@ class QuestionMatch1(
                             yield src, tgt
             return Graph[Question].of_edges(it())
 
+        def to_pydot(self, reduce: bool = True) -> Any:
+            """Converts ground-truth to PyDot graph."""
+            g = self.to_graph()
+            if reduce:
+                g = g.transitive_reduction()
+            h = g.to_pydot()
+            h.set_type('graph')  # change to undirected graph
+            return h
+
     @dataclasses.dataclass(kw_only=True)
     class Results(BooleanClassification.Results):
         """Question pair match results."""

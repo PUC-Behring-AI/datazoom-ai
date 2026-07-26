@@ -170,13 +170,17 @@ class _CensusBR(Collection[TQuestion]):
                             AnswerMatch1.Label]]:
             As = _CensusBR.instance().As
             try:
-                left_label, right_label, label, *rest = t
+                left_label, right_label, spec, *_ = t
                 left, right = As(left_label, right_label)
-                yield (left, right), AnswerMatch1.check_label(label)
-                if rest:
-                    converse = AnswerMatch1.check_label(rest[0])
-                    if converse == AnswerMatch1.YES:
-                        yield (right, left), AnswerMatch1.YES
+                if spec == '<-':
+                    yield (right, left), AnswerMatch1.YES
+                elif spec == '->':
+                    yield (left, right), AnswerMatch1.YES
+                elif spec == '=':
+                    yield (left, right), AnswerMatch1.YES
+                    yield (right, left), AnswerMatch1.YES
+                else:
+                    raise ValueError(f'bad entailment specification: {spec}')
             except KeyError as err:
                 raise ValueError(f'no such answer: {err}') from err
 

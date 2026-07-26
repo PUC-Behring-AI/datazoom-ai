@@ -894,8 +894,8 @@ def _do_run(
                     click.echo()
                 else:
                     click.echo(fmt(input) + '\t' + label)
-        if ground_truth_graph and hasattr(task.ground_truth, 'to_graph'):
-            task.ground_truth.to_graph().write_svg(  # pyright: ignore
+        if ground_truth_graph and hasattr(task.ground_truth, 'to_pydot'):
+            task.ground_truth.to_pydot().write_svg(  # pyright: ignore
                 ground_truth_graph)
         raise SystemExit(0)
     results = task.run()

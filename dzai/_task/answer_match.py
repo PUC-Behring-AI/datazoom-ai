@@ -8,6 +8,8 @@ import functools
 import itertools
 import logging
 
+import networkx
+
 from .._model import Graph, Question
 from .._typing import (
     Any,
@@ -70,6 +72,10 @@ class AnswerMatch1(
             super().__init__(itertools.chain(saved_entries, (
                 ((u, v), 'yes') for u, v in g.edges)))
 
+        def to_graph(self) -> Graph[Question.Answer]:
+            """Converts ground-truth to answer graph."""
+            return self._to_graph(self.items())
+
         @classmethod
         def _to_graph(
                 cls,
@@ -82,9 +88,111 @@ class AnswerMatch1(
                         yield left, right
             return Graph[Question.Answer].of_edges(it())
 
-        def to_graph(self) -> Graph[Question.Answer]:
-            """Converts ground-truth to answer graph."""
-            return self._to_graph(self.items())
+        def to_pydot(
+                self,
+                reduce: bool = True
+        ) -> Any:
+            """Converts ground-truth to PyDot graph."""
+            if not reduce:
+                return self.to_graph().to_pydot()
+            else:
+                ###
+                # Because the original graph is not a DAG we first condense
+                # it into clusters then compute the transitive reduction
+                # over the condensed graph.  Later we re-clustering the
+                # resulting graph by references to the same questions.
+                ###
+                import pydot
+                g = self.to_graph().to_nx_digraph()
+                h = networkx.condensation(g)
+                r = networkx.DiGraph()
+                r.add_nodes_from(h.nodes)
+                r.add_edges_from(h.edges)
+                r = networkx.transitive_reduction(h)
+                tr = {i: list(t['members']) for i, t in h.nodes.data()}
+                dot = pydot.Dot(
+                    graph_type='digraph',
+                    compound='true',
+                    rankdir='LR')
+                cluster_by_obj = {}
+                for cluster in self._to_pydot_clusterize_by_question(r, tr):
+                    label = ', '.join(sorted([q.label for q in cluster]))
+                    tooltip = '\n\n'.join(q.to_text() for q in cluster)
+                    cl = pydot.Cluster(label, label=label, tooltip=tooltip)
+                    dot.add_subgraph(cl)  # type: ignore
+                    for q in cluster:
+                        cluster_by_obj[q] = cl
+                        for a in q:
+                            cluster_by_obj[a] = cl
+                for i, vs in tr.items():
+                    for a in vs:
+                        cluster_by_obj[a].add_node(pydot.Node(
+                            i, shape='none', margin=0,  # pyright: ignore
+                            label=self._to_pydot_mk_label(vs)))
+                for u, v in r.edges:
+                    cl = cluster_by_obj[tr[u][0]]
+                    assert cl == cluster_by_obj[tr[v][0]]
+                    cl.add_edge(pydot.Edge(u, v))
+                return dot
+
+        @classmethod
+        def _to_pydot_clusterize_by_question(
+                cls,
+                r: networkx.DiGraph,
+                tr: dict[int, list[Question.Answer]]
+        ) -> Any:
+            g = networkx.Graph()
+            for conn in networkx.connected_components(r.to_undirected()):
+                nodes = [(a.parent if hasattr(a, 'parent') else a)
+                         for a in itertools.chain(*map(
+                                 tr.__getitem__, conn))]
+                assert nodes is not None
+                g.add_nodes_from(nodes)
+                if len(nodes) > 1:
+                    g.add_edges_from(itertools.pairwise(nodes))
+            return list(networkx.connected_components(g))
+
+        @classmethod
+        def _to_pydot_mk_label(cls, vs: list[Question.Answer]) -> str:
+            f = cls._to_pydot_mk_label_typeset
+
+            def it() -> Iterator[str]:
+                yield '<'
+                yield '<TABLE border="0" cellborder="1" cellspacing="0">'
+                for a in vs:
+                    assert a.parent is not None
+                    tooltip = a.parent.to_text(sep=' ')
+                    yield '<TR align="left">'
+                    ###
+                    # TODO: Add href!
+                    ###
+                    yield f'<TD align="left" tooltip="{tooltip}">'
+                    yield f(a)
+                    yield '</TD></TR>'
+                yield '</TABLE>'
+                yield '>'
+            return ''.join(it())
+
+        @classmethod
+        def _to_pydot_mk_label_typeset(cls, a: Question.Answer) -> str:
+            assert a.parent is not None
+            label, text, question = (
+                a.full_label,
+                cls._to_pydot_mk_label_wrap(a.to_text(label=False)),
+                cls._to_pydot_mk_label_wrap(
+                    a.parent.to_text(label=False, children=False)))
+
+            def it() -> Iterator[str]:
+                yield f'<FONT POINT-SIZE="9">{label}</FONT><BR align="left"/>'
+                yield f'<B>{text}</B>'
+                yield f'<FONT color="gray">{question}</FONT>'
+            return ''.join(it())
+
+        @classmethod
+        def _to_pydot_mk_label_wrap(cls, text: str) -> str:
+            import textwrap
+            br = r'<BR align="left"/>'
+            return (textwrap.fill(text, width=30).replace('\n', br) + br)
 
     @dataclasses.dataclass(kw_only=True)
     class Results(BooleanClassification.Results):
