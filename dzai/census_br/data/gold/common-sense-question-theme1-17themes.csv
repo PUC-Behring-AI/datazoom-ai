@@ -1,4 +1,5 @@
 question,label
+
 2010.1.08,identificação do domicílio
 2010.1.09,identificação do domicílio
 2010.2.01,características do domicílio
@@ -80,33 +81,9 @@ question,label
 2010.6.69,fecundidade
 2010.6.70,prestação das informações
 2010.7.01,mortalidade
+
 2022.1.11,identificação do domicílio
 2022.1.12,identificação do domicílio
-2022.2.04,informações sobre moradores
-2022.2.06,informações sobre moradores
-2022.3.01,características do domicílio
-2022.3.02,características do domicílio
-2022.3.05,características do domicílio
-2022.3.06,características do domicílio
-2022.3.07,características do domicílio
-2022.3.09,características do domicílio
-2022.3.10,características do domicílio
-2022.3.11,características do domicílio
-2022.3.12,características do domicílio
-2022.3.13,características do domicílio
-2022.3.14,características do domicílio
-2022.3.15,características do domicílio
-2022.4.01,identificação étnico-racial
-2022.4.02,identificação étnico-racial
-2022.4.04,identificação étnico-racial
-2022.4.05,identificação étnico-racial
-2022.4.06,identificação étnico-racial
-2022.5.01,registro civil
-2022.6.01,nupcialidade
-2022.6.03,nupcialidade
-2022.6.05,nupcialidade
-2022.7.01,núcleo familiar
-2022.7.02,núcleo familiar
 2022.10.01,pessoas com deficiência
 2022.10.02,pessoas com deficiência
 2022.10.03,pessoas com deficiência
@@ -153,3 +130,28 @@ question,label
 2022.16.05,mortalidade
 2022.17.01,autismo
 2022.18.01,prestação das informações
+2022.2.04,informações sobre moradores
+2022.2.06,informações sobre moradores
+2022.3.01,características do domicílio
+2022.3.02,características do domicílio
+2022.3.05,características do domicílio
+2022.3.06,características do domicílio
+2022.3.07,características do domicílio
+2022.3.09,características do domicílio
+2022.3.10,características do domicílio
+2022.3.11,características do domicílio
+2022.3.12,características do domicílio
+2022.3.13,características do domicílio
+2022.3.14,características do domicílio
+2022.3.15,características do domicílio
+2022.4.01,identificação étnico-racial
+2022.4.02,identificação étnico-racial
+2022.4.04,identificação étnico-racial
+2022.4.05,identificação étnico-racial
+2022.4.06,identificação étnico-racial
+2022.5.01,registro civil
+2022.6.01,nupcialidade
+2022.6.03,nupcialidade
+2022.6.05,nupcialidade
+2022.7.01,núcleo familiar
+2022.7.02,núcleo familiar

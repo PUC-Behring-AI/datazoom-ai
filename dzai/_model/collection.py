@@ -302,7 +302,10 @@ class Collection(Object, Sequence[TQuestion]):
         x, y = Question.Answer.parse_full_label(full_label)
         if x is None:
             raise ValueError(f'bad full label: {full_label}')
-        return self.Q(x)[y]
+        try:
+            return self.Q(x)[y]
+        except KeyError as err:
+            raise KeyError(full_label) from err
 
     def As(self, *full_labels: str) -> Iterator[Question.Answer]:
         """Gets answers by full label."""
@@ -321,7 +324,10 @@ class Collection(Object, Sequence[TQuestion]):
         x, y = Variable.Value.parse_full_label(full_label)
         if x is None:
             raise ValueError(f'bad full label: {full_label}')
-        return self.V(x)[y]
+        try:
+            return self.V(x)[y]
+        except KeyError as err:
+            raise KeyError(full_label) from err
 
     def Ws(self, *full_labels: str) -> Iterator[Variable.Value]:
         """Gets values by full label."""

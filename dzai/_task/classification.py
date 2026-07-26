@@ -162,12 +162,12 @@ class Classification(
         ) -> Self:
             assert 'path' in entry
             path = entry['path']
-            delimiter = '\t' if path.suffix == '.tsv' else None
+            delimiter = '\t' if path.suffix == '.tsv' else ','
             gt = cls.of_csv_file(path, cls._parse, delimiter=delimiter)
             return cls._patch(gt, entry=entry, **kwargs) if patch else gt
 
         @classmethod
-        def _parse(cls, t: list[str]) -> tuple[T, Label]:
+        def _parse(cls, t: list[str]) -> Iterator[tuple[T, Label]]:
             raise NotImplementedError
 
         @classmethod
@@ -208,21 +208,29 @@ class Classification(
         def of_csv_file(
                 cls,
                 path: pathlib.Path | str,
-                parse: Callable[[list[str]], tuple[T, Label]] | None = None,
+                parse: Callable[
+                    [list[str]], Iterator[tuple[T, Label]]] | None = None,
+                skip_header: bool | None = None,
                 **kwargs: Any
         ) -> Self:
-            """Reads ground-truth object from TSV file."""
+            """Reads ground-truth object from CSV file."""
             parse = parse or cls._parse
+            skip_header = skip_header or True
 
             def it() -> Iterator[tuple[T, Label]]:
                 import csv
                 with open(path, 'rt', encoding='utf-8', newline='') as fp:
-                    for t in csv.reader(fp, **kwargs):
+                    lines = csv.reader(fp, **kwargs)
+                    if skip_header:
+                        next(lines, None)
+                    for lineno, t in enumerate(lines, 2 if skip_header else 1):
                         try:
-                            input, label = parse(t)
-                            yield input, label
-                        except Exception as err:  # noqa
-                            pass
+                            if t:
+                                yield from parse(t)
+                        except ValueError as err:
+                            _logger.warning(
+                                'parsing error at line %d of %s: %s',
+                                lineno, path, err)
             return cls(it())
 
         def label_counts(self) -> dict[Label, int]:

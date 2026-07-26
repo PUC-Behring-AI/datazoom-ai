@@ -24,6 +24,7 @@ from .._typing import (
     Any,
     Callable,
     Final,
+    Iterator,
     Mapping,
     Self,
     override,
@@ -158,17 +159,24 @@ class _CensusBR(Collection[TQuestion]):
             register=[
                 {'task': AnswerMatch1,
                  'name': 'census-br:common-sense',
-                 'path': _GOLD_DIR / 'common-sense-answer-match1.tsv'}]):
+                 'path': _GOLD_DIR / 'common-sense-answer-match1.csv'}]):
 
         @classmethod
         @override
         def _parse(
                 cls,
                 t: list[str]
-        ) -> tuple[tuple[Question.Answer, Question.Answer],
-                   AnswerMatch1.Label]:
-            A = _CensusBR.instance().A
-            return (A(t[0]), A(t[1])), AnswerMatch1.as_label(t[2])
+        ) -> Iterator[tuple[tuple[Question.Answer, Question.Answer],
+                            AnswerMatch1.Label]]:
+            As = _CensusBR.instance().As
+            try:
+                left_label, right_label, label, *rest = t
+                left, right = As(left_label, right_label)
+                yield (left, right), AnswerMatch1.as_label(label)
+                if rest and rest[0] == 'yes':  # converse?
+                    yield (right, left), AnswerMatch1.as_label(label)
+            except KeyError as err:
+                raise ValueError(f'no such answer: {err}') from err
 
         @classmethod
         @override
@@ -188,16 +196,20 @@ class _CensusBR(Collection[TQuestion]):
             register=[{
                 'task': QuestionMatch1,
                 'name': 'census-br:common-sense',
-                'path': _GOLD_DIR / 'common-sense-question-match1.tsv'}]):
+                'path': _GOLD_DIR / 'common-sense-question-match1.csv'}]):
 
         @classmethod
         @override
         def _parse(
                 cls,
                 t: list[str]
-        ) -> tuple[frozenset[Question], QuestionMatch1.Label]:
+        ) -> Iterator[tuple[frozenset[Question], QuestionMatch1.Label]]:
             Q = _CensusBR.instance().Q
-            return frozenset((Q(t[0]), Q(t[1]))), QuestionMatch1.as_label(t[2])
+            try:
+                yield (frozenset((Q(t[0]), Q(t[1]))),
+                       QuestionMatch1.as_label(t[2]))
+            except KeyError as err:
+                raise ValueError(f'no such question: {err}') from err
 
         @classmethod
         @override
@@ -217,28 +229,41 @@ class _CensusBR(Collection[TQuestion]):
                 {'task': QuestionTheme1,
                  'name': 'census-br:common-sense',
                  'path': _GOLD_DIR
-                 / 'common-sense-question-theme1-2themes.tsv'},
+                 / 'common-sense-question-theme1-2themes.csv'},
                 {'task': QuestionTheme1,
                  'name': 'census-br:common-sense-17themes',
                  'path': _GOLD_DIR
-                 / 'common-sense-question-theme1-17themes.tsv'}]):
+                 / 'common-sense-question-theme1-17themes.csv'}]):
 
         @classmethod
         @override
-        def _parse(cls, t: list[str]) -> tuple[Question, QuestionTheme1.Label]:
-            return _CensusBR.instance().Q(t[0]), QuestionTheme1.as_label(t[1])
+        def _parse(
+                cls, t: list[str]
+        ) -> Iterator[tuple[Question, QuestionTheme1.Label]]:
+            try:
+                Q = _CensusBR.instance().Q
+                yield Q(t[0]), QuestionTheme1.as_label(t[1])
+            except KeyError as err:
+                raise ValueError(f'no such question: {err}') from err
 
     class QuestionYesNo1GroundTruth(
             QuestionYesNo1.GroundTruth,
             register=[
                 {'task': QuestionYesNo1,
                  'name': 'census-br:common-sense',
-                 'path': _GOLD_DIR / 'common-sense-question-yes-no1.tsv'}]):
+                 'path': _GOLD_DIR / 'common-sense-question-yes-no1.csv'}]):
 
         @classmethod
         @override
-        def _parse(cls, t: list[str]) -> tuple[Question, QuestionYesNo1.Label]:
-            return _CensusBR.instance().Q(t[0]), QuestionYesNo1.as_label(t[1])
+        def _parse(
+                cls,
+                t: list[str]
+        ) -> Iterator[tuple[Question, QuestionYesNo1.Label]]:
+            try:
+                Q = _CensusBR.instance().Q
+                yield Q(t[0]), QuestionYesNo1.as_label(t[1])
+            except KeyError as err:
+                raise ValueError(f'no such question: {err}') from err
 
         @classmethod
         @override
