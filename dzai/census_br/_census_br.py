@@ -207,7 +207,8 @@ class _CensusBR(Collection[TQuestion]):
                 it = Collection.combined_product(
                     _CensusBR.instance().by_year.values())
                 return type(gt)(itertools.chain(
-                    ((frozenset((a, b)), 'no') for a, b in it), gt.items()))
+                    ((frozenset((a, b)), QuestionMatch1.as_label('no'))
+                     for a, b in it), gt.items()))
             else:
                 return gt
 

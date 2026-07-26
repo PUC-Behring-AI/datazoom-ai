@@ -24,9 +24,10 @@ from .._typing import (
 from .object import Object
 from .question import Question
 
-TQuestion = TypeVar('TQuestion', bound=Question, default=Question)
+TG_nx = TypeVar('TG_nx', bound=networkx.Graph)
+
 TAnswer: TypeAlias = Question.Answer
-TObject: TypeAlias = TQuestion | TAnswer
+TObject = TypeVar('TObject', bound=Question[TAnswer] | TAnswer)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -45,11 +46,17 @@ class Graph(Object, Mapping[TObject, Set[TObject]]):
                 raise TypeError(f'bad {cls.__name__}: {value}') from err
 
     @classmethod
-    def of_edges(cls, edges: Iterable[tuple[TObject, TObject]]) -> Self:
+    def of_edges(
+            cls,
+            edges: Iterable[tuple[TObject, TObject]],
+            nodes: Iterable[TObject] | None = None
+    ) -> Self:
         """Constructs graph from edges specification."""
-        adj = collections.defaultdict(set)
-        for k, v in edges:
-            adj[k].add(v)
+        adj: dict[TObject, set[TObject]] = collections.defaultdict(set)
+        for u in (nodes or ()):
+            adj[u] = set()
+        for u, v in edges:
+            adj[u].add(v)
         return cls(adj)
 
     #: Adjacency table.
@@ -124,7 +131,7 @@ class Graph(Object, Mapping[TObject, Set[TObject]]):
     @override
     def of_dict(cls, t: dict[str, Any]) -> Self:
         ###
-        # FIXME: this does not work for Itemization.Item objects.
+        # FIXME: This is broken for `Itemization.Item` objects!
         ###
         adj: dict[Question, set[Question]] = collections.defaultdict(set)
         for u in t.get('nodes', ()):
@@ -141,9 +148,15 @@ class Graph(Object, Mapping[TObject, Set[TObject]]):
             'edges': [[u.to_dict(), v.to_dict()] for u, v in self.edges],
             'metadata': self.metadata}
 
-    def to_nx(self) -> networkx.DiGraph:
+    def to_nx_digraph(self) -> networkx.DiGraph:
+        """Converts graph to Networkx digraph."""
+        return self._to_nx_graph_tail(networkx.DiGraph())
+
+    def to_nx_graph(self) -> networkx.Graph:
         """Converts graph to Networkx graph."""
-        g = networkx.DiGraph()
+        return self._to_nx_graph_tail(networkx.Graph())
+
+    def _to_nx_graph_tail(self, g: TG_nx) -> TG_nx:
         for x in self.nodes:
             g.add_node(x)
         for u, v in self.edges:
@@ -198,3 +211,8 @@ class Graph(Object, Mapping[TObject, Set[TObject]]):
     ) -> None:
         """Writes graph to SVG."""
         self.to_pydot(**kwargs).write_svg(path)
+
+    def transitive_closure(self) -> Self:
+        """Computes the transitive closure of graph."""
+        g = networkx.transitive_closure(self.to_nx_digraph())
+        return Graph.of_edges(edges=g.edges, nodes=g.nodes)  # type: ignore

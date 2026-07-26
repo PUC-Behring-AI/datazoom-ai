@@ -177,10 +177,13 @@ class Classification(
         #: The underlying map.
         _map: dict[T, Label]
 
-        def __init__(self, items: Iterable[tuple[T, TLabel]]) -> None:
+        def __init__(
+                self, entries: Iterable[tuple[T, TLabel]],
+                **kwargs: Any
+        ) -> None:
             self._map = {
                 input: Classification.as_label(label)
-                for input, label in items}
+                for input, label in entries}
 
         def __contains__(self, k: Any) -> bool:
             return k in self._map
@@ -197,9 +200,9 @@ class Classification(
         def __str__(self) -> str:
             return str(self._map)
 
-        def extend(self, items: Iterable[tuple[T, TLabel]]) -> Self:
-            """Extends ground-truth with items."""
-            return type(self)(itertools.chain(self.items(), items))
+        def extend(self, entries: Iterable[tuple[T, TLabel]]) -> Self:
+            """Extends ground-truth with entries."""
+            return type(self)(itertools.chain(self.items(), entries))
 
         @classmethod
         def of_csv_file(

@@ -5,10 +5,20 @@ from __future__ import annotations
 
 import dataclasses
 import functools
+import itertools
 import logging
 
-from .._model import Question
-from .._typing import Any, Callable, Final, Iterator, Self, TypeAlias, override
+from .._model import Graph, Question
+from .._typing import (
+    Any,
+    Callable,
+    Final,
+    Iterable,
+    Iterator,
+    Self,
+    TypeAlias,
+    override,
+)
 from .classification import BooleanClassification, BulkClassification
 from .question_theme import QuestionTheme1
 from .question_yes_no import QuestionYesNo1
@@ -37,6 +47,36 @@ class QuestionMatch1(
                 return '\n'.join(q.to_text(sep=' ') for q in input)
             else:
                 return ', '.join(q.full_label for q in input)
+
+        @classmethod
+        def _entries_to_graph(
+                cls,
+                entries: Iterable[tuple[TInput, BooleanClassification.TLabel]]
+        ) -> Graph[Question]:
+            def it() -> Iterator[tuple[Question, Question]]:
+                for input, label in entries:
+                    if (BooleanClassification.as_label(label)
+                            == QuestionMatch1.YES):
+                        src, *rest = sorted(input, key=lambda x: x.label)
+                        for tgt in rest:
+                            yield src, tgt
+            return Graph[Question].of_edges(it())
+
+        def __init__(
+                self,
+                entries: Iterable[
+                    tuple[TInput, BooleanClassification.Label]],
+                transitive_closure: bool | None = None
+        ) -> None:
+            g = self._entries_to_graph(entries).transitive_closure()
+            transitive_closure =\
+                transitive_closure if transitive_closure is not None else True
+            super().__init__(itertools.chain(entries, (
+                (frozenset((u, v)), 'yes') for u, v in g.edges)))
+
+        def to_graph(self) -> Graph[Question]:
+            """Converts ground-truth to question graph."""
+            return self._entries_to_graph(self.items())
 
     @dataclasses.dataclass(kw_only=True)
     class Results(BooleanClassification.Results):

@@ -19,13 +19,17 @@ from .._typing import (
     Self,
     Sequence,
     TypeAlias,
+    TypeVar,
     Union,
     override,
 )
-from .graph import Graph, TAnswer, TObject, TQuestion
+from .graph import Graph
 from .object import Object
 from .question import Question, Variable
 
+TAnswer: TypeAlias = Question.Answer
+TQuestion = TypeVar('TQuestion', bound=Question[TAnswer], default=Question)
+TObject: TypeAlias = Question[TAnswer] | TAnswer
 TCollection: TypeAlias = Union['Collection[TQuestion]', Iterable[TQuestion]]
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
@@ -269,7 +273,7 @@ class Collection(Object, Sequence[TQuestion]):
                 it = mt
             for label in it:
                 try:
-                    y = self.lookup(label)
+                    y: TObject = self.lookup(label)
                 except KeyError as err:
                     if not self._called_from_post_init:
                         errmsg = f'no such {key} target: {label}'

@@ -314,6 +314,13 @@ opt_ground_truth_dump = click.option(
     show_default=True,
     help='Dump ground-truth.')
 
+opt_ground_truth_graph = click.option(
+    '--ground-truth-graph',
+    '--gt-graph',
+    type=pathlib.Path,
+    required=False,
+    help='Save ground-truth graph.')
+
 opt_language = click.option(
     '--language',
     type=click.Choice(['en', 'pt']),
@@ -591,6 +598,7 @@ def _make_question_match_task_constructor(
 @opt_examples
 @opt_ground_truth
 @opt_ground_truth_dump
+@opt_ground_truth_graph
 @opt_language
 @opt_limit
 @opt_matrix
@@ -612,6 +620,7 @@ def question_match(        # noqa: D103
         file: Sequence[pathlib.Path],
         dry_run: bool,
         ground_truth_dump: bool,
+        ground_truth_graph: pathlib.Path | None,
         limit: int | None,
         matrix: bool,
         output: pathlib.Path | None,
@@ -646,6 +655,7 @@ def question_match(        # noqa: D103
             **kwargs),
         dry_run=dry_run,
         ground_truth_dump=ground_truth_dump,
+        ground_truth_graph=ground_truth_graph,
         matrix=matrix,
         output=output,
         report=report,
@@ -859,6 +869,7 @@ def _do_run(
         task: BulkClassification[T],
         dry_run: bool | None = None,
         ground_truth_dump: bool | None = None,
+        ground_truth_graph: pathlib.Path | None = None,
         matrix: bool | None = None,
         output: pathlib.Path | None = None,
         report: bool | None = None,
@@ -870,15 +881,19 @@ def _do_run(
             click.echo(fmt(input, verbose=verbose))
             click.echo()
         raise SystemExit(0)
-    if ground_truth_dump and task.ground_truth:
-        fmt = task.subtask_class.GroundTruth.format
-        for input, label in task.ground_truth.items():
-            if verbose:
-                click.echo(click.style(f'-- {label} --', bold=True))
-                click.echo(fmt(input, verbose=True))
-                click.echo()
-            else:
-                click.echo(fmt(input) + '\t' + label)
+    if task.ground_truth and (ground_truth_dump or ground_truth_graph):
+        if ground_truth_dump:
+            fmt = task.subtask_class.GroundTruth.format
+            for input, label in task.ground_truth.items():
+                if verbose:
+                    click.echo(click.style(f'-- {label} --', bold=True))
+                    click.echo(fmt(input, verbose=True))
+                    click.echo()
+                else:
+                    click.echo(fmt(input) + '\t' + label)
+        if ground_truth_graph and hasattr(task.ground_truth, 'to_graph'):
+            task.ground_truth.to_graph().write_svg(  # pyright: ignore
+                ground_truth_graph)
         raise SystemExit(0)
     results = task.run()
     if output:
