@@ -38,9 +38,9 @@ class AnswerMatch1(
 
         @classmethod
         @override
-        def format(
+        def _input_to_str(
                 cls,
-                input: TInput, /,
+                input: TInput, *,
                 verbose: bool | None = None,
                 **kwargs: Any
         ) -> str:
@@ -51,6 +51,22 @@ class AnswerMatch1(
                     for a in input)
             else:
                 return ', '.join(a.full_label for a in input)
+
+        @classmethod
+        @override
+        def _write_csv_header(cls) -> Iterable[Any]:
+            return 'left', 'right', 'spec', 'comment'
+
+        @classmethod
+        @override
+        def _write_csv(
+                cls,
+                item: tuple[tuple[Question.Answer, Question.Answer],
+                            AnswerMatch1.Label]
+        ) -> Iterator[Iterable[Any]]:
+            input, label = item
+            yield (*(cls._input_to_str((q,)) for q in input),  # type: ignore
+                   '->', cls._label_to_str(label))
 
         def __init__(
                 self,

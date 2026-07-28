@@ -20,9 +20,9 @@ class QuestionYesNo1(
 
         @classmethod
         @override
-        def format(
+        def _input_to_str(
                 cls,
-                input: Question, /,
+                input: Question, *,
                 verbose: bool | None = None,
                 **kwargs: Any
         ) -> str:

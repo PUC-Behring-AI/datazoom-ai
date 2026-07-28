@@ -27,6 +27,7 @@ from .._typing import (
     Iterator,
     Mapping,
     Self,
+    Sequence,
     override,
 )
 
@@ -163,14 +164,24 @@ class _CensusBR(Collection[TQuestion]):
 
         @classmethod
         @override
-        def _parse(
+        def _input_of_str(
                 cls,
-                t: list[str]
+                s: str,
+                **kwargs: Any
+        ) -> tuple[Question.Answer, Question.Answer]:
+            left, right = _CensusBR.instance().As(*s.split(','))
+            return left, right
+
+        @classmethod
+        @override
+        def _read_csv(
+                cls,
+                row: Sequence[str]
         ) -> Iterator[tuple[tuple[Question.Answer, Question.Answer],
                             AnswerMatch1.Label]]:
             As = _CensusBR.instance().As
             try:
-                left_label, right_label, spec, *_ = t
+                left_label, right_label, spec, *_ = row
                 left, right = As(left_label, right_label)
                 if spec == '<-':
                     yield (right, left), AnswerMatch1.YES
@@ -184,18 +195,11 @@ class _CensusBR(Collection[TQuestion]):
             except KeyError as err:
                 raise ValueError(f'no such answer: {err}') from err
 
-        @classmethod
         @override
-        def _patch(cls, gt: Self, **kwargs: Any) -> Self:
-            if kwargs.get('complement', True):
-                it = Collection.combined_answer_product(
-                    _CensusBR.instance().by_year.values(), include_swap=True)
-                return type(gt)(itertools.chain(
-                    (((a, b), AnswerMatch1.NO)
-                     for a, b in it if (a, b) not in gt),
-                    gt.items()))
-            else:
-                return gt
+        def _patch(self, **kwargs: Any) -> Self:
+            it = Collection.combined_answer_product(
+                _CensusBR.instance().by_year.values(), include_swap=True)
+            return self.extend(((a, b), AnswerMatch1.NO) for a, b in it)
 
     class QuestionMatch1GroundTruth(
             QuestionMatch1.GroundTruth,
@@ -206,28 +210,24 @@ class _CensusBR(Collection[TQuestion]):
 
         @classmethod
         @override
-        def _parse(
-                cls,
-                t: list[str]
-        ) -> Iterator[tuple[frozenset[Question], QuestionMatch1.Label]]:
-            Q = _CensusBR.instance().Q
-            try:
-                yield (frozenset((Q(t[0]), Q(t[1]))),
-                       QuestionMatch1.check_label(t[2]))
-            except KeyError as err:
-                raise ValueError(f'no such question: {err}') from err
+        def _input_of_str(cls, s: str, **kwargs: Any) -> frozenset[Question]:
+            return frozenset(_CensusBR.instance().Qs(*s.split(',')))
 
         @classmethod
         @override
-        def _patch(cls, gt: Self, **kwargs: Any) -> Self:
-            if kwargs.get('complement', True):
-                it = Collection.combined_product(
-                    _CensusBR.instance().by_year.values())
-                return type(gt)(itertools.chain(
-                    ((frozenset((a, b)), QuestionMatch1.NO)
-                     for a, b in it), gt.items()))
-            else:
-                return gt
+        def _read_csv(
+                cls,
+                row: Sequence[str]
+        ) -> Iterator[tuple[frozenset[Question], QuestionMatch1.Label]]:
+            yield (frozenset(_CensusBR.instance().Qs(*row[:2])),
+                   cls.label_of_str(row[2]))
+
+        @override
+        def _patch(self, **kwargs: Any) -> Self:
+            it = Collection.combined_product(
+                _CensusBR.instance().by_year.values())
+            return self.extend(
+                (frozenset((a, b)), QuestionMatch1.NO) for a, b in it)
 
     class QuestionTheme1GroundTruth(
             QuestionTheme1.GroundTruth,
@@ -243,14 +243,13 @@ class _CensusBR(Collection[TQuestion]):
 
         @classmethod
         @override
-        def _parse(
-                cls, t: list[str]
-        ) -> Iterator[tuple[Question, QuestionTheme1.Label]]:
-            try:
-                Q = _CensusBR.instance().Q
-                yield Q(t[0]), QuestionTheme1.as_label(t[1])
-            except KeyError as err:
-                raise ValueError(f'no such question: {err}') from err
+        def _input_of_str(cls, s: str, **kwargs: Any) -> Question:
+            return _CensusBR.instance().Q(s)
+
+        @classmethod
+        @override
+        def _label_of_str(cls, s: str, **kwargs: Any) -> QuestionTheme1.Label:
+            return QuestionTheme1.as_label(s)
 
     class QuestionYesNo1GroundTruth(
             QuestionYesNo1.GroundTruth,
@@ -261,25 +260,13 @@ class _CensusBR(Collection[TQuestion]):
 
         @classmethod
         @override
-        def _parse(
-                cls,
-                t: list[str]
-        ) -> Iterator[tuple[Question, QuestionYesNo1.Label]]:
-            try:
-                Q = _CensusBR.instance().Q
-                yield Q(t[0]), QuestionYesNo1.check_label(t[1])
-            except KeyError as err:
-                raise ValueError(f'no such question: {err}') from err
+        def _input_of_str(cls, s: str, **kwargs: Any) -> Question:
+            return _CensusBR.instance().Q(s)
 
-        @classmethod
         @override
-        def _patch(cls, gt: Self, **kwargs: Any) -> Self:
-            if kwargs.get('complement', True):
-                return type(gt)(itertools.chain(
-                    ((q, 'no') for q in _CensusBR.instance().questions),
-                    gt.items()))
-            else:
-                return gt
+        def _patch(self, **kwargs: Any) -> Self:
+            return self.extend(
+                (q, 'no') for q in _CensusBR.instance().questions)
 
 
 #: Alias for the singleton constructor.

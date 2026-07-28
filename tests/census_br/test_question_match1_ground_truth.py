@@ -15,7 +15,7 @@ class Test(unittest.TestCase):
     def test_ground_truth_common_sense(self) -> None:
         census = CensusBR()
         gt = QuestionMatch1.load_ground_truth(
-            'census-br:common-sense', patch=True)
+            'census-br:common-sense[patch]')
         total = sum(len(x) * len(y) for x, y in itertools.combinations(
             census.by_year.values(), 2))
         self.assertEqual(len(gt), total)
