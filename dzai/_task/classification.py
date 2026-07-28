@@ -138,7 +138,9 @@ class Classification(
             else:
                 assert 'cls' in entry
                 return entry['cls']._load(
-                    entry, patch=flags['patch'] or patch, **kwargs)  # type: ignore
+                    entry,
+                    patch=flags['patch'] or patch,
+                    **kwargs)  # type: ignore
 
         @classmethod
         def _load_parse_name_flags(

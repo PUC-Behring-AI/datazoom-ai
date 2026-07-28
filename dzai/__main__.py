@@ -321,6 +321,14 @@ opt_ground_truth_graph = click.option(
     required=False,
     help='Save ground-truth graph.')
 
+opt_ground_truth_input = click.option(
+    '--ground-truth-input',
+    '--gt-input',
+    type=ExamplesSpecParamType(),
+    metavar='SPEC',
+    required=False,
+    help='Ground-truth spec to be used as input.')
+
 opt_language = click.option(
     '--language',
     type=click.Choice(['en', 'pt']),
@@ -369,13 +377,6 @@ opt_report = click.option(
     default=True,
     show_default=True,
     help='Show classification report.')
-
-opt_sample = click.option(
-    '--sample',
-    type=ExamplesSpecParamType(),
-    metavar='SPEC',
-    required=False,
-    help='Ground-truth sample to be used as input.')
 
 opt_seed = click.option(
     '--seed',
@@ -502,6 +503,7 @@ def results(                    # noqa: D103
 @opt_ground_truth
 @opt_ground_truth_dump
 @opt_ground_truth_graph
+@opt_ground_truth_input
 @opt_language
 @opt_limit
 @opt_matrix
@@ -511,7 +513,6 @@ def results(                    # noqa: D103
 @opt_question_match_ground_truth
 @opt_question_match_test
 @opt_report
-@opt_sample
 @opt_seed
 @opt_temperature
 @opt_theme_examples
@@ -589,7 +590,7 @@ def _make_question_match_task_constructor(
          kwargs.pop('question_match_examples'),
          None,
          kwargs.get('seed', 0))
-    del kwargs['sample']
+    del kwargs['ground_truth_input']
     return functools.partial(QuestionMatch1, **kwargs)
 
 
@@ -602,13 +603,13 @@ def _make_question_match_task_constructor(
 @opt_ground_truth
 @opt_ground_truth_dump
 @opt_ground_truth_graph
+@opt_ground_truth_input
 @opt_language
 @opt_limit
 @opt_matrix
 @opt_model
 @opt_output
 @opt_report
-@opt_sample
 @opt_seed
 @opt_temperature
 @opt_theme_examples
@@ -678,7 +679,7 @@ def _make_theme_task_constructor(
          kwargs.pop('theme_examples'),
          None,
          kwargs.get('seed', 0))
-    del kwargs['sample']
+    del kwargs['ground_truth_input']
     return functools.partial(QuestionTheme1, themes=themes, **kwargs)
 
 
@@ -694,7 +695,7 @@ def _make_yes_no_task_constructor(
          kwargs.pop('yes_no_examples'),
          None,
          kwargs.get('seed', 0))
-    del kwargs['sample']
+    del kwargs['ground_truth_input']
     return functools.partial(QuestionYesNo1, **kwargs)
 
 
@@ -706,13 +707,13 @@ def _make_yes_no_task_constructor(
 @opt_examples
 @opt_ground_truth
 @opt_ground_truth_dump
+@opt_ground_truth_input
 @opt_language
 @opt_limit
 @opt_matrix
 @opt_model
 @opt_output
 @opt_report
-@opt_sample
 @opt_seed
 @opt_temperature
 @opt_themes
@@ -756,13 +757,13 @@ def question_theme(             # noqa: D103
 @opt_examples
 @opt_ground_truth
 @opt_ground_truth_dump
+@opt_ground_truth_input
 @opt_language
 @opt_limit
 @opt_matrix
 @opt_model
 @opt_output
 @opt_report
-@opt_sample
 @opt_seed
 @opt_temperature
 @opt_type
@@ -809,7 +810,7 @@ def _make_bulk_classification_task(
          input,
          kwargs.pop('ground_truth'),
          kwargs.pop('examples'),
-         kwargs.pop('sample'),
+         kwargs.pop('ground_truth_input'),
          kwargs.get('seed', 0))
     limit = kwargs.pop('limit', None)
     if limit and limit > 0:
@@ -822,7 +823,7 @@ def _make_input_ground_truth_examples(
         input: Iterable[T],
         ground_truth: str | None,
         examples_spec: int | Mapping[str, int] | None,
-        sample_spec: int | Mapping[str, int] | None,
+        input_spec: int | Mapping[str, int] | None,
         seed: int | None
 ) -> tuple[list[T],
            Classification.GroundTruth[T] | None,
@@ -837,14 +838,14 @@ def _make_input_ground_truth_examples(
             raise click.BadParameter(
                 f'bad --ground-truth: {ground_truth}') from err
         else:
-            if not input and sample_spec:
-                input = sorted(
-                    gt.sample(sample_spec, rng=random.Random(seed)))  # type: ignore
             if examples_spec:
                 ex = gt.sample(
                     examples_spec,
                     rng=random.Random(seed),
                     exclude=input.__contains__)
+            if not input and input_spec:
+                input = sorted(gt.sample(
+                    input_spec, rng=random.Random(seed)))  # type: ignore
     return input, gt, ex
 
 
