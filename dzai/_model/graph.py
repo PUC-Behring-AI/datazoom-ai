@@ -208,7 +208,7 @@ class Graph(Object, Mapping[TObject, Set[TObject]]):
 
     def write_svg(
             self,
-            path: pathlib.Path | str, /,
+            path: pathlib.Path | str,
             **kwargs: Any
     ) -> None:
         """Writes graph to SVG."""

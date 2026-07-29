@@ -18,6 +18,7 @@ from .._typing import (
     Iterable,
     Iterator,
     Self,
+    Sequence,
     TypeAlias,
     override,
 )
@@ -54,6 +55,25 @@ class AnswerMatch1(
 
         @classmethod
         @override
+        def _read_csv(
+                cls,
+                row: Sequence[str]
+        ) -> Iterator[tuple[tuple[Question.Answer, Question.Answer],
+                            AnswerMatch1.Label]]:
+            left_label, right_label, spec, *_ = row
+            left, right = cls._input_of_str(left_label, right_label)
+            if spec == '<-':
+                yield (right, left), AnswerMatch1.YES
+            elif spec == '->':
+                yield (left, right), AnswerMatch1.YES
+            elif spec == '=' or spec == '<->':
+                yield (left, right), AnswerMatch1.YES
+                yield (right, left), AnswerMatch1.YES
+            else:
+                yield (left, right), AnswerMatch1.check_label(spec)
+
+        @classmethod
+        @override
         def _write_csv_header(cls) -> Iterable[Any]:
             return 'left', 'right', 'spec', 'comment'
 
@@ -64,29 +84,23 @@ class AnswerMatch1(
                 item: tuple[tuple[Question.Answer, Question.Answer],
                             AnswerMatch1.Label]
         ) -> Iterator[Iterable[Any]]:
-            input, label = item
-            yield (*(cls._input_to_str((q,)) for q in input),  # type: ignore
-                   '->', cls._label_to_str(label))
+            (left, right), label = item
+            yield (cls._input_to_str((left,)),  # type: ignore
+                   cls._input_to_str((right,)),  # type: ignore
+                   cls._label_to_str(label))
 
         def __init__(
                 self,
-                entries: Iterable[
-                    tuple[TInput, BooleanClassification.Label]],
-                transitive_closure: bool | None = None
+                entries: Iterable[tuple[TInput, BooleanClassification.Label]],
         ) -> None:
-            it, saved_entries = itertools.tee(entries, 2)
-
-            def it_with_invs() -> Iterator[
-                    tuple[TInput, BooleanClassification.Label]]:
-                for (a, b), l in it:
-                    yield (a, b), l
-                    if l == AnswerMatch1.YES and a.text == b.text:
-                        yield (b, a), l
-            g = self._to_graph(it_with_invs()).transitive_closure()
-            transitive_closure =\
-                transitive_closure if transitive_closure is not None else True
-            super().__init__(itertools.chain(saved_entries, (
-                ((u, v), 'yes') for u, v in g.edges)))
+            def it() -> Iterator[tuple[TInput, AnswerMatch1.Label]]:
+                for (left, right), label in entries:
+                    yield ((Question.Answer.check(left),
+                            Question.Answer.check(right)),
+                           AnswerMatch1.check_label(label))
+            super().__init__(it())
+            g = self.to_graph().transitive_closure()
+            self.extend(((u, v), AnswerMatch1.YES) for u, v in g.edges)
 
         @classmethod
         def of_graph(
@@ -242,7 +256,7 @@ class AnswerMatch1(
 
         @classmethod
         @override
-        def _of_kwargs(cls, /, **kwargs: Any) -> Self:
+        def _of_kwargs(cls, **kwargs: Any) -> Self:
             question_match = kwargs.pop('question_match')
             left_parent = Question.of_dict(kwargs.pop('left_question'))
             left = Question.Answer.of_dict(kwargs.pop('left_answer')).copy(

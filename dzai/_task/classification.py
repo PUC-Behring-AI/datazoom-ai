@@ -117,7 +117,7 @@ class Classification(
             return cls._input_of_str(s, **kwargs)
 
         @classmethod
-        def _input_of_str(cls, s: str, **kwargs: Any) -> T:
+        def _input_of_str(cls, *args: str, **kwargs: Any) -> T:
             raise NotImplementedError
 
         @classmethod
@@ -270,7 +270,9 @@ class Classification(
                     for lineno, row in enumerate(
                             rows, 2 if skip_header else 1):
                         try:
-                            if row:
+                            if row and not (
+                                    isinstance(row[0], str)
+                                    and row[0][0] == '#'):
                                 yield from read(row)
                         except ValueError as err:
                             _logger.warning(
@@ -506,12 +508,11 @@ class Classification(
     @classmethod
     def load_ground_truth(
             cls,
-            name: str, *,
-            patch: bool | None = None,
+            name: str,
             **kwargs: Any
     ) -> GroundTruth[TInput]:
         """Loads registered ground-truth."""
-        return cls.GroundTruth.load(cls, name, patch=patch, **kwargs)
+        return cls.GroundTruth.load(cls, name, **kwargs)
 
     #: Examples.
     examples: Sequence[tuple[TInput, Label]]

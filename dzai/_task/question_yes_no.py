@@ -39,7 +39,7 @@ class QuestionYesNo1(
 
         @classmethod
         @override
-        def _of_kwargs(cls, /, **kwargs: Any) -> Self:
+        def _of_kwargs(cls, **kwargs: Any) -> Self:
             return super()._of_kwargs(
                 question=Question.of_dict(kwargs.pop('question')),
                 **kwargs)

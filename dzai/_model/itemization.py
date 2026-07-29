@@ -6,6 +6,7 @@ from __future__ import annotations
 import dataclasses
 import functools
 import itertools
+import logging
 import pathlib
 import re
 import typing
@@ -13,6 +14,7 @@ import typing
 from .._typing import (
     Any,
     Callable,
+    Final,
     Iterator,
     Literal,
     Self,
@@ -25,6 +27,8 @@ from .._typing import (
 from .object import Object
 
 _MD_Tree: TypeAlias = str | dict[str, Any] | list[dict[str, Any]]
+
+_logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -189,7 +193,7 @@ class _MD_Object(Object):
         raise NotImplementedError  # pragma: nocover
 
     def to_markdown(
-            self, /,
+            self, *,
             quoted: bool | None = None,
             heading: int | None = None,
             offset: int | None = None
@@ -200,7 +204,7 @@ class _MD_Object(Object):
     def _repr_markdown_(self) -> str:
         return self.to_markdown(quoted=False, heading=0)  # pragma: nocover
 
-    def to_text(self, /, **kwargs: Any) -> str:
+    def to_text(self, **kwargs: Any) -> str:
         """Converts object to plain text."""
         return self.text
 
@@ -253,7 +257,7 @@ class Itemization(_MD_Object, Sequence[TItem_co]):  # pyright: ignore
 
         @override
         def to_text(
-                self, /,
+                self, *,
                 label: bool | Literal['short', 'full', 'none'] | None = None,
                 text: bool | None = None,
                 text_suffix: str | Callable[[str], str] = '',
@@ -283,7 +287,7 @@ class Itemization(_MD_Object, Sequence[TItem_co]):  # pyright: ignore
 
         @override
         def to_markdown(
-                self, /,
+                self, *,
                 quoted: bool | None = None,
                 heading: int | None = None,
                 offset: int | None = None
@@ -315,7 +319,7 @@ class Itemization(_MD_Object, Sequence[TItem_co]):  # pyright: ignore
     _item_class: typing.ClassVar[type[TItem_co] | None] = None  # pyright: ignore
 
     @classmethod
-    def __init_subclass__(cls, /, item_class: str) -> None:
+    def __init_subclass__(cls, *, item_class: str) -> None:
         cls._itemization_classes.add(cls)
         cls._item_class = getattr(cls, item_class)
         cls._md_re_heading = re.compile(rf'{cls.__name__}\s+(\S+)\.(.*)')
@@ -334,9 +338,20 @@ class Itemization(_MD_Object, Sequence[TItem_co]):  # pyright: ignore
 
     def __post_init__(self) -> None:
         assert self._item_class is not None
+        item_class = self._item_class
+
+        def it() -> Iterator[Itemization.Item]:
+            seen: set[str] = set()
+            for x in map(item_class.check, self.children):
+                if x.label not in seen:
+                    seen.add(x.label)
+                    yield x
+                else:
+                    _logger.warning(
+                        'duplicated item label in %s ignored: %s',
+                        self.label, x.label)
         object.__setattr__(self, 'children', tuple(
-            self._item_class.check(x).copy(parent=self)
-            for x in self.children))
+            item_class.check(x).copy(parent=self) for x in it()))
 
     def __len__(self) -> int:
         return len(self.children)
@@ -402,7 +417,7 @@ class Itemization(_MD_Object, Sequence[TItem_co]):  # pyright: ignore
 
     @override
     def to_text(
-            self, /,
+            self, *,
             label: bool | None = None,
             text: bool | None = None,
             children: bool | None = None,
@@ -539,7 +554,7 @@ class Itemization(_MD_Object, Sequence[TItem_co]):  # pyright: ignore
 
     @override
     def to_markdown(
-            self, /,
+            self, *,
             quoted: bool | None = None,
             heading: int | None = None,
             offset: int | None = None

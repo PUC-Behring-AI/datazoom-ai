@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import dataclasses
 import functools
-import itertools
 import logging
 
 from .._model import Graph, Question
@@ -60,16 +59,15 @@ class QuestionMatch1(
 
         def __init__(
                 self,
-                entries: Iterable[
-                    tuple[TInput, BooleanClassification.Label]],
-                transitive_closure: bool | None = None
+                entries: Iterable[tuple[TInput, BooleanClassification.Label]]
         ) -> None:
-            it, saved_entries = itertools.tee(entries, 2)
-            g = self._to_graph(it).transitive_closure()
-            transitive_closure =\
-                transitive_closure if transitive_closure is not None else True
-            super().__init__(itertools.chain(saved_entries, (
-                (frozenset((u, v)), 'yes') for u, v in g.edges)))
+            def it() -> Iterator[tuple[TInput, QuestionMatch1.Label]]:
+                for input, label in entries:
+                    yield (frozenset(map(Question.check, input)),  # type: ignore
+                           QuestionMatch1.check_label(label))
+            super().__init__(it())
+            g = self.to_graph().transitive_closure()
+            self.extend((frozenset((u, v)), 'yes') for u, v in g.edges)
 
         def to_graph(self) -> Graph[Question]:
             """Converts ground-truth to question graph."""
@@ -128,7 +126,7 @@ class QuestionMatch1(
 
         @classmethod
         @override
-        def _of_kwargs(cls, /, **kwargs: Any) -> Self:
+        def _of_kwargs(cls, **kwargs: Any) -> Self:
             theme_left = kwargs.pop('theme_left')
             theme_right = kwargs.pop('theme_right')
             yes_no_left = kwargs.pop('yes_no_left')

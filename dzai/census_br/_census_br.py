@@ -13,7 +13,7 @@ import pathlib
 import re
 
 from .._model import Collection, Question, Variable
-from .._model.collection import TQuestion
+from .._model.collection import TCollection, TQuestion
 from .._task import (
     AnswerMatch1,
     QuestionMatch1,
@@ -24,6 +24,7 @@ from .._typing import (
     Any,
     Callable,
     Final,
+    Iterable,
     Iterator,
     Mapping,
     Self,
@@ -166,40 +167,21 @@ class _CensusBR(Collection[TQuestion]):
         @override
         def _input_of_str(
                 cls,
-                s: str,
+                *args: str,
                 **kwargs: Any
         ) -> tuple[Question.Answer, Question.Answer]:
-            left, right = _CensusBR.instance().As(*s.split(','))
+            left, right, *_ = _CensusBR.instance().As(*args)
             return left, right
-
-        @classmethod
-        @override
-        def _read_csv(
-                cls,
-                row: Sequence[str]
-        ) -> Iterator[tuple[tuple[Question.Answer, Question.Answer],
-                            AnswerMatch1.Label]]:
-            As = _CensusBR.instance().As
-            try:
-                left_label, right_label, spec, *_ = row
-                left, right = As(left_label, right_label)
-                if spec == '<-':
-                    yield (right, left), AnswerMatch1.YES
-                elif spec == '->':
-                    yield (left, right), AnswerMatch1.YES
-                elif spec == '=':
-                    yield (left, right), AnswerMatch1.YES
-                    yield (right, left), AnswerMatch1.YES
-                else:
-                    raise ValueError(f'bad entailment specification: {spec}')
-            except KeyError as err:
-                raise ValueError(f'no such answer: {err}') from err
 
         @override
         def _patch(self, **kwargs: Any) -> Self:
             it = Collection.combined_answer_product(
-                _CensusBR.instance().by_year.values(), include_swap=True)
+                self._patch_questions_by_year(), include_swap=True)
             return self.extend(((a, b), AnswerMatch1.NO) for a, b in it)
+
+        def _patch_questions_by_year(self) -> Iterable[TCollection]:
+            return (x.questions
+                    for x in _CensusBR.instance().by_year.values())
 
     class QuestionMatch1GroundTruth(
             QuestionMatch1.GroundTruth,
@@ -210,8 +192,12 @@ class _CensusBR(Collection[TQuestion]):
 
         @classmethod
         @override
-        def _input_of_str(cls, s: str, **kwargs: Any) -> frozenset[Question]:
-            return frozenset(_CensusBR.instance().Qs(*s.split(',')))
+        def _input_of_str(
+                cls,
+                *args: str,
+                **kwargs: Any
+        ) -> frozenset[Question]:
+            return frozenset(_CensusBR.instance().Qs(*args))
 
         @classmethod
         @override
@@ -243,8 +229,9 @@ class _CensusBR(Collection[TQuestion]):
 
         @classmethod
         @override
-        def _input_of_str(cls, s: str, **kwargs: Any) -> Question:
-            return _CensusBR.instance().Q(s)
+        def _input_of_str(cls, *args: str, **kwargs: Any) -> Question:
+            assert args
+            return _CensusBR.instance().Q(args[0])
 
         @classmethod
         @override
@@ -260,8 +247,9 @@ class _CensusBR(Collection[TQuestion]):
 
         @classmethod
         @override
-        def _input_of_str(cls, s: str, **kwargs: Any) -> Question:
-            return _CensusBR.instance().Q(s)
+        def _input_of_str(cls, *args: str, **kwargs: Any) -> Question:
+            assert args
+            return _CensusBR.instance().Q(args[0])
 
         @override
         def _patch(self, **kwargs: Any) -> Self:

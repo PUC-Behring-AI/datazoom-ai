@@ -217,7 +217,7 @@ class Collection(Object, Sequence[TQuestion]):
                    **kwargs)
 
     def to_markdown(
-            self, /,
+            self, *,
             quoted: bool | None = None,
             heading: int | None = None,
             offset: int | None = None,
@@ -234,7 +234,7 @@ class Collection(Object, Sequence[TQuestion]):
         return '\n'.join(it())
 
     def resolve_maps_to(
-            self, /,
+            self, *,
             mode: str = 'relaxed',
             force: bool = False
     ) -> Self:
@@ -244,9 +244,9 @@ class Collection(Object, Sequence[TQuestion]):
         for child in self.children:
             self._resolve_maps_to(child, mode)
         if self.questions is not self:
-            self.questions.resolve_maps_to(mode)
+            self.questions.resolve_maps_to(mode=mode, force=force)
         if self.variables is not self:
-            self.variables.resolve_maps_to(mode)
+            self.variables.resolve_maps_to(mode=mode, force=force)
         self.maps_to._refresh()
         return self
 

@@ -16,17 +16,21 @@ class Test(unittest.TestCase):
     def test_ground_truth_common_sense(self) -> None:
         census = CensusBR()
         gt = AnswerMatch1.load_ground_truth('census-br:common-sense[patch]')
-        self.assertEqual(len(gt), 7197311)
-        A, W = census.A, census.W
+        self.assertEqual(len(gt), 1918968)
+        A = census.A
         self.assertEqual(
-            gt[(A('2010.2.14(2)'), A('1991.2.24(0)'))], 'yes')
+            gt[(A('2010.2.14(2)'), A('1991.2.23(0)'))], 'yes')
         self.assertEqual(
-            gt[(W('1980.v522(7)'), W('1970.v028(5)'))], 'no')
-        gt = gt.sample(3)
+            gt[(A('1991.2.23(0)'), A('2010.2.14(2)'))], 'yes')
+        self.assertEqual(
+            gt[(A('2010.2.14(2)'), A('1991.2.24(1)'))], 'no')
+        gt = gt.sample({"yes": 3, "no": 3})
         path = tempfile.mktemp()
         try:
             gt.write_csv(path)
             gt1 = gt.read_csv(path)
+            for (l, r), v in gt1.items():
+                print(l.full_label, r.full_label, v)
             self.assertEqual(gt._map, gt1._map)
         finally:
             os.remove(path)
