@@ -6,6 +6,7 @@ from __future__ import annotations
 import abc
 import copy
 import dataclasses
+import functools
 import itertools
 import logging
 import pathlib
@@ -112,9 +113,9 @@ class Classification(
                 raise TypeError(f'bad {cls.__name__}: {value}') from err
 
         @classmethod
-        def input_of_str(cls, s: str, **kwargs: Any) -> T:
+        def input_of_str(cls, *args: str, **kwargs: Any) -> T:
             """Converts string to input."""
-            return cls._input_of_str(s, **kwargs)
+            return cls._input_of_str(*args, **kwargs)
 
         @classmethod
         def _input_of_str(cls, *args: str, **kwargs: Any) -> T:
@@ -205,6 +206,12 @@ class Classification(
         def __contains__(self, k: Any) -> bool:
             return k in self._map
 
+        def __eq__(self, other: object) -> bool:
+            if not isinstance(other, type(self)):
+                return NotImplemented
+            else:
+                return self._map == other._map
+
         def __getitem__(self, k: T) -> Label:
             return self._map[k]
 
@@ -253,12 +260,17 @@ class Classification(
                 cls,
                 path: pathlib.Path | str, *,
                 read: Callable[
-                    [list[str]], Iterator[tuple[T, Label]]] | None = None,
+                    [Sequence[str]], Iterator[tuple[T, Label]]] | None = None,
+                read_input: Callable[..., T] | None = None,
+                read_label: Callable[[str], Label] | None = None,
                 skip_header: bool | None = None,
                 **kwargs: Any
         ) -> Self:
             """Reads ground-truth object from CSV file."""
-            read = read or cls._read_csv
+            read = read or functools.partial(
+                cls._read_csv,
+                read_input=read_input or cls.input_of_str,
+                read_label=read_label or cls.label_of_str)
             skip_header = skip_header or True
 
             def it() -> Iterator[tuple[T, Label]]:
@@ -280,9 +292,18 @@ class Classification(
                                 lineno, path, err)
             return cls(it())
 
+        #: The slice corresponding to input in a CSV row.
+        _csv_input_slice: ClassVar[slice] = slice(0, -1)
+
         @classmethod
-        def _read_csv(cls, row: Sequence[str]) -> Iterator[tuple[T, Label]]:
-            yield cls.input_of_str(row[0]), cls.label_of_str(row[1])
+        def _read_csv(
+                cls,
+                row: Sequence[str], *,
+                read_input: Callable[..., T],
+                read_label: Callable[[str], Label]
+        ) -> Iterator[tuple[T, Label]]:
+            yield (read_input(*row[cls._csv_input_slice]),
+                   read_label(row[cls._csv_input_slice.stop]))  # pyright: ignore
 
         def write_csv(
                 self,

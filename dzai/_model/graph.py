@@ -111,7 +111,7 @@ class Graph(Object, Mapping[TObject, Set[TObject]]):
     @override
     def __lt__(self, other: Any) -> bool:
         if not isinstance(other, type(self)):
-            return NotImplemented  # pragma: nocover
+            return NotImplemented  # pragma: no cover
         else:
             return self.edges < other.edges
 

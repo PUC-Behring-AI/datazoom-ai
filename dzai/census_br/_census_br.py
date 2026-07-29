@@ -25,10 +25,8 @@ from .._typing import (
     Callable,
     Final,
     Iterable,
-    Iterator,
     Mapping,
     Self,
-    Sequence,
     override,
 )
 
@@ -199,21 +197,15 @@ class _CensusBR(Collection[TQuestion]):
         ) -> frozenset[Question]:
             return frozenset(_CensusBR.instance().Qs(*args))
 
-        @classmethod
-        @override
-        def _read_csv(
-                cls,
-                row: Sequence[str]
-        ) -> Iterator[tuple[frozenset[Question], QuestionMatch1.Label]]:
-            yield (frozenset(_CensusBR.instance().Qs(*row[:2])),
-                   cls.label_of_str(row[2]))
-
         @override
         def _patch(self, **kwargs: Any) -> Self:
-            it = Collection.combined_product(
-                _CensusBR.instance().by_year.values())
+            it = Collection.combined_product(self._patch_questions_by_year())
             return self.extend(
                 (frozenset((a, b)), QuestionMatch1.NO) for a, b in it)
+
+        def _patch_questions_by_year(self) -> Iterable[TCollection]:
+            return (x.questions
+                    for x in _CensusBR.instance().by_year.values())
 
     class QuestionTheme1GroundTruth(
             QuestionTheme1.GroundTruth,

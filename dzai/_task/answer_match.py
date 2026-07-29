@@ -57,11 +57,13 @@ class AnswerMatch1(
         @override
         def _read_csv(
                 cls,
-                row: Sequence[str]
+                row: Sequence[str], *,
+                read_input: Callable[..., TInput],
+                read_label: Callable[[str], AnswerMatch1.Label]
         ) -> Iterator[tuple[tuple[Question.Answer, Question.Answer],
                             AnswerMatch1.Label]]:
             left_label, right_label, spec, *_ = row
-            left, right = cls._input_of_str(left_label, right_label)
+            left, right = read_input(left_label, right_label)
             if spec == '<-':
                 yield (right, left), AnswerMatch1.YES
             elif spec == '->':
@@ -70,7 +72,7 @@ class AnswerMatch1(
                 yield (left, right), AnswerMatch1.YES
                 yield (right, left), AnswerMatch1.YES
             else:
-                yield (left, right), AnswerMatch1.check_label(spec)
+                yield (left, right), read_label(spec)
 
         @classmethod
         @override

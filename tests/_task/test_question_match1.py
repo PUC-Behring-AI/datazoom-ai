@@ -3,13 +3,58 @@
 
 from __future__ import annotations
 
+import os
+import tempfile
 import unittest
 
 from dzai import QuestionMatch1
 from dzai.census_br import CensusBR
 
+Q = CensusBR().Q
+
 
 class Test(unittest.TestCase):
+
+    gt = QuestionMatch1.GroundTruth([
+        ((Q('1970.p8'), Q('1980.4.11')), 'yes'),
+        ((Q('1980.4.11'), Q('2000.4.19')), 'yes'),
+        ((Q('1980.4.11'), Q('2000.4.18')), 'no')])
+
+    def test_gt__init__(self) -> None:
+        gt = self.gt
+        self.assertEqual(gt[frozenset((Q('1970.p8'), Q('2000.4.19')))], 'yes')
+
+    def test_gt_input_to_str(self) -> None:
+        gt = self.gt
+        input = frozenset((Q('1970.p8'), Q('2000.4.19')))
+        self.assertEqual(gt._input_to_str(input), '1970.p8, 2000.4.19')
+        self.assertEqual(
+            gt._input_to_str(input, verbose=True), '''\
+1970.p8. Nacionalidade? \
+* Brasileiro nato \
+* Naturalizado brasileiro \
+* Estrangeiro
+2000.4.19. QUAL É A SUA NACIONALIDADE? \
+* BRASILEIRO NATO [Passe para o quesito 4.21] \
+* NATURALIZADO BRASILEIRO * ESTRANGEIRO''')
+
+    def test_gt_label_counts(self) -> None:
+        gt = self.gt
+        self.assertEqual(gt.label_counts(), {'yes': 3, 'no': 1})
+
+    def test_gt_label_proportions(self) -> None:
+        gt = self.gt
+        self.assertEqual(gt.label_proportions(), {'yes': .75, 'no': .25})
+
+    def test_read_write_csv(self) -> None:
+        gt = self.gt
+        path = tempfile.mktemp()
+        try:
+            gt.write_csv(path)
+            gt1 = gt.read_csv(path, read_input=CensusBR().Qs)  # type: ignore
+            self.assertEqual(gt, gt1)
+        finally:
+            os.remove(path)
 
     def test_run(self) -> None:
         census = CensusBR()

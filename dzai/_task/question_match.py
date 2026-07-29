@@ -11,6 +11,7 @@ from .._model import Graph, Question
 from .._typing import (
     Any,
     Callable,
+    ClassVar,
     Final,
     Iterable,
     Iterator,
@@ -43,9 +44,11 @@ class QuestionMatch1(
                 **kwargs: Any
         ) -> str:
             if verbose:
-                return '\n'.join(q.to_text(sep=' ') for q in input)
+                return '\n'.join(q.to_text(sep=' ') for q in sorted(input))
             else:
-                return ', '.join(q.full_label for q in input)
+                return ', '.join(q.full_label for q in sorted(input))
+
+        _csv_input_slice: ClassVar[slice] = slice(0, 2)
 
         @classmethod
         @override
@@ -59,7 +62,9 @@ class QuestionMatch1(
 
         def __init__(
                 self,
-                entries: Iterable[tuple[TInput, BooleanClassification.Label]]
+                entries: Iterable[tuple[
+                    TInput | Iterable[Question],
+                    BooleanClassification.TLabel]]
         ) -> None:
             def it() -> Iterator[tuple[TInput, QuestionMatch1.Label]]:
                 for input, label in entries:
@@ -67,7 +72,8 @@ class QuestionMatch1(
                            QuestionMatch1.check_label(label))
             super().__init__(it())
             g = self.to_graph().transitive_closure()
-            self.extend((frozenset((u, v)), 'yes') for u, v in g.edges)
+            self.extend(
+                (frozenset((u, v)), QuestionMatch1.YES) for u, v in g.edges)
 
         def to_graph(self) -> Graph[Question]:
             """Converts ground-truth to question graph."""
@@ -87,7 +93,7 @@ class QuestionMatch1(
                             yield src, tgt
             return Graph[Question].of_edges(it())
 
-        def to_pydot(self, reduce: bool = True) -> Any:
+        def to_pydot(self, reduce: bool = True) -> Any:  # pragma: no cover
             """Converts ground-truth to PyDot graph."""
             g = self.to_graph()
             if reduce:
