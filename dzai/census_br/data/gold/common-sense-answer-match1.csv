@@ -1,4 +1,218 @@
 left,right,spec,comment
+1970.p22(0x),1980.4.25(8),=,Afazeres domésticos | Afazeres domésticos
+1970.p22(1x),1980.4.25(7),=,Estudante | Estudante
+1970.p22(2x),1980.4.25(3),=,Aposentado | Aposentado
+1970.p22(3x),1980.4.25(4),=,Vive de renda | Vive de renda
+1970.p22(4x),1980.4.25(6),=,Doente ou inválido | Doente ou inválido
+1970.p22(5x),1980.4.25(5),=,Detento | Detento
+1970.p22(6x),1980.4.25(9),=,Sem ocupação | Sem ocupação
+
+1970.p28(1),1980.4.41(0),<-,Menos de 3 meses | Menos de 1 mês
+1970.p28(1),1980.4.41(1),<-,Menos de 3 meses | 1 a 2 meses
+1970.p28(2),1980.4.41(2),->,3 meses e mais | Mais de 2 meses
+1970.p28(3),1980.4.41(3),->,Trabalha | Não estava procurando
+
+1970.p12(1),1980.4.16(0),=,Menos de 1 ano | Menos de 1 Ano
+1970.p12(2),1980.4.16(1),=,1 Ano | 1 Ano
+1970.p12(3),1980.4.16(2),=,2 anos | 2 Anos
+1970.p12(4),1980.4.16(3),=,3 anos | 3 Anos
+1970.p12(5),1980.4.16(4),=,4 anos | 4 Anos
+1970.p12(6),1980.4.16(5),=,5 anos | 5 Anos
+1970.p12(7),1980.4.16(6),<-,6 a 10 anos | 6 a 9 Anos
+1970.p12(8),1980.4.16(7),->,11 anos e mais | 10 Anos ou Mais
+1970.p12(8),1980.4.16(8),<-,11 anos e mais | Nasceu
+
+1970.p27(5),1980.4.31(4),=,Menos de 15 horas | Menos de 15 horas
+1970.p27(6),1980.4.31(5),<-,15 a 39 horas | 15 a 29 horas
+1970.p27(6),1980.4.31(6),<-,15 a 39 horas | 30 a 39 horas
+1970.p27(7),1980.4.31(7),<-,40 a 49 horas | 40 a 48 horas
+1970.p27(8),1980.4.31(0),<-,50 horas e mais | 49 horas e mais
+
+1970.p26(1),1980.4.36(1),->,Só ocupação habitual | Exercendo o trabalho dos Questos 26 a 29
+1970.p26(2),1980.4.36(2),->,Só outra ocupação | Exercendo outro trabalho
+1970.p26(3),1980.4.36(1),->,Ocupação habitual e Outra ocupação | Exercendo o trabalho dos Questos 26 a 29
+1970.p26(3),1980.4.36(2),->,Ocupação habitual e Outra ocupação | Exercendo outro trabalho
+1970.p26(4),1980.4.36(4),<-,Desempregado | Aposentado
+1970.p26(4),1980.4.36(5),<-,Desempregado | Não tinha trabalho nem estava procurando
+1970.p26(5),1980.4.36(3),->,Procurando trabalho pela 1ª vez | Procurando trabalho
+
+1970.p3(0),1980.4.2(2),=,Presente [Morador] | Presente [Morador] 
+1970.p3(1),1980.4.2(4),=,Ausente [Morador] | Ausente [Morador]
+1970.p3(2),1980.4.2(6),=,Não morador presente | Não morador presente
+
+1970.p11(1),1980.4.17(0),=,Menos de 1 ano | Menos de 1 ano
+1970.p11(2),1980.4.17(1),=,1 ano | 1 ano
+1970.p11(3),1980.4.17(2),=,2 anos | 2 anos
+1970.p11(4),1980.4.17(3),=,3 anos | 3 anos
+1970.p11(5),1980.4.17(4),=,4 anos | 4 anos
+1970.p11(6),1980.4.17(5),=,5 anos | 5 anos
+1970.p11(7),1980.4.17(6),->,6 a 10 anos | 6 a 9 anos
+1970.p11(8),1980.4.17(7),->,11 anos e mais | 10 anos e mais
+1970.p11(8),1980.4.17(8),<-,11 anos e mais | Nasceu
+
+2000.4.30(01),2010.6.29(01),=,CRECHE | CHRECE
+2000.4.30(02),2010.6.29(02),=,PRÉ-ESCOLAR | PRÉ-ESCOLAR (MATERNAL E JARDIM DE INFÂNCIA)
+2000.4.30(03),2010.6.29(03),=,CLASSE DE ALFABETIZAÇÃO | CLASSE DE ALFABETIZAÇÃO - CA
+2000.4.30(04),2010.6.29(04),=,ALFABETIZAÇÃO DE ADULTOS | ALFABETIZAÇÃO DE JOVENS E ADULTOS
+2000.4.30(05),2010.6.29(05),->,ENSINO FUNDAMENTAL OU 1º GRAU - REGULAR SERIADO | REGULAR DO ENSINO FUNDAMENTAL
+2000.4.30(06),2010.6.29(05),->,ENSINO FUNDAMENTAL OU 1º GRAU - REGULAR NÃO-SERIADO | REGULAR DO ENSINO FUNDAMENTAL
+2000.4.30(07),2010.6.29(06),=,SUPLETIVO (ENSINO FUNDAMENTAL OU 1º GRAU) | EDUCAÇÃO DE JOVENS E ADULTOS - EJA - OU SUPLETIVO DO ENSINO FUNDAMENTAL
+2000.4.30(08),2010.6.29(07),->,ENSINO MÉDIO OU 2º GRAU - REGULAR SERIADO | REGULAR DO ENSINO MÉDIO
+2000.4.30(09),2010.6.29(07),->,ENSINO MÉDIO OU 2º GRAU - REGULAR NÃO-SERIADO | REGULAR DO ENSINO MÉDIO
+2000.4.30(10),2010.6.29(08),=,SUPLETIVO (ENSINO MÉDIO OU 2º GRAU) | EDUCAÇÃO DE JOVENS E ADULTOS - EJA - OU SUPLETIVO DO ENSINO MÉDIO
+2000.4.30(12),2010.6.29(09),=,SUPERIOE - GRADUAÇÃO | SUPERIOR DE GRADUAÇÃO
+2000.4.30(13),2010.6.29(11),<-,MESTRADO OU DOUTORADO | MESTRADO
+2000.4.30(13),2010.6.29(12),<-,MESTRADO OU DOUTORADO | DOUTORADO
+
+2010.6.29(01),2022.12.03(1),=,CRECHE | CRECHE
+2010.6.29(02),2022.12.03(2),=,PRÉ-ESCOLAR (MATERNAL E JARDIM DE INFÂNCIA) | PRÉ-ESCOLA
+2010.6.29(04),2022.12.03(3),=,ALFABETIZAÇÃO DE JOVENS E ADULTOS | ALFABETIZAÇÃO DE JOVENS E ADULTOS
+2010.6.29(05),2022.12.03(4),=,REGULAR DO ENSINO FUNDAMENTAL | REGULAR DO ENSINO FUNDAMENTAL
+2010.6.29(06),2022.12.03(5),=,EDUCAÇÃO DE JOVENS E ADULTOS - EJA - OU SUPLETIVO DO ENSINO FUNDAMENTAL | EDUCAÇÃO DE JOVENS E ADULTOS (EJA) DO ENSINO FUNDAMENTAL
+2010.6.29(07),2022.12.03(6),=,REGULAR DO ENSINO MÉDIO | REGULAR DO ENSINO MÉDIO
+2010.6.29(08),2022.12.03(7),=,EDUCAÇÃO DE JOVENS E ADULTOS - EJA - OU SUPLETIVO DO ENSINO MÉDIO | EDUCAÇÃO DE JOVENS E ADULTOS (EJA) DO ENSINO MÉDIO
+2010.6.29(09),2022.12.03(8),=,SUPERIOR DE GRADUAÇÃO | SUPERIOR DE GRADUAÇÃO
+2010.6.29(10),2022.12.03(9),=,ESPECIALIZAÇÃO DE NÍVEL SUPERIOR (MÍNIMO DE 360 HORAS) | ESPECIALIZAÇÃO DE NÍVEL SUPERIOR (DURAÇÃO MÍNIMA DE 360 HORAS)
+2010.6.29(11),2022.12.03(10),=,MESTRADO | MESTRADO
+2010.6.29(12),2022.12.03(11),=,DOUTORADO | DOUTORADO
+
+2000.2.20(1),2010.2.19(1),=,SIM | SIM
+2000.2.20(2),2010.2.19(2),=,NÃO | NÃO
+
+2010.6.13(1),2022.5.01(1),=,DO CARTÓRIO | DO CARTÓRIO
+2010.6.13(3),2022.5.01(2),=,REGISTRO ADMINISTRATIVO DE NASCIMENTO INDÍGENA (RANI) | REGISTRO ADMINISTRATIVO DE NASCIMENTO INDÍGENA (RANI)
+2010.6.13(4),2022.5.01(3),=,NÃO TEM | NÃO TEM
+2010.6.13(5),2022.5.01(4),=,NÃO SABE | NÃO SABE
+
+2010.6.55(1),2022.14.10(1),=,SIM | SIM
+2010.6.55(2),2022.14.10(2),=,NÃO | NÃO
+
+2010.6.32(1),2022.12.06(1),=,SIM | SIM
+2010.6.32(2),2022.12.06(2),=,NÃO | NÃO
+
+2000.4.34(1),2010.6.34(1),=,SIM | SIM
+2000.4.34(2),2010.6.34(2),=,NÃO | NÃO
+
+2010.6.34(1),2022.12.11(1),=,SIM | SIM
+2010.6.34(2),2022.12.11(2),=,NÃO | NÃO
+
+2010.6.70(1),2022.18.01(1),=,A PRÓPRIA PESSOA | A PRÓPRIA PESSOA
+2010.6.70(2),2022.18.01(2),=,OUTRO MORADOR | OUTRO MORADOR
+2010.6.70(3),2022.18.01(3),=,NÃO MORADOR | NÃO MORADOR
+
+2000.4.18(1),2010.6.19(1),<-,SIM | SIM E SEMPRE MOROU
+2000.4.18(1),2010.6.19(2),<-,SIM | SIM MAS MOROU EM OUTRA UNIDADE DA FEDERAÇÃO OU PAÍS ESTRANGEIRO
+2000.4.18(2),2010.6.19(3),=,NÃO | NÃO
+
+2010.6.26(1),2022.11.07(1),<-,UNIDADE DA FEDERAÇÃO/MUNICÍPIO | NESTE MUNICÍPIO
+2010.6.26(1),2022.11.07(2),<-,UNIDADE DA FEDERAÇÃO/MUNICÍPIO | EM OUTRO MUNICÍPIO DO BRASIL
+2010.6.26(2),2022.11.07(3),=,PAÍS ESTRANGEIRO | EM OUTRO PAÍS
+
+2010.6.51(1),2022.14.11(1),=,EM DINHEIRO, PRODUTOS OU MERCADORIAS | VALOR EM DINHEIRO, PRODUTOS OU MERCADORIAS
+2010.6.51(2),2022.14.11(2),=,SOMENTE EM BENEFÍCIOS (Moradia, alimentação, treinamento, etc.) | OUTRA FORMA (MORADIA, ALIMENTAÇÃO, TREINAMENTO, ETC.)
+2010.6.51(0),2022.14.11(3),=,NÃO TEM | NÃO TEM
+
+2010.6.25(1),2022.11.06(1),=,UNIDADE DA FEDERAÇÃO/MUNICÍPIO | ESTADO/MUNICÍPIO
+2010.6.25(2),2022.11.06(2),=,PAÍS ESNTRANGEIRO | PAÍS ESNTRANGEIRO
+
+2010.6.09(1),2022.4.04(1),=,SIM | SIM
+2010.6.09(2),2022.4.04(2),=,NÃO | NÃO
+
+2010.6.07(1),2022.4.02(1),=,SIM | SIM
+2010.6.07(2),2022.4.02(2),=,NÃO | NÃO
+
+2000.2.08(1),2010.2.09(1),=,CANALIZADA EM PELO MENOS UM CÔMODO | SIM, EM PELO MENOS UM CÔMODO
+2000.2.08(2),2010.2.09(2),=,CANALIZADA SÓ NA PROPRIEDADE OU TERRENO | SIM, SÓ NA PROPRIEDADE OU TERRENO
+2000.2.08(3),2010.2.09(3),=,NÃO CANALIZADA | NÃO
+
+2010.2.09(1),2022.3.07(1),=,SIM, EM PELO MENOS UM CÔMODO | ENCANADA ATÉ DENTRO DA CASA, APARTAMENTO OU HABITAÇÃO
+2010.2.09(2),2022.3.07(2),=,SIM, SÓ NA PROPRIEDADE OU TERRENO | ENCANADA, MAS APENAS NO TERRENO
+2010.2.09(3),2022.3.07(3),=,NÃO | NÃO CHEGA ENCANADA
+
+2000.4.44(1),2010.6.45(1),=,UM | UM
+2000.4.44(2),2010.6.45(2),=,DOIS OU MAIS | DOIS OU MAIS
+
+2010.6.45(1),2022.14.02(1),=,UM | UM
+2010.6.45(2),2022.14.02(2),=,DOIS OU MAIS | DOIS
+2010.6.45(2),2022.14.02(3),<-,DOIS OU MAIS | TRÊS OU MAIS
+
+2000.4.40(1),2010.6.42(1),=,SIM | SIM
+2000.4.40(2),2010.6.42(2),=,NÃO | NÃO
+
+2010.6.42(1),2022.14.01.5(1),=,SIM | SIM
+2010.6.42(2),2022.14.01.5(2),=,NÃO | NÃO
+
+2000.4.43(1),2010.6.44(1),=,SIM | SIM
+2000.4.43(2),2010.6.44(2),=,NÃO | NÃO
+
+2010.6.44(1),2022.14.01.6(1),=,SIM | SIM
+2010.6.44(2),2022.14.01.6(2),=,NÃO | NÃO
+
+2000.4.55(1),2010.6.54(1),=,SIM | SIM
+2000.4.55(2),2010.6.54(2),=,NÃO | NÃO
+
+2000.4.55(1),2022.14.09(1),=,SIM | SIM
+2000.4.55(2),2022.14.09(2),=,NÃO | NÃO
+
+2000.4.29(1),2010.6.28(2),=,SIM, REDE PARTICULAR | SIM, PARTICULAR
+2000.4.29(2),2010.6.28(1),=,SIM, REDE PÚBLICA | SIM, PÚBLICA
+2000.4.29(3),2010.6.28(3),=,NÃO, JÁ FREQUENTOU | NÃO, JÁ FREQUENTOU
+2000.4.29(4),2010.6.28(4),=,NÃO, NUNCA FREQUENTOU | NÃO, NUNCA FREQUENTOU
+
+2010.6.28(1),2022.12.02(1),->,SIM, PÚBLICA | SIM
+2010.6.28(2),2022.12.02(1),->,SIM, PARTICULAR | SIM
+2010.6.28(3),2022.12.02(2),=,NÃO, JÁ FREQUENTOU | NÃO, MAS JÁ FREQUENTOU
+2010.6.28(4),2022.12.02(3),=,NÃO, NUNCA FREQUENTOU | NÃO, NUNCA FREQUENTOU
+
+2000.4.49(1),2010.6.49(1),->,UM | 1 A 5 PESSOAS
+2000.4.49(2),2010.6.49(1),->,DOIS | 1 A 5 PESSOAS
+2000.4.49(3),2010.6.49(1),->,TRÊS A CINCO | 1 A 5 PESSOAS
+2000.4.49(4),2010.6.49(2),->,SEIS A DEZ | 6 OU MAIS PESSOAS
+2000.4.49(5),2010.6.49(2),->,ONZE OU MAIS | 6 OU MAIS PESSOAS
+
+2000.4.41(1),2010.6.43(1),=,SIM | SIM
+2000.4.41(2),2010.6.43(2),=,NÃO | NÃO
+
+2022.14.01.4(1),2010.6.43(1),=,SIM | SIM
+2022.14.01.4(2),2010.6.43(2),=,NÃO | NÃO
+
+2010.6.61(1),2022.15.02(1),=,SIM | SIM
+2010.6.61(2),2022.15.02(2),=,NÃO | NÃO
+
+2010.6.52(1),2022.14.12(1),=,EM DINHEIRO, PRODUTOS OU MERCADORIAS | VALOR EM DINHEIRO, PRODUTOS OU MERCADORIAS
+2010.6.52(2),2022.14.12(2),=,SOMENTE EM BENEFÍCIOS (Moradia, alimentação, treinamento, etc.) | OUTRA FORMA (MORADIA, ALIMENTAÇÃO, TREINAMENTO, ETC.)
+2010.6.52(0),2022.14.12(3),=,NÃO TEM | NÃO TEM
+
+2000.4.56(1),2010.6.56(1),=,SIM | SIM
+2000.4.56(2),2010.6.56(2),=,NÃO | NÃO
+
+2022.14.13(1),2010.6.56(1),<-,SIM | SIM
+2022.14.13(2),2010.6.56(2),<-,NÃO | NÃO
+
+2022.14.13(1),2010.6.57(1),<-,SIM | SIM
+2022.14.13(2),2010.6.57(2),<-,NÃO | NÃO
+
+2022.14.13(1),2010.6.58(1),<-,SIM | SIM
+2022.14.13(2),2010.6.58(2),<-,NÃO | NÃO
+
+2022.14.13(1),2010.6.59(1),<-,SIM | SIM
+2022.14.13(2),2010.6.59(2),<-,NÃO | NÃO
+
+2000.4.64(1),2010.6.65(1),=,MASCULINO | MASCULINO
+2000.4.64(2),2010.6.65(2),=,FEMININO | FEMININO
+
+2022.3.02(1),2010.2.02(1),<-,ALVENARIA OU TAIPA COM REVESTIMENTO | ALVENARIA COM REVESTIMENTO
+2022.3.02(2),2010.2.02(2),=,ALVENARIA SEM REVESTIMENTO | ALVENARIA SEM REVESTIMENTO
+2022.3.02(4),2010.2.02(3),=,MADEIRA PARA CONSTRUÇÃO | MADEIRA APROPRIADA PARA CONSTRUÇÃO
+2022.3.02(1),2010.2.02(4),<-,ALVENARIA OU TAIPA COM REVESTIMENTO | TAIPA REVESTIDA
+2022.3.02(3),2010.2.02(5),=,TAIPA SEM REVESTIMENTO | TAIPA NÃO REVESTIDA
+2022.3.02(5),2010.2.02(6),=,MADEIRA APROVEITADA | MADEIRA APROVEITADA
+2022.3.02(6),2010.2.02(8),=,OUTRO MATERIAL | OUTRO MATERIAL
+2022.3.02(7),2010.2.02(9),=,SEM PAREDE | SEM PAREDE
+
+1980.2.3(2),2022.3.02(1),->,Alvenaria | ALVENARIA OU TAIPA COM REVESTIMENTO
+1991.2.3(1),2022.3.02(1),->,Alvenaria | ALVENARIA OU TAIPA COM REVESTIMENTO
+
 1980.2.3(2),1991.2.3(1),=,Alvenaria | Alvenaria
 1980.2.3(4),1991.2.3(2),=,Madeira preparada | Madeira aparelhada
 1980.2.3(6),1991.2.3(3),=,Taipa não revestida | Taipa não revestida
@@ -12,7 +226,6 @@ left,right,spec,comment
 1980.2.3(6),2010.2.02(5),=,Taipa não revestida | TAIPA NÃO REVESTIDA
 1980.2.3(7),2010.2.02(6),=,Madeira aproveitada | MADEIRA APROVEITADA
 1980.2.3(0),2010.2.02(8),=,Outro | OUTRO MATERIAL
-1980.2.3(0),2010.2.02(4),<-,Outro | TAIPA REVESTIDA
 1980.2.3(0),2010.2.02(7),<-,Outro | PALHA
 
 1991.2.3(1),2010.2.02(1),<-,Alvenaria | ALVENARIA COM REVESTIMENTO
@@ -22,7 +235,36 @@ left,right,spec,comment
 1991.2.3(4),2010.2.02(6),<-,Material aproveitado | MADEIRA APROVEITADA
 1991.2.3(5),2010.2.02(7),=,Palha | PALHA
 1991.2.3(6),2010.2.02(8),=,Outro | OUTRO MATERIAL
-1991.2.3(6),2010.2.02(4),<-,Outro | TAIPA REVESTIDA
+
+1970.d7(1),1980.2.6(1),=,Com canalização interna [Rêde geral] | 
+1970.d7(2),1980.2.6(6),=,Com canalização externa [Rêde geral] | 
+1970.d7(3),1980.2.6(3),=,Com canalização interna [Poço ou nascente] | 
+1970.d7(4),1980.2.6(7),=,Sem canalização interna [Poço ou nascente] | 
+1970.d7(5),1980.2.6(5),<-,Outra forma | Outra forma [Com canalização interna]
+1970.d7(5),1980.2.6(0),<-,Outra forma | Outra forma [Sem canalização interna]
+
+1970.d7(5),2010.2.08(8),=,Outra forma | OUTRA
+
+2000.2.07(1),1991.2.5(1),<-,REDE GERAL | Rede geral [Com canalização interna]
+2000.2.07(1),1991.2.5(4),<-,REDE GERAL | Rede geral [Sem canalização interna]
+2000.2.07(2),1991.2.5(2),<-,POÇO OU NASCENTE (Na propriedade) | Poço ou nascente [Com canalização interna]
+2000.2.07(2),1991.2.5(5),<-,POÇO OU NASCENTE (Na propriedade) | Poço ou nascente [Sem canalização interna]
+2000.2.07(3),1991.2.5(3),<-,OUTRA | Outra forma [Com canalização interna]
+2000.2.07(3),1991.2.5(6),<-,OUTRA | Outra forma [Sem canalização interna]
+
+2000.2.07(1),2010.2.08(1),=,REDE GERAL | REDE GERAL DE DISTRIBUIÇÃO
+2000.2.07(2),2010.2.08(2),=,POÇO OU NASCENTE (Na propriedade) | POÇO OU NASCENTE NA PROPRIEDADE
+2000.2.07(3),2010.2.08(8),=,OUTRA | OUTRA
+
+2022.3.05(1),2010.2.08(1),=,REDE GERAL DE DISTRIBUIÇÃO | REDE GERAL DE DISTRIBUIÇÃO
+2022.3.05(5),2010.2.08(4),=,CARRO-PIPA | CARRO-PIPA
+2022.3.05(6),2010.2.08(5),<-,ÁGUA DA CHUVA ARMAZENADA | ÁGUA DA CHUVA ARMAZENADA EM CISTERNA
+2022.3.05(6),2010.2.08(6),<-,ÁGUA DA CHUVA ARMAZENADA | ÁGUA DA CHUVA ARMAZENADA DE OUTRA FORMA
+2022.3.05(7),2010.2.08(7),=,RIOS, AÇUDES, CÓRREGOS, LAGOS E IGARAPÉS | RIOS, AÇUDES, LAGOS E IGARAPÉS
+2022.3.05(8),2010.2.08(8),=,OUTRA | OUTRA
+
+1980.2.6(5),2022.3.05(6),<-,Outra forma [Com canalização interna] | ÁGUA DA CHUVA ARMAZENADA
+1991.2.5(3),2022.3.05(6),<-,Outra forma [Com canalização interna] | ÁGUA DA CHUVA ARMAZENADA
 
 1980.2.6(1),1991.2.5(1),=,Rede geral [Com canalização interna] | Rede geral [Com canalização interna]
 1980.2.6(3),1991.2.5(2),=,Poço ou nascente [Com canalização interna] | Poço ou nascente [Com canalização interna]
@@ -57,6 +299,21 @@ left,right,spec,comment
 1991.2.5(6),2010.2.08(7),<-,Outra forma [Sem canalização interna] | RIOS AÇUDES LAGOS E IGARAPÉS
 1991.2.5(6),2010.2.08(8),->,Outra forma [Sem canalização interna] | OUTRA
 
+1970.d14(1),1980.2.20(1),=,Tem | Tem 
+1970.d14(2),1980.2.20(8),=,Não tem | Não tem
+
+1970.d14(2),1991.2.18(0),=,Não tem | Não tem
+1970.d14(1),1991.2.18(1),<-,Tem | 1 carro
+1970.d14(1),1991.2.18(2),<-,Tem | 2 carros
+1970.d14(1),1991.2.18(3),<-,Tem | 3 ou mais carros
+
+1970.d14(2),1991.2.19(0),=,Não tem | Não tem
+1970.d14(1),1991.2.19(1),<-,Tem | Próprio
+1970.d14(1),1991.2.19(2),<-,Tem | Cedido
+
+1970.d14(1),2010.2.22(1),=,Tem | SIM
+1970.d14(2),2010.2.22(2),->,Não tem | NÃO
+
 1980.2.20(8),1991.2.18(0),=,Não tem | Não tem
 1980.2.20(1),1991.2.18(1),<-,Tem | 1 carro
 1980.2.20(1),1991.2.18(2),<-,Tem | 2 carros
@@ -67,7 +324,7 @@ left,right,spec,comment
 1980.2.20(1),1991.2.19(2),<-,Tem | Cedido
 
 1980.2.20(1),2010.2.22(1),=,Tem | SIM
-1980.2.20(8),2010.2.22(2),=,Não tem | NÃO
+1980.2.20(8),2010.2.22(2),->,Não tem | NÃO
 
 2010.2.22(2),1991.2.18(0),=,NÃO | Não tem
 2010.2.22(1),1991.2.18(1),<-,SIM | 1 carro
@@ -82,6 +339,13 @@ left,right,spec,comment
 1980.2.5(6),1991.2.4(6),=,Palha | Palha
 1980.2.5(7),1991.2.4(7),=,Material aproveitado | Material aproveitado
 1980.2.5(0),1991.2.4(8),=,Outro | Outro
+
+1970.d4(1),1980.2.9(1),=,Já pago [Próprio] | Já acabou de pagar [Próprio]
+1970.d4(2),1980.2.9(3),=,Em aquisição [Próprio] | Não acabou de pagar [Próprio]
+1970.d4(3),1980.2.9(5),=,Alugado | Alugado
+1970.d4(4),1980.2.9(6),<-,Cedido | Empregador [Cedido por]
+1970.d4(4),1980.2.9(7),<-,Cedido | Particular [Cedido por]
+1970.d4(5),1980.2.9(0),=,Outra | Outra
 
 1980.2.9(1),1991.2.8(1),->,Já acabou de pagar [Próprio] | A construção e o terreno [Próprio]
 1980.2.9(1),1991.2.8(2),->,Já acabou de pagar [Próprio] | Só a construção [Próprio]
@@ -99,6 +363,21 @@ left,right,spec,comment
 1980.2.9(7),2010.2.01(5),=,Particular [Cedido por] | CEDIDO DE OUTRA FORMA
 1980.2.9(0),2010.2.01(6),=,Outra | OUTRA CONDIÇÃO
 
+2000.2.05(1),2010.2.01(1),=,Já acabou de pagar [Próprio] | PRÓPRIO DE ALGUM MORADOR - JÁ PAGO
+2000.2.05(2),2010.2.01(2),=,Não acabou de pagar [Próprio] | PRÓPRIO DE ALGUM MORADOR - AINDA PAGANDO
+2000.2.05(3),2010.2.01(3),=,Alugado | ALUGADO
+2000.2.05(4),2010.2.01(4),=,Empregador [Cedido por] | CEDIDO POR EMPREGADOR
+2000.2.05(5),2010.2.01(5),=,Particular [Cedido por] | CEDIDO DE OUTRA FORMA
+2000.2.05(6),2010.2.01(6),=,Outra | OUTRA CONDIÇÃO
+
+2022.3.01(1),2010.2.01(1),=,Já acabou de pagar [Próprio] | PRÓPRIO DE ALGUM MORADOR - JÁ PAGO
+2022.3.01(2),2010.2.01(2),=,Não acabou de pagar [Próprio] | PRÓPRIO DE ALGUM MORADOR - AINDA PAGANDO
+2022.3.01(3),2010.2.01(3),=,Alugado | ALUGADO
+2022.3.01(4),2010.2.01(4),=,Empregador [Cedido por] | CEDIDO POR EMPREGADOR
+2022.3.01(5),2010.2.01(5),->,POR FAMILIAR [CEDIDO POR] | CEDIDO DE OUTRA FORMA
+2022.3.01(6),2010.2.01(5),=,Particular [Cedido por] | CEDIDO DE OUTRA FORMA
+2022.3.01(7),2010.2.01(6),=,Outra | OUTRA CONDIÇÃO
+
 2010.2.01(1),1991.2.8(1),->,PRÓPRIO DE ALGUM MORADOR - JÁ PAGO | A construção e o terreno [Próprio]
 2010.2.01(1),1991.2.8(2),->,PRÓPRIO DE ALGUM MORADOR - JÁ PAGO | Só a construção [Próprio]
 2010.2.01(2),1991.2.8(1),->,PRÓPRIO DE ALGUM MORADOR - AINDA PAGANDO | A construção e o terreno [Próprio]
@@ -107,6 +386,12 @@ left,right,spec,comment
 2010.2.01(4),1991.2.8(4),=,CEDIDO POR EMPREGADOR | Por empregador [Cedido]
 2010.2.01(5),1991.2.8(5),=,CEDIDO DE OUTRA FORMA | Por particular [Cedido]
 2010.2.01(6),1991.2.8(6),=,OUTRA CONDIÇÃO | Outra
+
+1970.d8(1),1980.2.7(2),=,Rêde geral | Rede geral
+1970.d8(2),1980.2.7(4),=,Fossa séptica | Fossa séptica
+1970.d8(3),1980.2.7(6),=,Fossa rudimentar | Fossa rudimentar
+1970.d8(4),1980.2.7(0),=,Outro escoadouro | Outro escoadouro
+1970.d8(5),1980.2.7(8),=,Não tem | Não tem
 
 1980.2.7(8),1991.2.6(0),=,Não tem | Não tem
 1980.2.7(2),1991.2.6(1),=,Rede geral | Rede geral
@@ -119,9 +404,32 @@ left,right,spec,comment
 1980.2.7(2),2010.2.07(1),=,Rede geral | REDE GERAL DE ESGOTO OU PLUVIAL
 1980.2.7(4),2010.2.07(2),=,Fossa séptica | FOSSA SÉPTICA
 1980.2.7(6),2010.2.07(3),=,Fossa rudimentar | FOSSA RUDIMENTAR
-1980.2.7(0),2010.2.07(4),=,Outro | VALA
+1980.2.7(0),2010.2.07(4),<-,Outro | VALA
 1980.2.7(0),2010.2.07(5),<-,Outro | RIO OU LAGO OU MAR
 1980.2.7(0),2010.2.07(6),=,Outro | OUTRO
+
+2000.2.11(1),2010.2.07(1),=,REDE GERAL DE ESGOTO OU PLUVIAL | REDE GERAL DE ESGOTO OU PLUVIAL
+2000.2.11(2),2010.2.07(2),=,FOSSA SÉPTICA | FOSSA SÉPTICA
+2000.2.11(3),2010.2.07(3),=,FOSSA RUDIMENTAR | FOSSA RUDIMENTAR
+2000.2.11(4),2010.2.07(4),=,VALA | VALA
+2000.2.11(5),2010.2.07(5),=,RIO OU LAGO OU MAR | RIO OU LAGO OU MAR
+2000.2.11(6),2010.2.07(6),=,OUTRO ESCOADOURO | OUTRO
+
+2022.3.12(1),2010.2.07(1),=,REDE GERAL OU PLUVIAL | REDE GERAL DE ESGOTO OU PLUVIAL
+2022.3.12(2),2010.2.07(2),->,LIGADA À REDE [FOSSA SÉPTICA OU FOSSA FILTRO] | FOSSA SÉPTICA
+2022.3.12(3),2010.2.07(2),->,NÃO LIGADA À REDE [FOSSA SÉPTICA OU FOSSA FILTRO] | FOSSA SÉPTICA
+2022.3.12(4),2010.2.07(3),=,FOSSA RUDIMENTAR OU BURACO | FOSSA RUDIMENTAR
+2022.3.12(5),2010.2.07(4),=,VALA | VALA
+2022.3.12(6),2010.2.07(5),=,RIO, LAGO, CÓRREGO OU MAR | RIO OU LAGO OU MAR
+2022.3.12(7),2010.2.07(6),=,OUTRA FORMA | OUTRO
+
+2022.3.11(1),2010.2.07(1),=,REDE GERAL OU PLUVIAL | REDE GERAL DE ESGOTO OU PLUVIAL
+2022.3.11(2),2010.2.07(2),->,LIGADA À REDE [FOSSA SÉPTICA OU FOSSA FILTRO] | FOSSA SÉPTICA
+2022.3.11(3),2010.2.07(2),->,NÃO LIGADA À REDE [FOSSA SÉPTICA OU FOSSA FILTRO] | FOSSA SÉPTICA
+2022.3.11(4),2010.2.07(3),=,FOSSA RUDIMENTAR OU BURACO | FOSSA RUDIMENTAR
+2022.3.11(5),2010.2.07(4),=,VALA | VALA
+2022.3.11(6),2010.2.07(5),=,RIO, LAGO, CÓRREGO OU MAR | RIO OU LAGO OU MAR
+2022.3.11(7),2010.2.07(6),=,OUTRA FORMA | OUTRO
 
 2010.2.07(1),1991.2.6(1),=,REDE GERAL DE ESGOTO OU PLUVIAL | Rede geral
 2010.2.07(2),1991.2.6(2),<-,FOSSA SÉPTICA | Ligada à rede pluvial [Fossa séptica]
@@ -130,6 +438,13 @@ left,right,spec,comment
 2010.2.07(4),1991.2.6(5),=,VALA | Vala negra
 2010.2.07(5),1991.2.6(6),->,RIO OU LAGO OU MAR | Outro
 2010.2.07(6),1991.2.6(6),=,OUTRO | Outro
+
+1970.d2(0),1980.2.1(1),<-,Particular | Permanente [Particular]
+1970.d2(0),1980.2.1(3),<-,Particular | Improvisado [Particular]
+1970.d2(1E),1980.2.1(5),<-,Coletivo | Permanente [Coletivo]
+1970.d2(1E),1980.2.1(7),<-,Coletivo | Improvisado [Coletivo]
+
+1970.d2(1E),1991.2.1(3),=,Coletivo | Coletivo
 
 1991.2.1(1),1980.2.1(1),=,Permanente [Particular] | Permanente [Particular]
 1991.2.1(2),1980.2.1(3),=,Improvisado [Particular] | Improvisado [Particular]
@@ -145,6 +460,21 @@ left,right,spec,comment
 2010.1.08(5),1991.2.1(2),=,DOMICÍLIO PARTICULAR IMPROVISADO OCUPADO | Improvisado [Particular]
 2010.1.08(6),1991.2.1(3),=,DOMICÍLIO COLETIVO COM MORADOR | Coletivo
 
+2010.1.08(1),2000.2.01(1),=,DOMICÍLIO PARTICULAR PERMANENTE OCUPADO | PARTICULAR PERMANENTE
+2010.1.08(5),2000.2.01(2),=,DOMICÍLIO PARTICULAR IMPROVISADO OCUPADO | PARTICULAR IMPROVISADO
+2010.1.08(6),2000.2.01(3),=,DOMICÍLIO COLETIVO COM MORADOR | COLETIVO
+
+2010.1.08(1),2022.1.11(1),=,DOMICÍLIO PARTICULAR PERMANENTE OCUPADO | DOMICÍLIO PARTICULAR PERMANENTE OCUPADO
+2010.1.08(5),2022.1.11(5),=,DOMICÍLIO PARTICULAR IMPROVISADO OCUPADO | DOMICÍLIO PARTICULAR IMPROVISADO OCUPADO
+2010.1.08(6),2022.1.11(6),=,DOMICÍLIO COLETIVO COM MORADOR | DOMICÍLIO COLETIVO COM MORADOR
+
+1970.d10(1),1980.2.14(3),=,Lenha | A lenha
+1970.d10(2),1980.2.14(1),=,Gás | A gás
+1970.d10(3),1980.2.14(5),=,Carvão | A carvão
+1970.d10(4),1980.2.14(6),=,Óleo ou Querosene | A óleo ou querosene
+1970.d10(5),1980.2.14(7),=,Elétrico | Elétrico
+1970.d10(6),1980.2.14(8),=,Não tem | Não tem
+
 1980.2.14(8),1991.2.10(0),=,Não tem | Não tem fogão ou fogareiro
 1980.2.14(1),1991.2.10(1),<-,A gás | Gás canalizado
 1980.2.14(1),1991.2.10(2),<-,A gás | Só gás de botijão
@@ -154,6 +484,9 @@ left,right,spec,comment
 1980.2.14(5),1991.2.10(5),=,A carvão | Carvão
 1980.2.14(6),1991.2.10(6),<-,A óleo ou querosene | Outro
 1980.2.14(7),1991.2.10(6),<-,Elétrico | Outro
+
+1970.d12(1),1980.2.18(1),=,Tem | Tem
+1970.d12(2),1980.2.18(8),=,Não tem | Não tem
 
 1980.2.18(8),1991.2.22(0),=,Não tem | Não tem
 1980.2.18(1),1991.2.22(1),<-,Tem | 1 porta
@@ -165,6 +498,9 @@ left,right,spec,comment
 2010.2.16(2),1991.2.22(0),=,NÃO | Não tem
 2010.2.16(1),1991.2.22(1),<-,SIM | 1 porta
 2010.2.16(1),1991.2.22(2),<-,SIM | Mais de 1 porta
+
+1991.2.25(0),2000.2.15(2),<-,Não tem | NÃO
+1991.2.25(1),2000.2.15(1),->,Tem | SIM
 
 1980.2.8(1),1991.2.7(1),=,Só do domicílio | Só do domicílio
 1980.2.8(3),1991.2.7(2),=,Comum a mais de um | Comum a mais de um
@@ -178,8 +514,36 @@ left,right,spec,comment
 2010.2.06(1),1991.2.7(2),<-,SIM | Comum a mais de um
 2010.2.06(2),1991.2.7(0),=,NÃO | Não tem
 
+2010.2.06(1),2000.2.10(1),=,SIM | SIM
+2010.2.06(2),2000.2.10(2),=,NÃO | NÃO
+
+2010.2.06(1),2022.3.10(1),=,SIM | SIM
+2010.2.06(2),2022.3.10(2),=,NÃO | NÃO
+
 1991.2.26(0),2010.2.15(2),=,Não tem | NÃO
 1991.2.26(1),2010.2.15(1),=,Tem | SIM
+
+2000.2.17(1),2010.2.15(1),=,SIM | SIM
+2000.2.17(2),2010.2.15(2),=,NÃO | NÃO
+
+2022.3.14(1),2010.2.15(1),=,SIM | SIM
+2022.3.14(2),2010.2.15(2),=,NÃO | NÃO
+
+2000.2.12(1),2010.2.10(1),=,É COLETADO POR SERVIÇO DE LIMPEZA | COLETADO DIRETAMENTE POR SERVIÇO DE LIMPEZA
+2000.2.12(2),2010.2.10(2),=,É COLOCADO EM CAÇAMBA DE SERVIÇO DE LIMPEZA | COLOCADO EM CAÇAMBA DE SERVIÇO DE LIMPEZA
+2000.2.12(3),2010.2.10(3),=,É QUEIMADO (Na propriedade) | QUEIMADO (Na propriedade)
+2000.2.12(4),2010.2.10(4),=,É ENTERRADO (Na propriedade) | ENTERRADO (Na propriedade)
+2000.2.12(5),2010.2.10(5),=,É JOGADO EM TERRENO BALDIO OU LOGRADOURO | JOGADO EM TERRENO BALDIO OU LOGRADOURO
+2000.2.12(6),2010.2.10(6),=,É JOGADO EM RIO, LAGO OU MAR | JOGADO EM RIO, LAGO OU MAR
+2000.2.12(7),2010.2.10(7),=,TEM OUTRO DESTINO | TEM OUTRO DESTINO
+
+2022.3.13(1),2010.2.10(1),=,COLETADO NO DOMICÍLIO POR SERVIÇO DE LIMPEZA | COLETADO DIRETAMENTE POR SERVIÇO DE LIMPEZA
+2022.3.13(2),2010.2.10(2),=,DEPOSITADO EM CAÇAMBA DE SERVIÇO DE LIMPEZA | COLOCADO EM CAÇAMBA DE SERVIÇO DE LIMPEZA
+2022.3.13(3),2010.2.10(3),=,QUEIMADO NA PROPRIEDADE | QUEIMADO (Na propriedade)
+2022.3.13(4),2010.2.10(4),=,ENTERRADO NA PROPRIEDADE | ENTERRADO (Na propriedade)
+2022.3.13(5),2010.2.10(5),<-,JOGADO EM TERRENO BALDIO, ENCOSTA OU ÁREA PÚBLICA | JOGADO EM TERRENO BALDIO OU LOGRADOURO
+2022.3.13(5),2010.2.10(6),<-,JOGADO EM TERRENO BALDIO, ENCOSTA OU ÁREA PÚBLICA | JOGADO EM RIO, LAGO OU MAR
+2022.3.13(6),2010.2.10(7),=,OUTRO DESTINO | TEM OUTRO DESTINO
 
 1991.2.14(1),2010.2.10(1),=,Diretamente [Coletado] | COLETADO DIRETAMENTE POR SERVIÇO DE LIMPEZA
 1991.2.14(2),2010.2.10(2),=,Indiretamente [Coletado] | COLOCADO EM CAÇAMBA DE SERVIÇO DE LIMPEZA
@@ -189,25 +553,32 @@ left,right,spec,comment
 1991.2.14(6),2010.2.10(6),=,Rio, lago ou mar [Jogado] | JOGADO EM RIO, LAGO OU MAR
 1991.2.14(7),2010.2.10(7),=,Outro | TEM OUTRO DESTINO
 
+1970.d9(1),1980.2.16(2),<-,Tem | Tem - Com medidor 
+1970.d9(1),1980.2.16(4),<-,Tem | Tem - Sem medidor 
+1970.d9(2),1980.2.16(8),=,Não tem | Não tem
+
+1970.d9(1),2000.2.13(1),=,Tem | SIM
+1970.d9(2),2000.2.13(2),=,Não tem | NÃO
+
+1970.d9(1),2010.2.11(1),<-,Tem | SIM, DE COMPANHIA DISTRIBUIDORA
+1970.d9(1),2010.2.11(2),<-,Tem | SIM, DE OUTRAS FONTES
+
 1980.2.16(2),1991.2.21(1),=,Tem — Com medidor | Com medidor [Elétrica]
 1980.2.16(4),1991.2.21(2),=,Tem — Sem medidor | Sem medidor [Elétrica]
 
-1980.2.16(2),2010.2.11(1),->,Tem — Com medidor | SIM, DE COMPANHIA DISTRIBUIDORA
-1980.2.16(2),2010.2.11(2),->,Tem — Com medidor | SIM, DE OUTRAS FONTES
-1980.2.16(4),2010.2.11(1),->,Tem — Sem medidor | SIM, DE COMPANHIA DISTRIBUIDORA
-1980.2.16(4),2010.2.11(2),->,Tem — Sem medidor | SIM, DE OUTRAS FONTES
 1980.2.16(8),2010.2.11(3),=,Não Tem | NÃO EXISTE ENERGIA ELÉTRICA
 
-1991.2.21(1),2010.2.11(1),->,Com medidor [Elétrica] | SIM, DE COMPANHIA DISTRIBUIDORA
-1991.2.21(1),2010.2.11(2),->,Com medidor [Elétrica] | SIM, DE OUTRAS FONTES
-1991.2.21(2),2010.2.11(1),->,Sem medidor [Elétrica] | SIM, DE COMPANHIA DISTRIBUIDORA
-1991.2.21(2),2010.2.11(2),->,Sem medidor [Elétrica] | SIM, DE OUTRAS FONTES
+1970.d11(1),1980.2.17(1),=,Tem | Tem
+1970.d11(2),1980.2.17(8),=,Não tem | Não tem
 
 1980.2.17(1),1991.2.20(1),=,Tem | Tem
 1980.2.17(8),1991.2.20(0),=,Não tem | Não tem
 
 2010.2.13(1),1991.2.20(1),=,SIM | Tem
 2010.2.13(2),1991.2.20(0),=,NÃO | Não tem
+
+2010.2.13(1),2000.2.14(1),=,SIM | SIM
+2010.2.13(2),2000.2.14(2),=,NÃO | NÃO
 
 1980.2.17(1),2010.2.13(1),=,Tem | SIM
 1980.2.17(8),2010.2.13(2),=,Não tem | NÃO
@@ -219,23 +590,43 @@ left,right,spec,comment
 1980.2.15(1),2010.2.18(1),=,Tem | SIM
 1980.2.15(8),2010.2.18(2),=,Não tem | NÃO
 
+2000.2.19(1),2010.2.18(1),=,SIM | SIM
+2000.2.19(2),2010.2.18(2),=,NÃO | NÃO
+
 2010.2.18(2),1991.2.17(0),=,NÃO | Não tem
 2010.2.18(1),1991.2.17(1),<-,SIM | 1 linha
 2010.2.18(1),1991.2.17(2),<-,SIM | 2 ou mais linhas
 
+1970.d13(1),1980.2.19(1),<-,Tem | A Cores
+1970.d13(1),1980.2.19(3),<-,Tem | A Cores e Preto e Branco
+1970.d13(1),1980.2.19(5),<-,Tem | Preto e Branco
+1970.d13(2),1980.2.19(8),=,Não tem | Não tem
+
+1970.d13(1),1991.2.23(1),<-,Tem | Tem
+1970.d13(2),1991.2.23(0),->,Não tem | Não tem
+
+1970.d13(1),1991.2.24(1),<-,Tem | 1 aparelho
+1970.d13(1),1991.2.24(2),<-,Tem | 2 aparelhos
+1970.d13(1),1991.2.24(3),<-,Tem | 3 ou mais aparelhos
+1970.d13(2),1991.2.24(0),->,Não tem | Não tem
+
+1970.d13(1),2010.2.14(1),=,Tem | SIM
+1970.d13(2),2010.2.14(2),=,Não tem | NÃO
+
+1980.2.19(1),1991.2.23(0),->,A Cores | Não tem
 1980.2.19(3),1991.2.23(1),->,A Cores e Preto e branco | Tem
 1980.2.19(5),1991.2.23(1),=,Preto e Branco | Tem
-1980.2.19(8),1991.2.23(0),=,Não tem | Não tem
+1980.2.19(8),1991.2.23(0),->,Não tem | Não tem
 
 1980.2.19(1),1991.2.24(1),<-,A Cores | 1 aparelho
 1980.2.19(1),1991.2.24(2),<-,A Cores | 2 aparelhos
 1980.2.19(1),1991.2.24(3),<-,A Cores | 3 ou mais aparelhos
-1980.2.19(5),1991.2.24(0),=,Preto e Branco | Não tem
-1980.2.19(8),1991.2.24(0),=,Não tem | Não tem
+1980.2.19(5),1991.2.24(0),->,Preto e Branco | Não tem
+1980.2.19(8),1991.2.24(0),->,Não tem | Não tem
 
-1980.2.19(1),2010.2.14(1),<-,A Cores | SIM
-1980.2.19(3),2010.2.14(1),<-,A Cores e Preto e branco | SIM
-1980.2.19(5),2010.2.14(1),<-,Preto e Branco | SIM
+1980.2.19(1),2010.2.14(1),->,A Cores | SIM
+1980.2.19(3),2010.2.14(1),->,A Cores e Preto e branco | SIM
+1980.2.19(5),2010.2.14(1),->,Preto e Branco | SIM
 1980.2.19(8),2010.2.14(2),=,Não tem | NÃO
 
 1980.2.2(1),1991.2.2(1),<-,Casa | Isolada ou de condomínio [Casa]
@@ -249,12 +640,45 @@ left,right,spec,comment
 1980.2.2(1),2010.1.09(12),<-,Casa | CASA DE VILA OU EM CONDOMÍNIO
 1980.2.2(3),2010.1.09(13),=,Apartamento | APARTAMENTO
 
+1980.2.2(1),2000.2.02(1),=,Casa | CASA
+1980.2.2(3),2000.2.02(2),=,Apartamento | APARTAMENTO
+
+2000.2.02(1),1991.2.2(1),<-,CASA | Isolada ou de condomínio [Casa]
+2000.2.02(1),1991.2.2(2),<-,CASA | Em conjunto residencial popular [Casa]
+2000.2.02(1),1991.2.2(3),<-,CASA | Em aglomerado subnormal [Casa]
+2000.2.02(2),1991.2.2(4),<-,APARTAMENTO | Isolado ou de condomínio [Apartamento]
+2000.2.02(2),1991.2.2(5),<-,APARTAMENTO | Em conjunto residencial popular [Apartamento]
+2000.2.02(2),1991.2.2(6),<-,APARTAMENTO | Em aglomerado subnormal [Apartamento]
+2000.2.02(3),1991.2.2(7),=,CÔMODO | Cômodo(s)
+
 2010.1.09(11),1991.2.2(1),<-,CASA | Isolada ou de condomínio [Casa]
 2010.1.09(11),1991.2.2(2),<-,CASA | Em conjunto residencial popular [Casa]
 2010.1.09(11),1991.2.2(3),<-,CASA | Em aglomerado subnormal [Casa]
 2010.1.09(13),1991.2.2(4),<-,APARTAMENTO | Isolado ou de condomínio [Apartamento]
 2010.1.09(13),1991.2.2(5),<-,APARTAMENTO | Em conjunto residencial popular [Apartamento]
 2010.1.09(13),1991.2.2(6),<-,APARTAMENTO | Em aglomerado subnormal [Apartamento]
+
+2022.1.12(011),2010.1.09(11),=,CASA | CASA
+2022.1.12(012),2010.1.09(12),=,CASA DE VILA OU EM CONDOMÍNIO | CASA DE VILA OU EM CONDOMÍNIO
+2022.1.12(013),2010.1.09(13),=,APARTAMENTO | APARTAMENTO
+2022.1.12(014),2010.1.09(14),=,HABITAÇÃO EM CASA DE CÔMODOS OU CORTIÇO | HABITAÇÃO EM: CASA DE CÔMODOS, CORTIÇO OU CABEÇA DE PORCO
+2022.1.12(015),2010.1.09(15),=,HABITAÇÃO INDÍGENA SEM PAREDES OU MALOCA | OCA OU MALOCA
+2022.1.12(051),2010.1.09(51),=,TENDA OU BARRACA DE LONA, PLÁSTICO OU TECIDO | TENDA OU BARRACA
+2022.1.12(052),2010.1.09(52),=,DENTRO DO ESTABELECIMENTO EM FUNCIONAMENTO | DENTRO DO ESTABELECIMENTO
+2022.1.12(053),2010.1.09(53),=,OUTROS (ABRIGOS NATURAIS E OUTRAS ESTRUTURAS IMPROVISADAS) | OUTRO (VAGÃO, TRAILER, GRUTA, ETC.)
+2022.1.12(061),2010.1.09(61),->,ASILO OU OUTRA INSTITUIÇÃO DE LONGA PERMANÊNCIA PARA IDOSOS | ASILO, ORFANATO E SIMILARES COM MORADOR
+2022.1.12(609),2010.1.09(61),->,ORFANATO E SIMILAR | ASILO, ORFANATO E SIMILARES COM MORADOR
+2022.1.12(062),2010.1.09(62),=,HOTEL OU PENSÃO | HOTEL, PENSÃO E SIMILARES COM MORADOR
+2022.1.12(063),2010.1.09(63),=,ALOJAMENTO | ALOJAMENTO DE TRABALHADORES COM MORADOR
+2022.1.12(064),2010.1.09(64),=,PENITENCIÁRIA, CENTRO DE DETENÇÃO OU SIMILAR | PENITENCIÁRIA, PRESÍDIO OU CASA DE DETENÇÃO COM MORADOR
+2022.1.12(065),2010.1.09(65),=,OUTRO | OUTRO MORADOR
+
+1970.p15(1),1980.4.19(2),=,Sim | Sim 
+1970.p15(2),1980.4.19(4),<-,Não | Não - já soube
+1970.p15(2),1980.4.19(6),<-,Não | Não - nunca soube
+
+1970.p15(1),1991.3.23(1),=,Sim | Ssabe ler e escrever 
+1970.p15(2),1991.3.23(2),=,Não | Não sabe
 
 1980.4.19(2),1991.3.23(1),=,Sim | Sabe ler e escrever
 1980.4.19(4),1991.3.23(2),->,Não - já soube | Não sabe
@@ -267,6 +691,20 @@ left,right,spec,comment
 2010.6.27(1),1991.3.23(1),=,SIM | Sabe ler e escrever
 2010.6.27(2),1991.3.23(2),=,NÃO | Não sabe
 
+2010.6.27(1),2000.4.28(1),=,SIM | SIM
+2010.6.27(2),2000.4.28(2),=,NÃO | NÃO
+
+2010.6.27(1),2022.12.01(1),=,SIM | SIM
+2010.6.27(2),2022.12.01(2),=,NÃO | NÃO
+
+1970.p17.1(2),1980.4.23(1),=,1ª série | 1ª série
+1970.p17.1(3),1980.4.23(2),=,2ª série | 2ª série
+1970.p17.1(4),1980.4.23(3),=,3ª série | 3ª série
+1970.p17.1(5),1980.4.23(4),=,4ª série | 4ª série
+1970.p17.1(6),1980.4.23(5),<-,5ª série ou 6ª série | 5ª série
+1970.p17.1(6),1980.4.23(6),<-,5ª série ou 6ª série | 6ª série
+1970.p17.1(0),1980.4.23(0),=,Nenhuma | Nenhuma
+
 1980.4.23(0),1991.3.27(0),=,Nenhuma | Nenhuma
 1980.4.23(1),1991.3.27(1),=,1ª série | 1ª série
 1980.4.23(2),1991.3.27(2),=,2ª série | 2ª série
@@ -276,6 +714,26 @@ left,right,spec,comment
 1980.4.23(6),1991.3.27(6),=,6ª série | 6ª série
 1980.4.23(7),1991.3.27(7),=,7ª série | 7ª série
 1980.4.23(8),1991.3.27(8),=,8ª série | 8ª série
+
+2000.4.33(10),1991.3.27(0),=,Nenhuma | Nenhuma
+2000.4.33(01),1991.3.27(1),=,1ª série | 1ª série
+2000.4.33(02),1991.3.27(2),=,2ª série | 2ª série
+2000.4.33(03),1991.3.27(3),=,3ª série | 3ª série
+2000.4.33(04),1991.3.27(4),=,4ª série | 4ª série
+2000.4.33(05),1991.3.27(5),=,5ª série | 5ª série
+2000.4.33(06),1991.3.27(6),=,6ª série | 6ª série
+2000.4.33(07),1991.3.27(7),=,7ª série | 7ª série
+2000.4.33(08),1991.3.27(8),=,8ª série | 8ª série
+2000.4.33(09),1991.3.27(0),->,CURSO NÃO-SERIADO | Nenhuma
+
+1970.p17.2(1),1980.4.24(2),=,Elementar | Elementar
+1970.p17.2(2),1980.4.24(3),=,Médio 1º ciclo | Médio 1º ciclo
+1970.p17.2(3),1980.4.24(6),=,Médio 2º ciclo | Médio 2º ciclo
+1970.p17.2(4),1980.4.24(7),<-,Superior | Licenciatura plena ou Bacharelado [Superior]
+1970.p17.2(4),1980.4.24(8),<-,Superior | Licenciatura curta ou Carreira curta [Superior]
+1970.p17.2(5),1980.4.24(0),=,Nenhum | Nenhum
+
+1970.p17.2(4),1991.3.28(7),=,Superior | Superior
 
 1980.4.24(0),1991.3.28(0),=,Nenhum | Nenhum
 1980.4.24(1),1991.3.28(1),=,Curso de alfabetização de adultos | Curso de alfabetização de adultos
@@ -291,16 +749,58 @@ left,right,spec,comment
 1980.4.24(1),2010.6.33(02),=,Curso de alfabetização de adultos | ALFABETIZAÇÃO DE JOVENS E ADULTOS
 1980.4.24(2),2010.6.33(03),=,Primário | ANTIGO PRIMÁRIO (ELEMENTAR)
 1980.4.24(3),2010.6.33(04),=,Médio 1º ciclo | ANTIGO GINÁSIO (MÉDIO 1º CICLO)
-1980.4.24(4),2010.6.33(05),=,1º grau | REGULAR DO ENSINO FUNDAMENTAL OU 1º GRAU (da 1ª A 3ª série/do 1º ao 4º ano)
-1980.4.24(4),2010.6.33(06),=,1º grau | REGULAR DO ENSINO FUNDAMENTAL OU 1º GRAU (4ª série/5º ano)
-1980.4.24(4),2010.6.33(07),=,1º grau | REGULAR DO ENSINO FUNDAMENTAL OU 1º GRAU (da 5ª a 8º série/do 6º ao9º ano)
-1980.4.24(4),2010.6.33(08),=,1º grau | SUPLETIVO DO ENSINO FUNDAMENTAL OU DO 1º GRAU
-1980.4.24(5),2010.6.33(10),=,2º grau | EGULAR OU SUPLETIVO DO ENSINO MÉDIO OU DO 2º GRAU
+1980.4.24(4),2010.6.33(05),<-,1º grau | REGULAR DO ENSINO FUNDAMENTAL OU 1º GRAU (da 1ª A 3ª série/do 1º ao 4º ano)
+1980.4.24(4),2010.6.33(06),<-,1º grau | REGULAR DO ENSINO FUNDAMENTAL OU 1º GRAU (4ª série/5º ano)
+1980.4.24(4),2010.6.33(07),<-,1º grau | REGULAR DO ENSINO FUNDAMENTAL OU 1º GRAU (da 5ª a 8º série/do 6º ao9º ano)
+1980.4.24(5),2010.6.33(10),<-,2º grau | REGULAR OU SUPLETIVO DO ENSINO MÉDIO OU DO 2º GRAU
 1980.4.24(6),2010.6.33(09),=,Médio 2º ciclo | ANTIGO CIENTÍFICO, CLÁSSICO, ETC.. (MÉDIO 2º CICLO)
 1980.4.24(7),2010.6.33(11),=,Licenciatura plena ou Bacharelado [Superior] | SUPERIOR DE GRADUAÇÃO
 1980.4.24(8),2010.6.33(12),=,Licenciatura curta ou Carreira curta [Superior] | ESPECIALIZAÇÃO DE NÍVEL SUPERIOR (MÍNIMO DE 360 HORAS)
 1980.4.24(9),2010.6.33(13),<-,Mestrado ou Doutorado | MESTRADO
 1980.4.24(9),2010.6.33(14),<-,Mestrado ou Doutorado | DOUTORADO
+
+1970.p19(1),1980.4.43(1),=,Casamento civil e religioso | Casamento civil e religioso
+1970.p19(2),1980.4.43(2),=,Só casamento civil | Só casamento civil
+1970.p19(3),1980.4.43(3),=,Só casamento religioso | Só casamento religioso
+1970.p19(4),1980.4.43(4),=,Outra | Outra
+1970.p19(5),1980.4.43(5),=,Solteiro | Solteiro
+1970.p19(6),1980.4.43(6),=,Separado | Separado
+1970.p19(7),1980.4.43(7),=,Desquitado | Desquitado
+1970.p19(8),1980.4.43(8),=,Divorciado | Divorciado
+1970.p19(9),1980.4.43(0),=,Viúvo | Viúvo
+
+2000.4.32(1),1991.3.28(1),=,ALFABETIZAÇÃO DE ADULTOS | Curso de alfabetização de adultos
+2000.4.32(2),1991.3.28(2),=,ANTIGO PRIMÁRIO | Primário ou elementar
+2000.4.32(3),1991.3.28(3),=,ANTIGO GINÁSIO | Ginasial ou médio 1º ciclo
+2000.4.32(5),1991.3.28(4),=,ENSINO FUNDAMENTAL OU 1º GRAU | 1º grau
+2000.4.32(6),1991.3.28(5),=,ENSINO MÉDIO OU 2º GRAU | 2º grau
+2000.4.32(4),1991.3.28(6),=,ANTIGO CLÁSSICO, CIENTÍFICO, ETC. | Colegial ou médio 2 ciclo
+2000.4.32(7),1991.3.28(7),->,SUPERIOR-GRADUAÇÃO | Superior
+2000.4.32(8),1991.3.28(8),=,MESTRADO OU DOUTORADO | Mestrado ou Doutorado
+2000.4.32(9),1991.3.28(0),=,NENHUM | Nenhum
+
+2000.4.32(7),2010.6.33(11),=,SUPERIOR-GRADUAÇÃO | SUPERIOR DE GRADUAÇÃO
+
+2000.4.32(5),2022.12.07(7),<-,ENSINO FUNDAMENTAL OU 1º GRAU | REGULAR DO ENSINO FUNDAMENTAL OU DO 1º GRAU
+2000.4.32(5),2022.12.07(8),<-,ENSINO FUNDAMENTAL OU 1º GRAU | EDUCAÇÃO DE JOVENS E ADULTOS (EJA) DO ENSINO FUNDAMENTAL OU SUPLETIVO DO 1º GRAU
+
+2022.12.07(1),2010.6.33(01),->,CRECHE | CRECHE, PRÉ-ESCOLAR (MATERNAL E JARDIM DE INFÂNCIA), CLASSE DE ALFABETIZAÇÃO - CA
+2022.12.07(2),2010.6.33(01),->,PRÉ-ESCOLA | CRECHE, PRÉ-ESCOLAR (MATERNAL E JARDIM DE INFÂNCIA), CLASSE DE ALFABETIZAÇÃO - CA
+2022.12.07(3),2010.6.33(01),->,CLASSE DE ALFABETIZAÇÃO | CRECHE, PRÉ-ESCOLAR (MATERNAL E JARDIM DE INFÂNCIA), CLASSE DE ALFABETIZAÇÃO - CA
+2022.12.07(4),2010.6.33(02),=,ALFABETIZAÇÃO DE JOVENS E ADULTOS | ALFABETIZAÇÃO DE JOVENS E ADULTOS
+2022.12.07(5),2010.6.33(03),=,ANTIGO PRIMÁRIO (ELEMENTAR) | ANTIGO PRIMÁRIO (ELEMENTAR)
+2022.12.07(6),2010.6.33(04),=,ANTIGO GINASIAL (MÉDIO 1º CICLO) | ANTIGO GINÁSIO (MÉDIO 1º CICLO)
+2022.12.07(7),2010.6.33(05),<-,REGULAR DO ENSINO FUNDAMENTAL OU DO 1º GRAU | REGULAR DO ENSINO FUNDAMENTAL OU 1º GRAU (da 1ª A 3ª série/do 1º ao 4º ano)
+2022.12.07(7),2010.6.33(06),<-,REGULAR DO ENSINO FUNDAMENTAL OU DO 1º GRAU | REGULAR DO ENSINO FUNDAMENTAL OU 1º GRAU (4ª série/5º ano)
+2022.12.07(7),2010.6.33(07),<-,REGULAR DO ENSINO FUNDAMENTAL OU DO 1º GRAU | REGULAR DO ENSINO FUNDAMENTAL OU 1º GRAU (da 5ª A 8ª série/do 6º ao 9º ano)
+2022.12.07(8),2010.6.33(08),=,EDUCAÇÃO DE JOVENS E ADULTOS (EJA) DO ENSINO FUNDAMENTAL OU SUPLETIVO DO 1º GRAU | SUPLETIVO DO ENSINO FUNDAMENTAL OU DO 1º GRAU
+2022.12.07(9),2010.6.33(09),=,ANTIGO CIENTÍFICO, CLÁSSICO, ETC. (MÉDIO 2º CICLO) | ANTIGO CIENTÍFICO, CLÁSSICO, ETC. (MÉDIO 2º CICLO)
+2022.12.07(10),2010.6.33(10),->,REGULAR DO ENSINO MÉDIO OU DO 2º GRAU | REGULAR OU SUPLETIVO DO ENSINO MÉDIO OU DO 2º GRAU
+2022.12.07(11),2010.6.33(10),->,EDUCAÇÃO DE JOVENS E ADULTOS (EJA) DO ENSINO MÉDIO OU SUPLETIVO DO 2º GRAU | REGULAR OU SUPLETIVO DO ENSINO MÉDIO OU DO 2º GRAU
+2022.12.07(12),2010.6.33(11),=,SUPERIOR DE GRADUAÇÃO | SUPERIOR DE GRADUAÇÃO
+2022.12.07(13),2010.6.33(12),=,ESPECIALIZAÇÃO DE NÍVEL SUPERIOR | ESPECIALIZAÇÃO DE NÍVEL SUPERIOR (MÍNIMO DE 360 HORAS)
+2022.12.07(14),2010.6.33(13),=,MESTRADO | MESTRADO
+2022.12.07(15),2010.6.33(14),=,DOUTORADO | DOUTORADO
 
 1980.4.43(1),1991.3.32(1),=,Casamento civil e religioso | Casamento civil e religioso
 1980.4.43(2),1991.3.32(2),=,Só casamento civil | Só casamento civil
@@ -317,6 +817,9 @@ left,right,spec,comment
 1991.3.32(3),2010.6.39(3),=,Só casamento religioso | Só casamento religioso
 1991.3.32(4),2010.6.39(4),=,União consensual | União consensual
 
+1970.p2(0),1980.4.1(1),=,Homem | Homem
+1970.p2(1),1980.4.1(3),=,Mulher | Mulher
+
 1980.4.1(1),1991.3.1(1),=,Homem | Masculino
 1980.4.1(3),1991.3.1(2),=,Mulher | Feminino
 
@@ -325,6 +828,12 @@ left,right,spec,comment
 
 1991.3.1(1),2010.6.01(1),=,Masculino | Masculino
 1991.3.1(2),2010.6.01(2),=,Feminino | Feminino
+
+2000.4.01(1),2010.6.01(1),=,Masculino | Masculino
+2000.4.01(2),2010.6.01(2),=,Feminino | Feminino
+
+2022.2.04(1),2010.6.01(1),=,Masculino | Masculino
+2022.2.04(2),2010.6.01(2),=,Feminino | Feminino
 
 1980.4.43(0),1991.3.33(8),=,Viúvo | Viúvo(a)
 1980.4.43(8),1991.3.33(7),=,Divorciado | Divorciado(a)
@@ -336,6 +845,27 @@ left,right,spec,comment
 1980.4.43(8),2010.6.40(3),=,Divorciado | Divorciado(a)
 1980.4.43(7),2010.6.40(2),->,Desquitado | Desquitado(a) ou separado(a) judicialmente
 1980.4.43(6),2010.6.40(1),=,Separado | Casado(a) [separado de fato]
+
+2000.4.38(1),2010.6.40(1),=,CASADO(A) | CASADO(A)
+2000.4.38(2),2010.6.40(2),=,Desquitado(a) ou separado(a) judicialmente | Desquitado(a) ou separado(a) judicialmente
+2000.4.38(3),2010.6.40(3),=,DIVORCIADO(A) | DIVORCIADO(A)
+2000.4.38(4),2010.6.40(4),=,Viúvo | Viúvo(a)
+2000.4.38(5),2010.6.40(5),=,Solteiro | Solteiro(a)
+
+2000.4.37(1),2010.6.39(1),=,CASAMENTO CIVIL E RELIGIOSO | CASAMENTO CIVIL E RELIGIOSO
+2000.4.37(2),2010.6.39(2),=,SÓ CASAMENTO CIVIL | SÓ CASAMENTO CIVIL
+2000.4.37(3),2010.6.39(3),=,SÓ CASAMENTO RELIGIOSO | SÓ CASAMENTO RELIGIOSO
+2000.4.37(4),2010.6.39(4),=,UNIÃO CONCENSUAL | UNIÃO CONCENSUAL
+
+2022.6.03(1),2010.6.39(1),=,CASAMENTO CIVIL E RELIGIOSO | CASAMENTO CIVIL E RELIGIOSO
+2022.6.03(2),2010.6.39(2),=,SÓ CASAMENTO CIVIL | SÓ CASAMENTO CIVIL
+2022.6.03(3),2010.6.39(3),=,SÓ CASAMENTO RELIGIOSO | SÓ CASAMENTO RELIGIOSO
+2022.6.03(4),2010.6.39(4),=,UNIÃO CONCENSUAL | UNIÃO CONCENSUAL
+
+2022.6.05(1),2010.6.39(1),=,CASAMENTO CIVIL E RELIGIOSO | CASAMENTO CIVIL E RELIGIOSO
+2022.6.05(2),2010.6.39(2),=,SÓ CASAMENTO CIVIL | SÓ CASAMENTO CIVIL
+2022.6.05(3),2010.6.39(3),=,SÓ CASAMENTO RELIGIOSO | SÓ CASAMENTO RELIGIOSO
+2022.6.05(4),2010.6.39(4),=,UNIÃO CONCENSUAL | UNIÃO CONCENSUAL
 
 1991.3.33(8),2010.6.40(4),=,Viúvo(a) | Viúvo(a)
 1991.3.33(7),2010.6.40(3),=,Divorciado(a) | Divorciado(a)
@@ -379,6 +909,27 @@ left,right,spec,comment
 1980.4.3(9),2010.5.02(19),=,Parente do empregado | Parente do(a) empregado(a)
 1980.4.3(0),2010.5.02(20),=,Individual | Individual em domicílio coletivo
 
+2010.5.02(1),2022.2.06(01),=,Pessoa responsável | Pessoa responsável
+2010.5.02(2),2022.2.06(02),=,Cônjuge de sexo diferente | Cônjuge de sexo diferente
+2010.5.02(3),2022.2.06(03),=,Cônjuge do mesmo sexo | Cônjuge do mesmo sexo
+2010.5.02(4),2022.2.06(04),=,Filho do responsável e do cônjuge | Filho do responsável e do cônjuge
+2010.5.02(5),2022.2.06(05),=,Filho somente do responsável | Filho somente do responsável
+2010.5.02(6),2022.2.06(06),=,Enteado(a) | Enteado(a)
+2010.5.02(7),2022.2.06(07),=,Genro ou nora | Genro ou nora
+2010.5.02(8),2022.2.06(08),=,Pai/mãe/padrasto/madrasta | Pai/mãe/padrasto/madrasta
+2010.5.02(9),2022.2.06(09),=,Sogro(a) | Sogro(a)
+2010.5.02(10),2022.2.06(10),=,Neto(a) | Neto(a)
+2010.5.02(11),2022.2.06(11),=,Bisneto(a) | Bisneto(a)
+2010.5.02(12),2022.2.06(12),=,Irmão ou irmã | Irmão ou irmã
+2010.5.02(13),2022.2.06(13),=,Avô ou avó | Avô ou avó
+2010.5.02(14),2022.2.06(14),=,Outro parente | Outro parente
+2010.5.02(15),2022.2.06(15),=,Agregado(a) | Agregado(a)
+2010.5.02(16),2022.2.06(16),=,Convivente | Convivente
+2010.5.02(17),2022.2.06(17),=,Pensionista | Pensionista
+2010.5.02(18),2022.2.06(18),=,Empregado(a) doméstico(a) | Empregado(a) doméstico(a)
+2010.5.02(19),2022.2.06(19),=,Parente do(a) empregado(a) | Parente do(a) empregado(a)
+2010.5.02(20),2022.2.06(20),=,Individual em domicílio coletivo | Individual em domicílio coletivo
+
 1991.3.2(1),2010.5.02(1),=,Chefe | Pessoa responsável
 1991.3.2(2),2010.5.02(2),<-,Cônjuge | Cônjuge de sexo diferente
 1991.3.2(2),2010.5.02(3),<-,Cônjuge | Cônjuge do mesmo sexo
@@ -406,15 +957,39 @@ left,right,spec,comment
 
 1980.4.35(8),2010.6.50(3),=,Não é | Não
 
+1991.3.53(1),2000.4.50(1),=,Sim | SIM
+
+1991.3.53(1),2022.14.08(1),=,Sim | SIM
+
 1991.3.53(1),2010.6.50(1),<-,Sim | Sim no trabalho principal
 1991.3.53(1),2010.6.50(2),<-,Sim | Sim em outro trabalho
 1991.3.53(3),2010.6.50(3),=,Não é | Não
+
+2000.4.50(1),2010.6.50(1),<-,Sim | Sim no trabalho principal
+2000.4.50(1),2010.6.50(2),<-,Sim | Sim em outro trabalho
+2000.4.50(2),2010.6.50(3),=,NÃO | Não
+
+2022.14.08(1),2010.6.50(1),<-,Sim | Sim no trabalho principal
+2022.14.08(1),2010.6.50(2),<-,Sim | Sim em outro trabalho
+2022.14.08(2),2010.6.50(3),=,NÃO | Não
 
 1991.3.9(1),2010.6.06(1),=,Branca | Branca
 1991.3.9(2),2010.6.06(2),=,Preta | Preta
 1991.3.9(3),2010.6.06(3),=,Amarela | Amarela
 1991.3.9(4),2010.6.06(4),=,Parda | Parda
 1991.3.9(5),2010.6.06(5),=,Indígena | Indígena
+
+1991.3.9(1),2000.4.08(1),=,Branca | Branca
+1991.3.9(2),2000.4.08(2),=,Preta | Preta
+1991.3.9(3),2000.4.08(3),=,Amarela | Amarela
+1991.3.9(4),2000.4.08(4),=,Parda | Parda
+1991.3.9(5),2000.4.08(5),=,Indígena | Indígena
+
+1991.3.9(1),2022.4.01(1),=,Branca | Branca
+1991.3.9(2),2022.4.01(2),=,Preta | Preta
+1991.3.9(3),2022.4.01(3),=,Amarela | Amarela
+1991.3.9(4),2022.4.01(4),=,Parda | Parda
+1991.3.9(5),2022.4.01(5),=,Indígena | Indígena
 
 1980.4.20(1),1991.3.24(1),=,1ª série | 1ª série
 1980.4.20(2),1991.3.24(2),=,2ª série | 2ª série
@@ -436,6 +1011,26 @@ left,right,spec,comment
 1980.4.20(8),2010.6.30(09),=,8ª série | Oitava série/Nono ano
 1980.4.20(0),2010.6.30(10),=,Nenhuma | Não seriado
 
+1991.3.24(1),2000.4.31(1),=,1ª série | Primeira
+1991.3.24(2),2000.4.31(2),=,2ª série | Segunda
+1991.3.24(3),2000.4.31(3),=,3ª série | Terceira
+1991.3.24(4),2000.4.31(4),=,4ª série | Quarta
+1991.3.24(5),2000.4.31(5),=,5ª série | Quinta
+1991.3.24(6),2000.4.31(6),=,6ª série | Sexta
+1991.3.24(7),2000.4.31(7),=,7ª série | Sétima
+1991.3.24(8),2000.4.31(8),=,8ª série | Oitava
+1991.3.24(0),2000.4.31(9),=,Nenhuma | CURSO NÃO SERIADO
+
+1991.3.24(1),2022.12.05(1),=,1ª série | Primeira
+1991.3.24(2),2022.12.05(2),=,2ª série | Segunda
+1991.3.24(3),2022.12.05(3),=,3ª série | Terceira
+1991.3.24(4),2022.12.05(4),=,4ª série | Quarta
+1991.3.24(5),2022.12.05(5),=,5ª série | Quinta
+1991.3.24(6),2022.12.05(6),=,6ª série | Sexta
+1991.3.24(7),2022.12.05(7),=,7ª série | Sétima
+1991.3.24(8),2022.12.05(8),=,8ª série | Oitava
+1991.3.24(0),2022.12.05(10),=,Nenhuma | CURSO NÃO SERIADO
+
 1991.3.24(1),2010.6.30(02),=,1ª série | Primeira série/Segundo ano
 1991.3.24(2),2010.6.30(03),=,2ª série | Segunda série/Terceiro ano
 1991.3.24(3),2010.6.30(04),=,3ª série | Terceira série/Quarto ano
@@ -445,6 +1040,23 @@ left,right,spec,comment
 1991.3.24(7),2010.6.30(08),=,7ª série | Sétima série/Oitavo ano
 1991.3.24(8),2010.6.30(09),=,8ª série | Oitava série/Nono ano
 1991.3.24(0),2010.6.30(10),=,Nenhuma | Não seriado
+
+2010.6.31(1),2022.12.05(1),=,PRIMEIRA SÉRIE | PRIMEIRA
+2010.6.31(2),2022.12.05(2),=,SEGUNDA SÉRIE | SEGUNDA
+2010.6.31(3),2022.12.05(3),=,TERCEIRA SÉRIE | TERCEIRA
+2010.6.31(4),2022.12.05(4),=,QUARTA SÉRIE | QUARTA
+2010.6.31(5),2022.12.05(10),=,CURSO NÃO SERIADO | CURSO NÃO CLASSIFICADO EM SÉRIES
+
+2010.6.30(01),2022.12.04(1),=,PRIMEIRO ANO | Primeiro
+2010.6.30(02),2022.12.04(2),=,Primeira série/Segundo ano | Segundo
+2010.6.30(03),2022.12.04(3),=,Segunda série/Terceiro ano | Terceiro
+2010.6.30(04),2022.12.04(4),=,Terceira série/Quarto ano | Quarto
+2010.6.30(05),2022.12.04(5),=,Quarta série/Quinto ano | Quinto
+2010.6.30(06),2022.12.04(6),=,Quinta série/Sexto ano | Sexto
+2010.6.30(07),2022.12.04(7),=,Sexta série/Sétimo ano | Sétimo
+2010.6.30(08),2022.12.04(8),=,Sétima série/Oitavo ano | Oitavo
+2010.6.30(09),2022.12.04(9),=,Oitava série/Nono ano | Nono
+2010.6.30(10),2022.12.04(10),=,Não seriado | CURSO NÃO CLASSIFICADO EM ANOS
 
 1980.4.22(0),1991.3.26(0),=,Nenhum | Nenhum
 1980.4.22(1),1991.3.26(1),=,Pré-escolar | Pré-escolar
@@ -464,19 +1076,58 @@ left,right,spec,comment
 1980.4.9(8),1991.3.11(6),<-,Outro ou não tem | Falta de membro(s)
 1980.4.9(8),1991.3.11(7),<-,Outro ou não tem | Deficiência mental
 
+2000.4.14(5),1991.3.11(0),=,NENHUMA DAS ENUMERADAS | Nenhuma das enumeradas
+2000.4.14(3),1991.3.11(3),=,PARALISIA PERMANENTE DE UM DOS LADOS DO CORPO | Paralisia de um dos lados
+2000.4.14(2),1991.3.11(4),=,PARALISIA PERMANENTE DAS PERNAS | Paralisia das pernas
+2000.4.14(1),1991.3.11(5),=,PARALISIA PERMANENTE TOTAL | Paralisia total
+2000.4.14(4),1991.3.11(6),=,FALTA DE PERNA, BRAÇO, MÃO, PÉ OU DEDO POLEGAR | Falta de membro(s) ou parte dele(s)
+
 1980.4.9(1),2010.6.14(1),->,Nasceu cego | Não consegue de modo algum
 1980.4.9(3),2010.6.14(1),->,Cego por acidente ou doença | Não consegue de modo algum
 
-1980.4.9(5),2010.6.15(1),->,Surdo-mudo | Não consegue de modo algum
+2010.6.15(1),2000.4.12(1),=,NÃO CONSEGUE DE MODO ALGUM | INCAPAZ
+2010.6.15(2),2000.4.12(2),=,GRANDE DIFICULDADE | GRANDE DIFICULDADE PERMANENTE
+2010.6.15(3),2000.4.12(3),=,ALGUMA DIFICULDADE | ALGUMA DIFICULDADE PERMANENTE
+2010.6.15(4),2000.4.12(4),=,NENHUMA DIFICULDADE | NENHUMA DIFICULDADE
 
-1980.4.9(7),2010.6.16(1),->,Paraplégico | Não consegue de modo algum
+2010.6.15(1),2022.10.02(1),=,NÃO CONSEGUE DE MODO ALGUM | INCAPAZ
+2010.6.15(2),2022.10.02(2),=,GRANDE DIFICULDADE | GRANDE DIFICULDADE PERMANENTE
+2010.6.15(3),2022.10.02(3),=,ALGUMA DIFICULDADE | ALGUMA DIFICULDADE PERMANENTE
+2010.6.15(4),2022.10.02(4),=,NENHUMA DIFICULDADE | NENHUMA DIFICULDADE
+
+2010.6.16(1),2000.4.13(1),=,NÃO CONSEGUE DE MODO ALGUM | INCAPAZ
+2010.6.16(2),2000.4.13(2),=,GRANDE DIFICULDADE | GRANDE DIFICULDADE PERMANENTE
+2010.6.16(3),2000.4.13(3),=,ALGUMA DIFICULDADE | ALGUMA DIFICULDADE PERMANENTE
+2010.6.16(4),2000.4.13(4),=,NENHUMA DIFICULDADE | NENHUMA DIFICULDADE
+
+2010.6.16(1),2022.10.03(1),=,NÃO CONSEGUE DE MODO ALGUM | INCAPAZ
+2010.6.16(2),2022.10.03(2),=,GRANDE DIFICULDADE | GRANDE DIFICULDADE PERMANENTE
+2010.6.16(3),2022.10.03(3),=,ALGUMA DIFICULDADE | ALGUMA DIFICULDADE PERMANENTE
+2010.6.16(4),2022.10.03(4),=,NENHUMA DIFICULDADE | NENHUMA DIFICULDADE
+
+2010.6.14(1),2000.4.11(1),=,NÃO CONSEGUE DE MODO ALGUM | INCAPAZ
+2010.6.14(2),2000.4.11(2),=,GRANDE DIFICULDADE | GRANDE DIFICULDADE PERMANENTE
+2010.6.14(3),2000.4.11(3),=,ALGUMA DIFICULDADE | ALGUMA DIFICULDADE PERMANENTE
+2010.6.14(4),2000.4.11(4),=,NENHUMA DIFICULDADE | NENHUMA DIFICULDADE
+
+2010.6.14(1),2022.10.01(1),=,NÃO CONSEGUE DE MODO ALGUM | INCAPAZ
+2010.6.14(2),2022.10.01(2),=,GRANDE DIFICULDADE | GRANDE DIFICULDADE PERMANENTE
+2010.6.14(3),2022.10.01(3),=,ALGUMA DIFICULDADE | ALGUMA DIFICULDADE PERMANENTE
+2010.6.14(4),2022.10.01(4),=,NENHUMA DIFICULDADE | NENHUMA DIFICULDADE
+
+2010.6.17(1),2000.4.10(1),=,SIM | SIM
+2010.6.17(2),2000.4.10(2),=,NÃO | NÃO
+
+2010.6.17(1),2022.10.05(1),<-,SIM | INCAPAZ
+2010.6.17(1),2022.10.05(2),<-,SIM | GRANDE DIFICULDADE PERMANENTE
+2010.6.17(1),2022.10.05(3),<-,SIM | ALGUMA DIFICULDADE PERMANENTE
+2010.6.17(2),2022.10.05(4),=,NÃO | NENHUMA DIFICULDADE
+
+1980.4.9(5),2010.6.15(1),->,Surdo-mudo | Não consegue de modo algum
 
 1991.3.11(1),2010.6.14(1),->,Cegueira | Não consegue de modo algum
 
 1991.3.11(2),2010.6.15(1),->,Surdez | Não consegue de modo algum
-
-1991.3.11(4),2010.6.16(1),->,Paralisia das pernas | Não consegue de modo algum
-1991.3.11(5),2010.6.16(1),->,Paralisia total | Não consegue de modo algum
 
 1991.3.11(7),2010.6.17(1),->,Deficiência mental | Sim
 
@@ -484,9 +1135,16 @@ left,right,spec,comment
 1980.4.13(1),1991.3.14(2),<-,Sim | Sim mas já morou em outro
 1980.4.13(8),1991.3.14(3),=,Não | Não nasceu
 
+1980.4.13(1),2000.4.17(1),=,Sim | SIM
+1980.4.13(8),2000.4.17(2),=,Não | NÃO
+
 1980.4.13(1),2010.6.18(1),<-,Sim | Sim e sempre morou
 1980.4.13(1),2010.6.18(2),<-,Sim | Sim mas morou em outro município ou país estrangeiro
 1980.4.13(8),2010.6.18(3),=,Não | Não
+
+2022.11.01(1),2000.4.17(1),=,NESTE MUNICÍPIO | SIM
+2022.11.01(2),2000.4.17(2),=,EM OUTRO MUNICÍPIO DO BRASIL | NÃO
+2022.11.01(3),2000.4.17(2),=,EM OUTRO PAÍS | NÃO
 
 1991.3.14(1),2010.6.18(1),=,Sim e sempre morou neste | Sim e sempre morou
 1991.3.14(2),2010.6.18(2),=,Sim mas já morou em outro | Sim mas morou em outro município ou país estrangeiro
@@ -507,6 +1165,12 @@ left,right,spec,comment
 1980.4.4(7),1991.3.3(14),<-,Pensionista ou Hóspede | Pensionista
 1980.4.4(8),1991.3.3(15),=,Empregado | Empregado(a) doméstico(a)
 1980.4.4(0),1991.3.3(20),=,Individual | Individual
+
+1970.d1(1),1980.4.5(0),=,Única | Unica
+1970.d1(0E),1980.4.5(5),=,Individual | Individual
+1970.d1(2),1980.4.5(1),=,Principal [Convivente] | 1ª [Convivente]
+1970.d1(3E),1980.4.5(2),=,Parente [Convivente] | 2ª [Convivente]
+1970.d1(4E),1980.4.5(3),=,Não parente [Convivente] | 3ª [Convivente]
 
 1980.4.5(0),1991.3.4(1),=,Única | Única
 1980.4.5(4),1991.3.4(2),=,Em coletivo | Domicílio coletivo
@@ -538,6 +1202,28 @@ left,right,spec,comment
 1980.4.29(7),1991.3.49(9),<-,Conta própria | Conta própria
 1980.4.29(8),1991.3.49(10),=,Empregador | Empregador
 1980.4.29(0),1991.3.49(11),=,Sem remuneração | Sem remuneração
+
+2010.6.48(01),2000.4.47(1),<-,EMPREGADO COM CARTEIRA DE TRABALHO ASSINADA | TRABALHADOR DOMÉSTICO COM CARTEIRA DE TRABALHO ASSINADA
+2010.6.48(04),2000.4.47(2),<-,EMPREGADO SEM CARTEIRA DE TRABALHO ASSINADA | TRABALHADOR DOMÉSTICO SEM CARTEIRA DE TRABALHO ASSINADA
+2010.6.48(01),2000.4.47(3),=,EMPREGADO COM CARTEIRA DE TRABALHO ASSINADA | EMPREGADO COM CARTEIRA DE TRABALHO ASSINADA
+2010.6.48(04),2000.4.47(4),=,EMPREGADO SEM CARTEIRA DE TRABALHO ASSINADA | EMPREGADO SEM CARTEIRA DE TRABALHO ASSINADA
+2010.6.48(06),2000.4.47(5),=,EMPREGADOR | EMPREGADOR
+2010.6.48(05),2000.4.47(6),=,CONTA-PRÓPRIA | CONTRA-PRÓPRIA
+2010.6.48(07),2000.4.47(7),<-,NÃO-REMUNERADO | APRENDIZ OU ESTAGIÁRIO SEM REMUNERAÇÃO
+2010.6.48(07),2000.4.47(8),<-,NÃO-REMUNERADO | NÃO REMUNERADO EM AJUDA A MEMBRO DO DOMICÍLIO
+
+2022.14.05(2),2010.6.48(02),=,MILITAR DO EXÉRCITO, MARINHA, AERONÁUTICA, POLÍCIA MILITAR OU CORPO DE BOMBEIROS | MILITAR DO EXÉRCITO, MARINHA, AERONÁUTICA, POLÍCIA MILITAR OU CORPO DE BOMBEIROS
+2022.14.05(4),2010.6.48(03),->,DO SETOR PÚBLICO - FUNCIONÁRIO ESTATUÁRIO | EMPREGADO PELO REGIME JURÍDICO DOS FUNCIONÁRIOS PÚBLICOS
+2022.14.05(5),2010.6.48(03),->,DO SETOR PÚBLICO - FUNCIONÁRIO NÃO ESTATUÁRIO | EMPREGADO PELO REGIME JURÍDICO DOS FUNCIONÁRIOS PÚBLICOS
+2022.14.05(6),2010.6.48(03),->,DE EMPRESAS ESTATAIS | EMPREGADO PELO REGIME JURÍDICO DOS FUNCIONÁRIOS PÚBLICOS
+
+2022.14.05(1),2000.4.47(1),<-,TRABALHADOR DOMÉSTICO (INCLUSIVE DIARISTA) | TRABALHADOR DOMÉSTICO COM CARTEIRA DE TRABALHO ASSINADA
+2022.14.05(1),2000.4.47(2),<-,TRABALHADOR DOMÉSTICO (INCLUSIVE DIARISTA) | TRABALHADOR DOMÉSTICO SEM CARTEIRA DE TRABALHO ASSINADA
+2022.14.05(3),2000.4.47(3),<-,DO SETOR PRIVADO [EMPREGADO] | EMPREGADO COM CARTEIRA DE TRABALHO ASSINADA
+2022.14.05(3),2000.4.47(4),<-,DO SETOR PRIVADO [EMPREGADO] | EMPREGADO SEM CARTEIRA DE TRABALHO ASSINADA
+2022.14.05(7),2000.4.47(5),=,EMRPEGADOR | EMPREGADOR
+2022.14.05(8),2000.4.47(6),=,CONTA-PRÓPRIA | CONTRA-PRÓPRIA
+2022.14.05(9),2000.4.47(8),=,TRABALHADOR NÃO REMUNERADO EM AJUDA A ALGUM MORADOR DO DOMICÍLIO OU PARENTE | NÃO REMUNERADO EM AJUDA A MEMBRO DO DOMICÍLIO
 
 1980.4.29(6),2010.6.48(01),<-,Empregado | Empregado com carteira
 1980.4.29(6),2010.6.48(02),<-,Empregado | Militar
@@ -577,11 +1263,33 @@ left,right,spec,comment
 1980.4.40(8),2010.6.48(06),=,Empregador | Empregador
 1980.4.40(0),2010.6.48(07),=,Sem remuneração | Não remunerado
 
-1991.3.45(3),2010.6.41(2),<-,Não trabalhou [12 meses] | Não [semana de referência]
+2000.4.39(1),2010.6.41(1),=,SIM | SIM
+2000.4.39(2),2010.6.41(2),=,NÃO | NÃO
+
+2022.14.01.2(1),2010.6.41(1),=,SIM | SIM
+2022.14.01.2(2),2010.6.41(2),=,NÃO | NÃO
+
+2022.14.01.3(1),2010.6.41(1),=,SIM | SIM
+2022.14.01.3(2),2010.6.41(2),=,NÃO | NÃO
+
+2022.14.01.1(1),2010.6.41(1),=,SIM | SIM
+2022.14.01.1(2),2010.6.41(2),=,NÃO | NÃO
+
+1991.3.45(1),2010.6.41(1),->,Habitualmente | SIM
+1991.3.45(2),2010.6.41(1),->,Eventualmente | SIM
+1991.3.45(3),2010.6.41(2),=,Não trabalhou | NÃO
 
 1991.3.30(1),2010.6.37(1),<-,Vive ou viveu com cônjuge | Vive atualmente
 1991.3.30(1),2010.6.37(2),<-,Vive ou viveu com cônjuge | Não mas já viveu antes
 1991.3.30(2),2010.6.37(3),=,Não [nunca viveu] | Nunca viveu
+
+2000.4.36(1),2010.6.37(1),=,SIM | SIM
+2000.4.36(2),2010.6.37(2),=,NÃO, MAS VIVEU | NÃO, MAS JÁ VIVEU
+2000.4.36(3),2010.6.37(3),=,NUNCA VIVEU | NUNCA VIVEU
+
+2000.4.36(1),2022.6.01(1),=,SIM | SIM
+2000.4.36(2),2022.6.01(2),=,NÃO, MAS VIVEU | JÁ VIVEU ANTES [NÃO]
+2000.4.36(3),2022.6.01(3),=,NUNCA VIVEU | NUNCA VIVEU [NÃO]
 
 1991.3.28(1),2010.6.33(02),=,Alfabetização adultos | Alfabetização jovens e adultos
 1991.3.28(2),2010.6.33(03),=,Primário/elementar | Antigo primário (elementar)
@@ -589,13 +1297,15 @@ left,right,spec,comment
 1991.3.28(4),2010.6.33(05),<-,1º grau | 1º grau 1ª–3ª série
 1991.3.28(4),2010.6.33(06),<-,1º grau | 1º grau 4ª série
 1991.3.28(4),2010.6.33(07),<-,1º grau | 1º grau 5ª–8ª série
-1991.3.28(4),2010.6.33(08),<-,1º grau | Supletivo 1º grau
 1991.3.28(5),2010.6.33(10),=,2º grau | Ensino médio/2º grau
 1991.3.28(6),2010.6.33(09),=,Colegial/médio 2º ciclo | Antigo científico/clássico (médio 2º ciclo)
 1991.3.28(7),2010.6.33(11),<-,Superior | Superior de graduação
 1991.3.28(7),2010.6.33(12),<-,Superior | Especialização
 1991.3.28(8),2010.6.33(13),<-,Mestrado ou Doutorado | Mestrado
 1991.3.28(8),2010.6.33(14),<-,Mestrado ou Doutorado | Doutorado
+
+1970.p14(1),1980.4.14(1),=,Cidade ou Vila | Urbana
+1970.p14(2),1980.4.14(3),=,Povoado ou Zonal Rural | Rural
 
 1980.4.14(1),1991.3.20(1),=,Urbana | Zona urbana
 1980.4.14(3),1991.3.20(2),=,Rural | Zona rural
@@ -608,6 +1318,31 @@ left,right,spec,comment
 1980.4.21(8),1991.3.25(3),->,Licenciatura plena/Bacharelado | Superior
 1980.4.21(9),1991.3.25(3),->,Licenciatura curta | Superior
 
+1970.p8(0),1980.4.11(1),=,Brasileiro nato | Brasileiro nato
+1970.p8(1),1980.4.11(3),=,Naturalizado brasileiro | Naturalizado brasileiro
+1970.p8(2),1980.4.11(5),=,Estrangeiro | Estrangeiro
+
 1980.4.11(1),2010.6.20(1),=,Brasileiro nato | Brasileiro nato
 1980.4.11(3),2010.6.20(2),=,Naturalizado brasileiro | Naturalizado brasileiro
 1980.4.11(5),2010.6.20(3),=,Estrangeiro | Estrangeiro
+
+2000.4.19(1),2010.6.20(1),=,Brasileiro nato | Brasileiro nato
+2000.4.19(2),2010.6.20(2),=,Naturalizado brasileiro | Naturalizado brasileiro
+2000.4.19(3),2010.6.20(3),=,Estrangeiro | Estrangeiro
+
+2022.11.03(1),2010.6.20(1),=,Brasileiro nato | Brasileiro nato
+2022.11.03(2),2010.6.20(2),=,Naturalizado brasileiro | Naturalizado brasileiro
+2022.11.03(3),2010.6.20(3),=,Estrangeiro | Estrangeiro
+
+2010.7.01(1),2022.16.01(1),=,SIM | SIM
+2010.7.01(2),2022.16.01(2),=,NÃO | NÃO
+
+2010.6.60(1),2022.15.01(1),=,NO PRÓRPIO DOMICÍLIO | APENAS EM CASA OU NA PROPRIEDADE [NESTE MUNICÍPIO]
+2010.6.60(2),2022.15.01(2),=,APENAS NESTE DOMICÍLIO, MAS NÃO NO PRÓRPIO DOMICÍLIO | FORA DE CASA E DA PROPRIEDADE [NESTE MUNICÍPIO]
+2010.6.60(3),2022.15.01(3),=,EM OUTRO MUNICÍPIO | EM OUTRO MUNICÍPIO DO BRASIL
+2010.6.60(4),2022.15.01(4),=,EM PAÍS ESTRANGEIRO | EM OUTRO PAÍS
+2010.6.60(5),2022.15.01(5),=,EM MAIS DE UM MUNICÍPIO OU PAÍS | EM MAIS DE UM MUNICÍPIO OU PAÍS
+
+2010.6.36(1),2022.13.01(1),=,NESTE MUNICÍPIO | NESTE MUNICÍPIO
+2010.6.36(2),2022.13.01(2),=,EM OUTRO MUNICÍPIO | EM OUTRO MUNICÍPIO DO BRASIL
+2010.6.36(3),2022.13.01(3),=,EM PAÍS ESTRANGEIRO | EM OUTRO PAÍS
