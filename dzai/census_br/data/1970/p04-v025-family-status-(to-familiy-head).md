@@ -3,12 +3,9 @@
 * (2) Cônjuge
 * (3) Filho
 * (4) Pais ou Sogros
-* (5) Genro ou Nora
-* (5) Neto
-* (5) Outro parente
+* (5) Genro ou Nora ou Neto ou Outro parente
 * (6) Agregado
-* (7) Pensionista
-* (7) Hóspede
+* (7) Pensionista ou Hóspede
 * (8) Empregado
 * (9) Individual (Em domicílio coletivo)
 
