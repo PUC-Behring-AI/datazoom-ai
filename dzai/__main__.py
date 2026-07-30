@@ -292,13 +292,6 @@ opt_dry_run = click.option(
     show_default=True,
     help='Dry run.')
 
-opt_examples = click.option(
-    '--examples',
-    type=ExamplesSpecParamType(),
-    metavar='SPEC',
-    required=False,
-    help='Examples specification.')
-
 opt_ground_truth = click.option(
     '--ground-truth',
     '--gt',
@@ -314,6 +307,15 @@ opt_ground_truth_dump = click.option(
     show_default=True,
     help='Dump ground-truth.')
 
+opt_ground_truth_examples = click.option(
+    '--ground-truth-examples',
+    '--gt-examples',
+    '--examples',
+    type=ExamplesSpecParamType(),
+    metavar='SPEC',
+    required=False,
+    help='Examples specification.')
+
 opt_ground_truth_graph = click.option(
     '--ground-truth-graph',
     '--gt-graph',
@@ -321,13 +323,14 @@ opt_ground_truth_graph = click.option(
     required=False,
     help='Save ground-truth graph.')
 
-opt_ground_truth_input = click.option(
-    '--ground-truth-input',
-    '--gt-input',
+opt_ground_truth_sample = click.option(
+    '--ground-truth-sample',
+    '--gt-sample',
+    '--sample',
     type=ExamplesSpecParamType(),
     metavar='SPEC',
     required=False,
-    help='Ground-truth spec to be used as input.')
+    help='Input specification.')
 
 opt_language = click.option(
     '--language',
@@ -499,11 +502,11 @@ def results(                    # noqa: D103
 @opt_cache
 @opt_cache_dir
 @opt_dry_run
-@opt_examples
 @opt_ground_truth
 @opt_ground_truth_dump
+@opt_ground_truth_examples
 @opt_ground_truth_graph
-@opt_ground_truth_input
+@opt_ground_truth_sample
 @opt_language
 @opt_limit
 @opt_matrix
@@ -590,7 +593,7 @@ def _make_question_match_task_constructor(
          kwargs.pop('question_match_examples'),
          None,
          kwargs.get('seed', 0))
-    del kwargs['ground_truth_input']
+    del kwargs['ground_truth_sample']
     return functools.partial(QuestionMatch1, **kwargs)
 
 
@@ -599,11 +602,11 @@ def _make_question_match_task_constructor(
 @opt_cache
 @opt_cache_dir
 @opt_dry_run
-@opt_examples
 @opt_ground_truth
 @opt_ground_truth_dump
+@opt_ground_truth_examples
 @opt_ground_truth_graph
-@opt_ground_truth_input
+@opt_ground_truth_sample
 @opt_language
 @opt_limit
 @opt_matrix
@@ -679,7 +682,7 @@ def _make_theme_task_constructor(
          kwargs.pop('theme_examples'),
          None,
          kwargs.get('seed', 0))
-    del kwargs['ground_truth_input']
+    del kwargs['ground_truth_sample']
     return functools.partial(QuestionTheme1, themes=themes, **kwargs)
 
 
@@ -695,7 +698,7 @@ def _make_yes_no_task_constructor(
          kwargs.pop('yes_no_examples'),
          None,
          kwargs.get('seed', 0))
-    del kwargs['ground_truth_input']
+    del kwargs['ground_truth_sample']
     return functools.partial(QuestionYesNo1, **kwargs)
 
 
@@ -704,10 +707,10 @@ def _make_yes_no_task_constructor(
 @opt_cache
 @opt_cache_dir
 @opt_dry_run
-@opt_examples
 @opt_ground_truth
 @opt_ground_truth_dump
-@opt_ground_truth_input
+@opt_ground_truth_examples
+@opt_ground_truth_sample
 @opt_language
 @opt_limit
 @opt_matrix
@@ -754,10 +757,10 @@ def question_theme(             # noqa: D103
 @opt_cache
 @opt_cache_dir
 @opt_dry_run
-@opt_examples
 @opt_ground_truth
 @opt_ground_truth_dump
-@opt_ground_truth_input
+@opt_ground_truth_examples
+@opt_ground_truth_sample
 @opt_language
 @opt_limit
 @opt_matrix
@@ -809,8 +812,8 @@ def _make_bulk_classification_task(
          cls.subtask_class,     # pyright: ignore
          input,
          kwargs.pop('ground_truth'),
-         kwargs.pop('examples'),
-         kwargs.pop('ground_truth_input'),
+         kwargs.pop('ground_truth_examples'),
+         kwargs.pop('ground_truth_sample'),
          kwargs.get('seed', 0))
     limit = kwargs.pop('limit', None)
     if limit and limit > 0:
@@ -823,7 +826,7 @@ def _make_input_ground_truth_examples(
         input: Iterable[T],
         ground_truth: str | None,
         examples_spec: int | Mapping[str, int] | None,
-        input_spec: int | Mapping[str, int] | None,
+        sample_spec: int | Mapping[str, int] | None,
         seed: int | None
 ) -> tuple[list[T],
            Classification.GroundTruth[T] | None,
@@ -843,9 +846,9 @@ def _make_input_ground_truth_examples(
                     examples_spec,
                     rng=random.Random(seed),
                     exclude=input.__contains__)
-            if not input and input_spec:
+            if not input and sample_spec:
                 input = sorted(gt.sample(
-                    input_spec, rng=random.Random(seed)))  # type: ignore
+                    sample_spec, rng=random.Random(seed)))  # type: ignore
     return input, gt, ex
 
 

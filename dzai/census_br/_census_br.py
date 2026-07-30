@@ -186,7 +186,19 @@ class _CensusBR(Collection[TQuestion]):
             AnswerMatch1GroundTruth,
             register=[
                 {'task': AnswerMatch1,
-                 'name': 'census-br:common-sense-vars'}]):
+                 'name': 'census-br:common-sense-vars'},
+                {'task': AnswerMatch1,
+                 'name': 'census-br:datazoom-vars',
+                 'path': _GOLD_DIR / 'datazoom-value-match1.csv'}]):
+
+        @classmethod
+        @override
+        def _csv_read_input(
+                cls,
+                t: Sequence[str]
+        ) -> tuple[Question.Answer, Question.Answer]:
+            left, right, *_ = _CensusBR.instance().Ws(*t)
+            return left, right
 
         @classmethod
         @override
@@ -240,7 +252,15 @@ class _CensusBR(Collection[TQuestion]):
             QuestionMatch1GroundTruth,
             register=[
                 {'task': QuestionMatch1,
-                 'name': 'census-br:common-sense-vars'}]):
+                 'name': 'census-br:common-sense-vars'},
+                {'task': QuestionMatch1,
+                 'name': 'census-br:datazoom-vars',
+                 'path': _GOLD_DIR / 'datazoom-variable-match1.csv'}]):
+
+        @classmethod
+        @override
+        def _csv_read_input(cls, t: Sequence[str]) -> frozenset[Question]:
+            return frozenset(_CensusBR.instance().Vs(*t))
 
         @classmethod
         @override
@@ -249,7 +269,7 @@ class _CensusBR(Collection[TQuestion]):
             g = _CensusBR.instance().resolve_maps_to().maps_to.reverse()
 
             def it() -> Iterator[tuple[
-                    tuple[Variable, Variable], AnswerMatch1.Label]]:
+                    tuple[Variable, Variable], QuestionMatch1.Label]]:
                 for (left, right), label in gt.items():
                     for l, r in itertools.product(left, right):
                         for u, v in itertools.product(
@@ -284,6 +304,28 @@ class _CensusBR(Collection[TQuestion]):
         def _csv_read_label(cls, t: Sequence[str]) -> QuestionTheme1.Label:
             return QuestionTheme1.as_label(t[0])
 
+    class VariableTheme1GroundTruth(
+            QuestionTheme1GroundTruth,
+            register=[
+                {'task': QuestionTheme1,
+                 'name': 'census-br:common-sense-vars'}]):
+
+        @classmethod
+        @override
+        def _load(cls, entry: QuestionTheme1.GroundTruth.Entry) -> Self:
+            assert 'name' in entry, entry
+            assert entry['name'].endswith('-vars'), entry['name']
+            name = entry['name'][:-len('-vars')]
+            gt = QuestionTheme1.load_ground_truth(name)
+            g = _CensusBR.instance().resolve_maps_to().maps_to.reverse()
+
+            def it() -> Iterator[tuple[Variable, QuestionTheme1.Label]]:
+                for q, label in gt.items():
+                    for a in q:
+                        for v in g.get(a, ()):
+                            yield v.parent, label
+            return cls(it())
+
     class QuestionYesNo1GroundTruth(
             QuestionYesNo1.GroundTruth,
             register=[
@@ -300,6 +342,30 @@ class _CensusBR(Collection[TQuestion]):
         def _patch(self, **kwargs: Any) -> Self:
             return self.extend(
                 (q, 'no') for q in _CensusBR.instance().questions)
+
+    class VariableYesNo1GroundTruth(
+            QuestionYesNo1GroundTruth,
+            register=[
+                {'task': QuestionYesNo1,
+                 'name': 'census-br:common-sense-vars'}]):
+
+        @classmethod
+        @override
+        def _load(cls, entry: QuestionYesNo1.GroundTruth.Entry) -> Self:
+            gt = QuestionYesNo1.load_ground_truth('census-br:common-sense')
+            g = _CensusBR.instance().resolve_maps_to().maps_to.reverse()
+
+            def it() -> Iterator[tuple[Variable, QuestionYesNo1.Label]]:
+                for q, label in gt.items():
+                    for a in q:
+                        for v in g.get(a, ()):
+                            yield v.parent, label
+            return cls(it())
+
+        @override
+        def _patch(self, **kwargs: Any) -> Self:
+            return self.extend(
+                (q, 'no') for q in _CensusBR.instance().variables)
 
 
 #: Alias for the singleton constructor.
