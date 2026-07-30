@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import functools
+import itertools
 import logging
 import os
 import pathlib
@@ -316,6 +317,14 @@ opt_ground_truth_examples = click.option(
     required=False,
     help='Examples specification.')
 
+opt_ground_truth_filter = click.option(
+    '--ground-truth-filter',
+    '--gt-filter',
+    '--filter',
+    type=str,
+    multiple=True,
+    help='Filter specification.')
+
 opt_ground_truth_graph = click.option(
     '--ground-truth-graph',
     '--gt-graph',
@@ -506,6 +515,7 @@ def results(                    # noqa: D103
 @opt_ground_truth_dump
 @opt_ground_truth_examples
 @opt_ground_truth_graph
+@opt_ground_truth_filter
 @opt_ground_truth_sample
 @opt_language
 @opt_limit
@@ -591,6 +601,7 @@ def _make_question_match_task_constructor(
          (),
          kwargs.pop('question_match_ground_truth'),
          kwargs.pop('question_match_examples'),
+         (),
          None,
          kwargs.get('seed', 0))
     del kwargs['ground_truth_sample']
@@ -605,6 +616,7 @@ def _make_question_match_task_constructor(
 @opt_ground_truth
 @opt_ground_truth_dump
 @opt_ground_truth_examples
+@opt_ground_truth_filter
 @opt_ground_truth_graph
 @opt_ground_truth_sample
 @opt_language
@@ -680,6 +692,7 @@ def _make_theme_task_constructor(
          (),
          kwargs.pop('theme_ground_truth'),
          kwargs.pop('theme_examples'),
+         (),
          None,
          kwargs.get('seed', 0))
     del kwargs['ground_truth_sample']
@@ -696,6 +709,7 @@ def _make_yes_no_task_constructor(
          (),
          kwargs.pop('yes_no_ground_truth'),
          kwargs.pop('yes_no_examples'),
+         (),
          None,
          kwargs.get('seed', 0))
     del kwargs['ground_truth_sample']
@@ -710,6 +724,7 @@ def _make_yes_no_task_constructor(
 @opt_ground_truth
 @opt_ground_truth_dump
 @opt_ground_truth_examples
+@opt_ground_truth_filter
 @opt_ground_truth_sample
 @opt_language
 @opt_limit
@@ -760,6 +775,7 @@ def question_theme(             # noqa: D103
 @opt_ground_truth
 @opt_ground_truth_dump
 @opt_ground_truth_examples
+@opt_ground_truth_filter
 @opt_ground_truth_sample
 @opt_language
 @opt_limit
@@ -813,6 +829,7 @@ def _make_bulk_classification_task(
          input,
          kwargs.pop('ground_truth'),
          kwargs.pop('ground_truth_examples'),
+         kwargs.pop('ground_truth_filter'),
          kwargs.pop('ground_truth_sample'),
          kwargs.get('seed', 0))
     limit = kwargs.pop('limit', None)
@@ -826,6 +843,7 @@ def _make_input_ground_truth_examples(
         input: Iterable[T],
         ground_truth: str | None,
         examples_spec: int | Mapping[str, int] | None,
+        filter_spec: Sequence[str],
         sample_spec: int | Mapping[str, int] | None,
         seed: int | None
 ) -> tuple[list[T],
@@ -846,9 +864,17 @@ def _make_input_ground_truth_examples(
                     examples_spec,
                     rng=random.Random(seed),
                     exclude=input.__contains__)
-            if not input and sample_spec:
-                input = sorted(gt.sample(
-                    sample_spec, rng=random.Random(seed)))  # type: ignore
+            if not input:
+                if filter_spec:
+                    def it() -> Iterator[T]:
+                        for t in itertools.chain(
+                                *(s.split(';') for s in
+                                  itertools.chain(filter_spec))):
+                            yield gt._csv_read_input(t.split(','))
+                    input = list(it())
+                elif sample_spec:
+                    input = sorted(gt.sample(
+                        sample_spec, rng=random.Random(seed)))  # type: ignore
     return input, gt, ex
 
 
@@ -860,10 +886,12 @@ def _do_parse(
     def read() -> Iterator[Question]:
         for path in paths:
             assert isinstance(path, pathlib.Path), type(path)
-            if path.is_dir():
-                yield from type_.of_markdown_dir(path)  # type: ignore
+            if type_ is Itemization:
+                yield from Question.of_markdown(path=path, exclusive=False)
             else:
-                yield from type_.of_markdown_file(path)  # type: ignore
+                assert isinstance(type_, type)
+                assert issubclass(type_, Question)
+                yield from type_.of_markdown(path=path, exclusive=True)
     it = read()
     for _ in range(max(0, limit or sys.maxsize)):
         try:

@@ -312,6 +312,11 @@ class _CensusBR(Collection[TQuestion]):
 
         @classmethod
         @override
+        def _csv_read_input(cls, t: Sequence[str]) -> Question:
+            return _CensusBR.instance().V(t[0])
+
+        @classmethod
+        @override
         def _load(cls, entry: QuestionTheme1.GroundTruth.Entry) -> Self:
             assert 'name' in entry, entry
             assert entry['name'].endswith('-vars'), entry['name']
@@ -348,6 +353,11 @@ class _CensusBR(Collection[TQuestion]):
             register=[
                 {'task': QuestionYesNo1,
                  'name': 'census-br:common-sense-vars'}]):
+
+        @classmethod
+        @override
+        def _csv_read_input(cls, t: Sequence[str]) -> Question:
+            return _CensusBR.instance().V(t[0])
 
         @classmethod
         @override

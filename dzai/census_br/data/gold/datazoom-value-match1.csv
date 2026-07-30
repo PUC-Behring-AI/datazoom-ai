@@ -403,8 +403,8 @@ left,right,label,comment
 1980.v219(8),1991.v0222(0),yes,não tem - Não tem
 1980.v219(8),2010.v0216(2),yes,não tem - Não
 1991.v0222(0),2010.v0216(2),yes,Não tem - Não
-1970.v018(1),2010.v0214(1),yes,TEM - Sim
-1970.v018(2),2010.v0214(2),yes,NÃO TEM - Não
+1970.v018(1),2010.v0214(1),=,TEM - Sim
+1970.v018(2),2010.v0214(2),=,NÃO TEM - Não
 1970.v019(1),1980.v221(1),yes,TEM - tem para uso particular
 1970.v019(1),1991.v0218(1),yes,TEM - Um carro
 1970.v019(1),1991.v0218(2),yes,TEM - Dois carros
@@ -831,8 +831,8 @@ left,right,label,comment
 1991.v0226(1),2000.v0217(1),yes,Tem - Sim
 1991.v0226(1),2010.v0215(1),yes,Tem - Sim
 2000.v0217(1),2010.v0215(1),yes,Sim - Sim
-1991.v0322(1),2000.v0424(1),yes,"Na zona urbana - Neste município, na zona urbana"
-1991.v0322(1),2000.v0424(3),yes,"Na zona urbana - Em outro município, na zona urbana"
+1991.v0322(1),2000.v0424(1),<-,"Na zona urbana - Neste município, na zona urbana"
+1991.v0322(1),2000.v0424(3),<-,"Na zona urbana - Em outro município, na zona urbana"
 1991.v0330(1),2000.v0436(1),yes,Sim - Sim
 1991.v0330(1),2000.v0436(2),yes,"Sim - Não, mas viveu"
 1991.v0330(1),2010.v0637(1),yes,Sim - Neste município
