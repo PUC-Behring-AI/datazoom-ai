@@ -39,7 +39,7 @@ class AnswerMatch1(
 
         @classmethod
         @override
-        def _input_to_str(
+        def format(
                 cls,
                 input: TInput, *,
                 verbose: bool | None = None,
@@ -53,43 +53,35 @@ class AnswerMatch1(
             else:
                 return ', '.join(a.full_label for a in input)
 
+        _csv_input_slice = slice(0, 2)
+        _csv_label_slice = slice(2, 3)
+        _csv_header = ('left', 'right', 'label')
+
+        @classmethod
+        @override
+        def _csv_write_input(cls, input: TInput) -> Sequence[str]:
+            left, right = input
+            return left.full_label, right.full_label
+
         @classmethod
         @override
         def _read_csv(
                 cls,
                 row: Sequence[str], *,
-                read_input: Callable[..., TInput],
-                read_label: Callable[[str], AnswerMatch1.Label]
-        ) -> Iterator[tuple[tuple[Question.Answer, Question.Answer],
-                            AnswerMatch1.Label]]:
-            left_label, right_label, spec, *_ = row
-            left, right = read_input(left_label, right_label)
-            if spec == '<-':
+                read_input: Callable[[Sequence[str]], TInput],
+                read_label: Callable[[Sequence[str]], AnswerMatch1.Label]
+        ) -> Iterator[tuple[TInput, AnswerMatch1.Label]]:
+            left, right = read_input(row[cls._csv_input_slice])
+            (label,) = row[cls._csv_label_slice]
+            if label == '<-':
                 yield (right, left), AnswerMatch1.YES
-            elif spec == '->':
+            elif label == '->':
                 yield (left, right), AnswerMatch1.YES
-            elif spec == '=' or spec == '<->':
+            elif label == '=' or label == '<->':
                 yield (left, right), AnswerMatch1.YES
                 yield (right, left), AnswerMatch1.YES
             else:
-                yield (left, right), read_label(spec)
-
-        @classmethod
-        @override
-        def _write_csv_header(cls) -> Iterable[Any]:
-            return 'left', 'right', 'spec', 'comment'
-
-        @classmethod
-        @override
-        def _write_csv(
-                cls,
-                item: tuple[tuple[Question.Answer, Question.Answer],
-                            AnswerMatch1.Label]
-        ) -> Iterator[Iterable[Any]]:
-            (left, right), label = item
-            yield (cls._input_to_str((left,)),  # type: ignore
-                   cls._input_to_str((right,)),  # type: ignore
-                   cls._label_to_str(label))
+                yield (left, right), read_label((label,))
 
         def __init__(
                 self,

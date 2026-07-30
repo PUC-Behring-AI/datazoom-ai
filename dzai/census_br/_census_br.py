@@ -27,6 +27,7 @@ from .._typing import (
     Iterable,
     Mapping,
     Self,
+    Sequence,
     override,
 )
 
@@ -163,12 +164,11 @@ class _CensusBR(Collection[TQuestion]):
 
         @classmethod
         @override
-        def _input_of_str(
+        def _csv_read_input(
                 cls,
-                *args: str,
-                **kwargs: Any
+                t: Sequence[str]
         ) -> tuple[Question.Answer, Question.Answer]:
-            left, right, *_ = _CensusBR.instance().As(*args)
+            left, right, *_ = _CensusBR.instance().As(*t)
             return left, right
 
         @override
@@ -190,12 +190,15 @@ class _CensusBR(Collection[TQuestion]):
 
         @classmethod
         @override
-        def _input_of_str(
-                cls,
-                *args: str,
-                **kwargs: Any
-        ) -> frozenset[Question]:
-            return frozenset(_CensusBR.instance().Qs(*args))
+        def _csv_read_input(cls, t: Sequence[str]) -> frozenset[Question]:
+            return frozenset(_CensusBR.instance().Qs(*t))
+
+        @classmethod
+        @override
+        def _csv_write_input(cls, input: frozenset[Question]) -> Sequence[str]:
+            assert len(input) >= 2, input
+            left, right, *_ = sorted(input)
+            return left.full_label, right.full_label
 
         @override
         def _patch(self, **kwargs: Any) -> Self:
@@ -221,14 +224,13 @@ class _CensusBR(Collection[TQuestion]):
 
         @classmethod
         @override
-        def _input_of_str(cls, *args: str, **kwargs: Any) -> Question:
-            assert args
-            return _CensusBR.instance().Q(args[0])
+        def _csv_read_input(cls, t: Sequence[str]) -> Question:
+            return _CensusBR.instance().Q(t[0])
 
         @classmethod
         @override
-        def _label_of_str(cls, s: str, **kwargs: Any) -> QuestionTheme1.Label:
-            return QuestionTheme1.as_label(s)
+        def _csv_read_label(cls, t: Sequence[str]) -> QuestionTheme1.Label:
+            return QuestionTheme1.as_label(t[0])
 
     class QuestionYesNo1GroundTruth(
             QuestionYesNo1.GroundTruth,
@@ -239,9 +241,8 @@ class _CensusBR(Collection[TQuestion]):
 
         @classmethod
         @override
-        def _input_of_str(cls, *args: str, **kwargs: Any) -> Question:
-            assert args
-            return _CensusBR.instance().Q(args[0])
+        def _csv_read_input(cls, t: Sequence[str]) -> Question:
+            return _CensusBR.instance().Q(t[0])
 
         @override
         def _patch(self, **kwargs: Any) -> Self:

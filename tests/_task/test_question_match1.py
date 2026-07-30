@@ -24,12 +24,11 @@ class Test(unittest.TestCase):
         gt = self.gt
         self.assertEqual(gt[frozenset((Q('1970.p8'), Q('2000.4.19')))], 'yes')
 
-    def test_gt_input_to_str(self) -> None:
+    def test_gt_format(self) -> None:
         gt = self.gt
         input = frozenset((Q('1970.p8'), Q('2000.4.19')))
-        self.assertEqual(gt._input_to_str(input), '1970.p8, 2000.4.19')
-        self.assertEqual(
-            gt._input_to_str(input, verbose=True), '''\
+        self.assertEqual(gt.format(input), '1970.p8, 2000.4.19')
+        self.assertEqual(gt.format(input, verbose=True), '''\
 1970.p8. Nacionalidade? \
 * Brasileiro nato \
 * Naturalizado brasileiro \
@@ -51,7 +50,8 @@ class Test(unittest.TestCase):
         path = tempfile.mktemp()
         try:
             gt.write_csv(path)
-            gt1 = gt.read_csv(path, read_input=CensusBR().Qs)  # type: ignore
+            gt1 = gt.read_csv(
+                path, read_input=lambda t: frozenset(CensusBR().Qs(*t)))
             self.assertEqual(gt, gt1)
         finally:
             os.remove(path)

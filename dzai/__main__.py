@@ -880,14 +880,14 @@ def _do_run(
         verbose: bool | None = None
 ) -> None:
     if dry_run:
-        fmt = task.subtask_class.GroundTruth.input_to_str
+        fmt = task.subtask_class.GroundTruth.format
         for input in task.input:
             click.echo(fmt(input, verbose=verbose))
             click.echo()
         raise SystemExit(0)
     if task.ground_truth and (ground_truth_dump or ground_truth_graph):
         if ground_truth_dump:
-            fmt = task.subtask_class.GroundTruth.input_to_str
+            fmt = task.subtask_class.GroundTruth.format
             for input, label in task.ground_truth.items():
                 if verbose:
                     click.echo(click.style(f'-- {label} --', bold=True))

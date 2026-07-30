@@ -7,7 +7,15 @@ import dataclasses
 import functools
 
 from .._model import Question
-from .._typing import Any, Callable, Iterable, Iterator, Self, override
+from .._typing import (
+    Any,
+    Callable,
+    Iterable,
+    Iterator,
+    Self,
+    Sequence,
+    override,
+)
 from .classification import BooleanClassification, BulkClassification
 
 
@@ -20,7 +28,7 @@ class QuestionYesNo1(
 
         @classmethod
         @override
-        def _input_to_str(
+        def format(
                 cls,
                 input: Question, *,
                 verbose: bool | None = None,
@@ -30,6 +38,15 @@ class QuestionYesNo1(
                 return input.to_text(**kwargs)
             else:
                 return input.full_label
+
+        _csv_input_slice = slice(0, 1)
+        _csv_label_slice = slice(1, 2)
+        _csv_header = ('input', 'label')
+
+        @classmethod
+        @override
+        def _csv_write_input(cls, input: Question) -> Sequence[str]:
+            return (input.full_label,)
 
     @dataclasses.dataclass(kw_only=True)
     class Results(BooleanClassification.Results):

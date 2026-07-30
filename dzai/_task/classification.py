@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import abc
 import copy
+import csv
 import dataclasses
 import functools
 import itertools
@@ -113,50 +114,14 @@ class Classification(
                 raise TypeError(f'bad {cls.__name__}: {value}') from err
 
         @classmethod
-        def input_of_str(cls, *args: str, **kwargs: Any) -> T:
-            """Converts string to input."""
-            return cls._input_of_str(*args, **kwargs)
-
-        @classmethod
-        def _input_of_str(cls, *args: str, **kwargs: Any) -> T:
-            raise NotImplementedError
-
-        @classmethod
-        def input_to_str(
+        def format(
                 cls,
                 input: T, *,
                 verbose: bool | None = None,
                 **kwargs: Any
         ) -> str:
-            """Coverts input to string."""
-            return cls._input_to_str(input, verbose=verbose, **kwargs)
-
-        @classmethod
-        def _input_to_str(
-                cls,
-                input: T, *,
-                verbose: bool | None = None,
-                **kwargs: Any
-        ) -> str:
+            """Formats input for pretty-printing."""
             return str(input)
-
-        @classmethod
-        def label_of_str(cls, s: str, **kwargs: Any) -> Label:
-            """Converts string to label."""
-            return cls._label_of_str(s, **kwargs)
-
-        @classmethod
-        def _label_of_str(cls, s: str, **kwargs: Any) -> Label:
-            raise NotImplementedError
-
-        @classmethod
-        def label_to_str(cls, label: Label, **kwargs: Any) -> str:
-            """Converts label to string."""
-            return cls._label_to_str(label, **kwargs)
-
-        @classmethod
-        def _label_to_str(cls, label: Label, **kwargs: Any) -> str:
-            return str(label)
 
         @classmethod
         def load(
@@ -255,26 +220,54 @@ class Classification(
         def _patch(self, **kwargs: Any) -> Self:
             return self         # no-op
 
+        #: The slice corresponding to input in a CSV row.
+        _csv_input_slice: ClassVar[slice] = slice(-1)
+
+        #: The slice corresponding to label in a CSV row.
+        _csv_label_slice: ClassVar[slice] = slice(-1, None)
+
+        #: The CSV header.
+        _csv_header: Sequence[str] = ('input', 'label')
+
+        @classmethod
+        def _csv_read_input(cls, t: Sequence[str]) -> T:
+            raise NotImplementedError
+
+        @classmethod
+        def _csv_write_input(cls, input: T) -> Sequence[str]:
+            raise NotImplementedError
+
+        @classmethod
+        def _csv_read_label(cls, t: Sequence[str]) -> Label:
+            raise NotImplementedError
+
+        @classmethod
+        def _csv_write_label(cls, label: Label) -> Sequence[str]:
+            raise NotImplementedError
+
+        @classmethod
+        def _csv_write_header(cls) -> Sequence[str]:
+            return cls._csv_header
+
         @classmethod
         def read_csv(
                 cls,
                 path: pathlib.Path | str, *,
                 read: Callable[
                     [Sequence[str]], Iterator[tuple[T, Label]]] | None = None,
-                read_input: Callable[..., T] | None = None,
-                read_label: Callable[[str], Label] | None = None,
+                read_input: Callable[[Sequence[str]], T] | None = None,
+                read_label: Callable[[Sequence[str]], Label] | None = None,
                 skip_header: bool | None = None,
                 **kwargs: Any
         ) -> Self:
             """Reads ground-truth object from CSV file."""
             read = read or functools.partial(
                 cls._read_csv,
-                read_input=read_input or cls.input_of_str,
-                read_label=read_label or cls.label_of_str)
-            skip_header = skip_header or True
+                read_input=read_input or cls._csv_read_input,
+                read_label=read_label or cls._csv_read_label)
+            skip_header = skip_header if skip_header is not None else True
 
             def it() -> Iterator[tuple[T, Label]]:
-                import csv
                 with open(path, 'rt', encoding='utf-8', newline='') as fp:
                     rows = csv.reader(fp, **kwargs)
                     if skip_header:
@@ -286,47 +279,59 @@ class Classification(
                                     isinstance(row[0], str)
                                     and row[0][0] == '#'):
                                 yield from read(row)
-                        except ValueError as err:
+                        except (KeyError, ValueError) as err:
                             _logger.warning(
                                 'parsing error at line %d of %s: %s',
                                 lineno, path, err)
             return cls(it())
 
-        #: The slice corresponding to input in a CSV row.
-        _csv_input_slice: ClassVar[slice] = slice(0, -1)
-
         @classmethod
         def _read_csv(
                 cls,
                 row: Sequence[str], *,
-                read_input: Callable[..., T],
-                read_label: Callable[[str], Label]
+                read_input: Callable[[Sequence[str]], T],
+                read_label: Callable[[Sequence[str]], Label]
         ) -> Iterator[tuple[T, Label]]:
-            yield (read_input(*row[cls._csv_input_slice]),
-                   read_label(row[cls._csv_input_slice.stop]))  # pyright: ignore
+            yield (read_input(row[cls._csv_input_slice]),
+                   read_label(row[cls._csv_label_slice]))
 
         def write_csv(
                 self,
                 path: pathlib.Path | str,
+                write: Callable[
+                    [tuple[T, Label]], Iterator[Sequence[str]]] | None = None,
+                write_input: Callable[[T], Sequence[str]] | None = None,
+                write_label: Callable[[Label], Sequence[str]] | None = None,
+                header: bool | None = None,
                 **kwargs: Any
         ) -> None:
             """Writes ground-truth to CSV file."""
-            with open(path, 'wt', encoding='utf-8') as fp:
-                import csv
-                csv.writer(fp, **kwargs).writerows(itertools.chain(
-                    (self._write_csv_header(),),
-                    *map(self._write_csv, self.items())))
+            write = write or functools.partial(
+                self._write_csv,
+                write_input=write_input or self._csv_write_input,
+                write_label=write_label or self._csv_write_label)
+            header = header if header is not None else True
 
-        @classmethod
-        def _write_csv_header(cls) -> Iterable[Any]:
-            return 'input', 'label'
+            def it() -> Iterator[Sequence[str]]:
+                if header:
+                    yield self._csv_write_header()
+                for item in self.items():
+                    yield from write(item)
+            with open(path, 'wt', encoding='utf-8') as fp:
+                csv.writer(fp, **kwargs).writerows(it())
 
         @classmethod
         def _write_csv(
                 cls,
-                item: tuple[T, Label]
-        ) -> Iterator[Iterable[Any]]:
-            yield cls._input_to_str(item[0]), cls._label_to_str(item[1])
+                item: tuple[T, Label], *,
+                write_input: Callable[[T], Sequence[str]],
+                write_label: Callable[[Label], Sequence[str]]
+        ) -> Iterator[Sequence[str]]:
+            input, label = item
+            t: list[str] = []
+            t[cls._csv_input_slice] = list(cls._csv_write_input(input))
+            t[cls._csv_label_slice] = list(cls._csv_write_label(label))
+            yield t
 
         def sample(
                 self,
@@ -658,12 +663,20 @@ class BooleanClassification(
 
         @classmethod
         @override
-        def _label_of_str(
+        def _csv_read_label(
                 cls,
-                s: str,
-                **kwargs: Any
+                t: Sequence[str]
         ) -> BooleanClassification.Label:
-            return BooleanClassification.check_label(s)
+            assert t
+            return BooleanClassification.check_label(t[0])
+
+        @classmethod
+        @override
+        def _csv_write_label(
+                cls,
+                label: BooleanClassification.Label
+        ) -> Sequence[str]:
+            return (label,)
 
     #: The "yes" label.
     YES: ClassVar[Classification.Label] = Label('yes')

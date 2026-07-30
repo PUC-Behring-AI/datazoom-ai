@@ -11,11 +11,11 @@ from .._model import Graph, Question
 from .._typing import (
     Any,
     Callable,
-    ClassVar,
     Final,
     Iterable,
     Iterator,
     Self,
+    Sequence,
     TypeAlias,
     override,
 )
@@ -37,7 +37,7 @@ class QuestionMatch1(
 
         @classmethod
         @override
-        def _input_to_str(
+        def format(
                 cls,
                 input: TInput, *,
                 verbose: bool | None = None,
@@ -48,17 +48,15 @@ class QuestionMatch1(
             else:
                 return ', '.join(q.full_label for q in sorted(input))
 
-        _csv_input_slice: ClassVar[slice] = slice(0, 2)
+        _csv_input_slice = slice(0, 2)
+        _csv_label_slice = slice(2, 3)
+        _csv_header = ('left', 'right', 'label')
 
         @classmethod
         @override
-        def _write_csv(
-                cls,
-                item: tuple[frozenset[Question], QuestionMatch1.Label]
-        ) -> Iterator[Iterable[Any]]:
-            input, label = item
-            yield (*(cls._input_to_str((q,)) for q in input),  # type: ignore
-                   cls._label_to_str(label))
+        def _csv_write_input(cls, input: frozenset[Question]) -> Sequence[str]:
+            left, right, *_ = sorted(input)
+            return left.full_label, right.full_label
 
         def __init__(
                 self,
