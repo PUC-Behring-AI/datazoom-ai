@@ -214,6 +214,10 @@ class Graph(Object, Mapping[TObject, Set[TObject]]):
         """Writes graph to SVG."""
         self.to_pydot(**kwargs).write_svg(path)
 
+    def reverse(self) -> Self:
+        """Computes the reverse of graph."""
+        return type(self).of_edges(((v, u) for u, v in self.edges), self.nodes)
+
     def transitive_closure(self) -> Self:
         """Computes the transitive closure of graph."""
         g = networkx.transitive_closure(

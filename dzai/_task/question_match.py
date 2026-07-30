@@ -7,6 +7,8 @@ import dataclasses
 import functools
 import logging
 
+import networkx
+
 from .._model import Graph, Question
 from .._typing import (
     Any,
@@ -93,12 +95,72 @@ class QuestionMatch1(
 
         def to_pydot(self, reduce: bool = True) -> Any:  # pragma: no cover
             """Converts ground-truth to PyDot graph."""
-            g = self.to_graph()
-            if reduce:
-                g = g.transitive_reduction()
-            h = g.to_pydot()
-            h.set_type('graph')  # change to undirected graph
-            return h
+            if not reduce:
+                return self.to_graph().transitive_reduction().to_pydot()
+            else:
+                import pydot
+                dot = pydot.Dot(
+                    graph_type='graph',
+                    rankdir='LR')
+                g = self.to_graph().transitive_reduction().to_nx_graph()
+                cluster_by_question = {}
+                for cluster in networkx.connected_components(g):
+                    label = ', '.join(sorted([
+                        type(q).__name__[0] + q.label for q in cluster]))
+                    tooltip = '\n\n'.join(q.to_text() for q in cluster)
+                    cl = pydot.Cluster(label, label=label, tooltip=tooltip)
+                    dot.add_subgraph(cl)  # type: ignore
+                    for q in cluster:
+                        cluster_by_question[q] = cl
+                for u in g.nodes:
+                    cluster_by_question[u].add_node(pydot.Node(
+                        u.digest(), shape='none', margin=0,
+                        label=self._to_pydot_mk_label(u),
+                        tooltip=u.to_text()))
+                for u, v in g.edges:
+                    cl = cluster_by_question[u]
+                    assert cl == cluster_by_question[v]
+                    cl.add_edge(pydot.Edge(u.digest(), v.digest()))
+                return dot
+
+        @classmethod
+        def _to_pydot_mk_label(cls, q: Question) -> str:
+            w = cls._to_pydot_mk_label_wrap
+            br = '<BR align="left"/>'
+
+            def it() -> Iterator[str]:
+                yield '<'
+                yield '<TABLE border="0" cellborder="1" cellspacing="0">'
+                yield '<TR align="left">'
+                path = q.metadata.get('path')
+                href = f' href="{path}"' if path else ''
+                yield f'<TD align="left"{href}>'
+                # label
+                yield '<FONT POINT-SIZE="10">'
+                yield type(q).__name__[0] + q.full_label
+                yield '</FONT>'
+                yield br
+                # text
+                yield f'<B>{w(q.to_text(label=False, children=False))}</B>'
+                yield '</TD></TR>'
+                # children
+                yield '<TR align="left"><TD align="left">'
+                yield '<TABLE border="0" cellborder="0" cellspacing="0">'
+                for a in q:
+                    yield '<TR align="left">'
+                    yield f'<TD valign="top" align="right">({a.label})</TD>'
+                    yield f'<TD valign="top" align="left">{w(a.text)}</TD>'
+                    yield '</TR>'
+                yield '</TABLE></TD></TR>'
+                yield '</TABLE>'
+                yield '>'
+            return ''.join(it())
+
+        @classmethod
+        def _to_pydot_mk_label_wrap(cls, text: str) -> str:
+            import textwrap
+            br = r'<BR align="left"/>'
+            return (textwrap.fill(text, width=30).replace('\n', br) + br)
 
     @dataclasses.dataclass(kw_only=True)
     class Results(BooleanClassification.Results):

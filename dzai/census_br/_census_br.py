@@ -25,6 +25,7 @@ from .._typing import (
     Callable,
     Final,
     Iterable,
+    Iterator,
     Mapping,
     Self,
     Sequence,
@@ -181,6 +182,31 @@ class _CensusBR(Collection[TQuestion]):
             return (x.questions
                     for x in _CensusBR.instance().by_year.values())
 
+    class ValueMatchGroundTruth(
+            AnswerMatch1GroundTruth,
+            register=[
+                {'task': AnswerMatch1,
+                 'name': 'census-br:common-sense-vars'}]):
+
+        @classmethod
+        @override
+        def _load(cls, entry: AnswerMatch1.GroundTruth.Entry) -> Self:
+            gt = AnswerMatch1.load_ground_truth('census-br:common-sense')
+            g = _CensusBR.instance().resolve_maps_to().maps_to.reverse()
+
+            def it() -> Iterator[tuple[tuple[
+                    Variable.Value, Variable.Value], AnswerMatch1.Label]]:
+                for (left, right), label in gt.items():
+                    for u, v in itertools.product(
+                            g.get(left, ()), g.get(right, ())):
+                        yield (u, v), label
+            return cls(it())
+
+        @override
+        def _patch_questions_by_year(self) -> Iterable[TCollection]:
+            return (x.variables
+                    for x in _CensusBR.instance().by_year.values())
+
     class QuestionMatch1GroundTruth(
             QuestionMatch1.GroundTruth,
             register=[{
@@ -208,6 +234,32 @@ class _CensusBR(Collection[TQuestion]):
 
         def _patch_questions_by_year(self) -> Iterable[TCollection]:
             return (x.questions
+                    for x in _CensusBR.instance().by_year.values())
+
+    class VariableMatchGroundTruth(
+            QuestionMatch1GroundTruth,
+            register=[
+                {'task': QuestionMatch1,
+                 'name': 'census-br:common-sense-vars'}]):
+
+        @classmethod
+        @override
+        def _load(cls, entry: QuestionMatch1.GroundTruth.Entry) -> Self:
+            gt = QuestionMatch1.load_ground_truth('census-br:common-sense')
+            g = _CensusBR.instance().resolve_maps_to().maps_to.reverse()
+
+            def it() -> Iterator[tuple[
+                    tuple[Variable, Variable], AnswerMatch1.Label]]:
+                for (left, right), label in gt.items():
+                    for l, r in itertools.product(left, right):
+                        for u, v in itertools.product(
+                                g.get(l, ()), g.get(r, ())):
+                            yield (u.parent, v.parent), label
+            return cls(it())
+
+        @override
+        def _patch_questions_by_year(self) -> Iterable[TCollection]:
+            return (x.variables
                     for x in _CensusBR.instance().by_year.values())
 
     class QuestionTheme1GroundTruth(

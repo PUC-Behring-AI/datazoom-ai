@@ -138,8 +138,10 @@ class Classification(
                 raise KeyError(f'no such ground-truth: {name}') from err
             else:
                 assert 'cls' in entry
-                assert 'path' in entry
-                gt = entry['cls'].read_csv(entry['path'])
+                if 'path' in entry:
+                    gt = entry['cls'].read_csv(entry['path'])
+                else:
+                    gt = entry['cls']._load(entry)
                 if flags['patch']:
                     gt = gt.patch(**kwargs)
                 return gt       # type: ignore
@@ -156,6 +158,10 @@ class Classification(
                 raise ValueError(f'invalid ground-truth name: {name}')
             name, patch = m.groups()
             return name, {'patch': bool(patch)}
+
+        @classmethod
+        def _load(cls, entry: Entry) -> Self:
+            raise NotImplementedError
 
         #: The underlying map.
         _map: dict[T, Label]
