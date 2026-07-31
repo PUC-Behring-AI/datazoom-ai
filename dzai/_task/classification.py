@@ -44,6 +44,9 @@ Label = NewType('Label', str)
 #: Type of classification-label coercible values.
 TLabel: TypeAlias = Label | str
 
+#: Type of ground-truth sample specification.
+TSpec = int | Sequence[int] | Mapping[TLabel, int]
+
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 
@@ -341,7 +344,7 @@ class Classification(
 
         def sample(
                 self,
-                spec: int | Mapping[TLabel, int] = 1,
+                spec: TSpec = 1,
                 exclude: Callable[[T], bool] | None = None,
                 rng: random.Random | None = None
         ) -> Classification.GroundTruth[T]:
@@ -349,12 +352,18 @@ class Classification(
             rng = cast(random.Random, rng or random)
 
             def it() -> Iterator[tuple[T, Label]]:
+                nonlocal spec
                 items = [x for x in self._map.items()
                          if not (exclude and exclude(x[0]))]
                 items.sort()
                 if isinstance(spec, int):
                     yield from rng.sample(items, spec)
                 else:
+                    if not isinstance(spec, dict):
+                        spec = dict(zip(
+                            sorted(set(self.values())),
+                            spec))  # type: ignore
+                    assert isinstance(spec, dict)
                     for label, size in spec.items():
                         population = [x for x in items if x[1] == label]
                         if len(population) < size:
@@ -367,7 +376,7 @@ class Classification(
 
         def disjoint_samples(
                 self,
-                specs: Iterable[int | Mapping[TLabel, int]] = (1,),
+                specs: Iterable[TSpec] = (1,),
                 rng: random.Random | None = None
         ) -> Sequence[Classification.GroundTruth[T]]:
             """Gets disjoint random samples of ground-truth pairs."""

@@ -205,12 +205,14 @@ class ExamplesSpecParamType(click.ParamType):
             value: Any,
             param: click.Parameter | None,
             ctx: click.Context | None
-    ) -> int | dict[str, int]:
+    ) -> int | list[int] | dict[str, int]:
         import json
         try:
             spec = json.loads(value)
             if isinstance(spec, dict):
                 return cast(dict[str, int], spec)
+            elif isinstance(spec, list):
+                return spec
             else:
                 return int(spec)
         except (TypeError, ValueError):
@@ -914,7 +916,8 @@ def _do_run(
         fmt = task.subtask_class.GroundTruth.format
         for input in task.input:
             click.echo(fmt(input, verbose=verbose))
-            click.echo()
+            if verbose:
+                click.echo()
         raise SystemExit(0)
     if task.ground_truth and (ground_truth_dump or ground_truth_graph):
         if ground_truth_dump:
@@ -935,6 +938,7 @@ def _do_run(
         if str(output) == '-':
             click.echo(results.to_json(indent=2))
         else:
+            output.parent.mkdir(parents=True, exist_ok=True)
             with open(output, 'wt', encoding='utf-8') as fp:
                 fp.write(results.to_json(indent=2))
                 fp.write('\n')
