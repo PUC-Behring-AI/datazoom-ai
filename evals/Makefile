@@ -36,8 +36,8 @@ AMATCH=\
 norm= $(strip $(subst :,-,$1))
 
 define _run_tpl=
-RUNS+= ${RUNS_DIR}/$(call norm,$1)-$(call norm,$2)-$3-$4-$5
-${RUNS_DIR}/$(call norm,$1)-$(call norm,$2)-$3-$4-$5:
+RUNS+= ${RUNS_DIR}/$(call norm,$1)-$(call norm,$2)-$3-$4-$5.json
+${RUNS_DIR}/$(call norm,$1)-$(call norm,$2)-$3-$4-$5.json:
 	${DZAI} $(if ${DEBUG},-d) -m dzai.census_br\
 	task $(strip $1)\
 	$(if $(filter $1,question-theme),--themes='$${THEMES}')\

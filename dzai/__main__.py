@@ -606,6 +606,8 @@ def _make_question_match_task_constructor(
          (),
          None,
          kwargs.get('seed', 0))
+    del kwargs['ground_truth_filter']
+    del kwargs['ground_truth_examples']
     del kwargs['ground_truth_sample']
     return functools.partial(QuestionMatch1, **kwargs)
 
@@ -697,6 +699,8 @@ def _make_theme_task_constructor(
          (),
          None,
          kwargs.get('seed', 0))
+    del kwargs['ground_truth_filter']
+    del kwargs['ground_truth_examples']
     del kwargs['ground_truth_sample']
     return functools.partial(QuestionTheme1, themes=themes, **kwargs)
 
@@ -714,6 +718,8 @@ def _make_yes_no_task_constructor(
          (),
          None,
          kwargs.get('seed', 0))
+    del kwargs['ground_truth_filter']
+    del kwargs['ground_truth_examples']
     del kwargs['ground_truth_sample']
     return functools.partial(QuestionYesNo1, **kwargs)
 
