@@ -74,6 +74,11 @@ class QuestionYesNo1(
                 self.question.to_json())
 
         @override
+        def to_ground_truth(self) -> QuestionYesNo1.GroundTruth:
+            return self.task_class.GroundTruth(  # type: ignore
+                ((self.question, self.output),))
+
+        @override
         def _dump(self) -> Iterator[str]:
             yield from self._dump_static(
                 (self.question,),

@@ -246,6 +246,11 @@ class QuestionMatch1(
                 self.yes_no_test)
 
         @override
+        def to_ground_truth(self) -> QuestionMatch1.GroundTruth:
+            return self.task_class.GroundTruth(  # type: ignore
+                (((self.left, self.right), self.output),))
+
+        @override
         def _dump(self) -> Iterator[str]:
             yield from QuestionYesNo1.Results._dump_static(
                 (self.left, self.right), *self._dump_test_helper())

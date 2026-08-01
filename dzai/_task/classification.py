@@ -451,6 +451,10 @@ class Classification(
                 self.language,
                 self.prompt)
 
+        def to_ground_truth(self) -> Classification.GroundTruth:
+            """Converts results to ground-truth pairs."""
+            raise NotImplementedError
+
         @property
         def _mmd(self) -> dict[str, dict[str, Any]]:
             if self.message_model_dump is None:
@@ -767,11 +771,26 @@ class BulkClassification(
             assert issubclass(subtask_results_class, Classification.Results)
             cls.subtask_results_class = subtask_results_class
 
-        #: The classification labels.
+        #: Subtask name.
+        subtask_name: str
+
+        #: Classification labels.
         labels: tuple[Classification.Label, ...]
 
         #: Whether ground-truth is available.
         has_ground_truth: bool = False
+
+        @property
+        def subtask_class(self) -> type[Classification[TInput]]:
+            """Subtask class associated with results."""
+            return BulkClassification.registry[
+                self.subtask_name]  # type: ignore
+
+        def to_ground_truth(self) -> Classification.GroundTruth:
+            """Converts results to ground-truth pairs."""
+            assert self.output is not None
+            return self.subtask_class.GroundTruth(itertools.chain(*(
+                r.to_ground_truth().items() for r in self.output)))
 
         @classmethod
         @override
@@ -779,6 +798,7 @@ class BulkClassification(
             return super()._of_kwargs(
                 output=[cls.subtask_results_class.of_dict(out)
                         for out in kwargs.pop('output')],
+                subtask_name=kwargs.pop('subtask_name'),
                 labels=tuple(kwargs.pop('labels')),
                 has_ground_truth=bool(kwargs.pop('has_ground_truth')),
                 **kwargs)
@@ -788,6 +808,7 @@ class BulkClassification(
             t = super().to_dict()
             if self.output is not None:
                 t['output'] = [out.to_dict() for out in self.output]
+            t['subtask_name'] = self.subtask_name
             t['labels'] = self.labels
             t['has_ground_truth'] = self.has_ground_truth
             return t
@@ -796,6 +817,7 @@ class BulkClassification(
         def digest(self) -> str:
             return self._hexdigest(
                 *(res.digest() for res in (self.output or ())),
+                self.subtask_name,
                 bool(self.has_ground_truth))
 
         @override
@@ -1058,6 +1080,7 @@ class BulkClassification(
     @override
     def _make_results(self, **kwargs: Any) -> Results:
         return super()._make_results(  # type: ignore
+            subtask_name=self.subtask_class.task_name,
             labels=self.subtask_class.labels,
             has_ground_truth=bool(self.ground_truth),
             **kwargs)

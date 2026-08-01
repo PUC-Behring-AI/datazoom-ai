@@ -74,6 +74,11 @@ class Task(Generic[TInput, TOutput]):
             from .._model import Question
             return Question._hexdigest(arg, *args)
 
+        @property
+        def task_class(self) -> type[Task]:
+            """Task class associated with results."""
+            return Task.registry[self.task_name]
+
         def digest(self) -> str:
             """Computes digest identifier for results."""
             raise NotImplementedError  # pragma: nocover

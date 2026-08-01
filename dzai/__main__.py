@@ -135,8 +135,7 @@ opt_output = click.option(
     '-o', '--output',
     type=pathlib.Path,
     required=False,
-    metavar='FILE',
-    help='Write results to FILE.')
+    help='Write results to path.')
 
 opt_type = click.option(
     '-t', '--type',
@@ -332,7 +331,7 @@ opt_ground_truth_graph = click.option(
     '--gt-graph',
     type=pathlib.Path,
     required=False,
-    help='Save ground-truth graph.')
+    help='Write ground-truth graph to path.')
 
 opt_ground_truth_sample = click.option(
     '--ground-truth-sample',
@@ -347,6 +346,7 @@ opt_language = click.option(
     '--language',
     type=click.Choice(['en', 'pt']),
     default='en',
+    show_default=True,
     help='Language.')
 
 opt_model = click.option(
@@ -354,7 +354,6 @@ opt_model = click.option(
     'provider_model',
     type=ModelParamType(),
     default=None,
-    show_default=True,
     help='LLM provider and model.')
 
 opt_matrix = click.option(
@@ -436,6 +435,7 @@ opt_theme_test = click.option(
     '--theme-test',
     type=ThemesParamType(),
     required=False,
+    show_default=True,
     help='Theme test.')
 
 opt_verbose = click.option(
@@ -489,23 +489,19 @@ def info(task: str | None) -> None:    # noqa: D103
 @task.command(help='Dump task results.')
 @arg_file1
 @opt_matrix
+@opt_output
 @opt_report
 def results(                    # noqa: D103
         file: pathlib.Path,
-        matrix: bool,
-        report: bool
+        **kwargs: Any
 ) -> None:
     results = Task.load_results_json_file(file)
-    click.echo(results.dump())
-    if (isinstance(results, BulkClassification.Results)
-            and results.has_ground_truth):
-        if report:
-            click.echo()
-            click.echo(results.classification_report(output_dict=False))
-        if matrix:
-            import matplotlib.pyplot as plt
-            results.confusion_matrix_display()
-            plt.show()
+    if isinstance(results, BulkClassification.Results):
+        _do_run_tail(results, **kwargs)
+    else:
+        click.echo(
+            f'unexpected results class: {type(results).__name__}',
+            err=True)
 
 
 @task.command(help='Runs answer match task.')
@@ -939,19 +935,42 @@ def _do_run(
             task.ground_truth.to_pydot().write_svg(  # pyright: ignore
                 ground_truth_graph)
         raise SystemExit(0)
-    results = task.run()
+    _do_run_tail(
+        task.run(),             # type: ignore
+        matrix=matrix,
+        output=output,
+        report=report)
+
+
+def _do_run_tail(
+        results: BulkClassification.Results,
+        matrix: bool | None = None,
+        output: pathlib.Path | None = None,
+        report: bool | None = None
+) -> None:
+    assert isinstance(results, BulkClassification.Results)
     if output:
         if str(output) == '-':
             click.echo(results.to_json(indent=2))
         else:
             output.parent.mkdir(parents=True, exist_ok=True)
-            with open(output, 'wt', encoding='utf-8') as fp:
-                fp.write(results.to_json(indent=2))
-                fp.write('\n')
+            if output.suffix == '.csv':
+                results.to_ground_truth().write_csv(output)
+            elif output.suffix == '.svg':
+                gt = results.to_ground_truth()
+                if hasattr(gt, 'to_pydot'):
+                    gt.to_pydot().write_svg(output)  # pyright: ignore
+                else:
+                    click.echo(
+                        "don't know how to generate graph from results",
+                        err=True)
+            else:
+                with open(output, 'wt', encoding='utf-8') as fp:
+                    fp.write(results.to_json(indent=2))
+                    fp.write('\n')
     else:
         click.echo(results.dump())
-        if (isinstance(results, BulkClassification.Results)
-                and results.output and results.has_ground_truth):
+        if results.output and results.has_ground_truth:
             if report:
                 click.echo()
                 click.echo(results.classification_report(output_dict=False))
