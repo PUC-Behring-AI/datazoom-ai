@@ -294,6 +294,13 @@ opt_dry_run = click.option(
     show_default=True,
     help='Dry run.')
 
+opt_graph_type = click.option(
+    '--graph-type',
+    type=click.Choice(['simple', 'fancy']),
+    default='fancy',
+    show_default=True,
+    help='Type of graph to output')
+
 opt_ground_truth = click.option(
     '--ground-truth',
     '--gt',
@@ -488,6 +495,7 @@ def info(task: str | None) -> None:    # noqa: D103
 
 @task.command(help='Dump task results.')
 @arg_file1
+@opt_graph_type
 @opt_matrix
 @opt_output
 @opt_report
@@ -509,6 +517,7 @@ def results(                    # noqa: D103
 @opt_cache
 @opt_cache_dir
 @opt_dry_run
+@opt_graph_type
 @opt_ground_truth
 @opt_ground_truth_dump
 @opt_ground_truth_examples
@@ -537,6 +546,7 @@ def results(                    # noqa: D103
 def answer_match(               # noqa: D103
         file: Sequence[pathlib.Path],
         dry_run: bool,
+        graph_type: str,
         ground_truth_dump: bool,
         ground_truth_graph: pathlib.Path | None,
         limit: int | None,
@@ -581,6 +591,7 @@ def answer_match(               # noqa: D103
                 **kwargs) if question_match_test else None),
             **kwargs),
         dry_run=dry_run,
+        graph_type=graph_type,
         ground_truth_dump=ground_truth_dump,
         ground_truth_graph=ground_truth_graph,
         matrix=matrix,
@@ -613,6 +624,7 @@ def _make_question_match_task_constructor(
 @opt_cache
 @opt_cache_dir
 @opt_dry_run
+@opt_graph_type
 @opt_ground_truth
 @opt_ground_truth_dump
 @opt_ground_truth_examples
@@ -638,6 +650,7 @@ def _make_question_match_task_constructor(
 def question_match(        # noqa: D103
         file: Sequence[pathlib.Path],
         dry_run: bool,
+        graph_type: str,
         ground_truth_dump: bool,
         ground_truth_graph: pathlib.Path | None,
         limit: int | None,
@@ -673,6 +686,7 @@ def question_match(        # noqa: D103
                 **kwargs) if yes_no_test else None),
             **kwargs),
         dry_run=dry_run,
+        graph_type=graph_type,
         ground_truth_dump=ground_truth_dump,
         ground_truth_graph=ground_truth_graph,
         matrix=matrix,
@@ -907,6 +921,7 @@ def _do_parse(
 def _do_run(
         task: BulkClassification[T],
         dry_run: bool | None = None,
+        graph_type: str | None = None,
         ground_truth_dump: bool | None = None,
         ground_truth_graph: pathlib.Path | None = None,
         matrix: bool | None = None,
@@ -937,6 +952,7 @@ def _do_run(
         raise SystemExit(0)
     _do_run_tail(
         task.run(),             # type: ignore
+        graph_type=graph_type,
         matrix=matrix,
         output=output,
         report=report)
@@ -944,6 +960,7 @@ def _do_run(
 
 def _do_run_tail(
         results: BulkClassification.Results,
+        graph_type: str | None = None,
         matrix: bool | None = None,
         output: pathlib.Path | None = None,
         report: bool | None = None
@@ -958,7 +975,9 @@ def _do_run_tail(
                 results.to_ground_truth().write_csv(output)
             elif output.suffix == '.svg':
                 gt = results.to_ground_truth()
-                if hasattr(gt, 'to_pydot'):
+                if graph_type == 'simple' and hasattr(gt, 'to_graph'):
+                    gt.to_graph().to_pydot().write_svg(output)  # pyright: ignore
+                elif hasattr(gt, 'to_pydot'):
                     gt.to_pydot().write_svg(output)  # pyright: ignore
                 else:
                     click.echo(

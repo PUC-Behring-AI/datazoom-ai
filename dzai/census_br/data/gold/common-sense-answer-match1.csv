@@ -57,12 +57,12 @@ left,right,spec,comment
 1991.2.5(6),2010.2.08(7),<-,Outra forma [Sem canalização interna] | RIOS AÇUDES LAGOS E IGARAPÉS
 1991.2.5(6),2010.2.08(8),->,Outra forma [Sem canalização interna] | OUTRA
 
-1980.2.20(8),1991.2.18(0),=,Não tem | Não tem
-1980.2.20(1),1991.2.18(1),<-,Tem | 1 carro
-1980.2.20(1),1991.2.18(2),<-,Tem | 2 carros
-1980.2.20(1),1991.2.18(3),<-,Tem | 3 ou mais carros
+1980.2.20(8),1991.2.18(0),->,Não tem | Não tem [Particular]
+1980.2.20(1),1991.2.18(1),<-,Tem | 1 carro [Particular]
+1980.2.20(1),1991.2.18(2),<-,Tem | 2 carros [Particular]
+1980.2.20(1),1991.2.18(3),<-,Tem | 3 ou mais carros [Particular]
 
-1980.2.20(8),1991.2.19(0),=,Não tem | Não tem
+1980.2.20(8),1991.2.19(0),->,Não tem | Não tem [trabalho]
 1980.2.20(1),1991.2.19(1),<-,Tem | Próprio
 1980.2.20(1),1991.2.19(2),<-,Tem | Cedido
 
