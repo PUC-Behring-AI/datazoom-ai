@@ -878,7 +878,7 @@ def _make_input_ground_truth_examples(
                         for t in itertools.chain(
                                 *(s.split(';') for s in
                                   itertools.chain(filter_spec))):
-                            yield gt._csv_read_input(t.split(','))
+                            yield from gt._csv_read_input(t.split(','))
                     input = list(it())
                 elif sample_spec:
                     input = sorted(gt.sample(

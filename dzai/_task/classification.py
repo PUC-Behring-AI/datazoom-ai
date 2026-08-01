@@ -239,19 +239,19 @@ class Classification(
         _csv_header: Sequence[str] = ('input', 'label')
 
         @classmethod
-        def _csv_read_input(cls, t: Sequence[str]) -> T:
+        def _csv_read_input(cls, t: Sequence[str]) -> Iterator[T]:
             raise NotImplementedError
 
         @classmethod
-        def _csv_write_input(cls, input: T) -> Sequence[str]:
+        def _csv_write_input(cls, input: T) -> Iterator[Sequence[str]]:
             raise NotImplementedError
 
         @classmethod
-        def _csv_read_label(cls, t: Sequence[str]) -> Label:
+        def _csv_read_label(cls, t: Sequence[str]) -> Iterator[Label]:
             raise NotImplementedError
 
         @classmethod
-        def _csv_write_label(cls, label: Label) -> Sequence[str]:
+        def _csv_write_label(cls, label: Label) -> Iterator[Sequence[str]]:
             raise NotImplementedError
 
         @classmethod
@@ -264,8 +264,10 @@ class Classification(
                 path: pathlib.Path | str, *,
                 read: Callable[
                     [Sequence[str]], Iterator[tuple[T, Label]]] | None = None,
-                read_input: Callable[[Sequence[str]], T] | None = None,
-                read_label: Callable[[Sequence[str]], Label] | None = None,
+                read_input: Callable[
+                    [Sequence[str]], Iterator[T]] | None = None,
+                read_label: Callable[
+                    [Sequence[str]], Iterator[Label]] | None = None,
                 skip_header: bool | None = None,
                 **kwargs: Any
         ) -> Self:
@@ -298,19 +300,21 @@ class Classification(
         def _read_csv(
                 cls,
                 row: Sequence[str], *,
-                read_input: Callable[[Sequence[str]], T],
-                read_label: Callable[[Sequence[str]], Label]
+                read_input: Callable[[Sequence[str]], Iterator[T]],
+                read_label: Callable[[Sequence[str]], Iterator[Label]]
         ) -> Iterator[tuple[T, Label]]:
-            yield (read_input(row[cls._csv_input_slice]),
-                   read_label(row[cls._csv_label_slice]))
+            yield from zip(read_input(row[cls._csv_input_slice]),
+                           read_label(row[cls._csv_label_slice]))
 
         def write_csv(
                 self,
                 path: pathlib.Path | str,
                 write: Callable[
                     [tuple[T, Label]], Iterator[Sequence[str]]] | None = None,
-                write_input: Callable[[T], Sequence[str]] | None = None,
-                write_label: Callable[[Label], Sequence[str]] | None = None,
+                write_input: Callable[
+                    [T], Iterator[Sequence[str]]] | None = None,
+                write_label: Callable[
+                    [Label], Iterator[Sequence[str]]] | None = None,
                 header: bool | None = None,
                 **kwargs: Any
         ) -> None:
@@ -333,14 +337,16 @@ class Classification(
         def _write_csv(
                 cls,
                 item: tuple[T, Label], *,
-                write_input: Callable[[T], Sequence[str]],
-                write_label: Callable[[Label], Sequence[str]]
+                write_input: Callable[[T], Iterator[Sequence[str]]],
+                write_label: Callable[[Label], Iterator[Sequence[str]]]
         ) -> Iterator[Sequence[str]]:
             input, label = item
-            t: list[str] = []
-            t[cls._csv_input_slice] = list(cls._csv_write_input(input))
-            t[cls._csv_label_slice] = list(cls._csv_write_label(label))
-            yield t
+            for u, v in zip(cls._csv_write_input(input),
+                            cls._csv_write_label(label)):
+                t: list[str] = []
+                t[cls._csv_input_slice] = list(u)
+                t[cls._csv_label_slice] = list(v)
+                yield t
 
         def sample(
                 self,
@@ -681,17 +687,17 @@ class BooleanClassification(
         def _csv_read_label(
                 cls,
                 t: Sequence[str]
-        ) -> BooleanClassification.Label:
+        ) -> Iterator[BooleanClassification.Label]:
             assert t
-            return BooleanClassification.check_label(t[0])
+            yield BooleanClassification.check_label(t[0])
 
         @classmethod
         @override
         def _csv_write_label(
                 cls,
                 label: BooleanClassification.Label
-        ) -> Sequence[str]:
-            return (label,)
+        ) -> Iterator[Sequence[str]]:
+            yield (label,)
 
     #: The "yes" label.
     YES: ClassVar[Classification.Label] = Label('yes')

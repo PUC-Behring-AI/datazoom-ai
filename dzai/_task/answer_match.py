@@ -59,29 +59,32 @@ class AnswerMatch1(
 
         @classmethod
         @override
-        def _csv_write_input(cls, input: TInput) -> Sequence[str]:
+        def _csv_write_input(cls, input: TInput) -> Iterator[Sequence[str]]:
             left, right = input
-            return left.full_label, right.full_label
+            yield left.full_label, right.full_label
 
         @classmethod
         @override
         def _read_csv(
                 cls,
                 row: Sequence[str], *,
-                read_input: Callable[[Sequence[str]], TInput],
-                read_label: Callable[[Sequence[str]], AnswerMatch1.Label]
+                read_input: Callable[
+                    [Sequence[str]], Iterator[TInput]],
+                read_label: Callable[
+                    [Sequence[str]], Iterator[AnswerMatch1.Label]]
         ) -> Iterator[tuple[TInput, AnswerMatch1.Label]]:
-            left, right = read_input(row[cls._csv_input_slice])
-            (label,) = row[cls._csv_label_slice]
-            if label == '<-':
-                yield (right, left), AnswerMatch1.YES
-            elif label == '->':
-                yield (left, right), AnswerMatch1.YES
-            elif label == '=' or label == '<->':
-                yield (left, right), AnswerMatch1.YES
-                yield (right, left), AnswerMatch1.YES
-            else:
-                yield (left, right), read_label((label,))
+            for left, right in read_input(row[cls._csv_input_slice]):
+                (spec,) = row[cls._csv_label_slice]
+                if spec == '<-':
+                    yield (right, left), AnswerMatch1.YES
+                elif spec == '->':
+                    yield (left, right), AnswerMatch1.YES
+                elif spec == '=' or spec == '<->':
+                    yield (left, right), AnswerMatch1.YES
+                    yield (right, left), AnswerMatch1.YES
+                else:
+                    for label in read_label((spec,)):
+                        yield (left, right), label
 
         def __init__(
                 self,
@@ -350,10 +353,6 @@ class AnswerMatch1(
             'right_question': fmt(right.question),
             'right_answer': right.text,
             'label': label}
-
-    # @override
-    # def _parse_llm_output(self, text: str) -> BooleanClassification.Label:
-    #     return super()._parse_llm_output(text.strip('\'" \t\n'))
 
     @override
     def _make_results(self, **kwargs: Any) -> BooleanClassification.Results:

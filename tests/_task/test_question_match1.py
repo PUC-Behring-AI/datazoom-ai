@@ -51,7 +51,8 @@ class Test(unittest.TestCase):
         try:
             gt.write_csv(path)
             gt1 = gt.read_csv(
-                path, read_input=lambda t: frozenset(CensusBR().Qs(*t)))
+                path, read_input=lambda t: iter(
+                    (frozenset(CensusBR().Qs(*t)),)))
             self.assertEqual(gt, gt1)
         finally:
             os.remove(path)

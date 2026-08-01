@@ -45,8 +45,8 @@ class QuestionYesNo1(
 
         @classmethod
         @override
-        def _csv_write_input(cls, input: Question) -> Sequence[str]:
-            return (input.full_label,)
+        def _csv_write_input(cls, input: Question) -> Iterator[Sequence[str]]:
+            yield (input.full_label,)
 
     @dataclasses.dataclass(kw_only=True)
     class Results(BooleanClassification.Results):

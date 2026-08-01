@@ -163,14 +163,28 @@ class _CensusBR(Collection[TQuestion]):
                  'name': 'census-br:common-sense',
                  'path': _GOLD_DIR / 'common-sense-answer-match1.csv'}]):
 
+        _csv_read_input_wildcard: re.Pattern[str] = re.compile(
+            r'^([\w+\.]+)\(\*\)$')
+
         @classmethod
         @override
         def _csv_read_input(
                 cls,
                 t: Sequence[str]
-        ) -> tuple[Question.Answer, Question.Answer]:
-            left, right, *_ = _CensusBR.instance().As(*t)
-            return left, right
+        ) -> Iterator[tuple[Question.Answer, Question.Answer]]:
+            Q, As = _CensusBR.instance().Q, _CensusBR.instance().As
+            left, right, *_ = t
+            m = cls._csv_read_input_wildcard.match(left)
+            if m:
+                it_left = iter(Q(m.group(1)))
+            else:
+                it_left = As(left)
+            m = cls._csv_read_input_wildcard.match(right)
+            if m:
+                it_right = iter(Q(m.group(1)))
+            else:
+                it_right = As(right)
+            yield from itertools.product(it_left, it_right)
 
         @override
         def _patch(self, **kwargs: Any) -> Self:
@@ -196,9 +210,9 @@ class _CensusBR(Collection[TQuestion]):
         def _csv_read_input(
                 cls,
                 t: Sequence[str]
-        ) -> tuple[Question.Answer, Question.Answer]:
+        ) -> Iterator[tuple[Question.Answer, Question.Answer]]:
             left, right, *_ = _CensusBR.instance().Ws(*t)
-            return left, right
+            yield left, right
 
         @classmethod
         @override
@@ -228,15 +242,20 @@ class _CensusBR(Collection[TQuestion]):
 
         @classmethod
         @override
-        def _csv_read_input(cls, t: Sequence[str]) -> frozenset[Question]:
-            return frozenset(_CensusBR.instance().Qs(*t))
+        def _csv_read_input(
+                cls, t: Sequence[str]
+        ) -> Iterator[frozenset[Question]]:
+            yield frozenset(_CensusBR.instance().Qs(*t))
 
         @classmethod
         @override
-        def _csv_write_input(cls, input: frozenset[Question]) -> Sequence[str]:
+        def _csv_write_input(
+                cls,
+                input: frozenset[Question]
+        ) -> Iterator[Sequence[str]]:
             assert len(input) >= 2, input
             left, right, *_ = sorted(input)
-            return left.full_label, right.full_label
+            yield left.full_label, right.full_label
 
         @override
         def _patch(self, **kwargs: Any) -> Self:
@@ -259,8 +278,11 @@ class _CensusBR(Collection[TQuestion]):
 
         @classmethod
         @override
-        def _csv_read_input(cls, t: Sequence[str]) -> frozenset[Question]:
-            return frozenset(_CensusBR.instance().Vs(*t))
+        def _csv_read_input(
+                cls,
+                t: Sequence[str]
+        ) -> Iterator[frozenset[Question]]:
+            yield frozenset(_CensusBR.instance().Vs(*t))
 
         @classmethod
         @override
@@ -296,13 +318,16 @@ class _CensusBR(Collection[TQuestion]):
 
         @classmethod
         @override
-        def _csv_read_input(cls, t: Sequence[str]) -> Question:
-            return _CensusBR.instance().Q(t[0])
+        def _csv_read_input(cls, t: Sequence[str]) -> Iterator[Question]:
+            yield _CensusBR.instance().Q(t[0])
 
         @classmethod
         @override
-        def _csv_read_label(cls, t: Sequence[str]) -> QuestionTheme1.Label:
-            return QuestionTheme1.as_label(t[0])
+        def _csv_read_label(
+                cls,
+                t: Sequence[str]
+        ) -> Iterator[QuestionTheme1.Label]:
+            yield QuestionTheme1.as_label(t[0])
 
     class VariableTheme1GroundTruth(
             QuestionTheme1GroundTruth,
@@ -312,8 +337,8 @@ class _CensusBR(Collection[TQuestion]):
 
         @classmethod
         @override
-        def _csv_read_input(cls, t: Sequence[str]) -> Question:
-            return _CensusBR.instance().V(t[0])
+        def _csv_read_input(cls, t: Sequence[str]) -> Iterator[Question]:
+            yield _CensusBR.instance().V(t[0])
 
         @classmethod
         @override
@@ -340,8 +365,8 @@ class _CensusBR(Collection[TQuestion]):
 
         @classmethod
         @override
-        def _csv_read_input(cls, t: Sequence[str]) -> Question:
-            return _CensusBR.instance().Q(t[0])
+        def _csv_read_input(cls, t: Sequence[str]) -> Iterator[Question]:
+            yield _CensusBR.instance().Q(t[0])
 
         @override
         def _patch(self, **kwargs: Any) -> Self:
@@ -356,8 +381,8 @@ class _CensusBR(Collection[TQuestion]):
 
         @classmethod
         @override
-        def _csv_read_input(cls, t: Sequence[str]) -> Question:
-            return _CensusBR.instance().V(t[0])
+        def _csv_read_input(cls, t: Sequence[str]) -> Iterator[Question]:
+            yield _CensusBR.instance().V(t[0])
 
         @classmethod
         @override

@@ -56,9 +56,12 @@ class QuestionMatch1(
 
         @classmethod
         @override
-        def _csv_write_input(cls, input: frozenset[Question]) -> Sequence[str]:
+        def _csv_write_input(
+                cls,
+                input: frozenset[Question]
+        ) -> Iterator[Sequence[str]]:
             left, right, *_ = sorted(input)
-            return left.full_label, right.full_label
+            yield left.full_label, right.full_label
 
         def __init__(
                 self,
