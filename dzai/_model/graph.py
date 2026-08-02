@@ -167,7 +167,7 @@ class Graph(Object, Mapping[TObject, Set[TObject]]):
         import pydot
         g = pydot.Dot(
             graph_type='digraph',
-            ranksep='2.0',
+            ranksep=2.0,
             rankdir='LR')
         it = iter(
                 {x for x in self.nodes if hasattr(x, 'children')} |
@@ -186,7 +186,8 @@ class Graph(Object, Mapping[TObject, Set[TObject]]):
                  else f'{u.digest()}:_'),
                 (f'{v.parent.digest()}:{v.parent.index(v)}'  # pyright: ignore
                  if hasattr(v, 'parent') and v.parent        # pyright: ignore
-                 else f'{v.digest()}:_')))
+                 else f'{v.digest()}:_'),
+                arrowsize=.75))
         return g
 
     @classmethod

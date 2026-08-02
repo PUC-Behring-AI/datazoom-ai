@@ -171,7 +171,7 @@ class AnswerMatch1(
                 for u, v in r.edges:
                     cl = cluster_by_obj[tr[u][0]]
                     assert cl == cluster_by_obj[tr[v][0]]
-                    cl.add_edge(pydot.Edge(u, v))
+                    cl.add_edge(pydot.Edge(u, v, arrowsize=.75))
                 return dot
 
         @classmethod
