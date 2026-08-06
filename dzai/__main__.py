@@ -946,9 +946,16 @@ def _do_run(
                     click.echo()
                 else:
                     click.echo(fmt(input) + '\t' + label)
-        if ground_truth_graph and hasattr(task.ground_truth, 'to_pydot'):
-            task.ground_truth.to_pydot().write_svg(  # pyright: ignore
-                ground_truth_graph)
+        if ground_truth_graph:
+            gt = task.ground_truth
+            if graph_type == 'simple' and hasattr(gt, 'to_graph'):
+                gt.to_graph().to_pydot().write_svg(ground_truth_graph)  # pyright: ignore
+            elif hasattr(gt, 'to_pydot'):
+                gt.to_pydot().write_svg(ground_truth_graph)  # pyright: ignore
+            else:
+                click.echo(
+                    "don't know how to generate graph from ground-truth",
+                    err=True)
         raise SystemExit(0)
     _do_run_tail(
         task.run(),             # type: ignore

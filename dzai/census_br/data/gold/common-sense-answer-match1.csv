@@ -25,18 +25,17 @@ left,right,spec,comment
 1970.p27(5),1980.4.31(4),=,Menos de 15 horas | Menos de 15 horas
 1970.p27(6),1980.4.31(5),<-,15 a 39 horas | 15 a 29 horas
 1970.p27(6),1980.4.31(6),<-,15 a 39 horas | 30 a 39 horas
-1970.p27(7),1980.4.31(7),<-,40 a 49 horas | 40 a 48 horas
+1970.p27(7),1980.4.31(7),->,40 a 49 horas | 40 a 48 horas
 1970.p27(8),1980.4.31(0),<-,50 horas e mais | 49 horas e mais
 
 1970.p26(1),1980.4.36(1),->,Só ocupação habitual | Exercendo o trabalho dos Questos 26 a 29
 1970.p26(2),1980.4.36(2),->,Só outra ocupação | Exercendo outro trabalho
 1970.p26(3),1980.4.36(1),->,Ocupação habitual e Outra ocupação | Exercendo o trabalho dos Questos 26 a 29
 1970.p26(3),1980.4.36(2),->,Ocupação habitual e Outra ocupação | Exercendo outro trabalho
-1970.p26(4),1980.4.36(4),<-,Desempregado | Aposentado
 1970.p26(4),1980.4.36(5),<-,Desempregado | Não tinha trabalho nem estava procurando
 1970.p26(5),1980.4.36(3),->,Procurando trabalho pela 1ª vez | Procurando trabalho
 
-1970.p3(0),1980.4.2(2),=,Presente [Morador] | Presente [Morador] 
+1970.p3(0),1980.4.2(2),=,Presente [Morador] | Presente [Morador]
 1970.p3(1),1980.4.2(4),=,Ausente [Morador] | Ausente [Morador]
 1970.p3(2),1980.4.2(6),=,Não morador presente | Não morador presente
 
@@ -176,8 +175,8 @@ left,right,spec,comment
 2022.14.01.4(1),2010.6.43(1),=,SIM | SIM
 2022.14.01.4(2),2010.6.43(2),=,NÃO | NÃO
 
-2010.6.61(1),2022.15.02(1),=,SIM | SIM
-2010.6.61(2),2022.15.02(2),=,NÃO | NÃO
+2010.6.61(1),2022.15.02(1),->,SIM | SIM
+2010.6.61(2),2022.15.02(2),<-,NÃO | NÃO
 
 2010.6.52(1),2022.14.12(1),=,EM DINHEIRO, PRODUTOS OU MERCADORIAS | VALOR EM DINHEIRO, PRODUTOS OU MERCADORIAS
 2010.6.52(2),2022.14.12(2),=,SOMENTE EM BENEFÍCIOS (Moradia, alimentação, treinamento, etc.) | OUTRA FORMA (MORADIA, ALIMENTAÇÃO, TREINAMENTO, ETC.)
@@ -187,16 +186,16 @@ left,right,spec,comment
 2000.4.56(2),2010.6.56(2),=,NÃO | NÃO
 
 2022.14.13(1),2010.6.56(1),<-,SIM | SIM
-2022.14.13(2),2010.6.56(2),<-,NÃO | NÃO
+2022.14.13(2),2010.6.56(2),->,NÃO | NÃO
 
 2022.14.13(1),2010.6.57(1),<-,SIM | SIM
-2022.14.13(2),2010.6.57(2),<-,NÃO | NÃO
+2022.14.13(2),2010.6.57(2),->,NÃO | NÃO
 
 2022.14.13(1),2010.6.58(1),<-,SIM | SIM
-2022.14.13(2),2010.6.58(2),<-,NÃO | NÃO
+2022.14.13(2),2010.6.58(2),->,NÃO | NÃO
 
 2022.14.13(1),2010.6.59(1),<-,SIM | SIM
-2022.14.13(2),2010.6.59(2),<-,NÃO | NÃO
+2022.14.13(2),2010.6.59(2),->,NÃO | NÃO
 
 2000.4.64(1),2010.6.65(1),=,MASCULINO | MASCULINO
 2000.4.64(2),2010.6.65(2),=,FEMININO | FEMININO
@@ -236,10 +235,10 @@ left,right,spec,comment
 1991.2.3(5),2010.2.02(7),=,Palha | PALHA
 1991.2.3(6),2010.2.02(8),=,Outro | OUTRO MATERIAL
 
-1970.d7(1),1980.2.6(1),=,Com canalização interna [Rêde geral] | 
-1970.d7(2),1980.2.6(6),=,Com canalização externa [Rêde geral] | 
-1970.d7(3),1980.2.6(3),=,Com canalização interna [Poço ou nascente] | 
-1970.d7(4),1980.2.6(7),=,Sem canalização interna [Poço ou nascente] | 
+1970.d7(1),1980.2.6(1),=,Com canalização interna [Rêde geral] |
+1970.d7(2),1980.2.6(6),=,Com canalização externa [Rêde geral] |
+1970.d7(3),1980.2.6(3),=,Com canalização interna [Poço ou nascente] |
+1970.d7(4),1980.2.6(7),=,Sem canalização interna [Poço ou nascente] |
 1970.d7(5),1980.2.6(5),<-,Outra forma | Outra forma [Com canalização interna]
 1970.d7(5),1980.2.6(0),<-,Outra forma | Outra forma [Sem canalização interna]
 
@@ -247,6 +246,9 @@ left,right,spec,comment
 
 2000.2.07(1),1991.2.5(1),<-,REDE GERAL | Rede geral [Com canalização interna]
 2000.2.07(1),1991.2.5(4),<-,REDE GERAL | Rede geral [Sem canalização interna]
+
+2022.3.05(4),2000.2.07(2),<-,
+
 2000.2.07(2),1991.2.5(2),<-,POÇO OU NASCENTE (Na propriedade) | Poço ou nascente [Com canalização interna]
 2000.2.07(2),1991.2.5(5),<-,POÇO OU NASCENTE (Na propriedade) | Poço ou nascente [Sem canalização interna]
 2000.2.07(3),1991.2.5(3),<-,OUTRA | Outra forma [Com canalização interna]
@@ -501,6 +503,8 @@ left,right,spec,comment
 
 1991.2.25(0),2000.2.15(2),<-,Não tem | NÃO
 1991.2.25(1),2000.2.15(1),->,Tem | SIM
+2010.2.16(1),2000.2.15(1),->,
+2000.2.15(2),2010.2.16(2),->,
 
 1980.2.8(1),1991.2.7(1),=,Só do domicílio | Só do domicílio
 1980.2.8(3),1991.2.7(2),=,Comum a mais de um | Comum a mais de um
@@ -553,8 +557,8 @@ left,right,spec,comment
 1991.2.14(6),2010.2.10(6),=,Rio, lago ou mar [Jogado] | JOGADO EM RIO, LAGO OU MAR
 1991.2.14(7),2010.2.10(7),=,Outro | TEM OUTRO DESTINO
 
-1970.d9(1),1980.2.16(2),<-,Tem | Tem - Com medidor 
-1970.d9(1),1980.2.16(4),<-,Tem | Tem - Sem medidor 
+1970.d9(1),1980.2.16(2),<-,Tem | Tem - Com medidor
+1970.d9(1),1980.2.16(4),<-,Tem | Tem - Sem medidor
 1970.d9(2),1980.2.16(8),=,Não tem | Não tem
 
 1970.d9(1),2000.2.13(1),=,Tem | SIM
@@ -601,33 +605,22 @@ left,right,spec,comment
 1970.d13(1),1980.2.19(3),<-,Tem | A Cores e Preto e Branco
 1970.d13(1),1980.2.19(5),<-,Tem | Preto e Branco
 1970.d13(2),1980.2.19(8),=,Não tem | Não tem
-
-1970.d13(1),1991.2.23(1),<-,Tem | Tem
-1970.d13(2),1991.2.23(0),->,Não tem | Não tem
-
+1970.d13(2),1991.2.23(0),->,Não tem | Não tem Preto e Branco
 1970.d13(1),1991.2.24(1),<-,Tem | 1 aparelho
 1970.d13(1),1991.2.24(2),<-,Tem | 2 aparelhos
 1970.d13(1),1991.2.24(3),<-,Tem | 3 ou mais aparelhos
 1970.d13(2),1991.2.24(0),->,Não tem | Não tem
-
 1970.d13(1),2010.2.14(1),=,Tem | SIM
 1970.d13(2),2010.2.14(2),=,Não tem | NÃO
-
-1980.2.19(1),1991.2.23(0),->,A Cores | Não tem
-1980.2.19(3),1991.2.23(1),->,A Cores e Preto e branco | Tem
-1980.2.19(5),1991.2.23(1),=,Preto e Branco | Tem
-1980.2.19(8),1991.2.23(0),->,Não tem | Não tem
-
+1980.2.19(1),1991.2.23(0),->,A Cores | Não tem Preto e Branco
+1980.2.19(3),1991.2.23(1),->,A Cores e Preto e branco | Tem Preto e Branco
+1980.2.19(5),1991.2.23(1),->,Preto e Branco | Tem Preto e Branco
+1980.2.19(8),1991.2.23(0),->,Não tem | Não tem Preto e Branco
 1980.2.19(1),1991.2.24(1),<-,A Cores | 1 aparelho
 1980.2.19(1),1991.2.24(2),<-,A Cores | 2 aparelhos
 1980.2.19(1),1991.2.24(3),<-,A Cores | 3 ou mais aparelhos
-1980.2.19(5),1991.2.24(0),->,Preto e Branco | Não tem
-1980.2.19(8),1991.2.24(0),->,Não tem | Não tem
-
-1980.2.19(1),2010.2.14(1),->,A Cores | SIM
-1980.2.19(3),2010.2.14(1),->,A Cores e Preto e branco | SIM
-1980.2.19(5),2010.2.14(1),->,Preto e Branco | SIM
-1980.2.19(8),2010.2.14(2),=,Não tem | NÃO
+1980.2.19(5),1991.2.24(0),->,Preto e Branco | Não tem a cores
+1980.2.19(8),1991.2.24(0),->,Não tem | Não tem a cores
 
 1980.2.2(1),1991.2.2(1),<-,Casa | Isolada ou de condomínio [Casa]
 1980.2.2(1),1991.2.2(2),<-,Casa | Em conjunto residencial popular [Casa]
@@ -673,11 +666,11 @@ left,right,spec,comment
 2022.1.12(064),2010.1.09(64),=,PENITENCIÁRIA, CENTRO DE DETENÇÃO OU SIMILAR | PENITENCIÁRIA, PRESÍDIO OU CASA DE DETENÇÃO COM MORADOR
 2022.1.12(065),2010.1.09(65),=,OUTRO | OUTRO MORADOR
 
-1970.p15(1),1980.4.19(2),=,Sim | Sim 
+1970.p15(1),1980.4.19(2),=,Sim | Sim
 1970.p15(2),1980.4.19(4),<-,Não | Não - já soube
 1970.p15(2),1980.4.19(6),<-,Não | Não - nunca soube
 
-1970.p15(1),1991.3.23(1),=,Sim | Ssabe ler e escrever 
+1970.p15(1),1991.3.23(1),=,Sim | Ssabe ler e escrever
 1970.p15(2),1991.3.23(2),=,Não | Não sabe
 
 1980.4.19(2),1991.3.23(1),=,Sim | Sabe ler e escrever
@@ -1150,6 +1143,26 @@ left,right,spec,comment
 1991.3.14(2),2010.6.18(2),=,Sim mas já morou em outro | Sim mas morou em outro município ou país estrangeiro
 1991.3.14(3),2010.6.18(3),=,Não nasceu | Não
 
+1970.p4(1),1980.4.3(1),<-,Chefe | Chefe
+1970.p4(2),1980.4.2(2),<-,Conjuge
+1970.p4(3),1980.4.3(3),<-,Filho
+1970.p4(4),1980.4.3(4),<-,Pais ou Sogros
+1970.p4(5),1980.4.3(5),<-,Genro ou Nora ou Neto ou Outro
+1970.p4(6),1980.4.3(6),<-,Agregado
+1970.p4(7),1980.4.3(7),<-,Pensionista ou Hospede
+1970.p4(8),1980.4.3(8),<-,Empregado
+1970.p4(9),1980.4.3(0),<-,Individual
+
+1970.p4(1),1980.4.4(1),<-,Chefe | Chefe
+1970.p4(2),1980.4.4(2),<-,Conjuge
+1970.p4(3),1980.4.4(3),<-,Filho
+1970.p4(4),1980.4.4(4),<-,Pais ou Sogros
+1970.p4(5),1980.4.4(5),<-,Genro ou Nora ou Neto ou Outro
+1970.p4(6),1980.4.4(6),<-,Agregado
+1970.p4(7),1980.4.4(7),<-,Pensionista ou Hospede
+1970.p4(8),1980.4.4(8),<-,Empregado
+1970.p4(9),1980.4.4(0),<-,Individual
+
 1980.4.4(1),1991.3.3(1),=,Chefe | Chefe
 1980.4.4(2),1991.3.3(2),=,Cônjuge | Cônjuge
 1980.4.4(3),1991.3.3(3),<-,Filho [ou enteado] | Filho(a)
@@ -1188,6 +1201,17 @@ left,right,spec,comment
 1980.4.25(7),1991.3.58(7),=,Estudante | Estudante
 1980.4.25(8),1991.3.58(9),=,Afazeres domésticos | Afazeres domésticos
 1980.4.25(9),1991.3.58(0),=,Sem ocupação | Sem ocupação
+
+1980.4.29(3),1970.p25(4),->,Empregado [parceiro ou meeiro] | Parceiro ou Meeiro
+1980.4.29(4),1970.p25(4),->,Conta propria [parceiro ou meeiro] | Parceiro ou Meeiro
+1980.4.29(5),1970.p25(4),->,Empregador [parceiro ou meeiro] | Parceiro ou Meeiro
+
+1970.p25(1),1980.4.29(6),->,
+1970.p25(2),1980.4.29(6),->,
+
+1970.p25(3),1980.4.29(7),=,
+1970.p25(5),1980.4.29(8),=,
+1970.p25(6),1980.4.29(0),=,
 
 1980.4.29(1),1991.3.49(1),->,Volante com intermediário | Trabalhador agrícola volante
 1980.4.29(2),1991.3.49(1),->,Volante sem intermediário | Trabalhador agrícola volante
