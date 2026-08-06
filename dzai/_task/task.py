@@ -45,7 +45,7 @@ class Task(Generic[TInput, TOutput]):
         error: str | None
 
         @classmethod
-        def _of_kwargs(cls, /, **kwargs: Any) -> Self:
+        def _of_kwargs(cls, **kwargs: Any) -> Self:
             return cls(**kwargs)
 
         @classmethod
@@ -74,6 +74,11 @@ class Task(Generic[TInput, TOutput]):
             from .._model import Question
             return Question._hexdigest(arg, *args)
 
+        @property
+        def task_class(self) -> type[Task]:
+            """Task class associated with results."""
+            return Task.registry[self.task_name]
+
         def digest(self) -> str:
             """Computes digest identifier for results."""
             raise NotImplementedError  # pragma: nocover
@@ -90,7 +95,7 @@ class Task(Generic[TInput, TOutput]):
 
         def __init__(
                 self,
-                message: str, /,
+                message: str, *,
                 results: Task.Results[TOutput] | None = None
         ) -> None:
             super().__init__(message)
@@ -203,7 +208,7 @@ class Task(Generic[TInput, TOutput]):
         _logger.debug('ENDING %s', self.task_name)
         return results
 
-    def _make_results(self, /, **kwargs: Any) -> Results[TOutput]:
+    def _make_results(self, **kwargs: Any) -> Results[TOutput]:
         return self.Results(
             task_name=self.task_name,
             output=None,

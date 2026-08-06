@@ -7,7 +7,15 @@ import dataclasses
 import functools
 
 from .._model import Question
-from .._typing import Any, Callable, Iterable, Iterator, Self, override
+from .._typing import (
+    Any,
+    Callable,
+    Iterable,
+    Iterator,
+    Self,
+    Sequence,
+    override,
+)
 from .classification import BooleanClassification, BulkClassification
 
 
@@ -22,7 +30,7 @@ class QuestionYesNo1(
         @override
         def format(
                 cls,
-                input: Question, /,
+                input: Question, *,
                 verbose: bool | None = None,
                 **kwargs: Any
         ) -> str:
@@ -30,6 +38,15 @@ class QuestionYesNo1(
                 return input.to_text(**kwargs)
             else:
                 return input.full_label
+
+        _csv_input_slice = slice(0, 1)
+        _csv_label_slice = slice(1, 2)
+        _csv_header = ('input', 'label')
+
+        @classmethod
+        @override
+        def _csv_write_input(cls, input: Question) -> Iterator[Sequence[str]]:
+            yield (input.full_label,)
 
     @dataclasses.dataclass(kw_only=True)
     class Results(BooleanClassification.Results):
@@ -39,7 +56,7 @@ class QuestionYesNo1(
 
         @classmethod
         @override
-        def _of_kwargs(cls, /, **kwargs: Any) -> Self:
+        def _of_kwargs(cls, **kwargs: Any) -> Self:
             return super()._of_kwargs(
                 question=Question.of_dict(kwargs.pop('question')),
                 **kwargs)
@@ -55,6 +72,11 @@ class QuestionYesNo1(
             return self._hexdigest(
                 super().digest(),
                 self.question.to_json())
+
+        @override
+        def to_ground_truth(self) -> QuestionYesNo1.GroundTruth:
+            return self.task_class.GroundTruth(  # type: ignore
+                ((self.question, self.output),))
 
         @override
         def _dump(self) -> Iterator[str]:

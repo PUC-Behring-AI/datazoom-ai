@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import functools
+import itertools
 import logging
 import os
 import pathlib
@@ -134,8 +135,7 @@ opt_output = click.option(
     '-o', '--output',
     type=pathlib.Path,
     required=False,
-    metavar='FILE',
-    help='Write results to FILE.')
+    help='Write results to path.')
 
 opt_type = click.option(
     '-t', '--type',
@@ -204,12 +204,14 @@ class ExamplesSpecParamType(click.ParamType):
             value: Any,
             param: click.Parameter | None,
             ctx: click.Context | None
-    ) -> int | dict[str, int]:
+    ) -> int | list[int] | dict[str, int]:
         import json
         try:
             spec = json.loads(value)
             if isinstance(spec, dict):
                 return cast(dict[str, int], spec)
+            elif isinstance(spec, list):
+                return spec
             else:
                 return int(spec)
         except (TypeError, ValueError):
@@ -292,12 +294,12 @@ opt_dry_run = click.option(
     show_default=True,
     help='Dry run.')
 
-opt_examples = click.option(
-    '--examples',
-    type=ExamplesSpecParamType(),
-    metavar='SPEC',
-    required=False,
-    help='Examples specification.')
+opt_graph_type = click.option(
+    '--graph-type',
+    type=click.Choice(['simple', 'fancy']),
+    default='fancy',
+    show_default=True,
+    help='Type of graph to output')
 
 opt_ground_truth = click.option(
     '--ground-truth',
@@ -314,25 +316,44 @@ opt_ground_truth_dump = click.option(
     show_default=True,
     help='Dump ground-truth.')
 
+opt_ground_truth_examples = click.option(
+    '--ground-truth-examples',
+    '--gt-examples',
+    '--examples',
+    type=ExamplesSpecParamType(),
+    metavar='SPEC',
+    required=False,
+    help='Examples specification.')
+
+opt_ground_truth_filter = click.option(
+    '--ground-truth-filter',
+    '--gt-filter',
+    '--filter',
+    type=str,
+    multiple=True,
+    help='Filter specification.')
+
 opt_ground_truth_graph = click.option(
     '--ground-truth-graph',
     '--gt-graph',
     type=pathlib.Path,
     required=False,
-    help='Save ground-truth graph.')
+    help='Write ground-truth graph to path.')
 
-opt_ground_truth_input = click.option(
-    '--ground-truth-input',
-    '--gt-input',
+opt_ground_truth_sample = click.option(
+    '--ground-truth-sample',
+    '--gt-sample',
+    '--sample',
     type=ExamplesSpecParamType(),
     metavar='SPEC',
     required=False,
-    help='Ground-truth spec to be used as input.')
+    help='Input specification.')
 
 opt_language = click.option(
     '--language',
     type=click.Choice(['en', 'pt']),
     default='en',
+    show_default=True,
     help='Language.')
 
 opt_model = click.option(
@@ -340,7 +361,6 @@ opt_model = click.option(
     'provider_model',
     type=ModelParamType(),
     default=None,
-    show_default=True,
     help='LLM provider and model.')
 
 opt_matrix = click.option(
@@ -422,6 +442,7 @@ opt_theme_test = click.option(
     '--theme-test',
     type=ThemesParamType(),
     required=False,
+    show_default=True,
     help='Theme test.')
 
 opt_verbose = click.option(
@@ -474,24 +495,21 @@ def info(task: str | None) -> None:    # noqa: D103
 
 @task.command(help='Dump task results.')
 @arg_file1
+@opt_graph_type
 @opt_matrix
+@opt_output
 @opt_report
 def results(                    # noqa: D103
         file: pathlib.Path,
-        matrix: bool,
-        report: bool
+        **kwargs: Any
 ) -> None:
     results = Task.load_results_json_file(file)
-    click.echo(results.dump())
-    if (isinstance(results, BulkClassification.Results)
-            and results.has_ground_truth):
-        if report:
-            click.echo()
-            click.echo(results.classification_report(output_dict=False))
-        if matrix:
-            import matplotlib.pyplot as plt
-            results.confusion_matrix_display()
-            plt.show()
+    if isinstance(results, BulkClassification.Results):
+        _do_run_tail(results, **kwargs)
+    else:
+        click.echo(
+            f'unexpected results class: {type(results).__name__}',
+            err=True)
 
 
 @task.command(help='Runs answer match task.')
@@ -499,11 +517,13 @@ def results(                    # noqa: D103
 @opt_cache
 @opt_cache_dir
 @opt_dry_run
-@opt_examples
+@opt_graph_type
 @opt_ground_truth
 @opt_ground_truth_dump
+@opt_ground_truth_examples
 @opt_ground_truth_graph
-@opt_ground_truth_input
+@opt_ground_truth_filter
+@opt_ground_truth_sample
 @opt_language
 @opt_limit
 @opt_matrix
@@ -526,6 +546,7 @@ def results(                    # noqa: D103
 def answer_match(               # noqa: D103
         file: Sequence[pathlib.Path],
         dry_run: bool,
+        graph_type: str,
         ground_truth_dump: bool,
         ground_truth_graph: pathlib.Path | None,
         limit: int | None,
@@ -570,6 +591,7 @@ def answer_match(               # noqa: D103
                 **kwargs) if question_match_test else None),
             **kwargs),
         dry_run=dry_run,
+        graph_type=graph_type,
         ground_truth_dump=ground_truth_dump,
         ground_truth_graph=ground_truth_graph,
         matrix=matrix,
@@ -588,9 +610,12 @@ def _make_question_match_task_constructor(
          (),
          kwargs.pop('question_match_ground_truth'),
          kwargs.pop('question_match_examples'),
+         (),
          None,
          kwargs.get('seed', 0))
-    del kwargs['ground_truth_input']
+    del kwargs['ground_truth_filter']
+    del kwargs['ground_truth_examples']
+    del kwargs['ground_truth_sample']
     return functools.partial(QuestionMatch1, **kwargs)
 
 
@@ -599,11 +624,13 @@ def _make_question_match_task_constructor(
 @opt_cache
 @opt_cache_dir
 @opt_dry_run
-@opt_examples
+@opt_graph_type
 @opt_ground_truth
 @opt_ground_truth_dump
+@opt_ground_truth_examples
+@opt_ground_truth_filter
 @opt_ground_truth_graph
-@opt_ground_truth_input
+@opt_ground_truth_sample
 @opt_language
 @opt_limit
 @opt_matrix
@@ -623,6 +650,7 @@ def _make_question_match_task_constructor(
 def question_match(        # noqa: D103
         file: Sequence[pathlib.Path],
         dry_run: bool,
+        graph_type: str,
         ground_truth_dump: bool,
         ground_truth_graph: pathlib.Path | None,
         limit: int | None,
@@ -658,6 +686,7 @@ def question_match(        # noqa: D103
                 **kwargs) if yes_no_test else None),
             **kwargs),
         dry_run=dry_run,
+        graph_type=graph_type,
         ground_truth_dump=ground_truth_dump,
         ground_truth_graph=ground_truth_graph,
         matrix=matrix,
@@ -677,9 +706,12 @@ def _make_theme_task_constructor(
          (),
          kwargs.pop('theme_ground_truth'),
          kwargs.pop('theme_examples'),
+         (),
          None,
          kwargs.get('seed', 0))
-    del kwargs['ground_truth_input']
+    del kwargs['ground_truth_filter']
+    del kwargs['ground_truth_examples']
+    del kwargs['ground_truth_sample']
     return functools.partial(QuestionTheme1, themes=themes, **kwargs)
 
 
@@ -693,9 +725,12 @@ def _make_yes_no_task_constructor(
          (),
          kwargs.pop('yes_no_ground_truth'),
          kwargs.pop('yes_no_examples'),
+         (),
          None,
          kwargs.get('seed', 0))
-    del kwargs['ground_truth_input']
+    del kwargs['ground_truth_filter']
+    del kwargs['ground_truth_examples']
+    del kwargs['ground_truth_sample']
     return functools.partial(QuestionYesNo1, **kwargs)
 
 
@@ -704,10 +739,11 @@ def _make_yes_no_task_constructor(
 @opt_cache
 @opt_cache_dir
 @opt_dry_run
-@opt_examples
 @opt_ground_truth
 @opt_ground_truth_dump
-@opt_ground_truth_input
+@opt_ground_truth_examples
+@opt_ground_truth_filter
+@opt_ground_truth_sample
 @opt_language
 @opt_limit
 @opt_matrix
@@ -754,10 +790,11 @@ def question_theme(             # noqa: D103
 @opt_cache
 @opt_cache_dir
 @opt_dry_run
-@opt_examples
 @opt_ground_truth
 @opt_ground_truth_dump
-@opt_ground_truth_input
+@opt_ground_truth_examples
+@opt_ground_truth_filter
+@opt_ground_truth_sample
 @opt_language
 @opt_limit
 @opt_matrix
@@ -809,8 +846,9 @@ def _make_bulk_classification_task(
          cls.subtask_class,     # pyright: ignore
          input,
          kwargs.pop('ground_truth'),
-         kwargs.pop('examples'),
-         kwargs.pop('ground_truth_input'),
+         kwargs.pop('ground_truth_examples'),
+         kwargs.pop('ground_truth_filter'),
+         kwargs.pop('ground_truth_sample'),
          kwargs.get('seed', 0))
     limit = kwargs.pop('limit', None)
     if limit and limit > 0:
@@ -823,7 +861,8 @@ def _make_input_ground_truth_examples(
         input: Iterable[T],
         ground_truth: str | None,
         examples_spec: int | Mapping[str, int] | None,
-        input_spec: int | Mapping[str, int] | None,
+        filter_spec: Sequence[str],
+        sample_spec: int | Mapping[str, int] | None,
         seed: int | None
 ) -> tuple[list[T],
            Classification.GroundTruth[T] | None,
@@ -843,9 +882,17 @@ def _make_input_ground_truth_examples(
                     examples_spec,
                     rng=random.Random(seed),
                     exclude=input.__contains__)
-            if not input and input_spec:
-                input = sorted(gt.sample(
-                    input_spec, rng=random.Random(seed)))  # type: ignore
+            if not input:
+                if filter_spec:
+                    def it() -> Iterator[T]:
+                        for t in itertools.chain(
+                                *(s.split(';') for s in
+                                  itertools.chain(filter_spec))):
+                            yield from gt._csv_read_input(t.split(','))
+                    input = list(it())
+                elif sample_spec:
+                    input = sorted(gt.sample(
+                        sample_spec, rng=random.Random(seed)))  # type: ignore
     return input, gt, ex
 
 
@@ -857,10 +904,12 @@ def _do_parse(
     def read() -> Iterator[Question]:
         for path in paths:
             assert isinstance(path, pathlib.Path), type(path)
-            if path.is_dir():
-                yield from type_.of_markdown_dir(path)  # type: ignore
+            if type_ is Itemization:
+                yield from Question.of_markdown(path=path, exclusive=False)
             else:
-                yield from type_.of_markdown_file(path)  # type: ignore
+                assert isinstance(type_, type)
+                assert issubclass(type_, Question)
+                yield from type_.of_markdown(path=path, exclusive=True)
     it = read()
     for _ in range(max(0, limit or sys.maxsize)):
         try:
@@ -872,6 +921,7 @@ def _do_parse(
 def _do_run(
         task: BulkClassification[T],
         dry_run: bool | None = None,
+        graph_type: str | None = None,
         ground_truth_dump: bool | None = None,
         ground_truth_graph: pathlib.Path | None = None,
         matrix: bool | None = None,
@@ -883,7 +933,8 @@ def _do_run(
         fmt = task.subtask_class.GroundTruth.format
         for input in task.input:
             click.echo(fmt(input, verbose=verbose))
-            click.echo()
+            if verbose:
+                click.echo()
         raise SystemExit(0)
     if task.ground_truth and (ground_truth_dump or ground_truth_graph):
         if ground_truth_dump:
@@ -899,18 +950,46 @@ def _do_run(
             task.ground_truth.to_pydot().write_svg(  # pyright: ignore
                 ground_truth_graph)
         raise SystemExit(0)
-    results = task.run()
+    _do_run_tail(
+        task.run(),             # type: ignore
+        graph_type=graph_type,
+        matrix=matrix,
+        output=output,
+        report=report)
+
+
+def _do_run_tail(
+        results: BulkClassification.Results,
+        graph_type: str | None = None,
+        matrix: bool | None = None,
+        output: pathlib.Path | None = None,
+        report: bool | None = None
+) -> None:
+    assert isinstance(results, BulkClassification.Results)
     if output:
         if str(output) == '-':
             click.echo(results.to_json(indent=2))
         else:
-            with open(output, 'wt', encoding='utf-8') as fp:
-                fp.write(results.to_json(indent=2))
-                fp.write('\n')
+            output.parent.mkdir(parents=True, exist_ok=True)
+            if output.suffix == '.csv':
+                results.to_ground_truth().write_csv(output)
+            elif output.suffix == '.svg':
+                gt = results.to_ground_truth()
+                if graph_type == 'simple' and hasattr(gt, 'to_graph'):
+                    gt.to_graph().to_pydot().write_svg(output)  # pyright: ignore
+                elif hasattr(gt, 'to_pydot'):
+                    gt.to_pydot().write_svg(output)  # pyright: ignore
+                else:
+                    click.echo(
+                        "don't know how to generate graph from results",
+                        err=True)
+            else:
+                with open(output, 'wt', encoding='utf-8') as fp:
+                    fp.write(results.to_json(indent=2))
+                    fp.write('\n')
     else:
         click.echo(results.dump())
-        if (isinstance(results, BulkClassification.Results)
-                and results.output and results.has_ground_truth):
+        if results.output and results.has_ground_truth:
             if report:
                 click.echo()
                 click.echo(results.classification_report(output_dict=False))

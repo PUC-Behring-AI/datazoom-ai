@@ -5,7 +5,9 @@ from __future__ import annotations
 
 import abc
 import copy
+import csv
 import dataclasses
+import functools
 import itertools
 import logging
 import pathlib
@@ -41,6 +43,9 @@ Label = NewType('Label', str)
 
 #: Type of classification-label coercible values.
 TLabel: TypeAlias = Label | str
+
+#: Type of ground-truth sample specification.
+TSpec = int | Sequence[int] | Mapping[TLabel, int]
 
 _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
@@ -114,7 +119,7 @@ class Classification(
         @classmethod
         def format(
                 cls,
-                input: T, /,
+                input: T, *,
                 verbose: bool | None = None,
                 **kwargs: Any
         ) -> str:
@@ -125,8 +130,7 @@ class Classification(
         def load(
                 cls,
                 task: type[Classification],
-                name: str, /,
-                patch: bool | None = None,
+                name: str,
                 **kwargs: Any
         ) -> Self:
             """Loads ground-truth from registry."""
@@ -137,15 +141,18 @@ class Classification(
                 raise KeyError(f'no such ground-truth: {name}') from err
             else:
                 assert 'cls' in entry
-                return entry['cls']._load(
-                    entry,
-                    patch=flags['patch'] or patch,
-                    **kwargs)  # type: ignore
+                if 'path' in entry:
+                    gt = entry['cls'].read_csv(entry['path'])
+                else:
+                    gt = entry['cls']._load(entry)
+                if flags['patch']:
+                    gt = gt.patch(**kwargs)
+                return gt       # type: ignore
 
         @classmethod
         def _load_parse_name_flags(
                 cls,
-                name: str, /,
+                name: str, *,
                 _re: re.Pattern[str] = re.compile(
                     r'^(.*?)(?:\[(patch|)\])?$')
         ) -> tuple[str, dict[str, Any]]:
@@ -156,39 +163,28 @@ class Classification(
             return name, {'patch': bool(patch)}
 
         @classmethod
-        def _load(
-                cls,
-                entry: Entry,
-                patch: bool | None = None,
-                **kwargs: Any
-        ) -> Self:
-            assert 'path' in entry
-            path = entry['path']
-            delimiter = '\t' if path.suffix == '.tsv' else ','
-            gt = cls.of_csv_file(path, cls._parse, delimiter=delimiter)
-            return cls._patch(gt, entry=entry, **kwargs) if patch else gt
-
-        @classmethod
-        def _parse(cls, t: list[str]) -> Iterator[tuple[T, Label]]:
+        def _load(cls, entry: Entry) -> Self:
             raise NotImplementedError
-
-        @classmethod
-        def _patch(cls, gt: Any, **kwargs: Any) -> Self:
-            return cast(Self, gt)
 
         #: The underlying map.
         _map: dict[T, Label]
 
         def __init__(
-                self, entries: Iterable[tuple[T, TLabel]],
+                self, items: Iterable[tuple[T, TLabel]],
                 **kwargs: Any
         ) -> None:
             self._map = {
                 input: Classification.as_label(label)
-                for input, label in entries}
+                for input, label in items}
 
         def __contains__(self, k: Any) -> bool:
             return k in self._map
+
+        def __eq__(self, other: object) -> bool:
+            if not isinstance(other, type(self)):
+                return NotImplemented
+            else:
+                return self._map == other._map
 
         def __getitem__(self, k: T) -> Label:
             return self._map[k]
@@ -201,39 +197,6 @@ class Classification(
 
         def __str__(self) -> str:
             return str(self._map)
-
-        def extend(self, entries: Iterable[tuple[T, TLabel]]) -> Self:
-            """Extends ground-truth with entries."""
-            return type(self)(itertools.chain(self.items(), entries))
-
-        @classmethod
-        def of_csv_file(
-                cls,
-                path: pathlib.Path | str,
-                parse: Callable[
-                    [list[str]], Iterator[tuple[T, Label]]] | None = None,
-                skip_header: bool | None = None,
-                **kwargs: Any
-        ) -> Self:
-            """Reads ground-truth object from CSV file."""
-            parse = parse or cls._parse
-            skip_header = skip_header or True
-
-            def it() -> Iterator[tuple[T, Label]]:
-                import csv
-                with open(path, 'rt', encoding='utf-8', newline='') as fp:
-                    lines = csv.reader(fp, **kwargs)
-                    if skip_header:
-                        next(lines, None)
-                    for lineno, t in enumerate(lines, 2 if skip_header else 1):
-                        try:
-                            if t:
-                                yield from parse(t)
-                        except ValueError as err:
-                            _logger.warning(
-                                'parsing error at line %d of %s: %s',
-                                lineno, path, err)
-            return cls(it())
 
         def label_counts(self) -> dict[Label, int]:
             """Gets the total counts of distinct labels."""
@@ -248,9 +211,146 @@ class Classification(
             return {label: n / len(self)
                     for label, n in self.label_counts().items()}
 
+        def extend(
+                self,
+                items: Iterable[tuple[T, TLabel]], *,
+                overwrite: bool = False
+        ) -> Self:
+            """Extends ground-truth with items."""
+            for k, v in items:
+                if overwrite or k not in self._map:
+                    self._map[k] = Classification.as_label(v)
+            return self
+
+        def patch(self, **kwargs: Any) -> Self:
+            """Patches ground-truth items."""
+            return self._patch(**kwargs)
+
+        def _patch(self, **kwargs: Any) -> Self:
+            return self         # no-op
+
+        #: The slice corresponding to input in a CSV row.
+        _csv_input_slice: ClassVar[slice] = slice(-1)
+
+        #: The slice corresponding to label in a CSV row.
+        _csv_label_slice: ClassVar[slice] = slice(-1, None)
+
+        #: The CSV header.
+        _csv_header: Sequence[str] = ('input', 'label')
+
+        @classmethod
+        def _csv_read_input(cls, t: Sequence[str]) -> Iterator[T]:
+            raise NotImplementedError
+
+        @classmethod
+        def _csv_write_input(cls, input: T) -> Iterator[Sequence[str]]:
+            raise NotImplementedError
+
+        @classmethod
+        def _csv_read_label(cls, t: Sequence[str]) -> Iterator[Label]:
+            raise NotImplementedError
+
+        @classmethod
+        def _csv_write_label(cls, label: Label) -> Iterator[Sequence[str]]:
+            raise NotImplementedError
+
+        @classmethod
+        def _csv_write_header(cls) -> Sequence[str]:
+            return cls._csv_header
+
+        @classmethod
+        def read_csv(
+                cls,
+                path: pathlib.Path | str, *,
+                read: Callable[
+                    [Sequence[str]], Iterator[tuple[T, Label]]] | None = None,
+                read_input: Callable[
+                    [Sequence[str]], Iterator[T]] | None = None,
+                read_label: Callable[
+                    [Sequence[str]], Iterator[Label]] | None = None,
+                skip_header: bool | None = None,
+                **kwargs: Any
+        ) -> Self:
+            """Reads ground-truth object from CSV file."""
+            read = read or functools.partial(
+                cls._read_csv,
+                read_input=read_input or cls._csv_read_input,
+                read_label=read_label or cls._csv_read_label)
+            skip_header = skip_header if skip_header is not None else True
+
+            def it() -> Iterator[tuple[T, Label]]:
+                with open(path, 'rt', encoding='utf-8', newline='') as fp:
+                    rows = csv.reader(fp, **kwargs)
+                    if skip_header:
+                        next(rows, None)
+                    for lineno, row in enumerate(
+                            rows, 2 if skip_header else 1):
+                        try:
+                            if row and not (
+                                    isinstance(row[0], str)
+                                    and row[0][0] == '#'):
+                                yield from read(row)
+                        except (KeyError, ValueError) as err:
+                            _logger.warning(
+                                'parsing error at line %d of %s: %s',
+                                lineno, path, err)
+            return cls(it())
+
+        @classmethod
+        def _read_csv(
+                cls,
+                row: Sequence[str], *,
+                read_input: Callable[[Sequence[str]], Iterator[T]],
+                read_label: Callable[[Sequence[str]], Iterator[Label]]
+        ) -> Iterator[tuple[T, Label]]:
+            yield from zip(read_input(row[cls._csv_input_slice]),
+                           read_label(row[cls._csv_label_slice]))
+
+        def write_csv(
+                self,
+                path: pathlib.Path | str,
+                write: Callable[
+                    [tuple[T, Label]], Iterator[Sequence[str]]] | None = None,
+                write_input: Callable[
+                    [T], Iterator[Sequence[str]]] | None = None,
+                write_label: Callable[
+                    [Label], Iterator[Sequence[str]]] | None = None,
+                header: bool | None = None,
+                **kwargs: Any
+        ) -> None:
+            """Writes ground-truth to CSV file."""
+            write = write or functools.partial(
+                self._write_csv,
+                write_input=write_input or self._csv_write_input,
+                write_label=write_label or self._csv_write_label)
+            header = header if header is not None else True
+
+            def it() -> Iterator[Sequence[str]]:
+                if header:
+                    yield self._csv_write_header()
+                for item in self.items():
+                    yield from write(item)
+            with open(path, 'wt', encoding='utf-8') as fp:
+                csv.writer(fp, **kwargs).writerows(it())
+
+        @classmethod
+        def _write_csv(
+                cls,
+                item: tuple[T, Label], *,
+                write_input: Callable[[T], Iterator[Sequence[str]]],
+                write_label: Callable[[Label], Iterator[Sequence[str]]]
+        ) -> Iterator[Sequence[str]]:
+            input, label = item
+            for u, v in zip(cls._csv_write_input(input),
+                            cls._csv_write_label(label)):
+                t: list[str] = []
+                t[cls._csv_input_slice] = list(u)
+                t[cls._csv_label_slice] = list(v)
+                yield t
+
         def sample(
                 self,
-                spec: int | Mapping[TLabel, int] = 1,
+                spec: TSpec = 1,
                 exclude: Callable[[T], bool] | None = None,
                 rng: random.Random | None = None
         ) -> Classification.GroundTruth[T]:
@@ -258,12 +358,18 @@ class Classification(
             rng = cast(random.Random, rng or random)
 
             def it() -> Iterator[tuple[T, Label]]:
+                nonlocal spec
                 items = [x for x in self._map.items()
                          if not (exclude and exclude(x[0]))]
                 items.sort()
                 if isinstance(spec, int):
                     yield from rng.sample(items, spec)
                 else:
+                    if not isinstance(spec, dict):
+                        spec = dict(zip(
+                            sorted(set(self.values())),
+                            spec))  # type: ignore
+                    assert isinstance(spec, dict)
                     for label, size in spec.items():
                         population = [x for x in items if x[1] == label]
                         if len(population) < size:
@@ -276,7 +382,7 @@ class Classification(
 
         def disjoint_samples(
                 self,
-                specs: Iterable[int | Mapping[TLabel, int]] = (1,),
+                specs: Iterable[TSpec] = (1,),
                 rng: random.Random | None = None
         ) -> Sequence[Classification.GroundTruth[T]]:
             """Gets disjoint random samples of ground-truth pairs."""
@@ -344,6 +450,10 @@ class Classification(
                 self.model_dump,
                 self.language,
                 self.prompt)
+
+        def to_ground_truth(self) -> Classification.GroundTruth:
+            """Converts results to ground-truth pairs."""
+            raise NotImplementedError
 
         @property
         def _mmd(self) -> dict[str, dict[str, Any]]:
@@ -449,12 +559,11 @@ class Classification(
     @classmethod
     def load_ground_truth(
             cls,
-            name: str, /,
-            patch: bool | None = None,
+            name: str,
             **kwargs: Any
     ) -> GroundTruth[TInput]:
         """Loads registered ground-truth."""
-        return cls.GroundTruth.load(cls, name, patch=patch, **kwargs)
+        return cls.GroundTruth.load(cls, name, **kwargs)
 
     #: Examples.
     examples: Sequence[tuple[TInput, Label]]
@@ -539,7 +648,7 @@ class Classification(
         return cast(Label, text)
 
     @override
-    def _make_results(self, /, **kwargs: Any) -> Results:
+    def _make_results(self, **kwargs: Any) -> Results:
         return super()._make_results(  # type: ignore
             model_dump=self._llm.model_dump(exclude_unset=True),
             language=self.language,
@@ -574,6 +683,25 @@ class BooleanClassification(
         Classification[TInput],
         task_name='.boolean-classification'):
     """LLM-backed boolean (yes/no) classification."""
+
+    class GroundTruth(Classification.GroundTruth[T]):
+
+        @classmethod
+        @override
+        def _csv_read_label(
+                cls,
+                t: Sequence[str]
+        ) -> Iterator[BooleanClassification.Label]:
+            assert t
+            yield BooleanClassification.check_label(t[0])
+
+        @classmethod
+        @override
+        def _csv_write_label(
+                cls,
+                label: BooleanClassification.Label
+        ) -> Iterator[Sequence[str]]:
+            yield (label,)
 
     #: The "yes" label.
     YES: ClassVar[Classification.Label] = Label('yes')
@@ -643,18 +771,34 @@ class BulkClassification(
             assert issubclass(subtask_results_class, Classification.Results)
             cls.subtask_results_class = subtask_results_class
 
-        #: The classification labels.
+        #: Subtask name.
+        subtask_name: str
+
+        #: Classification labels.
         labels: tuple[Classification.Label, ...]
 
         #: Whether ground-truth is available.
         has_ground_truth: bool = False
 
+        @property
+        def subtask_class(self) -> type[Classification[TInput]]:
+            """Subtask class associated with results."""
+            return BulkClassification.registry[
+                self.subtask_name]  # type: ignore
+
+        def to_ground_truth(self) -> Classification.GroundTruth:
+            """Converts results to ground-truth pairs."""
+            assert self.output is not None
+            return self.subtask_class.GroundTruth(itertools.chain(*(
+                r.to_ground_truth().items() for r in self.output)))
+
         @classmethod
         @override
-        def _of_kwargs(cls, /, **kwargs: Any) -> Self:
+        def _of_kwargs(cls, **kwargs: Any) -> Self:
             return super()._of_kwargs(
                 output=[cls.subtask_results_class.of_dict(out)
                         for out in kwargs.pop('output')],
+                subtask_name=kwargs.pop('subtask_name'),
                 labels=tuple(kwargs.pop('labels')),
                 has_ground_truth=bool(kwargs.pop('has_ground_truth')),
                 **kwargs)
@@ -664,6 +808,7 @@ class BulkClassification(
             t = super().to_dict()
             if self.output is not None:
                 t['output'] = [out.to_dict() for out in self.output]
+            t['subtask_name'] = self.subtask_name
             t['labels'] = self.labels
             t['has_ground_truth'] = self.has_ground_truth
             return t
@@ -672,6 +817,7 @@ class BulkClassification(
         def digest(self) -> str:
             return self._hexdigest(
                 *(res.digest() for res in (self.output or ())),
+                self.subtask_name,
                 bool(self.has_ground_truth))
 
         @override
@@ -932,8 +1078,9 @@ class BulkClassification(
         return self.subtask_class(input, **kwargs)
 
     @override
-    def _make_results(self, /, **kwargs: Any) -> Results:
+    def _make_results(self, **kwargs: Any) -> Results:
         return super()._make_results(  # type: ignore
+            subtask_name=self.subtask_class.task_name,
             labels=self.subtask_class.labels,
             has_ground_truth=bool(self.ground_truth),
             **kwargs)

@@ -62,18 +62,18 @@ class Object:
         raise NotImplementedError  # pragma: nocover
 
     @classmethod
-    def of_json(cls, s: str, /, **kwargs: Any) -> Self:
+    def of_json(cls, s: str, **kwargs: Any) -> Self:
         """Converts JSON string to object."""
         return cls.of_dict(json.loads(s))
 
-    def to_json(self, /, **kwargs: Any) -> str:
+    def to_json(self, **kwargs: Any) -> str:
         """Converts object to JSON string."""
         return json.dumps(self.to_dict(), **kwargs)
 
-    def copy(self, /, **kwargs: Any) -> Self:
+    def copy(self, **kwargs: Any) -> Self:
         """Copies object replacing fields."""
         return dataclasses.replace(self, **kwargs)
 
-    def deepcopy(self, /, **kwargs: Any) -> Self:
+    def deepcopy(self, **kwargs: Any) -> Self:
         """Deep-copies object replacing fields."""
         return dataclasses.replace(copy.deepcopy(self), **kwargs)

@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import os
+import tempfile
 import unittest
 
 from dzai import QuestionTheme1
@@ -18,6 +20,14 @@ class Test(unittest.TestCase):
         self.assertEqual(gt[census.Q('1980.1.6')], 'domicílio')
         self.assertEqual(gt[census.Q('2000.4.28')], 'pessoa')
         self.assertEqual(gt[census.Q('2000.4.01')], 'pessoa')
+        gt = gt.sample({'domicílio': 3, 'pessoa': 3})
+        path = tempfile.mktemp()
+        try:
+            gt.write_csv(path)
+            gt1 = gt.read_csv(path)
+            self.assertEqual(gt._map, gt1._map)
+        finally:
+            os.remove(path)
 
 
 if __name__ == '__main__':

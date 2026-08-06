@@ -111,7 +111,7 @@ class Graph(Object, Mapping[TObject, Set[TObject]]):
     @override
     def __lt__(self, other: Any) -> bool:
         if not isinstance(other, type(self)):
-            return NotImplemented  # pragma: nocover
+            return NotImplemented  # pragma: no cover
         else:
             return self.edges < other.edges
 
@@ -167,7 +167,7 @@ class Graph(Object, Mapping[TObject, Set[TObject]]):
         import pydot
         g = pydot.Dot(
             graph_type='digraph',
-            ranksep='2.0',
+            ranksep=2.0,
             rankdir='LR')
         it = iter(
                 {x for x in self.nodes if hasattr(x, 'children')} |
@@ -186,7 +186,8 @@ class Graph(Object, Mapping[TObject, Set[TObject]]):
                  else f'{u.digest()}:_'),
                 (f'{v.parent.digest()}:{v.parent.index(v)}'  # pyright: ignore
                  if hasattr(v, 'parent') and v.parent        # pyright: ignore
-                 else f'{v.digest()}:_')))
+                 else f'{v.digest()}:_'),
+                arrowsize=.75))
         return g
 
     @classmethod
@@ -208,11 +209,15 @@ class Graph(Object, Mapping[TObject, Set[TObject]]):
 
     def write_svg(
             self,
-            path: pathlib.Path | str, /,
+            path: pathlib.Path | str,
             **kwargs: Any
     ) -> None:
         """Writes graph to SVG."""
         self.to_pydot(**kwargs).write_svg(path)
+
+    def reverse(self) -> Self:
+        """Computes the reverse of graph."""
+        return type(self).of_edges(((v, u) for u, v in self.edges), self.nodes)
 
     def transitive_closure(self) -> Self:
         """Computes the transitive closure of graph."""

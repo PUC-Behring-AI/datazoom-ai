@@ -13,7 +13,7 @@ import pathlib
 import re
 
 from .._model import Collection, Question, Variable
-from .._model.collection import TQuestion
+from .._model.collection import TCollection, TQuestion
 from .._task import (
     AnswerMatch1,
     QuestionMatch1,
@@ -24,9 +24,11 @@ from .._typing import (
     Any,
     Callable,
     Final,
+    Iterable,
     Iterator,
     Mapping,
     Self,
+    Sequence,
     override,
 )
 
@@ -161,41 +163,75 @@ class _CensusBR(Collection[TQuestion]):
                  'name': 'census-br:common-sense',
                  'path': _GOLD_DIR / 'common-sense-answer-match1.csv'}]):
 
-        @classmethod
-        @override
-        def _parse(
-                cls,
-                t: list[str]
-        ) -> Iterator[tuple[tuple[Question.Answer, Question.Answer],
-                            AnswerMatch1.Label]]:
-            As = _CensusBR.instance().As
-            try:
-                left_label, right_label, spec, *_ = t
-                left, right = As(left_label, right_label)
-                if spec == '<-':
-                    yield (right, left), AnswerMatch1.YES
-                elif spec == '->':
-                    yield (left, right), AnswerMatch1.YES
-                elif spec == '=':
-                    yield (left, right), AnswerMatch1.YES
-                    yield (right, left), AnswerMatch1.YES
-                else:
-                    raise ValueError(f'bad entailment specification: {spec}')
-            except KeyError as err:
-                raise ValueError(f'no such answer: {err}') from err
+        _csv_read_input_wildcard: re.Pattern[str] = re.compile(
+            r'^([\w+\.]+)\(\*\)$')
 
         @classmethod
         @override
-        def _patch(cls, gt: Self, **kwargs: Any) -> Self:
-            if kwargs.get('complement', True):
-                it = Collection.combined_answer_product(
-                    _CensusBR.instance().by_year.values(), include_swap=True)
-                return type(gt)(itertools.chain(
-                    (((a, b), AnswerMatch1.NO)
-                     for a, b in it if (a, b) not in gt),
-                    gt.items()))
+        def _csv_read_input(
+                cls,
+                t: Sequence[str]
+        ) -> Iterator[tuple[Question.Answer, Question.Answer]]:
+            Q, As = _CensusBR.instance().Q, _CensusBR.instance().As
+            left, right, *_ = t
+            m = cls._csv_read_input_wildcard.match(left)
+            if m:
+                it_left = iter(Q(m.group(1)))
             else:
-                return gt
+                it_left = As(left)
+            m = cls._csv_read_input_wildcard.match(right)
+            if m:
+                it_right = iter(Q(m.group(1)))
+            else:
+                it_right = As(right)
+            yield from itertools.product(it_left, it_right)
+
+        @override
+        def _patch(self, **kwargs: Any) -> Self:
+            it = Collection.combined_answer_product(
+                self._patch_questions_by_year(), include_swap=True)
+            return self.extend(((a, b), AnswerMatch1.NO) for a, b in it)
+
+        def _patch_questions_by_year(self) -> Iterable[TCollection]:
+            return (x.questions
+                    for x in _CensusBR.instance().by_year.values())
+
+    class ValueMatchGroundTruth(
+            AnswerMatch1GroundTruth,
+            register=[
+                {'task': AnswerMatch1,
+                 'name': 'census-br:common-sense-vars'},
+                {'task': AnswerMatch1,
+                 'name': 'census-br:datazoom-vars',
+                 'path': _GOLD_DIR / 'datazoom-value-match1.csv'}]):
+
+        @classmethod
+        @override
+        def _csv_read_input(
+                cls,
+                t: Sequence[str]
+        ) -> Iterator[tuple[Question.Answer, Question.Answer]]:
+            left, right, *_ = _CensusBR.instance().Ws(*t)
+            yield left, right
+
+        @classmethod
+        @override
+        def _load(cls, entry: AnswerMatch1.GroundTruth.Entry) -> Self:
+            gt = AnswerMatch1.load_ground_truth('census-br:common-sense')
+            g = _CensusBR.instance().resolve_maps_to().maps_to.reverse()
+
+            def it() -> Iterator[tuple[tuple[
+                    Variable.Value, Variable.Value], AnswerMatch1.Label]]:
+                for (left, right), label in gt.items():
+                    for u, v in itertools.product(
+                            g.get(left, ()), g.get(right, ())):
+                        yield (u, v), label
+            return cls(it())
+
+        @override
+        def _patch_questions_by_year(self) -> Iterable[TCollection]:
+            return (x.variables
+                    for x in _CensusBR.instance().by_year.values())
 
     class QuestionMatch1GroundTruth(
             QuestionMatch1.GroundTruth,
@@ -206,28 +242,67 @@ class _CensusBR(Collection[TQuestion]):
 
         @classmethod
         @override
-        def _parse(
-                cls,
-                t: list[str]
-        ) -> Iterator[tuple[frozenset[Question], QuestionMatch1.Label]]:
-            Q = _CensusBR.instance().Q
-            try:
-                yield (frozenset((Q(t[0]), Q(t[1]))),
-                       QuestionMatch1.check_label(t[2]))
-            except KeyError as err:
-                raise ValueError(f'no such question: {err}') from err
+        def _csv_read_input(
+                cls, t: Sequence[str]
+        ) -> Iterator[frozenset[Question]]:
+            yield frozenset(_CensusBR.instance().Qs(*t))
 
         @classmethod
         @override
-        def _patch(cls, gt: Self, **kwargs: Any) -> Self:
-            if kwargs.get('complement', True):
-                it = Collection.combined_product(
-                    _CensusBR.instance().by_year.values())
-                return type(gt)(itertools.chain(
-                    ((frozenset((a, b)), QuestionMatch1.NO)
-                     for a, b in it), gt.items()))
-            else:
-                return gt
+        def _csv_write_input(
+                cls,
+                input: frozenset[Question]
+        ) -> Iterator[Sequence[str]]:
+            assert len(input) >= 2, input
+            left, right, *_ = sorted(input)
+            yield left.full_label, right.full_label
+
+        @override
+        def _patch(self, **kwargs: Any) -> Self:
+            it = Collection.combined_product(self._patch_questions_by_year())
+            return self.extend(
+                (frozenset((a, b)), QuestionMatch1.NO) for a, b in it)
+
+        def _patch_questions_by_year(self) -> Iterable[TCollection]:
+            return (x.questions
+                    for x in _CensusBR.instance().by_year.values())
+
+    class VariableMatchGroundTruth(
+            QuestionMatch1GroundTruth,
+            register=[
+                {'task': QuestionMatch1,
+                 'name': 'census-br:common-sense-vars'},
+                {'task': QuestionMatch1,
+                 'name': 'census-br:datazoom-vars',
+                 'path': _GOLD_DIR / 'datazoom-variable-match1.csv'}]):
+
+        @classmethod
+        @override
+        def _csv_read_input(
+                cls,
+                t: Sequence[str]
+        ) -> Iterator[frozenset[Question]]:
+            yield frozenset(_CensusBR.instance().Vs(*t))
+
+        @classmethod
+        @override
+        def _load(cls, entry: QuestionMatch1.GroundTruth.Entry) -> Self:
+            gt = QuestionMatch1.load_ground_truth('census-br:common-sense')
+            g = _CensusBR.instance().resolve_maps_to().maps_to.reverse()
+
+            def it() -> Iterator[tuple[
+                    tuple[Variable, Variable], QuestionMatch1.Label]]:
+                for (left, right), label in gt.items():
+                    for l, r in itertools.product(left, right):
+                        for u, v in itertools.product(
+                                g.get(l, ()), g.get(r, ())):
+                            yield (u.parent, v.parent), label
+            return cls(it())
+
+        @override
+        def _patch_questions_by_year(self) -> Iterable[TCollection]:
+            return (x.variables
+                    for x in _CensusBR.instance().by_year.values())
 
     class QuestionTheme1GroundTruth(
             QuestionTheme1.GroundTruth,
@@ -243,14 +318,43 @@ class _CensusBR(Collection[TQuestion]):
 
         @classmethod
         @override
-        def _parse(
-                cls, t: list[str]
-        ) -> Iterator[tuple[Question, QuestionTheme1.Label]]:
-            try:
-                Q = _CensusBR.instance().Q
-                yield Q(t[0]), QuestionTheme1.as_label(t[1])
-            except KeyError as err:
-                raise ValueError(f'no such question: {err}') from err
+        def _csv_read_input(cls, t: Sequence[str]) -> Iterator[Question]:
+            yield _CensusBR.instance().Q(t[0])
+
+        @classmethod
+        @override
+        def _csv_read_label(
+                cls,
+                t: Sequence[str]
+        ) -> Iterator[QuestionTheme1.Label]:
+            yield QuestionTheme1.as_label(t[0])
+
+    class VariableTheme1GroundTruth(
+            QuestionTheme1GroundTruth,
+            register=[
+                {'task': QuestionTheme1,
+                 'name': 'census-br:common-sense-vars'}]):
+
+        @classmethod
+        @override
+        def _csv_read_input(cls, t: Sequence[str]) -> Iterator[Question]:
+            yield _CensusBR.instance().V(t[0])
+
+        @classmethod
+        @override
+        def _load(cls, entry: QuestionTheme1.GroundTruth.Entry) -> Self:
+            assert 'name' in entry, entry
+            assert entry['name'].endswith('-vars'), entry['name']
+            name = entry['name'][:-len('-vars')]
+            gt = QuestionTheme1.load_ground_truth(name)
+            g = _CensusBR.instance().resolve_maps_to().maps_to.reverse()
+
+            def it() -> Iterator[tuple[Variable, QuestionTheme1.Label]]:
+                for q, label in gt.items():
+                    for a in q:
+                        for v in g.get(a, ()):
+                            yield v.parent, label
+            return cls(it())
 
     class QuestionYesNo1GroundTruth(
             QuestionYesNo1.GroundTruth,
@@ -261,25 +365,42 @@ class _CensusBR(Collection[TQuestion]):
 
         @classmethod
         @override
-        def _parse(
-                cls,
-                t: list[str]
-        ) -> Iterator[tuple[Question, QuestionYesNo1.Label]]:
-            try:
-                Q = _CensusBR.instance().Q
-                yield Q(t[0]), QuestionYesNo1.check_label(t[1])
-            except KeyError as err:
-                raise ValueError(f'no such question: {err}') from err
+        def _csv_read_input(cls, t: Sequence[str]) -> Iterator[Question]:
+            yield _CensusBR.instance().Q(t[0])
+
+        @override
+        def _patch(self, **kwargs: Any) -> Self:
+            return self.extend(
+                (q, 'no') for q in _CensusBR.instance().questions)
+
+    class VariableYesNo1GroundTruth(
+            QuestionYesNo1GroundTruth,
+            register=[
+                {'task': QuestionYesNo1,
+                 'name': 'census-br:common-sense-vars'}]):
 
         @classmethod
         @override
-        def _patch(cls, gt: Self, **kwargs: Any) -> Self:
-            if kwargs.get('complement', True):
-                return type(gt)(itertools.chain(
-                    ((q, 'no') for q in _CensusBR.instance().questions),
-                    gt.items()))
-            else:
-                return gt
+        def _csv_read_input(cls, t: Sequence[str]) -> Iterator[Question]:
+            yield _CensusBR.instance().V(t[0])
+
+        @classmethod
+        @override
+        def _load(cls, entry: QuestionYesNo1.GroundTruth.Entry) -> Self:
+            gt = QuestionYesNo1.load_ground_truth('census-br:common-sense')
+            g = _CensusBR.instance().resolve_maps_to().maps_to.reverse()
+
+            def it() -> Iterator[tuple[Variable, QuestionYesNo1.Label]]:
+                for q, label in gt.items():
+                    for a in q:
+                        for v in g.get(a, ()):
+                            yield v.parent, label
+            return cls(it())
+
+        @override
+        def _patch(self, **kwargs: Any) -> Self:
+            return self.extend(
+                (q, 'no') for q in _CensusBR.instance().variables)
 
 
 #: Alias for the singleton constructor.

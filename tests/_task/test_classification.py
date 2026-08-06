@@ -10,7 +10,13 @@ from dzai._task.classification import BooleanClassification as C
 
 class Test(unittest.TestCase):
 
-    def test_sample(self) -> None:
+    def test_ground_truth(self) -> None:
+        gt = C.GroundTruth[int].check({1: 'yes', 2: 'no', 3: 'yes'})
+        self.assertEqual(
+            C.GroundTruth[int]({1: 'yes', 2: 'no', 3: 'yes'}.items()), gt)
+        self.assertNotEqual(gt, 0)
+
+    def test_ground_truth_sample(self) -> None:
         gt = C.GroundTruth[int].check({
             1: 'yes',
             2: 'no',
@@ -45,7 +51,7 @@ class Test(unittest.TestCase):
         self.assertEqual(num_yes, 2)
         self.assertEqual(num_no, 1)
 
-    def test_disjoint_samples(self) -> None:
+    def test_ground_truth_disjoint_samples(self) -> None:
         gt = C.GroundTruth[int].check({
             1: 'yes',
             2: 'no',
