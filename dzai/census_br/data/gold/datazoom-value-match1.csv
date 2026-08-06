@@ -670,68 +670,66 @@ left,right,label,comment
 1980.v221(3),1991.v0219(1),yes,tem para trabalho - Próprio
 1980.v221(3),1991.v0219(2),yes,tem para trabalho - Cedido
 1980.v221(3),1991.v0219(0),yes,tem para trabalho - Não tem
-1980.v513(1),1991.v0314(1),yes,sim - Sim e sempre morou neste
-1980.v513(1),1991.v0314(2),yes,"sim - Sim, mas já morou em outro"
-1980.v513(1),2000.v0417(1),yes,sim - Sim
-1980.v513(1),2010.v0618(1),yes,sim - Sim e sempre morou
-1980.v513(1),2010.v0618(2),yes,sim - Sim mas morou em outro município ou país estrangeiro
+1980.v513(1),1991.v0314(1),<-,sim - Sim e sempre morou neste
+1980.v513(1),1991.v0314(2),<-,"sim - Sim, mas já morou em outro"
+1980.v513(1),2000.v0417(1),=,sim - Sim
+1980.v513(1),2010.v0618(1),<-,sim - Sim e sempre morou
+1980.v513(1),2010.v0618(2),<-,sim - Sim mas morou em outro município ou país estrangeiro
 1991.v0314(1),2000.v0417(1),yes,Sim e sempre morou neste - Sim
-1991.v0314(1),2010.v0618(1),yes,Sim e sempre morou neste - Sim e sempre morou
-1991.v0314(1),2010.v0618(2),yes,Sim e sempre morou neste - Sim mas morou em outro município ou país estrangeiro
+1991.v0314(1),2010.v0618(1),=,Sim e sempre morou neste - Sim e sempre morou
+1991.v0314(1),2010.v0618(2),no,Sim e sempre morou neste - Sim mas morou em outro município ou país estrangeiro
 1991.v0314(2),2000.v0417(1),yes,"Sim, mas já morou em outro - Sim"
-1991.v0314(2),2010.v0618(1),yes,"Sim, mas já morou em outro - Sim e sempre morou"
-1991.v0314(2),2010.v0618(2),yes,"Sim, mas já morou em outro - Sim mas morou em outro município ou país estrangeiro"
-2000.v0417(1),2010.v0618(1),yes,Sim - Sim e sempre morou
-2000.v0417(1),2010.v0618(2),yes,Sim - Sim mas morou em outro município ou país estrangeiro
-1980.v513(8),1991.v0314(3),yes,não - Não nasceu
-1980.v513(8),2000.v0417(2),yes,não - Não
-1980.v513(8),2010.v0618(3),yes,não - Não
-1991.v0314(3),2000.v0417(2),yes,Não nasceu - Não
-1991.v0314(3),2010.v0618(3),yes,Não nasceu - Não
-2000.v0417(2),2010.v0618(3),yes,Não - Não
+1991.v0314(2),2010.v0618(1),no,"Sim, mas já morou em outro - Sim e sempre morou"
+1991.v0314(2),2010.v0618(2),=,"Sim, mas já morou em outro - Sim mas morou em outro município ou país estrangeiro"
+2000.v0417(1),2010.v0618(1),<-,Sim - Sim e sempre morou
+2000.v0417(1),2010.v0618(2),<-,Sim - Sim mas morou em outro município ou país estrangeiro
+1980.v513(8),1991.v0314(3),=,não - Não nasceu
+1980.v513(8),2000.v0417(2),=,não - Não
+1980.v513(8),2010.v0618(3),=,não - Não
+1991.v0314(3),2000.v0417(2),=,Não nasceu - Não
+1991.v0314(3),2010.v0618(3),=,Não nasceu - Não
+2000.v0417(2),2010.v0618(3),=,Não - Não
 1980.v534(2),1991.v0353(1),yes,federal - Sim
 1980.v534(4),1991.v0353(1),yes,estadual - Sim
 1980.v534(6),1991.v0353(1),yes,municipal - Sim
 1980.v534(8),1991.v0353(3),yes,não contribui - Não é
 1991.v0202(1),2000.v0202(1),yes,Casa isolada ou de condomínio - Casa
-1991.v0202(1),2000.v0202(2),yes,Casa isolada ou de condomínio - Apartamento
+1991.v0202(1),2000.v0202(2),no,Casa isolada ou de condomínio - Apartamento
 1991.v0202(2),2000.v0202(1),yes,Casa em conjunto residencial popular - Casa
-1991.v0202(2),2000.v0202(2),yes,Casa em conjunto residencial popular - Apartamento
-1991.v0202(4),2000.v0202(1),yes,Apartamento isolado ou de condomínio - Casa
+1991.v0202(2),2000.v0202(2),no,Casa em conjunto residencial popular - Apartamento
+1991.v0202(4),2000.v0202(1),no,Apartamento isolado ou de condomínio - Casa
 1991.v0202(4),2000.v0202(2),yes,Apartamento isolado ou de condomínio - Apartamento
-1991.v0202(5),2000.v0202(1),yes,Apartamento em conjunto residencial popular - Casa
+1991.v0202(5),2000.v0202(1),no,Apartamento em conjunto residencial popular - Casa
 1991.v0202(5),2000.v0202(2),yes,Apartamento em conjunto residencial popular - Apartamento
 1991.v0202(1),2000.v0202(1),yes,Casa isolada ou de condomínio - Casa
 1991.v0202(1),2010.v4002(11),yes,Casa isolada ou de condomínio - Casa
-1991.v0202(1),2010.v4002(12),yes,Casa isolada ou de condomínio - Casa de vila ou em condomínio
-1991.v0202(1),2010.v4002(15),yes,Casa isolada ou de condomínio - Oca ou maloca
+1991.v0202(1),2010.v4002(12),no,Casa isolada ou de condomínio - Casa de vila ou em condomínio
+1991.v0202(1),2010.v4002(15),no,Casa isolada ou de condomínio - Oca ou maloca
 1991.v0202(2),2000.v0202(1),yes,Casa em conjunto residencial popular - Casa
 1991.v0202(2),2010.v4002(11),yes,Casa em conjunto residencial popular - Casa
-1991.v0202(2),2010.v4002(12),yes,Casa em conjunto residencial popular - Casa de vila ou em condomínio
-1991.v0202(2),2010.v4002(15),yes,Casa em conjunto residencial popular - Oca ou maloca
+1991.v0202(2),2010.v4002(12),no,Casa em conjunto residencial popular - Casa de vila ou em condomínio
+1991.v0202(2),2010.v4002(15),no,Casa em conjunto residencial popular - Oca ou maloca
 1991.v0202(3),2000.v0202(1),yes,Casa em aglomerado subnormal - Casa
 1991.v0202(3),2010.v4002(11),yes,Casa em aglomerado subnormal - Casa
-1991.v0202(3),2010.v4002(12),yes,Casa em aglomerado subnormal - Casa de vila ou em condomínio
-1991.v0202(3),2010.v4002(15),yes,Casa em aglomerado subnormal - Oca ou maloca
-2000.v0202(1),2010.v4002(11),yes,Casa - Casa
-2000.v0202(1),2010.v4002(12),yes,Casa - Casa de vila ou em condomínio
-2000.v0202(1),2010.v4002(15),yes,Casa - Oca ou maloca
+1991.v0202(3),2010.v4002(12),no,Casa em aglomerado subnormal - Casa de vila ou em condomínio
+1991.v0202(3),2010.v4002(15),no,Casa em aglomerado subnormal - Oca ou maloca
+2000.v0202(1),2010.v4002(11),=,Casa - Casa
+2000.v0202(1),2010.v4002(12),<-,Casa - Casa de vila ou em condomínio
+2000.v0202(1),2010.v4002(15),no,Casa - Oca ou maloca
 1991.v0202(4),2000.v0202(2),yes,Apartamento isolado ou de condomínio - Apartamento
 1991.v0202(4),2010.v4002(13),yes,Apartamento isolado ou de condomínio - Apartamento
 1991.v0202(5),2000.v0202(2),yes,Apartamento em conjunto residencial popular - Apartamento
 1991.v0202(5),2010.v4002(13),yes,Apartamento em conjunto residencial popular - Apartamento
 1991.v0202(6),2000.v0202(2),yes,Apartamento em aglomerado subnormal - Apartamento
 1991.v0202(6),2010.v4002(13),yes,Apartamento em aglomerado subnormal - Apartamento
-2000.v0202(2),2010.v4002(13),yes,Apartamento - Apartamento
-1991.v0202(7),2000.v0202(3),yes,Cômodos - Cômodo
+2000.v0202(2),2010.v4002(13),=,Apartamento - Apartamento
+1991.v0202(7),2000.v0202(3),=,Cômodos - Cômodo
 1991.v0202(7),2010.v4002(14),yes,"Cômodos - Habitação em: casa de cômodos, cortiço ou cabeça de porco"
 2000.v0202(3),2010.v4002(14),yes,"Cômodo - Habitação em: casa de cômodos, cortiço ou cabeça de porco"
 1991.v0208(1),2000.v0206(1),yes,Próprio - A construção e o terreno - Próprio
 1991.v0208(2),2000.v0206(2),yes,Próprio - Só a construção - Cedido
 1991.v0208(2),2000.v0206(3),yes,Próprio - Só a construção - Outra condição
-1991.v0225(0),2000.v0215(2),yes,Não tem - Não
 1991.v0225(1),2000.v0215(1),yes,Tem - Sim
-1991.v0225(0),2000.v0215(1),yes,Não tem - Sim
 1991.v0302(01),2000.v0402(01),yes,Chefe - Pessoa responsável
 1991.v0302(01),2010.v0502(1),yes,Chefe - Pessoa responsável pelo domicílio
 2000.v0402(01),2010.v0502(1),yes,Pessoa responsável - Pessoa responsável pelo domicílio
@@ -793,17 +791,17 @@ left,right,label,comment
 1991.v0309(3),2000.v0408(3),yes,Amarela - Amarela
 1991.v0309(4),2000.v0408(4),yes,Parda - Parda
 1991.v0309(5),2000.v0408(5),yes,Indígena - Indígena
-1991.v0314(2),2000.v0415(2),yes,"Sim, mas já morou em outro - Não"
-1991.v0314(2),2010.v0618(2),yes,"Sim, mas já morou em outro - Sim mas morou em outro município ou país estrangeiro"
-1991.v0314(2),2010.v0618(3),yes,"Sim, mas já morou em outro - Não"
-1991.v0314(3),2000.v0415(2),yes,Não nasceu - Não
-1991.v0314(3),2010.v0618(2),yes,Não nasceu - Sim mas morou em outro município ou país estrangeiro
-1991.v0314(3),2010.v0618(3),yes,Não nasceu - Não
-2000.v0415(2),2010.v0618(2),yes,Não - Sim mas morou em outro município ou país estrangeiro
-2000.v0415(2),2010.v0618(3),yes,Não - Não
-1991.v0314(1),2000.v0415(1),yes,Sim e sempre morou neste - Sim
-1991.v0314(1),2010.v0618(1),yes,Sim e sempre morou neste - Sim e sempre morou
-2000.v0415(1),2010.v0618(1),yes,Sim - Sim e sempre morou
+1991.v0314(2),2000.v0415(2),->,"Sim, mas já morou em outro - Não"
+1991.v0314(2),2010.v0618(2),=,"Sim, mas já morou em outro - Sim mas morou em outro município ou país estrangeiro"
+1991.v0314(2),2010.v0618(3),no,"Sim, mas já morou em outro - Não"
+1991.v0314(3),2000.v0415(2),->,Não nasceu - Não
+1991.v0314(3),2010.v0618(2),no,Não nasceu - Sim mas morou em outro município ou país estrangeiro
+1991.v0314(3),2010.v0618(3),=,Não nasceu - Não
+2000.v0415(2),2010.v0618(2),<-,Não - Sim mas morou em outro município ou país estrangeiro
+2000.v0415(2),2010.v0618(3),<-,Não - Não
+1991.v0314(1),2000.v0415(1),=,Sim e sempre morou neste - Sim
+1991.v0314(1),2010.v0618(1),=,Sim e sempre morou neste - Sim e sempre morou
+2000.v0415(1),2010.v0618(1),=,Sim - Sim e sempre morou
 1991.v0214(1),2000.v0212(1),yes,Coletado diretamente - Coletado por serviço de limpeza
 1991.v0214(1),2010.v0210(1),yes,Coletado diretamente - Coletado diretamente por serviço de limpeza
 2000.v0212(1),2010.v0210(1),yes,Coletado por serviço de limpeza - Coletado diretamente por serviço de limpeza
