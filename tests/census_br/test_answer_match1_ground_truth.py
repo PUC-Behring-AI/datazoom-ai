@@ -16,7 +16,7 @@ class Test(unittest.TestCase):
     def test_common_sense(self) -> None:
         census = CensusBR()
         gt = AnswerMatch1.load_ground_truth('census-br:common-sense[patch]')
-        self.assertEqual(len(gt), 1918967)
+        self.assertEqual(len(gt), 1919033)
         A = census.A
         self.assertEqual(
             gt[(A('2010.2.14(2)'), A('1991.2.23(0)'))], 'yes')
