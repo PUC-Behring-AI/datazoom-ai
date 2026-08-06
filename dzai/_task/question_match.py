@@ -322,7 +322,7 @@ class QuestionMatch1(
         """Unpacks the first and second input questions."""
         assert self.input
         if len(self.input) >= 2:
-            left, right, *_ =sorted(self.input)
+            left, right, *_ = sorted(self.input)
             return left, right
         else:
             ###
