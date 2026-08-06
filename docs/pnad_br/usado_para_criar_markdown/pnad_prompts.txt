@@ -1,0 +1,636 @@
+PROMPTS DA SESSÃO — PNAD-BR Geração de Markdowns
+============================================================
+
+[01] A tarefa é criar arquivos markdown para as questões da PNAD tal qual fizemos para o censo. A diferença é que vamos usar os arquivos .doc que estão em docs/pnad_br/[ANO]/ 
+Em cada .doc há uma tabela com o numero da variável (VARI) e suas categorias (NOME) . as outras colunas podem ser ignoradas com exceção da CATEG, iremos criar markdowns apenas para as variaveis que não tiverem um numero em categ, pois essas são perguntas escritas a mão e não de multipla escolha
+
+Pegando o primeiro exemplo em PNAD-1976.doc
+
+VARI
+NOME
+DESDE
+TAM
+F
+CATEG
+V2
+REGIÃO GEOGRAFICA
+1- REGIÃO I – RJ
+2- REGIÃO II – SP
+3- REGIÃO III – PR, SC E RS
+4- REGIÃO IV – MG E ES
+5- REGIÃO V - MA, PI, CE, N, PR, AL, SE E BA
+6- REGIÃO VI – DF
+7- REGIÃO VII - RO, AC, AM, RR, PA, MT E GO
+1
+1
+N
+7
+
+
+No bloco NOME, o primeiro string é o nome da pergunta. deve aparecer no nome do arquivo e no inicio do markdown 
+
+Quando houver uma questão assim:
+ONDE FEZ CURSO PROFISSIONAL- MENOR DE 10 ANOS
+1- EMPRESA
+2- ESCOLAS TECNICA
+3- SENAI
+4- SENAC
+5– OUTRA
+6- NÃO FEZ
+9- SEM DECLARAÇÃO
+
+o espaço em branco deve ser entendido como branco
+
+Mas quando for
+
+A tarefa é criar arquivos markdown para as questões da PNAD tal qual fizemos para o censo. A diferença é que vamos usar os arquivos .doc que estão em docs/pnad_br/[ANO]/ 
+Em cada .doc há uma tabela com o numero da variável (VARI) e suas categorias (NOME) . as outras colunas podem ser ignoradas com exceção da CATEG, iremos criar markdowns apenas para as variaveis que não tiverem um numero em categ, pois essas são perguntas escritas a mão e não de multipla escolha
+
+Pegando o primeiro exemplo em PNAD-1976.doc
+
+VARI
+NOME
+DESDE
+TAM
+F
+CATEG
+V2
+REGIÃO GEOGRAFICA
+1- REGIÃO I – RJ
+2- REGIÃO II – SP
+3- REGIÃO III – PR, SC E RS
+4- REGIÃO IV – MG E ES
+5- REGIÃO V - MA, PI, CE, N, PR, AL, SE E BA
+6- REGIÃO VI – DF
+7- REGIÃO VII - RO, AC, AM, RR, PA, MT E GO
+1
+1
+N
+7
+
+Você pode criar os arquivos usando o dzai com algo parecido com isso
+
+from dzai import Variable
+var = Variable(label='1976.v1004',
+         text='SITUAÇÃO',
+         items=[Variable.Value(label='1',
+                      text='URBANA',
+                      comments=[]),
+                Variable.Value(label='2',
+                      text='RURAL',
+                      comments=[],
+                      metadata={})])
+with open('out.md', 'w') as fp:
+    fp.write(var.to_markdown())
+ 
+
+
+No bloco NOME, o primeiro string é o nome da pergunta. deve aparecer no nome do arquivo e no inicio do markdown 
+
+Quando houver uma questão assim:
+ONDE FEZ CURSO PROFISSIONAL (esse é o nome da pergunta)
+ - MENOR DE 10 ANOS
+1- EMPRESA
+2- ESCOLAS TECNICA
+3- SENAI
+4- SENAC
+5– OUTRA
+6- NÃO FEZ
+9- SEM DECLARAÇÃO
+
+o espaço em branco deve ser entendido como branco
+
+Mas quando for assim
+
+TIPO DE ENTREVISTA
+- UNIDADE OCUPADA
+1- REALIZADA
+2- AUSENTE TEMPORARIAMENTE
+3- RECUSA
+4- OUTROS MOTIVOS
+- UNIDADE VAGA
+5- EM CONDIÇÕES DE SER HABITADA
+6- EM RUINAS
+7- EM CONSTRUÇÃO
+8- FECHADA OU VERANEIO
+- INEXIXTENTE
+9- DEMOLIDA
+10- NÃO ENCONTRADA
+11- NÃO RESIDENCIAL
+12- FORA DO SETOR
+
+Sem espaço antes do - isso deve ser entendido como uma categoria e inserida  entre [] em cada opção abaixo até a proxima categoria
+exemplo:
+1- REALIZADA [UNIDADE OCUPADA]
+
+2- AUSENTE TEMPORARIAMENTE [UNIDADE OCUPADA]
+
+3- RECUSA [UNIDADE OCUPADA]
+etc
+
+NAO ESCREVA CODIGO AINDA vamos conversar bastante antes de definir um script que gere todos esses markdowns
+
+[02] 1. seria melhor converter para docx? converti o de 1976, vê se funcionou
+2. a variável deve ser como está no documento
+3. essas questões não tem número só variável, portanto pode ser só variavel-nome.md
+4. exatamente
+5. Meu chefe respondeu assim: Eu acho que se vc não passar label na chamada Variable() ele vai criar uma variável sem label. Se isso não funcionar,  passar a string vazia "" como label deve funcionar. Teste e veja o que acontece
+6. NÃO! é o contrário!! O número é o numero de categorias. Se não tiver nada, não é categórica e você deve pular
+7. Exatamente
+
+Ainda não crie o script. Apenas teste se funcionaria
+
+[03] como assim gera gera # Variable . TEXTO de um exemplo
+
+[04] acho que ele se confundiu porque eu perguntei sobre o que fazer nas alternativas em branco
+label parece ser o numero da questao
+
+[05] [Request interrupted by user for tool use]
+
+[06] pera entendi olhando o código que ele me deu
+
+from dzai import Variable
+var = Variable(label='1976.v1004',
+         text='SITUAÇÃO',
+         items=[Variable.Value(label='1',
+                      text='URBANA',
+                      comments=[]),
+                Variable.Value(label='2',
+                      text='RURAL',
+                      comments=[],
+                      metadata={})])
+with open('out.md', 'w') as fp:
+    fp.write(var.to_markdown())
+ 
+
+se usa variable dentro de items em variable? veja oq acontece se passar esse label vazio com o texto do em branco
+
+[07] isso () mesmo, o Variable.of_markdown entende esse "()" e gera um item com label "" nesse caso
+
+funciona assim, está ótimo
+
+consegue gerar o script para rodar o ano de 1976?
+
+[08] consegue procurar na web esse arquivo de variaveis auxiliares?
+
+[09] Perfeito. Baixa de cada ano e extrai a pasta em seu respectivo lugar
+
+[10] são quantos arquivos txt no total?
+
+[11] Perfeito, agora inclua as variáveis auxiliares nos arquivos .md de 1976
+Nota que tem uma variável que diz (ver ARQUIVOS auxiliares) e não variáveis. Dá match em todas as 42 perguntas que faltam alternativas
+
+[12] Pode fazer pros outros anos então
+
+[13] converti todos para docx, pode rodar para os anos faltantes
+
+[14] Outra pessoa da equipe vai revisar. Resuma tudo que ela precisa saber
+
+[15] eu vou subir os markdowns já gerados, só preciso que ele revise, o que é importante saber? a variavel de UF pra 1977 é importante
+
+[16] Faça um commit separado para cada ano "Add PNAD {ano}  data" sem coautoria
+
+[17] @"D:\laura\Downloads\dicionario_compatibilizado_pnad.xlsx" @"D:\laura\Downloads\compatibilizacao.pdf"
+Mas pra 1981, é importante fazer o md do dicionário compatibilizado, que já tá em excel
+meu colega disse isso, não sei se ele está certo, talvez tenhamos que manter a variável que nem a do ibge
+
+leia esses dois arquivos e me diga oq teria que mudar dos arquivos de 81
+
+[18] Base directory for this skill: C:\Users\laura\AppData\Roaming\Claude\local-agent-mode-sessions\skills-plugin\aac4fdb3-bcd6-4798-b92e-f2b2c52c01cb\cd42722b-2efb-45b2-938c-187a1f7c26b9\skills\xlsx
+
+# Requirements for Outputs
+
+## All Excel files
+
+### Professional Font
+- Use a consistent, professional font (e.g., Arial, Times New Roman) for all deliverables unless otherwise instructed by the user
+
+### Zero Formula Errors
+- Every Excel model MUST be delivered with ZERO formula errors (#REF!, #DIV/0!, #VALUE!, #N/A, #NAME?)
+
+### Preserve Existing Templates (when updating templates)
+- Study and EXACTLY match existing format, style, and conventions when modifying files
+- Never impose standardized formatting on files with established patterns
+- Existing template conventions ALWAYS override these guidelines
+
+## Financial models
+
+### Color Coding Standards
+Unless otherwise stated by the user or existing template
+
+#### Industry-Standard Color Conventions
+- **Blue text (RGB: 0,0,255)**: Hardcoded inputs, and numbers users will change for scenarios
+- **Black text (RGB: 0,0,0)**: ALL formulas and calculations
+- **Green text (RGB: 0,128,0)**: Links pulling from other worksheets within same workbook
+- **Red text (RGB: 255,0,0)**: External links to other files
+- **Yellow background (RGB: 255,255,0)**: Key assumptions needing attention or cells that need to be updated
+
+### Number Formatting Standards
+
+#### Required Format Rules
+- **Years**: Format as text strings (e.g., "2024" not "2,024")
+- **Currency**: Use $#,##0 format; ALWAYS specify units in headers ("Revenue ($mm)")
+- **Zeros**: Use number formatting to make all zeros "-", including percentages (e.g., "$#,##0;($#,##0);-")
+- **Percentages**: Default to 0.0% format (one decimal)
+- **Multiples**: Format as 0.0x for valuation multiples (EV/EBITDA, P/E)
+- **Negative numbers**: Use parentheses (123) not minus -123
+
+### Formula Construction Rules
+
+#### Assumptions Placement
+- Place ALL assumptions (growth rates, margins, multiples, etc.) in separate assumption cells
+- Use cell references instead of hardcoded values in formulas
+- Example: Use =B5*(1+$B) instead of =B5*1.05
+
+#### Formula Error Prevention
+- Verify all cell references are correct
+- Check for off-by-one errors in ranges
+- Ensure consistent formulas across all projection periods
+- Test with edge cases (zero values, negative numbers)
+- Verify no unintended circular references
+
+#### Documentation Requirements for Hardcodes
+- Comment or in cells beside (if end of table). Format: "Source: [System/Document], [Date], [Specific Reference], [URL if applicable]"
+- Examples:
+  - "Source: Company 10-K, FY2024, Page 45, Revenue Note, [SEC EDGAR URL]"
+  - "Source: Company 10-Q, Q2 2025, Exhibit 99.1, [SEC EDGAR URL]"
+  - "Source: Bloomberg Terminal, 8/15/2025, AAPL US Equity"
+  - "Source: FactSet, 8/20/2025, Consensus Estimates Screen"
+
+# XLSX creation, editing, and analysis
+
+## Overview
+
+A user may ask you to create, edit, or analyze the contents of an .xlsx file. You have different tools and workflows available for different tasks.
+
+## Important Requirements
+
+**LibreOffice Required for Formula Recalculation**: You can assume LibreOffice is installed for recalculating formula values using the `scripts/recalc.py` script. The script automatically configures LibreOffice on first run, including in sandboxed environments where Unix sockets are restricted (handled by `scripts/office/soffice.py`)
+
+## Reading and analyzing data
+
+### Quick text dump
+```bash
+# Tab-separated rows under `## Sheet:` headers
+extract-text file.xlsx | head -100
+# .xlsm: same zip structure, override the extension
+extract-text --format xlsx file.xlsm | head -100
+```
+
+### Data analysis with pandas
+For data analysis, visualization, and basic operations, use **pandas** which provides powerful data manipulation capabilities:
+
+```python
+import pandas as pd
+
+# Read Excel
+df = pd.read_excel('file.xlsx')  # Default: first sheet
+all_sheets = pd.read_excel('file.xlsx', sheet_name=None)  # All sheets as dict
+
+# Analyze
+df.head()      # Preview data
+df.info()      # Column info
+df.describe()  # Statistics
+
+# Write Excel
+df.to_excel('output.xlsx', index=False)
+```
+
+## Excel File Workflows
+
+## CRITICAL: Use Formulas, Not Hardcoded Values
+
+**Always use Excel formulas instead of calculating values in Python and hardcoding them.** This ensures the spreadsheet remains dynamic and updateable.
+
+### ❌ WRONG - Hardcoding Calculated Values
+```python
+# Bad: Calculating in Python and hardcoding result
+total = df['Sales'].sum()
+sheet['B10'] = total  # Hardcodes 5000
+
+# Bad: Computing growth rate in Python
+growth = (df.iloc[-1]['Revenue'] - df.iloc[0]['Revenue']) / df.iloc[0]['Revenue']
+sheet['C5'] = growth  # Hardcodes 0.15
+
+# Bad: Python calculation for average
+avg = sum(values) / len(values)
+sheet['D20'] = avg  # Hardcodes 42.5
+```
+
+### ✅ CORRECT - Using Excel Formulas
+```python
+# Good: Let Excel calculate the sum
+sheet['B10'] = '=SUM(B2:B9)'
+
+# Good: Growth rate as Excel formula
+sheet['C5'] = '=(C4-C2)/C2'
+
+# Good: Average using Excel function
+sheet['D20'] = '=AVERAGE(D2:D19)'
+```
+
+This applies to ALL calculations - totals, percentages, ratios, differences, etc. The spreadsheet should be able to recalculate when source data changes.
+
+## Common Workflow
+1. **Choose tool**: pandas for data, openpyxl for formulas/formatting
+2. **Create/Load**: Create new workbook or load existing file
+3. **Modify**: Add/edit data, formulas, and formatting
+4. **Save**: Write to file
+5. **Recalculate formulas (MANDATORY IF USING FORMULAS)**: Use the scripts/recalc.py script
+   ```bash
+   python scripts/recalc.py output.xlsx
+   ```
+6. **Verify and fix any errors**: 
+   - The script returns JSON with error details
+   - If `status` is `errors_found`, check `error_summary` for specific error types and locations
+   - Fix the identified errors and recalculate again
+   - Common errors to fix:
+     - `#REF!`: Invalid cell references
+     - `#DIV/0!`: Division by zero
+     - `#VALUE!`: Wrong data type in formula
+     - `#NAME?`: Unrecognized formula name
+
+### Creating new Excel files
+
+```python
+# Using openpyxl for formulas and formatting
+from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill, Alignment
+
+wb = Workbook()
+sheet = wb.active
+
+# Add data
+sheet['A1'] = 'Hello'
+sheet['B1'] = 'World'
+sheet.append(['Row', 'of', 'data'])
+
+# Add formula
+sheet['B2'] = '=SUM(A1:A10)'
+
+# Formatting
+sheet['A1'].font = Font(bold=True, color='FF0000')
+sheet['A1'].fill = PatternFill('solid', start_color='FFFF00')
+sheet['A1'].alignment = Alignment(horizontal='center')
+
+# Column width
+sheet.column_dimensions['A'].width = 20
+
+wb.save('output.xlsx')
+```
+
+### Editing existing Excel files
+
+```python
+# Using openpyxl to preserve formulas and formatting
+from openpyxl import load_workbook
+
+# Load existing file
+wb = load_workbook('existing.xlsx')
+sheet = wb.active  # or wb['SheetName'] for specific sheet
+
+# Working with multiple sheets
+for sheet_name in wb.sheetnames:
+    sheet = wb[sheet_name]
+    print(f"Sheet: {sheet_name}")
+
+# Modify cells
+sheet['A1'] = 'New Value'
+sheet.insert_rows(2)  # Insert row at position 2
+sheet.delete_cols(3)  # Delete column 3
+
+# Add new sheet
+new_sheet = wb.create_sheet('NewSheet')
+new_sheet['A1'] = 'Data'
+
+wb.save('modified.xlsx')
+```
+
+## Recalculating formulas
+
+Excel files created or modified by openpyxl contain formulas as strings but not calculated values. Use the provided `scripts/recalc.py` script to recalculate formulas:
+
+```bash
+python scripts/recalc.py <excel_file> [timeout_seconds]
+```
+
+Example:
+```bash
+python scripts/recalc.py output.xlsx 30
+```
+
+The script:
+- Automatically sets up LibreOffice macro on first run
+- Recalculates all formulas in all sheets
+- Scans ALL cells for Excel errors (#REF!, #DIV/0!, etc.)
+- Returns JSON with detailed error locations and counts
+- Works on both Linux and macOS
+
+## Formula Verification Checklist
+
+Quick checks to ensure formulas work correctly:
+
+### Essential Verification
+- [ ] **Test 2-3 sample references**: Verify they pull correct values before building full model
+- [ ] **Column mapping**: Confirm Excel columns match (e.g., column 64 = BL, not BK)
+- [ ] **Row offset**: Remember Excel rows are 1-indexed (DataFrame row 5 = Excel row 6)
+
+### Common Pitfalls
+- [ ] **NaN handling**: Check for null values with `pd.notna()`
+- [ ] **Far-right columns**: FY data often in columns 50+ 
+- [ ] **Multiple matches**: Search all occurrences, not just first
+- [ ] **Division by zero**: Check denominators before using `/` in formulas (#DIV/0!)
+- [ ] **Wrong references**: Verify all cell references point to intended cells (#REF!)
+- [ ] **Cross-sheet references**: Use correct format (Sheet1!A1) for linking sheets
+
+### Formula Testing Strategy
+- [ ] **Start small**: Test formulas on 2-3 cells before applying broadly
+- [ ] **Verify dependencies**: Check all cells referenced in formulas exist
+- [ ] **Test edge cases**: Include zero, negative, and very large values
+
+### Interpreting scripts/recalc.py Output
+The script returns JSON with error details:
+```json
+{
+  "status": "success",           // or "errors_found"
+  "total_errors": 0,              // Total error count
+  "total_formulas": 42,           // Number of formulas in file
+  "error_summary": {              // Only present if errors found
+    "#REF!": {
+      "count": 2,
+      "locations": ["Sheet1!B5", "Sheet1!C10"]
+    }
+  }
+}
+```
+
+## Best Practices
+
+### Library Selection
+- **pandas**: Best for data analysis, bulk operations, and simple data export
+- **openpyxl**: Best for complex formatting, formulas, and Excel-specific features
+
+### Working with openpyxl
+- Cell indices are 1-based (row=1, column=1 refers to cell A1)
+- Use `data_only=True` to read calculated values: `load_workbook('file.xlsx', data_only=True)`
+- **Warning**: If opened with `data_only=True` and saved, formulas are replaced with values and permanently lost
+- For large files: Use `read_only=True` for reading or `write_only=True` for writing
+- Formulas are preserved but not evaluated - use scripts/recalc.py to update values
+
+### Working with pandas
+- Specify data types to avoid inference issues: `pd.read_excel('file.xlsx', dtype={'id': str})`
+- For large files, read specific columns: `pd.read_excel('file.xlsx', usecols=['A', 'C', 'E'])`
+- Handle dates properly: `pd.read_excel('file.xlsx', parse_dates=['date_column'])`
+
+## Code Style Guidelines
+**IMPORTANT**: When generating Python code for Excel operations:
+- Write minimal, concise Python code without unnecessary comments
+- Avoid verbose variable names and redundant operations
+- Avoid unnecessary print statements
+
+**For Excel files themselves**:
+- Add comments to cells with complex formulas or important assumptions
+- Document data sources for hardcoded values
+- Include notes for key calculations and model sections
+
+[19] Preciso criar markdowns nessa mesma estrutura mas de outros anos. Parece que os documentos estão diferentes dos anteriores. Acabei de mergear na main os documentos novos. Puxe eles para a nossa branch e avalie os documentos. Deve ser necessário criar um script diferente. Me informe oq encontrar
+
+[20] consegue converter pra mim e rodar tudo?
+
+[21] fui tentar salvar eu mesma mas os arquivos são protegidos. varios anos tem pdf e doc, veja se são compativeis e se puder usar o pdf, melhor
+
+[22] pode desfazer os commits novos, eu só vou commitar depois de revisar
+
+[23] perfeito, pode passar pros problemas de pdf e de xlsx. não commite nada. quando acabar, desligue o computador
+
+[24] Continue from where you left off.
+
+[25] alguns arquivos md estão sem suas variáveis, possivelmente por que precisa dos arquivos auxiliares, confira
+
+[26] explica o que foi feito em cada bloco de anos e quais eram as particularidades de cada bloco. se estiver tudo pronto, dê commits por seção de anos com descrição no commit do que foi feito para parsear tudo. mas faça isso sem coautoria e PERGUNTE se o commit message está bom antes
+
+[27] eu não quero subir os scripts, só data
+
+[28] oq é reno, heuristica de capitalização
+
+[29] pode commitar
+
+[30] tem varios arquivos com o mesmo nome tipo regime previdencia. do que se trata?
+tem algumas particularidades pra eu passar pro revisor?
+
+[31] Pode explicar de forma mais simples, o revisor não é tão técnico. deixe bem claro
+divida numa tabela: bloco, arquivos usados, como foi extraído, particularidades
+
+[32] mas se tratando especificamente dos arquivos, tem alguns que ele poderia revisar? algum ano mais problemático?
+
+[33] sorteamos arquivos para cada um analisar
+
+1982/v307-numero-da-familia.md
+1982/v6203-tipo-de-livro.md
+1983/v3702-tipo-de-beneficio.md
+1984/v2313-gravidez-em-set82-ago84.md
+1986/v589-faixa-pensao.md
+1987/v212-condicao-de-ocupacao.md
+1987/v607-classes-rend-familiar.md
+1988/v2201-agua-c-rede-geral.md
+1989/v2403-qtos-trabalhos-tinha.md
+1992/v9537-codigo-5-de-rendimento-mensal-em-beneficios-no-trabalho-unico-ou-principal-da-semana.md
+1995/v1101-teve-algum-filho-nascido-vivo-ate-30-09-95.md
+1999/v9025-vendeu-alguma-parte-da-producao-principal-desse-trabalho-no-periodo-de-26-09-98-a-25-09-99.md
+2001/v4703-anos-de-estudo.md
+2007/v9073-posicao-na-ocupacao-no-trabalho-anterior-do-periodo-de-captacao-de-358-dias.md
+2008/v22005-principal-motivo-para-nao-ter-utilizado-a-internet-nos-ultimos-tres-meses.md
+2009/v9039-numero-de-dias-por-mes-que-habitualmente-prestava-servico-domestico-remunerado.md
+2009/v9057-tempo-de-percurso-diario-de-ida-da-residencia-para-o-local-de-trabalho.md
+2011/v0224-tem-filtro-dagua.md
+2012/v4719-rendimento-mensal-de-todos-os-trabalhos-para-pessoas-de-10-anos-ou-mais-de-idade.md
+
+leia cada um e diga se tem algo a destacar
+
+[34] como foi gerada a 1986 v589? ela puxa as categorias de outra variavel né? a 588
+nesse caso parece estar certo
+a de 2009 realmente está errado e dessa forma também a questao anterior 9038
+também está errada 2012 e com isso as questçoes 4718, 4719, 4720, 4721 e 4722 tem todos o mesmo erro
+
+[35] Primeiro cria um resumo dos erros encontrados par adicionar a issue e inclua esse detalhe que há muitas questões a apagar com o mesmo erro
+
+[36] escreve de novo, só dos arquivos que te mandei e com o nome do arquivo em cada problema
+
+[37] quantos arquivos tem pra cada ano
+
+[38] vários arquivos de 1998 e 1999 estão errados porque o documento (que é o mesmo para os dois anos) teve erro de parsing. analise esses dois anos, identifique o tamanho do errado e dê o diagnóstico. também analise se outros anos tem erro parecido. NÃO MUDE NADA AINDA
+
+[39] haviam identificado erro na variável v1324-24, que você não listou
+que inclusive esse -24 não deveria estar aí, o parsing pega o número da célula e adiciona no número da variável
+procure os arquivos com esse erro (pode inclusive procurar os que tem um - seguido de número. provavelmente é o mesmo erro
+
+[40] corrija os erros de cada tipo em dois commits separados. sem coautoria. peça aprovação antes de commitar. depois tem que resolver o problema do arquivo de 2006 que também notei que essa pergunta exclui a primeira opção de resposta (2) Sim, precisa avaliar se não tem mais questões excluindo opções
+
+[41] sim. sem coautoria
+
+[42] Pode
+
+[43] procure mais erros no dataset inteiro
+
+[44] ainda tem markdowns sem nome da variável em 1998. procure o erro e identifique parecidos
+
+[45] sim. faça com message mais curto no commit, pode ser bem objetivo
+
+[46] em português
+
+[47] vai
+
+[48] não precisa de alteração puramente cosmética nesses arquivos que você mencionou
+procure outros erros graves no dataset nessa faixa de anos que usam pdf em tabela, já que se mostraram mais problemáticos
+
+[49] perfeito, corrija e procure erros parecidos
+
+[50] em V5062 era p´ro 6 ser parte da ultima categoria "sem declaração no quesito 6)
+
+[51] @"D:\laura\Documents\GitHub\datazoom-ai\docs\pnad_br\compatibilizacoes\compatibilizacao.pdf" @"D:\laura\Documents\GitHub\datazoom-ai\docs\pnad_br\compatibilizacoes\dicionario_compatibilizado.xlsx"
+V1321 realmente está errado no pdf, mas como podemos confirmar que 3 é não?
+olhe a compatibilização do data zoom e veja se tem alguma informação
+
+[52] reverter, vou falar com a equipe. descubra se mais algum arquivo em todo o dataset tem quesito repetido
+
+[53] SIM
+em 1999 V9120-9123 faltou () não aplicável
+
+[54] em 2007 corrigimos a V2555 que tinha variáveis da questão seguinte. eis que não existe a questão seguinte 2556, crie
+
+[55] pode ir
+
+[56] manda transcrito esses 3 arquivos aí pra eu ver
+
+[57] o que tem nos v503/v520 de ocupação (1982–1989)
+
+[58] exclua as ocupações repetidas em ambas as variaveis para os anos afetados
+
+[59] pode commitar e agora olhe no ultimo commit um colega criou um script para limpar variaveis com labels duplicados. use-o para encontrar mais erros
+
+[60] aprovo
+
+[61] quando roda o script commitado pelo glima só dá esses dois erros?
+
+[62] procure mais erros no dataset
+
+[63] quero ver que arquivos são esses antes. de quais anos são?
+
+[64] deleta mas não commite ainda
+
+[65] as questões de código do curso técnico tem 001 a 623 = Ver "Relação de códigos dos cursos técnicos de nível médio" em ANEXO de Notas Metodológicas
+consegue descobrir onde está essa nota metodológica? estou olhando na planilha de pess 2007, mas pode haver essa mesma variável nos outros anos e talvez outros códigos que precisam de arquivos auxiliares
+
+[66] sim, procure
+não tem nenhum ano que precisaria disso também?
+
+[67] salvei arquivos novos com esses links, veja se corresponde ao que falta para nós
+
+[68] sim, mas tenha certeza que o arquivo corresponde ao ano em questão. pode ser que os códigos tenham mudado ao longo dos anos. se houver incerteza, avise
+
+[69] pode criar um basico
+
+[70] Como salvo essa conversa completa
+
+[71] Quero um arquivo resumo por favor
+Preciso que você seja bem detalhista sobre como geramos os markdowns da PNAD, os problemas encontrados e o que optamos por não fazer
