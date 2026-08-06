@@ -498,22 +498,22 @@ left,right,label,comment
 1991.v0323(2),2000.v0428(2),yes,Não sabe - Não sabe
 1991.v0323(2),2010.v0627(2),yes,Não sabe - Não
 2000.v0428(2),2010.v0627(2),yes,Não sabe - Não
-1970.v036(1),2000.v0429(1),yes,"NÃO - Sim, rede particular"
-1970.v036(1),2000.v0429(2),yes,"NÃO - Sim, rede pública"
-1970.v036(1),2010.v0628(1),yes,"NÃO - Sim, pública"
-1970.v036(1),2010.v0628(2),yes,"NÃO - Sim, particular"
-2000.v0429(1),2010.v0628(1),yes,"Sim, rede particular - Sim, pública"
-2000.v0429(1),2010.v0628(2),yes,"Sim, rede particular - Sim, particular"
-2000.v0429(2),2010.v0628(1),yes,"Sim, rede pública - Sim, pública"
-2000.v0429(2),2010.v0628(2),yes,"Sim, rede pública - Sim, particular"
-1970.v036(2),2000.v0429(3),yes,"SEM DECLARAÇÃO - Não, já freqüentou"
-1970.v036(2),2000.v0429(4),yes,SEM DECLARAÇÃO - Nunca freqüentou
-1970.v036(2),2010.v0628(3),yes,"SEM DECLARAÇÃO - Não, já frequentou"
-1970.v036(2),2010.v0628(4),yes,"SEM DECLARAÇÃO - Não, nunca frequentou"
-2000.v0429(3),2010.v0628(3),yes,"Não, já freqüentou - Não, já frequentou"
-2000.v0429(3),2010.v0628(4),yes,"Não, já freqüentou - Não, nunca frequentou"
-2000.v0429(4),2010.v0628(3),yes,"Nunca freqüentou - Não, já frequentou"
-2000.v0429(4),2010.v0628(4),yes,"Nunca freqüentou - Não, nunca frequentou"
+1970.v036(1),2000.v0429(3),<-,"NÃO - Não, já frequentou"
+1970.v036(1),2000.v0429(4),<-,"NÃO - Não, nunca frequentou"
+1970.v036(1),2010.v0628(3),<-,"NÃO - Não, já frequentou"
+1970.v036(1),2010.v0628(4),<-,"NÃO - Não, nunca frequentou"
+2000.v0429(1),2010.v0628(1),no,"Sim, rede particular - Sim, pública"
+2000.v0429(1),2010.v0628(2),=,"Sim, rede particular - Sim, particular"
+2000.v0429(2),2010.v0628(1),=,"Sim, rede pública - Sim, pública"
+2000.v0429(2),2010.v0628(2),no,"Sim, rede pública - Sim, particular"
+1970.v036(2),2000.v0429(3),no,"SEM DECLARAÇÃO - Não, já freqüentou"
+1970.v036(2),2000.v0429(4),no,SEM DECLARAÇÃO - Nunca freqüentou
+1970.v036(2),2010.v0628(3),no,"SEM DECLARAÇÃO - Não, já frequentou"
+1970.v036(2),2010.v0628(4),no,"SEM DECLARAÇÃO - Não, nunca frequentou"
+2000.v0429(3),2010.v0628(3),=,"Não, já freqüentou - Não, já frequentou"
+2000.v0429(3),2010.v0628(4),no,"Não, já freqüentou - Não, nunca frequentou"
+2000.v0429(4),2010.v0628(3),no,"Nunca freqüentou - Não, já frequentou"
+2000.v0429(4),2010.v0628(4),=,"Nunca freqüentou - Não, nunca frequentou"
 1970.v040(1),1980.v526(1),yes,CASAMENTO NO CIVIL - casamento civil e religioso
 1970.v040(2),1980.v526(2),yes,CASAMENTO SÓ NO CIVIL - casamento só no civil
 1970.v040(3),1980.v526(3),yes,CASAMENTO SÓ NO RELIGIOSO - casamento só no religioso
