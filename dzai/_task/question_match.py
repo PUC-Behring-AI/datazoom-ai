@@ -320,7 +320,18 @@ class QuestionMatch1(
 
     def unpack(self) -> tuple[Question, Question]:
         """Unpacks the first and second input questions."""
-        return tuple(sorted(self.input))  # type: ignore
+        assert self.input
+        if len(self.input) >= 2:
+            left, right, *_ =sorted(self.input)
+            return left, right
+        else:
+            ###
+            # FIXME: This should not be possible!
+            ###
+            left = next(iter(self.input))
+            _logger.warning(
+                'left and right are the same: %s', left.full_label)
+            return left, left
 
     @override
     def _generate_llm_input(self) -> str:
