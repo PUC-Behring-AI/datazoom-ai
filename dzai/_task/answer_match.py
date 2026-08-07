@@ -119,12 +119,20 @@ class AnswerMatch1(
                 cls,
                 entries: Iterable[tuple[TInput, BooleanClassification.TLabel]]
         ) -> Graph[Question.Answer]:
-            def it() -> Iterator[tuple[Question.Answer, Question.Answer]]:
+            def it_edges() -> Iterator[
+                    tuple[Question.Answer, Question.Answer]]:
                 for (left, right), label in entries:
                     if (BooleanClassification.as_label(label)
                             == QuestionMatch1.YES):
                         yield left, right
-            return Graph[Question.Answer].of_edges(it())
+
+            def it_nodes() -> Iterator[Question.Answer]:
+                for (left, right), _ in entries:
+                    assert left.parent is not None
+                    assert right.parent is not None
+                    yield from left.parent
+                    yield from right.parent
+            return Graph[Question.Answer].of_edges(it_edges(), it_nodes())
 
         def to_pydot(
                 self,

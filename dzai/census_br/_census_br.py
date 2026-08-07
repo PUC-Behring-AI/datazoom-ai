@@ -13,7 +13,7 @@ import pathlib
 import re
 
 from .._model import Collection, Question, Variable
-from .._model.collection import TCollection, TQuestion
+from .._model.collection import TQuestion
 from .._task import (
     AnswerMatch1,
     QuestionMatch1,
@@ -24,7 +24,6 @@ from .._typing import (
     Any,
     Callable,
     Final,
-    Iterable,
     Iterator,
     Mapping,
     Self,
@@ -188,13 +187,16 @@ class _CensusBR(Collection[TQuestion]):
 
         @override
         def _patch(self, **kwargs: Any) -> Self:
-            it = Collection.combined_answer_product(
-                self._patch_questions_by_year(), include_swap=True)
-            return self.extend(((a, b), AnswerMatch1.NO) for a, b in it)
-
-        def _patch_questions_by_year(self) -> Iterable[TCollection]:
-            return (x.questions
-                    for x in _CensusBR.instance().by_year.values())
+            def it() -> Iterator[tuple[Question.Answer, Question.Answer]]:
+                gt = QuestionMatch1.load_ground_truth(
+                    'census-br:common-sense')
+                for pair, label in sorted(gt.items()):
+                    left, right = sorted(pair)
+                    assert left != right, pair
+                    assert label == QuestionMatch1.YES
+                    yield from itertools.product(left, right)
+                    yield from itertools.product(right, left)
+            return self.extend((t, AnswerMatch1.NO) for t in it())
 
     class ValueMatchGroundTruth(
             AnswerMatch1GroundTruth,
@@ -229,9 +231,31 @@ class _CensusBR(Collection[TQuestion]):
             return cls(it())
 
         @override
-        def _patch_questions_by_year(self) -> Iterable[TCollection]:
-            return (x.variables
-                    for x in _CensusBR.instance().by_year.values())
+        def _patch(self, **kwargs: Any) -> Self:
+            super()._patch()
+            g = _CensusBR.instance().resolve_maps_to().maps_to.reverse()
+            for pair in list(self):
+                left, right = pair
+                assert left != right, pair
+                if (isinstance(left, Variable.Value) and
+                        isinstance(right, Variable.Value)):
+                    print(left.full_label, right.full_label, self[pair])
+                    continue    # nothing to do
+                if (isinstance(left, Variable.Value) or
+                        isinstance(right, Variable.Value)):
+                    _logger.warning(
+                        'bad pair: %s, %s',
+                        left.full_label, right.full_label)
+                    continue
+                assert not isinstance(left, Variable.Value)
+                assert not isinstance(right, Variable.Value)
+                label = self[pair]
+                del self._map[pair]
+                for i, (u, v) in enumerate(itertools.product(
+                        g.get(left, ()), g.get(right, ())), 1):
+                    if (u, v) not in self._map:
+                        self._map[(u, v)] = label
+            return self
 
     class QuestionMatch1GroundTruth(
             QuestionMatch1.GroundTruth,
@@ -259,13 +283,18 @@ class _CensusBR(Collection[TQuestion]):
 
         @override
         def _patch(self, **kwargs: Any) -> Self:
-            it = Collection.combined_product(self._patch_questions_by_year())
+            def it() -> Iterator[tuple[Question, Question]]:
+                gt = QuestionTheme1.load_ground_truth(
+                    'census-br:common-sense')
+                for left, right in Collection.combined_product(
+                        x.questions
+                        for x in _CensusBR.instance().by_year.values()):
+                    assert left in gt
+                    assert right in gt
+                    if gt[left] == gt[right]:
+                        yield left, right
             return self.extend(
-                (frozenset((a, b)), QuestionMatch1.NO) for a, b in it)
-
-        def _patch_questions_by_year(self) -> Iterable[TCollection]:
-            return (x.questions
-                    for x in _CensusBR.instance().by_year.values())
+                (frozenset((a, b)), QuestionMatch1.NO) for a, b in it())
 
     class VariableMatchGroundTruth(
             QuestionMatch1GroundTruth,
@@ -300,9 +329,28 @@ class _CensusBR(Collection[TQuestion]):
             return cls(it())
 
         @override
-        def _patch_questions_by_year(self) -> Iterable[TCollection]:
-            return (x.variables
-                    for x in _CensusBR.instance().by_year.values())
+        def _patch(self, **kwargs: Any) -> Self:
+            super()._patch()
+            g = _CensusBR.instance().resolve_maps_to().maps_to.reverse()
+            for pair in list(self):
+                left, right = sorted(pair)
+                assert left != right, pair
+                if isinstance(left, Variable) and isinstance(right, Variable):
+                    continue    # nothing to do
+                if isinstance(left, Variable) or isinstance(right, Variable):
+                    _logger.warning(
+                        'bad pair: %s, %s',
+                        left.full_label, right.full_label)
+                    continue
+                assert not isinstance(left, Variable)
+                assert not isinstance(right, Variable)
+                label = self[pair]
+                del self._map[pair]
+                for l, r in itertools.product(left, right):
+                    for u, v in itertools.product(
+                            g.get(l, ()), g.get(r, ())):
+                        self._map[frozenset((u.parent, v.parent))] = label
+            return self
 
     class QuestionTheme1GroundTruth(
             QuestionTheme1.GroundTruth,

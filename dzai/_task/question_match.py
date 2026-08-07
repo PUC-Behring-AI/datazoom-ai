@@ -74,7 +74,11 @@ class QuestionMatch1(
                     yield (frozenset(map(Question.check, input)),  # type: ignore
                            QuestionMatch1.check_label(label))
             super().__init__(it())
-            g = self.to_graph().transitive_closure()
+            ###
+            # IMPORTANT: We must compute the transitive closure over the
+            # undirected graph.
+            ###
+            g = networkx.transitive_closure(self.to_graph().to_nx_graph())
             self.extend(
                 (frozenset((u, v)), QuestionMatch1.YES) for u, v in g.edges)
 

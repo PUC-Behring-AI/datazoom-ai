@@ -16,12 +16,16 @@ class Test(unittest.TestCase):
     def test_common_sense(self) -> None:
         census = CensusBR()
         gt = AnswerMatch1.load_ground_truth('census-br:common-sense[patch]')
-        self.assertEqual(len(gt), 1919033)
+        self.assertEqual(len(gt), 42892)
         A = census.A
+        self.assertEqual(
+            gt[(A('1991.2.24(1)'), A('1970.d13(1)'))], 'yes')
         self.assertEqual(
             gt[(A('2010.2.14(2)'), A('1991.2.23(0)'))], 'yes')
         self.assertEqual(
-            gt[(A('1991.2.23(0)'), A('2010.2.14(2)'))], 'yes')
+            gt[(A('2022.2.06(18)'), A('1970.p4(8)'))], 'yes')
+        self.assertEqual(
+            gt[(A('1991.2.23(0)'), A('2010.2.14(2)'))], 'no')
         self.assertEqual(
             gt[(A('2010.2.14(2)'), A('1991.2.24(1)'))], 'no')
         gt = gt.sample({'yes': 3, 'no': 3})

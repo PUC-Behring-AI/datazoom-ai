@@ -210,15 +210,15 @@ question,label
 2010.2.20,domicílio
 2010.2.21,domicílio
 2010.2.22,domicílio
-2010.3.01,pessoa
-2010.4.02,pessoa
+2010.3.01,domicílio
+2010.4.02,domicílio
+2010.5.05,domicílio
 2010.5.02,pessoa
-2010.5.05,pessoa
 2010.6.01,pessoa
 2010.6.04,pessoa
 2010.6.06,pessoa
 2010.6.07,pessoa
-2010.6.09,pessoa
+2010.6.09,domicílio
 2010.6.13,pessoa
 2010.6.14,pessoa
 2010.6.15,pessoa
@@ -269,7 +269,7 @@ question,label
 2010.6.68,pessoa
 2010.6.69,pessoa
 2010.6.70,pessoa
-2010.7.01,pessoa
+2010.7.01,domicílio
 
 2022.1.11,domicílio
 2022.1.12,domicílio
