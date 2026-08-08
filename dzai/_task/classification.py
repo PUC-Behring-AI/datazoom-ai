@@ -586,6 +586,8 @@ class Classification(
             self,
             input: TInput,
             examples: TGroundTruth[TInput] | None = None,
+            examples_spec: TSpec | None = None,
+            examples_spec_rng: random.Random | None = None,
             ground_truth: TGroundTruth[TInput] | None = None,
             ground_truth_fallback_label: TLabel | None = None,
             true_label: TLabel | None = None,
@@ -595,10 +597,25 @@ class Classification(
             **kwargs: Any
     ) -> None:
         super().__init__(input, **kwargs)
-        self.examples = list(self.GroundTruth.check(examples or ()).items())
-        if true_label is None and ground_truth is not None:
-            true_label = self.GroundTruth.check(ground_truth).get(
-                self.input, ground_truth_fallback_label)  # type: ignore
+        if ground_truth is not None:
+            gt: Classification.GroundTruth[TInput] | None =\
+                self.GroundTruth.check(ground_truth)
+        else:
+            gt = None
+        if examples is not None:
+            self.examples = list(self.GroundTruth.check(
+                examples or ()).items())
+        elif gt is not None and examples_spec is not None:
+            self.examples = list(gt.sample(
+                examples_spec, rng=examples_spec_rng,
+                exclude=self.input.__eq__).items())
+        else:
+            self.examples = []
+        if true_label is None and gt is not None:
+            true_label = gt.get(
+                self.input,
+                self.check_label(ground_truth_fallback_label)
+                if ground_truth_fallback_label is not None else None)
         self.true_label = self.as_label(true_label) if true_label else None
         self.language = language or self.default_language
         self.prompt_template = self._check_prompt_template(
@@ -652,7 +669,7 @@ class Classification(
     @override
     def _make_results(self, **kwargs: Any) -> Results:
         return super()._make_results(  # type: ignore
-            model_dump=self._llm.model_dump(exclude_unset=True),
+            model_dump=self._llm.model_dump(mode='json', exclude_unset=True),
             language=self.language,
             prompt=self._generate_llm_input(),
             true_label=self.true_label,
@@ -1106,46 +1123,3 @@ class BulkClassification(
                 results.error = str(err)  # last error message
                 results.output.append(err.results)  # type: ignore
         return results
-
-    @classmethod
-    def evaluate(
-            cls,
-            input: Sequence[TInput],
-            provider_model: Iterable[tuple[str, str]],
-            languages: Iterable[str] | None = None,
-            examples: Classification.TGroundTruth[  # pyright: ignore
-                TInput] | None = None,
-            ground_truth: Classification.TGroundTruth[  # pyright: ignore
-                TInput] | None = None,
-            output_dir: pathlib.Path | None = None,
-            **kwargs: Any
-    ) -> None:
-        """Evaluates bulk classification task using different setups."""
-        setups = itertools.product(
-            provider_model,
-            languages or ['en'],
-            [True, False] if examples else [False])
-        for (provider, model), language, use_examples in setups:
-            task = cls(
-                input,
-                provider=provider,
-                model=model,
-                language=language,
-                examples=examples if use_examples else None,
-                ground_truth=ground_truth,
-                cache_dir=kwargs.pop('cache_dir', 'cache'),
-                cache=kwargs.pop('cache', True),
-                temperature=kwargs.pop('temperature', 0.),
-                seed=kwargs.pop('seed', 0),
-                **kwargs)
-            results = task.run()
-            assert isinstance(results, cls.Results)
-            filename = pathlib.Path(
-                f'{provider}-{model}-{language}-'
-                f'{"ex" if use_examples else "noex"}.json')
-            output_dir = pathlib.Path(output_dir or '.')
-            output_dir.mkdir(parents=True, exist_ok=True)
-            path = output_dir / filename
-            with open(path, 'w', encoding='utf-8') as fp:
-                fp.write(results.to_json(indent=2))
-                fp.write('\n')

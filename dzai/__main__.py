@@ -36,7 +36,6 @@ from ._typing import (
 S = TypeVar('S')
 T = TypeVar('T')
 
-logging.basicConfig()
 _logger: Final[logging.Logger] = logging.getLogger('dzai')
 _logger.setLevel(logging.INFO)
 
@@ -48,12 +47,22 @@ _logger.setLevel(logging.INFO)
     is_flag=True,
     help='Enable debugging.')
 @click.option(
+    '-l', '--log',
+    type=pathlib.Path,
+    required=False,
+    help='Write log to PATH.')
+@click.option(
     '-m', '--module',
     metavar='MOD',
     multiple=True,
     help='Load module MOD.')
-def cli(debug: bool, module: Sequence[str] = ()) -> None:
+def cli(
+        debug: bool,
+        log: pathlib.Path | None,
+        module: Sequence[str] = ()
+) -> None:
     """CLI entry-point."""
+    logging.basicConfig(filename=log)
     if debug:
         logging.getLogger('dzai').setLevel(logging.DEBUG)
     if module:
@@ -603,18 +612,15 @@ def answer_match(               # noqa: D103
 def _make_question_match_task_constructor(
         **kwargs: Any
 ) -> Callable[..., QuestionMatch1]:
-    (_,
-     kwargs['ground_truth'],
-     kwargs['examples']) = _make_input_ground_truth_examples(
+    _, kwargs['ground_truth'] = _make_input_and_ground_truth(
          QuestionMatch1,
-         (),
-         kwargs.pop('question_match_ground_truth'),
-         kwargs.pop('question_match_examples'),
-         (),
-         None,
-         kwargs.get('seed', 0))
+         input=(),
+         ground_truth=kwargs.pop('question_match_ground_truth'),
+         filter_spec=(),
+         sample_spec=None,
+         seed=kwargs.get('seed', 0))
+    kwargs['examples_spec'] = kwargs.pop('question_match_examples')
     del kwargs['ground_truth_filter']
-    del kwargs['ground_truth_examples']
     del kwargs['ground_truth_sample']
     return functools.partial(QuestionMatch1, **kwargs)
 
@@ -699,18 +705,15 @@ def _make_theme_task_constructor(
         themes: Sequence[str],
         **kwargs: Any
 ) -> Callable[..., QuestionTheme1]:
-    (_,
-     kwargs['ground_truth'],
-     kwargs['examples']) = _make_input_ground_truth_examples(
+    _, kwargs['ground_truth'] = _make_input_and_ground_truth(
          QuestionTheme1,
-         (),
-         kwargs.pop('theme_ground_truth'),
-         kwargs.pop('theme_examples'),
-         (),
-         None,
-         kwargs.get('seed', 0))
+         input=(),
+         ground_truth=kwargs.pop('theme_ground_truth'),
+         filter_spec=(),
+         sample_spec=None,
+         seed=kwargs.get('seed', 0))
+    kwargs['examples_spec'] = kwargs['theme_examples']
     del kwargs['ground_truth_filter']
-    del kwargs['ground_truth_examples']
     del kwargs['ground_truth_sample']
     return functools.partial(QuestionTheme1, themes=themes, **kwargs)
 
@@ -718,18 +721,15 @@ def _make_theme_task_constructor(
 def _make_yes_no_task_constructor(
         **kwargs: Any
 ) -> Callable[..., QuestionYesNo1]:
-    (_,
-     kwargs['ground_truth'],
-     kwargs['examples']) = _make_input_ground_truth_examples(
+    _, kwargs['ground_truth'] = _make_input_and_ground_truth(
          QuestionYesNo1,
-         (),
-         kwargs.pop('yes_no_ground_truth'),
-         kwargs.pop('yes_no_examples'),
-         (),
-         None,
-         kwargs.get('seed', 0))
+         input=(),
+         ground_truth=kwargs.pop('yes_no_ground_truth'),
+         filter_spec=(),
+         sample_spec=None,
+         seed=kwargs.get('seed', 0))
+    kwargs['examples_spec'] = kwargs['yes_no_examples']
     del kwargs['ground_truth_filter']
-    del kwargs['ground_truth_examples']
     del kwargs['ground_truth_sample']
     return functools.partial(QuestionYesNo1, **kwargs)
 
@@ -840,36 +840,30 @@ def _make_bulk_classification_task(
         *args: Any,
         **kwargs: Any
 ) -> BulkClassification[T]:
-    (input,
-     kwargs['ground_truth'],
-     kwargs['examples']) = _make_input_ground_truth_examples(
+    input, kwargs['ground_truth'] = _make_input_and_ground_truth(
          cls.subtask_class,     # pyright: ignore
-         input,
-         kwargs.pop('ground_truth'),
-         kwargs.pop('ground_truth_examples'),
-         kwargs.pop('ground_truth_filter'),
-         kwargs.pop('ground_truth_sample'),
-         kwargs.get('seed', 0))
+         input=input,
+         ground_truth=kwargs.pop('ground_truth'),
+         filter_spec=kwargs.pop('ground_truth_filter'),
+         sample_spec=kwargs.pop('ground_truth_sample'),
+         seed=kwargs.get('seed', 0))
     limit = kwargs.pop('limit', None)
     if limit and limit > 0:
         input = input[:limit]
+    kwargs['examples_spec'] = kwargs.pop('ground_truth_examples')
     return constr(input, *args, **kwargs)
 
 
-def _make_input_ground_truth_examples(
+def _make_input_and_ground_truth(
         cls: type[Classification[T]],
         input: Iterable[T],
         ground_truth: str | None,
-        examples_spec: int | Mapping[str, int] | None,
         filter_spec: Sequence[str],
         sample_spec: int | Mapping[str, int] | None,
         seed: int | None
-) -> tuple[list[T],
-           Classification.GroundTruth[T] | None,
-           Classification.GroundTruth[T] | None]:
+) -> tuple[list[T], Classification.GroundTruth[T] | None]:
     input = list(input)
     gt: Classification.GroundTruth[T] | None = None
-    ex: Classification.GroundTruth[T] | None = None
     if ground_truth:
         try:
             gt = cls.load_ground_truth(ground_truth)
@@ -877,11 +871,6 @@ def _make_input_ground_truth_examples(
             raise click.BadParameter(
                 f'bad --ground-truth: {ground_truth}') from err
         else:
-            if examples_spec:
-                ex = gt.sample(
-                    examples_spec,
-                    rng=random.Random(seed),
-                    exclude=input.__contains__)
             if not input:
                 if filter_spec:
                     def it() -> Iterator[T]:
@@ -893,7 +882,7 @@ def _make_input_ground_truth_examples(
                 elif sample_spec:
                     input = sorted(gt.sample(
                         sample_spec, rng=random.Random(seed)))  # type: ignore
-    return input, gt, ex
+    return input, gt
 
 
 def _do_parse(
@@ -998,6 +987,12 @@ def _do_run_tail(
         click.echo(results.dump())
         if results.output and results.has_ground_truth:
             if report:
+                p, r, f, *_ = results.precision_recall_fscore_support()
+                click.echo('======================')
+                click.echo(f'  PRECISION:  {p:.4f}')
+                click.echo(f'     RECALL:  {r:.4f}')
+                click.echo(f'         F1:  {f:.4f}')
+                click.echo('======================')
                 click.echo()
                 click.echo(results.classification_report(output_dict=False))
             if matrix:
