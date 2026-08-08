@@ -5,7 +5,7 @@ all:
 # Configuration.
 GROUND_TRUTHS?= census-br:common-sense
 LANGUAGES?= en
-MODELS?= ollama-llama3.2 openai-gpt-5.4
+MODELS?= ollama-llama3.2
 FEW_SHOT?= yes
 ZERO_SHOT?= no
 SAMPLE?= [10,10]
@@ -18,30 +18,36 @@ SAMPLE_QTHEME?= ${SAMPLE}
 SAMPLE_QMATCH?= ${SAMPLE}
 SAMPLE_AMATCH?= ${SAMPLE}
 
+DEBUG?= 1
+LOG?= log.txt
+
 PYTHON?= python
 DZAI?= python -m dzai
 RUNS_DIR?= runs
 RUNS=
 
-QMATCH=\
-  --theme-test='${THEMES}'\
-  --theme-examples='${EXAMPLES}'\
-  --theme-ground-truth='$(strip $1)[patch]'\
-  ${NULL}
+QMATCH=
+AMATCH=
 
-AMATCH=\
-  $(call QMATCH,$1)\
-  --question-match-test\
-  --question-match-examples='${EXAMPLES}'\
-  --question-match-ground-truth='$(strip $1)[patch]'\
-  ${NULL}
+# QMATCH=\
+#   --theme-test='${THEMES}'\
+#   --theme-examples='${EXAMPLES}'\
+#   --theme-ground-truth='$(strip $1)[patch]'\
+#   ${NULL}
+
+# AMATCH=\
+#   $(call QMATCH,$1)\
+#   --question-match-test\
+#   --question-match-examples='${EXAMPLES}'\
+#   --question-match-ground-truth='$(strip $1)[patch]'\
+#   ${NULL}
 
 norm= $(strip $(subst :,-,$1))
 
 define _run_tpl=
 RUNS+= ${RUNS_DIR}/$(call norm,$1)-$(call norm,$2)-$3-$4-$5.json
 ${RUNS_DIR}/$(call norm,$1)-$(call norm,$2)-$3-$4-$5.json:
-	${DZAI} $(if ${DEBUG},-d) -m dzai.census_br\
+	${DZAI} $(if ${DEBUG},-d) -l ${LOG} -m dzai.census_br\
 	task $(strip $1)\
 	$(if $(filter $1,question-theme),--themes='$${THEMES}')\
 	$(if $3,--llm='$(strip $3)')\
