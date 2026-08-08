@@ -7,20 +7,46 @@ import os
 import tempfile
 import unittest
 
-from dzai import QuestionTheme1
+from dzai import Question, QuestionTheme1, Variable
 from dzai.census_br import CensusBR
 
 
 class Test(unittest.TestCase):
 
-    def test_ground_truth_common_sense(self) -> None:
-        census = CensusBR()
+    def test_common_sense(self) -> None:
+        CensusBR()
         gt = QuestionTheme1.load_ground_truth('census-br:common-sense')
-        self.assertEqual(len(gt), len(census.questions))
-        self.assertEqual(gt[census.Q('1980.1.6')], 'domicílio')
-        self.assertEqual(gt[census.Q('2000.4.28')], 'pessoa')
-        self.assertEqual(gt[census.Q('2000.4.01')], 'pessoa')
-        gt = gt.sample({'domicílio': 3, 'pessoa': 3})
+        self.assertEqual(len(gt), 339)
+        self.assertEqual(
+            dict(gt.label_counts()),
+            {'domicílio': 117,
+             'pessoa': 222})
+        for k, v in gt.items():
+            self.assertIsInstance(k, Question)
+            self.assertIsInstance(v, str)
+            self.assertIn(v, ['domicílio', 'pessoa'])
+
+    def test_common_sense_patch(self) -> None:
+        gt = QuestionTheme1.load_ground_truth('census-br:common-sense')
+        gt_patch = QuestionTheme1.load_ground_truth(
+            'census-br:common-sense[patch]')
+        self.assertEqual(gt, gt_patch)
+
+    def test_common_sense_vars(self) -> None:
+        gt = QuestionTheme1.load_ground_truth('census-br:common-sense-vars')
+        self.assertEqual(len(gt), 256)
+        self.assertEqual(
+            dict(gt.label_counts()),
+            {'domicílio': 98,
+             'pessoa': 158})
+        for k, v in gt.items():
+            self.assertIsInstance(k, Variable)
+            self.assertIsInstance(v, str)
+            self.assertIn(v, ['domicílio', 'pessoa'])
+
+    def test_write_csv(self) -> None:
+        gt = QuestionTheme1.load_ground_truth(
+            'census-br:common-sense').sample({'domicílio': 3, 'pessoa': 3})
         path = tempfile.mktemp()
         try:
             gt.write_csv(path)

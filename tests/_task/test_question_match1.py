@@ -22,7 +22,8 @@ class Test(unittest.TestCase):
 
     def test_gt__init__(self) -> None:
         gt = self.gt
-        self.assertEqual(gt[frozenset((Q('1970.p8'), Q('2000.4.19')))], 'yes')
+        self.assertEqual(
+            gt[frozenset((Q('1970.p8'), Q('1980.4.11')))], 'yes')
 
     def test_gt_format(self) -> None:
         gt = self.gt
@@ -39,11 +40,14 @@ class Test(unittest.TestCase):
 
     def test_gt_label_counts(self) -> None:
         gt = self.gt
-        self.assertEqual(gt.label_counts(), {'yes': 3, 'no': 1})
+        self.assertEqual(gt.label_counts(), {'yes': 2, 'no': 1})
 
     def test_gt_label_proportions(self) -> None:
         gt = self.gt
-        self.assertEqual(gt.label_proportions(), {'yes': .75, 'no': .25})
+        self.assertAlmostEqual(
+            gt.label_proportions()['yes'], 2 / 3.)  # type: ignore
+        self.assertAlmostEqual(
+            gt.label_proportions()['no'], 1 / 3.)  # type: ignore
 
     def test_read_write_csv(self) -> None:
         gt = self.gt

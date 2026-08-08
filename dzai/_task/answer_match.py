@@ -96,8 +96,6 @@ class AnswerMatch1(
                             Question.Answer.check(right)),
                            AnswerMatch1.check_label(label))
             super().__init__(it())
-            g = self.to_graph().transitive_closure()
-            self.extend(((u, v), AnswerMatch1.YES) for u, v in g.edges)
 
         @classmethod
         def of_graph(

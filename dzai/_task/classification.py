@@ -374,7 +374,9 @@ class Classification(
                         population = [x for x in items if x[1] == label]
                         if len(population) < size:
                             raise ValueError(
-                                f'not enough pairs with label: {label}')
+                                'not enough pairs with label: '
+                                f'{label} (required {size}, '
+                                f'got {len(population)})')
                         yield from rng.sample(population, size)
             res = list(it())
             rng.shuffle(res)

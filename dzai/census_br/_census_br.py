@@ -187,6 +187,9 @@ class _CensusBR(Collection[TQuestion]):
 
         @override
         def _patch(self, **kwargs: Any) -> Self:
+            g = self.to_graph().transitive_closure()
+            self.extend(((u, v), AnswerMatch1.YES) for u, v in g.edges)
+
             def it() -> Iterator[tuple[Question.Answer, Question.Answer]]:
                 gt = QuestionMatch1.load_ground_truth(
                     'census-br:common-sense')
@@ -196,7 +199,15 @@ class _CensusBR(Collection[TQuestion]):
                     assert label == QuestionMatch1.YES
                     yield from itertools.product(left, right)
                     yield from itertools.product(right, left)
-            return self.extend((t, AnswerMatch1.NO) for t in it())
+            self.extend((t, AnswerMatch1.NO) for t in it())
+            ###
+            # IMPORTANT: Do not match questions of a same year.
+            ###
+            pairs = list(self)
+            for (l, r) in pairs:
+                if l.parent == r.parent:
+                    del self._map[(l, r)]
+            return self
 
     class ValueMatchGroundTruth(
             AnswerMatch1GroundTruth,
@@ -239,7 +250,6 @@ class _CensusBR(Collection[TQuestion]):
                 assert left != right, pair
                 if (isinstance(left, Variable.Value) and
                         isinstance(right, Variable.Value)):
-                    print(left.full_label, right.full_label, self[pair])
                     continue    # nothing to do
                 if (isinstance(left, Variable.Value) or
                         isinstance(right, Variable.Value)):
@@ -278,11 +288,21 @@ class _CensusBR(Collection[TQuestion]):
                 input: frozenset[Question]
         ) -> Iterator[Sequence[str]]:
             assert len(input) >= 2, input
-            left, right, *_ = sorted(input)
+            left, right = sorted(input)
             yield left.full_label, right.full_label
 
         @override
         def _patch(self, **kwargs: Any) -> Self:
+            ###
+            # IMPORTANT: We must compute the transitive closure over the
+            # undirected graph.
+            ###
+            import networkx
+            g = networkx.transitive_closure(self.to_graph().to_nx_graph())
+            self.extend(
+                (frozenset((u, v)), QuestionMatch1.YES)
+                for u, v in g.edges)
+
             def it() -> Iterator[tuple[Question, Question]]:
                 gt = QuestionTheme1.load_ground_truth(
                     'census-br:common-sense')
@@ -339,7 +359,7 @@ class _CensusBR(Collection[TQuestion]):
                     continue    # nothing to do
                 if isinstance(left, Variable) or isinstance(right, Variable):
                     _logger.warning(
-                        'bad pair: %s, %s',
+                        'skipping mixed pair: (%s, %s)',
                         left.full_label, right.full_label)
                     continue
                 assert not isinstance(left, Variable)
@@ -349,7 +369,9 @@ class _CensusBR(Collection[TQuestion]):
                 for l, r in itertools.product(left, right):
                     for u, v in itertools.product(
                             g.get(l, ()), g.get(r, ())):
-                        self._map[frozenset((u.parent, v.parent))] = label
+                        k = frozenset((u.parent, v.parent))
+                        if k not in self._map:
+                            self._map[k] = label
             return self
 
     class QuestionTheme1GroundTruth(

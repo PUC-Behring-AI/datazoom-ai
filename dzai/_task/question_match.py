@@ -71,16 +71,10 @@ class QuestionMatch1(
         ) -> None:
             def it() -> Iterator[tuple[TInput, QuestionMatch1.Label]]:
                 for input, label in entries:
-                    yield (frozenset(map(Question.check, input)),  # type: ignore
-                           QuestionMatch1.check_label(label))
+                    yield (
+                        frozenset(map(Question.check, input)),  # type: ignore
+                        QuestionMatch1.check_label(label))
             super().__init__(it())
-            ###
-            # IMPORTANT: We must compute the transitive closure over the
-            # undirected graph.
-            ###
-            g = networkx.transitive_closure(self.to_graph().to_nx_graph())
-            self.extend(
-                (frozenset((u, v)), QuestionMatch1.YES) for u, v in g.edges)
 
         def to_graph(self) -> Graph[Question]:
             """Converts ground-truth to question graph."""
@@ -299,6 +293,7 @@ class QuestionMatch1(
             **kwargs: Any
     ) -> None:
         super().__init__(frozenset(input), **kwargs)
+        assert len(self.input) == 2, len(self.input)
         if not theme_test:
             self.theme_task_constr = None
         elif callable(theme_test):

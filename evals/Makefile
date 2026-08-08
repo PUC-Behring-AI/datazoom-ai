@@ -14,6 +14,9 @@ SAMPLE?= [10,10]
 SEED?= 0
 EXAMPLES?= [1,1]
 THEMES?= domicílio,pessoa
+SAMPLE_QTHEME?= ${SAMPLE}
+SAMPLE_QMATCH?= ${SAMPLE}
+SAMPLE_AMATCH?= ${SAMPLE}
 
 PYTHON?= python
 DZAI?= python -m dzai
@@ -46,7 +49,9 @@ ${RUNS_DIR}/$(call norm,$1)-$(call norm,$2)-$3-$4-$5.json:
 	--seed=${SEED}\
 	$(if $(filter $5,ex),--examples='$${EXAMPLES}')\
 	--ground-truth='$2[patch]'\
-	--sample='$${SAMPLE}'\
+	$(if $(filter $1,question-theme),--sample='$${SAMPLE_QTHEME}')\
+	$(if $(filter $1,question-match),--sample='$${SAMPLE_QMATCH}')\
+	$(if $(filter $1,answer-match),--sample='$${SAMPLE_AMATCH}')\
 	$6\
 	--output='$$@'\
 	$(if ${DRY_RUN},--dry-run)\
