@@ -620,6 +620,7 @@ def _make_question_match_task_constructor(
          sample_spec=None,
          seed=kwargs.get('seed', 0))
     kwargs['examples_spec'] = kwargs.pop('question_match_examples')
+    del kwargs['ground_truth_examples']
     del kwargs['ground_truth_filter']
     del kwargs['ground_truth_sample']
     return functools.partial(QuestionMatch1, **kwargs)
@@ -712,7 +713,8 @@ def _make_theme_task_constructor(
          filter_spec=(),
          sample_spec=None,
          seed=kwargs.get('seed', 0))
-    kwargs['examples_spec'] = kwargs['theme_examples']
+    kwargs['examples_spec'] = kwargs.pop('theme_examples')
+    del kwargs['ground_truth_examples']
     del kwargs['ground_truth_filter']
     del kwargs['ground_truth_sample']
     return functools.partial(QuestionTheme1, themes=themes, **kwargs)
@@ -728,7 +730,8 @@ def _make_yes_no_task_constructor(
          filter_spec=(),
          sample_spec=None,
          seed=kwargs.get('seed', 0))
-    kwargs['examples_spec'] = kwargs['yes_no_examples']
+    kwargs['examples_spec'] = kwargs.pop('yes_no_examples')
+    del kwargs['ground_truth_examples']
     del kwargs['ground_truth_filter']
     del kwargs['ground_truth_sample']
     return functools.partial(QuestionYesNo1, **kwargs)
@@ -994,7 +997,8 @@ def _do_run_tail(
                 click.echo(f'         F1:  {f:.4f}')
                 click.echo('======================')
                 click.echo()
-                click.echo(results.classification_report(output_dict=False))
+                click.echo(results.classification_report(
+                    digits=4, output_dict=False))
             if matrix:
                 import matplotlib.pyplot as plt
                 results.confusion_matrix_display()

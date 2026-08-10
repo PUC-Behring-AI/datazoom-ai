@@ -26,21 +26,21 @@ DZAI?= python -m dzai
 RUNS_DIR?= runs
 RUNS=
 
-QMATCH=
-AMATCH=
+# QMATCH=
+# AMATCH=
 
-# QMATCH=\
-#   --theme-test='${THEMES}'\
-#   --theme-examples='${EXAMPLES}'\
-#   --theme-ground-truth='$(strip $1)[patch]'\
-#   ${NULL}
+QMATCH=\
+  --theme-test='${THEMES}'\
+  --theme-examples='${EXAMPLES}'\
+  --theme-ground-truth='$(strip $1)[patch]'\
+  ${NULL}
 
-# AMATCH=\
-#   $(call QMATCH,$1)\
-#   --question-match-test\
-#   --question-match-examples='${EXAMPLES}'\
-#   --question-match-ground-truth='$(strip $1)[patch]'\
-#   ${NULL}
+AMATCH=\
+  $(call QMATCH,$1)\
+  --question-match-test\
+  --question-match-examples='${EXAMPLES}'\
+  --question-match-ground-truth='$(strip $1)[patch]'\
+  ${NULL}
 
 norm= $(strip $(subst :,-,$1))
 

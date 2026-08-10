@@ -209,7 +209,27 @@ class _CensusBR(Collection[TQuestion]):
                     del self._map[(l, r)]
             return self
 
-    class ValueMatchGroundTruth(
+    class AnswerMatch1FullGroundTruth(
+            AnswerMatch1GroundTruth,
+            register=[
+                {'task': AnswerMatch1,
+                 'name': 'census-br:common-sense-full',
+                 'path': _GOLD_DIR / 'common-sense-answer-match1.csv'}]):
+
+        @override
+        def _patch(self, **kwargs: Any) -> Self:
+            super()._patch(**kwargs)
+            for left, right in Collection.combined_product(
+                    x.questions
+                    for x in _CensusBR.instance().by_year.values()):
+                for u, v in itertools.product(left, right):
+                    if (u, v) not in self:
+                        self._map[(u, v)] = AnswerMatch1.NO
+                    if (v, u) not in self:
+                        self._map[(v, u)] = AnswerMatch1.NO
+            return self
+
+    class ValueMatch1GroundTruth(
             AnswerMatch1GroundTruth,
             register=[
                 {'task': AnswerMatch1,
@@ -243,7 +263,7 @@ class _CensusBR(Collection[TQuestion]):
 
         @override
         def _patch(self, **kwargs: Any) -> Self:
-            super()._patch()
+            super()._patch(**kwargs)
             g = _CensusBR.instance().resolve_maps_to().maps_to.reverse()
             for pair in list(self):
                 left, right = pair
@@ -265,6 +285,28 @@ class _CensusBR(Collection[TQuestion]):
                         g.get(left, ()), g.get(right, ())), 1):
                     if (u, v) not in self._map:
                         self._map[(u, v)] = label
+            return self
+
+    class ValueMatch1FullGroundTruth(
+            ValueMatch1GroundTruth,
+            register=[
+                {'task': AnswerMatch1,
+                 'name': 'census-br:common-sense-vars-full'},
+                {'task': AnswerMatch1,
+                 'name': 'census-br:datazoom-vars',
+                 'path': _GOLD_DIR / 'datazoom-value-match1.csv'}]):
+
+        @override
+        def _patch(self, **kwargs: Any) -> Self:
+            super()._patch(**kwargs)
+            for left, right in Collection.combined_product(
+                    x.variables
+                    for x in _CensusBR.instance().by_year.values()):
+                for u, v in itertools.product(left, right):
+                    if (u, v) not in self:
+                        self._map[(u, v)] = AnswerMatch1.NO
+                    if (v, u) not in self:
+                        self._map[(v, u)] = AnswerMatch1.NO
             return self
 
     class QuestionMatch1GroundTruth(
@@ -316,7 +358,7 @@ class _CensusBR(Collection[TQuestion]):
             return self.extend(
                 (frozenset((a, b)), QuestionMatch1.NO) for a, b in it())
 
-    class VariableMatchGroundTruth(
+    class VariableMatch1GroundTruth(
             QuestionMatch1GroundTruth,
             register=[
                 {'task': QuestionMatch1,
@@ -350,7 +392,7 @@ class _CensusBR(Collection[TQuestion]):
 
         @override
         def _patch(self, **kwargs: Any) -> Self:
-            super()._patch()
+            super()._patch(**kwargs)
             g = _CensusBR.instance().resolve_maps_to().maps_to.reverse()
             for pair in list(self):
                 left, right = sorted(pair)
