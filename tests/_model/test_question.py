@@ -344,31 +344,43 @@ class Test(unittest.TestCase):
             metadata={'u': 1, 'footnotes': ['c'], 'v': 2})
         self.assertEqual(q.to_markdown(), '''\
 # Question a. b [^1]
-* (x) y [^2]
-* (z) w
+* (x) y [^2] [^3]
+* (z) w [^4]
 
 [^1]: c
 
 [^2]: a
+
+[^3]: {"w": 3}
+
+[^4]: {"k": -1}
 ''')
         self.assertEqual(q.to_markdown(quoted=True), '''\
 > # Question a. b [^1]
-> * (x) y [^2]
-> * (z) w
+> * (x) y [^2] [^3]
+> * (z) w [^4]
 >
 > [^1]: c
 >
 > [^2]: a
+>
+> [^3]: {"w": 3}
+>
+> [^4]: {"k": -1}
 ''')
 
         self.assertEqual(q.to_markdown(heading=0), '''\
 **Question a. b** [^1]
-* (x) y [^2]
-* (z) w
+* (x) y [^2] [^3]
+* (z) w [^4]
 
 [^1]: c
 
 [^2]: a
+
+[^3]: {"w": 3}
+
+[^4]: {"k": -1}
 ''')
 
 

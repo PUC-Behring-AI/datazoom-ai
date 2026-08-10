@@ -599,9 +599,15 @@ class Itemization(_MD_Object, Sequence[TItem_co]):  # pyright: ignore
                 if quoted:
                     yield '> '
                 yield f'* ({item.label or ""}) {item.text}'
-                for fn in item.metadata.get('footnotes', ()):
-                    yield f' [^{len(footnotes) + offset + 1}]'
-                    footnotes.append(fn)
+                if item.metadata:
+                    for fn in item.metadata.get('footnotes', ()):
+                        yield f' [^{len(footnotes) + offset + 1}]'
+                        footnotes.append(fn)
+                    mt = {k: v for k, v in item.metadata.items()
+                          if k != 'footnotes'}
+                    if mt:
+                        yield f' [^{len(footnotes) + offset + 1}]'
+                        footnotes.append(json.dumps(mt, ensure_ascii=False))
             for i, text in enumerate(footnotes, 1):
                 if quoted:
                     yield '\n>\n> '
