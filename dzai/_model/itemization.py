@@ -6,6 +6,7 @@ from __future__ import annotations
 import dataclasses
 import functools
 import itertools
+import json
 import logging
 import pathlib
 import re
@@ -136,6 +137,22 @@ class _MD_Object(Object):
 
         def resolve_footnotes_raw(self, tree: _MD_Tree) -> Iterator[str]:
             return self.raw(self.resolve_footnotes(tree))
+
+        def resolve_metadata(
+                self,
+                tree: _MD_Tree,
+                _is_metadata: Callable[[str], bool] = (
+                    lambda x: x.startswith('{') and x.endswith('}'))
+        ) -> dict[str, Any]:
+            it1, it2 = itertools.tee(self.resolve_footnotes_raw(tree))
+            metadata = dict(itertools.chain(*(
+                json.loads(mt).items()
+                for mt in filter(_is_metadata, it1))))
+            footnotes = list(itertools.filterfalse(_is_metadata, it2))
+            if footnotes:
+                metadata['footnotes'] = (
+                    metadata.get('footnotes', []) + footnotes)
+            return metadata
 
     @classmethod
     def of_markdown(
@@ -509,17 +526,15 @@ class Itemization(_MD_Object, Sequence[TItem_co]):  # pyright: ignore
                     if (not issubclass(ty, cls)
                             or (exclusive and ty != cls)):
                         raise cls._Skip
-                    fns = list(md.resolve_footnotes_raw(t['children']))
                     obj = ty(
                         label=label,
                         text=text,
-                        metadata={'footnotes': fns} if fns else {})
+                        metadata=md.resolve_metadata(t['children']))
                     children: list[Itemization.Item] = []
                     saved_it, it = itertools.tee(it, 2)
                     t = next(it)
                     try:
                         for x in t['children']:
-                            metadata: dict[str, Any] = {}
                             s = ''.join(md.raw(x))
                             try:
                                 label, text = ty._md_match_item(s)
@@ -528,6 +543,7 @@ class Itemization(_MD_Object, Sequence[TItem_co]):  # pyright: ignore
                             else:
                                 assert label is not None
                                 assert text is not None
+                            metadata: dict[str, Any] = {}
                             m = ty._md_re_coloneq.match(label)
                             if m is not None:
                                 k, v = m.groups()
@@ -539,11 +555,11 @@ class Itemization(_MD_Object, Sequence[TItem_co]):  # pyright: ignore
                                             ref = f'{seen[-2][2]}({ref})'
                                         metadata['maps-to'].append(ref)
                             assert ty._item_class is not None  # pyright: ignore
-                            fns = list(md.resolve_footnotes_raw(x))
-                            if fns:
-                                metadata['footnotes'] = fns
                             children.append(ty._item_class(  # pyright: ignore
-                                label=label, text=text, metadata=metadata))
+                                label=label,
+                                text=text,
+                                metadata={
+                                    **md.resolve_metadata(x), **metadata}))
                     except (KeyError, IndexError, cls._Skip):
                         it = saved_it
                         continue
