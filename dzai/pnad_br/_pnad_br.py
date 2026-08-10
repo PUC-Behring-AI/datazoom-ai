@@ -3,25 +3,30 @@
 
 from __future__ import annotations
 
-import collections
 import dataclasses
-import functools
 import importlib.resources
+import itertools
 import logging
 import pathlib
-import re
 
-from .._model import Question, Variable
+from .._model import Collection, Variable
+from .._task import (
+    AnswerMatch1,
+    QuestionMatch1,
+    QuestionTheme1,
+)
 from .._typing import (
     Any,
+    Callable,
     ClassVar,
     Final,
     Iterator,
     Self,
-    Set,
+    Sequence,
     TypeVar,
-    cast,
+    override,
 )
+from ..census_br._census_br import AnswerMatch1GroundTruth, _CensusBR
 
 T = TypeVar('T')
 
@@ -30,239 +35,92 @@ _logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 with importlib.resources.path('dzai.pnad_br', '') as dir:
     _DATA_DIR: Final[pathlib.Path] = dir / 'data'
-    _DATA_DIR_GOLD: Final[pathlib.Path] = _DATA_DIR / 'gold'
+    _GOLD_DIR: Final[pathlib.Path] = _DATA_DIR / 'gold'
 
 
-@dataclasses.dataclass(kw_only=True)
-class PNAD_BR:
+@dataclasses.dataclass(frozen=True)
+class _PNAD_BR(_CensusBR):
     """The PNAD BR dataset."""
 
-    #: Singleton instance.
-    _instance: ClassVar[PNAD_BR | None] = None
+    _DATA_DIR: ClassVar[pathlib.Path] = _DATA_DIR
+    _GOLD_DIR: ClassVar[pathlib.Path] = _GOLD_DIR
 
-    #: Flag that indicates whether singleton instance was initialized.
-    _instance_init_called: ClassVar[bool] = False
-
-    def __new__(cls, *args: Any, **kwargs: Any) -> Self:
-        if cls._instance is None:
-            cls._instance = super().__new__(cls)
-        assert cls._instance is not None
-        return cast(Self, cls._instance)
-
-    #: All variables.
-    variables: Set[Variable]
-
-    #: Variables by label.
-    variables_by_label: dict[str, Variable]
-
-    #: Variables by year.
-    variables_by_year: dict[int, Set[Variable]]
-
-    #: All values.
-    values: Set[Variable.Value]
-
-    #: Values by label.
-    values_by_label: dict[str, Variable.Value]
-
-    #: Values by year.
-    values_by_year: dict[int, Set[Variable.Value]]
-
-    _re_split_label: ClassVar[re.Pattern[str]] = re.compile(r'^(\d+)\.(.*)')
-
-    def __init__(self) -> None:
-        if self._instance_init_called:
-            return              # nothing to do
-        self.variables = set()
-        self.variables_by_label = {}
-        self.variables_by_year = collections.defaultdict(set)
-        self.values = set()
-        self.values_by_label = {}
-        self.values_by_year = collections.defaultdict(set)
-        num_vs, num_ws = 0, 0
-        for obj in Question.of_markdown(path=_DATA_DIR, exclusive=False):
-            if isinstance(obj, Variable):
-                self.variables.add(obj)
-                self.variables_by_label[obj.label] = obj
-                num_vs += 1
-                for value in obj.values:
-                    self.values.add(value)
-                    self.values_by_label[value.full_label] = value
-                    num_ws += 1
-            else:
-                _logger.warning(
-                    'unexpected itemization type: %s', type(obj))
-                continue
-            m = self._re_split_label.match(obj.label)
-            if m is None:
-                _logger.warning('cannot determine year of %s', obj)
-                continue
-            year = int(m.group(1))
-            obj.metadata['year'] = int(year)
-            if isinstance(obj, Variable):
-                cast(set, self.variables_by_year[year]).add(obj)
-                for value in obj.values:
-                    cast(set, self.values_by_year[year]).add(value)
-            else:
-                raise TypeError('should not get here')
-        _logger.debug(
-            'loaded %d variables, %d values from %s',
-            num_vs, num_ws, _DATA_DIR)
-        type(self)._instance_init_called = True
-
-    def V(self, label: str) -> Variable:
-        """The variable with the given label."""
-        return self.variables_by_label[label]
-
-    def Vs(self, *labels: str) -> Iterator[Variable]:
-        """The variables with the given labels."""
-        return map(self.V, labels)
-
-    def W(self, label: str) -> Variable.Value:
-        """The value with the given label."""
-        return self.values_by_label[label]
-
-    def Ws(self, *labels: str) -> Iterator[Variable.Value]:
-        """The values with the given labels."""
-        return map(self.W, labels)
-
-    @functools.cached_property
-    def V1976(self) -> Set[Variable]:
+    @property
+    def V1976(self) -> Collection[Variable]:
         """The 1976 variables."""
-        return set(self.variables_by_year[1976])
+        return self.by_year[1976].variables
 
-    @functools.cached_property
-    def V1977(self) -> Set[Variable]:
-        """The 1977 variables."""
-        return set(self.variables_by_year[1977])
 
-    @functools.cached_property
-    def V1978(self) -> Set[Variable]:
-        """The 1978 variables."""
-        return set(self.variables_by_year[1978])
+class ValueMatch1GroundTruth(
+        AnswerMatch1GroundTruth,
+        register=[
+            {'task': AnswerMatch1,
+             'name': 'pnad-br:common-sense-vars',
+             'path': _GOLD_DIR / 'common-sense-value-match1.csv'}]):
 
-    @functools.cached_property
-    def V1979(self) -> Set[Variable]:
-        """The 1979 variables."""
-        return set(self.variables_by_year[1979])
+    @classmethod
+    @override
+    def _csv_read_input(
+            cls,
+            t: Sequence[str]
+    ) -> Iterator[tuple[Variable.Value, Variable.Value]]:
+        Q, As = _PNAD_BR.instance().V, _PNAD_BR.instance().Ws
+        left, right, *_ = t
+        m = cls._csv_read_input_wildcard.match(left)
+        if m:
+            it_left = iter(Q(m.group(1)))
+        else:
+            it_left = As(left)
+        m = cls._csv_read_input_wildcard.match(right)
+        if m:
+            it_right = iter(Q(m.group(1)))
+        else:
+            it_right = As(right)
+        yield from itertools.product(it_left, it_right)
 
-    @functools.cached_property
-    def V1981(self) -> Set[Variable]:
-        """The 1981 variables."""
-        return set(self.variables_by_year[1981])
+    @override
+    def _patch(self, **kwargs: Any) -> Self:
+        return self
 
-    # class QuestionMatch1GroundTruth(
-    #         QuestionMatch1.GroundTruth,
-    #         register=[{
-    #             'task': QuestionMatch1,
-    #             'name': 'pnad-br:common-sense',
-    #             'path': _DATA_DIR_GOLD
-    #             / 'common-sense-variable-match1.csv'}]):
 
-    #     @classmethod
-    #     def _of_csv_file_patch_fallback_label(  # pyright: ignore
-    #             cls,
-    #             ground_truth: Self,
-    #             fallback_label: str
-    #     ) -> Self:
-    #         def it() -> Iterator[tuple[Variable, Variable]]:
-    #             pnad = PNAD_BR()
-    #             for a, b in itertools.combinations([
-    #                 pnad.variables_by_year[y]
-    #                     for y in pnad.variables_by_year], 2):
-    #                 yield from itertools.product(a, b)
-    #         return type(ground_truth)(
-    #             (t, fallback_label) for t in it()).extend(
-    #                 ground_truth.pairs())
+class VariableMatch1GroundTruth(
+        QuestionMatch1.GroundTruth,
+        register=[
+            {'task': QuestionMatch1,
+             'name': 'pnad-br:common-sense-vars',
+             'path': _GOLD_DIR
+             / 'common-sense-variable-match1.csv'}]):
 
-    #     @classmethod
-    #     def _of_csv_file_convert(
-    #             cls,
-    #             row: tuple[Any, ...]
-    #     ) -> QuestionMatch1.TGroundTruthPair[  # pyright: ignore
-    #         tuple[Question, Question]]:
-    #         pnad = PNAD_BR()
-    #         return (pnad.V(row[0]), pnad.V(row[1])), row[2]
+    @classmethod
+    @override
+    def _csv_read_input(
+            cls,
+            t: Sequence[str]
+    ) -> Iterator[frozenset[Variable]]:
+        yield frozenset(_PNAD_BR.instance().Vs(*t))
 
-    # class AnswerMatch1GroundTruth(
-    #         AnswerMatch1.GroundTruth,
-    #         register=[{
-    #             'task': AnswerMatch1,
-    #             'name': 'pnad-br:common-sense',
-    #             'path': _DATA_DIR_GOLD
-    #             / 'common-sense-value-match1.csv'}]):
 
-    #     @classmethod
-    #     def _of_csv_file_patch_fallback_label(  # pyright: ignore
-    #             cls,
-    #             ground_truth: Self,
-    #             fallback_label: str
-    #     ) -> Self:
-    #         def it() -> Iterator[tuple[Variable.Value, Variable.Value]]:
-    #             pnad = PNAD_BR()
-    #             for a, b in itertools.combinations([
-    #                 pnad.values_by_year[y]
-    #                     for y in pnad.values_by_year], 2):
-    #                 yield from itertools.product(a, b)
-    #         return type(ground_truth)(
-    #             (t, fallback_label) for t in it()).extend(
-    #                 ground_truth.pairs())
+class VariableTheme1GroundTruth(
+        QuestionTheme1.GroundTruth,
+        register=[
+            {'task': QuestionTheme1,
+             'name': 'pnad-br:common-sense-vars',
+             'path': _GOLD_DIR
+             / 'common-sense-variable-theme1-2themes.csv'}]):
 
-    #     @classmethod
-    #     def _of_csv_file_convert(
-    #             cls,
-    #             row: tuple[Any, ...]
-    #     ) -> AnswerMatch1.TGroundTruthPair[  # pyright: ignore
-    #             tuple[Question.Answer, Question.Answer]]:
-    #         pnad = PNAD_BR()
-    #         return ((pnad.W(row[0]), pnad.W(row[1])),
-    #                 AnswerMatch1.Label(row[2]))
+    @classmethod
+    @override
+    def _csv_read_input(cls, t: Sequence[str]) -> Iterator[Variable]:
+        yield _PNAD_BR.instance().V(t[0])
 
-    # class QuestionTheme1GroundTruth(
-    #         QuestionTheme1.GroundTruth,
-    #         register=[
-    #             {'task': QuestionTheme1,
-    #              'name': 'pnad-br:common-sense',
-    #              'path': _DATA_DIR_GOLD
-    #              / 'common-sense-variable-theme1.csv'}]):
+    @classmethod
+    @override
+    def _csv_read_label(
+            cls,
+            t: Sequence[str]
+    ) -> Iterator[QuestionTheme1.Label]:
+        yield QuestionTheme1.as_label(t[0])
 
-    #     @classmethod
-    #     def _of_csv_file_convert(
-    #             cls,
-    #             row: tuple[Any, ...]
-    #     ) -> QuestionTheme1.TGroundTruthPair[Question]:  # pyright: ignore
-    #         return PNAD_BR().V(row[0]), row[1]
 
-    #     @classmethod
-    #     def _of_csv_file_patch_fallback_label(  # pyright: ignore
-    #             cls,
-    #             ground_truth: Self,
-    #             fallback_label: str
-    #     ) -> Self:
-    #         return type(ground_truth)(
-    #             (t, fallback_label) for t in PNAD_BR().variables).extend(
-    #                 ground_truth.pairs())
-
-    # class QuestionYesNo1GroundTruth(
-    #         QuestionYesNo1.GroundTruth,
-    #         register=[{
-    #             'task': QuestionYesNo1,
-    #             'name': 'pnad-br:common-sense',
-    #             'path': _DATA_DIR_GOLD
-    #             / 'common-sense-variable-yes-no1.csv'}]):
-
-    #     @classmethod
-    #     def _of_csv_file_convert(
-    #             cls,
-    #             row: tuple[Any, ...]
-    #     ) -> QuestionYesNo1.TGroundTruthPair[Question]:  # pyright: ignore
-    #         return PNAD_BR().V(row[0]), row[1]
-
-    #     @classmethod
-    #     def _of_csv_file_patch_fallback_label(  # pyright: ignore
-    #             cls,
-    #             ground_truth: Self,
-    #             fallback_label: str
-    #     ) -> Self:
-    #         return type(ground_truth)(
-    #             (t, fallback_label) for t in PNAD_BR().variables).extend(
-    #                 ground_truth.pairs())
+#: Alias for the singleton constructor.
+PNAD_BR: Final[Callable[[], _PNAD_BR]] = _PNAD_BR.instance
