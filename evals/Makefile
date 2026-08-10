@@ -8,7 +8,7 @@ LANGUAGES?= en
 MODELS?= ollama-llama3.2
 FEW_SHOT?= yes
 ZERO_SHOT?= no
-SAMPLE?= [10,10]
+SAMPLE?= [1,1]
 
 # Fixed configuration.
 SEED?= 0
@@ -26,17 +26,15 @@ DZAI?= python -m dzai
 RUNS_DIR?= runs
 RUNS=
 
-# QMATCH=
-# AMATCH=
+QTHEME?= 1
+QMATCH?= 1
+AMATCH?= 1
+ENDEND?= 1
 
-QMATCH=\
+ENDEND_TAIL=\
   --theme-test='${THEMES}'\
   --theme-examples='${EXAMPLES}'\
   --theme-ground-truth='$(strip $1)[patch]'\
-  ${NULL}
-
-AMATCH=\
-  $(call QMATCH,$1)\
   --question-match-test\
   --question-match-examples='${EXAMPLES}'\
   --question-match-ground-truth='$(strip $1)[patch]'\
@@ -70,13 +68,15 @@ run_tpl=\
   $(foreach model,${MODELS},\
   $(foreach lang,${LANGUAGES},\
     $(if $(filter ${FEW_SHOT},yes),\
-      $(eval $(call _run_tpl,question-theme,${gt},${model},${lang},ex))\
-      $(eval $(call _run_tpl,question-match,${gt},${model},${lang},ex,$(call QMATCH,${gt})))\
-      $(eval $(call _run_tpl,answer-match,${gt},${model},${lang},ex,$(call AMATCH,${gt}))))\
+      $(if ${QTHEME},$(eval $(call _run_tpl,question-theme,${gt},${model},${lang},ex)))\
+      $(if ${QMATCH},$(eval $(call _run_tpl,question-match,${gt},${model},${lang},ex)))\
+      $(if ${AMATCH},$(eval $(call _run_tpl,answer-match,${gt},${model},${lang},ex,)))\
+      $(if ${ENDEND},$(eval $(call _run_tpl,answer-match,${gt}-full,${model},${lang},ex,$(call ENDEND_TAIL,${gt})))))\
     $(if $(filter ${ZERO_SHOT},yes),\
-      $(eval $(call _run_tpl,question-theme,${gt},${model},${lang},noex))\
-      $(eval $(call _run_tpl,question-match,${gt},${model},${lang},noex,$(call QMATCH,${gt})))\
-      $(eval $(call _run_tpl,answer-match,${gt},${model},${lang},noex,$(call AMATCH,${gt})))))))\
+      $(if ${QTHEME},$(eval $(call _run_tpl,question-theme,${gt},${model},${lang},noex)))\
+      $(if ${QMATCH},$(eval $(call _run_tpl,question-match,${gt},${model},${lang},noex)))\
+      $(if ${AMATCH},$(eval $(call _run_tpl,answer-match,${gt},${model},${lang},noex)))\
+      $(if ${ENDEND},$(eval $(call _run_tpl,answer-match,${gt}-full,${model},${lang},noex,$(call ENDEND_TAIL,${gt}))))))))\
   ${NULL}
 
 $(call run_tpl)
