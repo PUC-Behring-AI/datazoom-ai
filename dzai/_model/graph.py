@@ -203,9 +203,17 @@ class Graph(Object, Mapping[TObject, Set[TObject]]):
         return ' | '.join(it())
 
     @classmethod
-    def _mk_pydot_label_fmt(cls, text: str) -> str:
+    def _mk_pydot_label_fmt(
+            cls,
+            text: str,
+            tr: dict[int, str] = str.maketrans({  # noqa: B008
+                '<': '&lt;',
+                '>': '&gt;',
+                '\n': r'\l',
+            })
+    ) -> str:
         import textwrap
-        return textwrap.fill(text, width=35).replace('\n', r'\l') + r'\l'
+        return textwrap.fill(text.strip(), width=35).translate(tr) + r'\l'
 
     def write_svg(
             self,
@@ -215,9 +223,15 @@ class Graph(Object, Mapping[TObject, Set[TObject]]):
         """Writes graph to SVG."""
         self.to_pydot(**kwargs).write_svg(path)
 
+    def is_acyclic(self) -> bool:
+        """Tests whether directed graph is a acyclic."""
+        return bool(networkx.is_directed_acyclic_graph(
+            self.to_nx_digraph()))
+
     def reverse(self) -> Self:
         """Computes the reverse of graph."""
-        return type(self).of_edges(((v, u) for u, v in self.edges), self.nodes)
+        return type(self).of_edges(
+            ((v, u) for u, v in self.edges), self.nodes)
 
     def transitive_closure(self) -> Self:
         """Computes the transitive closure of graph."""

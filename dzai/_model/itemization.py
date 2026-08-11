@@ -562,6 +562,7 @@ class Itemization(_MD_Object, Sequence[TItem_co]):  # pyright: ignore
                                     **md.resolve_metadata(x), **metadata}))
                     except (KeyError, IndexError, cls._Skip):
                         it = saved_it
+                        yield obj
                         continue
                     else:
                         yield obj.copy(children=children)
