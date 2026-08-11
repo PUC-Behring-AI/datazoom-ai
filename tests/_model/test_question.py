@@ -343,44 +343,50 @@ class Test(unittest.TestCase):
                 Question.Answer('z', 'w', metadata={'k': -1})],
             metadata={'u': 1, 'footnotes': ['c'], 'v': 2})
         self.assertEqual(q.to_markdown(), '''\
-# Question a. b [^1]
-* (x) y [^2] [^3]
-* (z) w [^4]
+# Question a. b [^1] [^2]
+* (x) y [^3] [^4]
+* (z) w [^5]
 
 [^1]: c
 
-[^2]: a
+[^2]: {"u": 1, "v": 2}
 
-[^3]: {"w": 3}
+[^3]: a
 
-[^4]: {"k": -1}
+[^4]: {"w": 3}
+
+[^5]: {"k": -1}
 ''')
         self.assertEqual(q.to_markdown(quoted=True), '''\
-> # Question a. b [^1]
-> * (x) y [^2] [^3]
-> * (z) w [^4]
+> # Question a. b [^1] [^2]
+> * (x) y [^3] [^4]
+> * (z) w [^5]
 >
 > [^1]: c
 >
-> [^2]: a
+> [^2]: {"u": 1, "v": 2}
 >
-> [^3]: {"w": 3}
+> [^3]: a
 >
-> [^4]: {"k": -1}
+> [^4]: {"w": 3}
+>
+> [^5]: {"k": -1}
 ''')
 
         self.assertEqual(q.to_markdown(heading=0), '''\
-**Question a. b** [^1]
-* (x) y [^2] [^3]
-* (z) w [^4]
+**Question a. b** [^1] [^2]
+* (x) y [^3] [^4]
+* (z) w [^5]
 
 [^1]: c
 
-[^2]: a
+[^2]: {"u": 1, "v": 2}
 
-[^3]: {"w": 3}
+[^3]: a
 
-[^4]: {"k": -1}
+[^4]: {"w": 3}
+
+[^5]: {"k": -1}
 ''')
 
 

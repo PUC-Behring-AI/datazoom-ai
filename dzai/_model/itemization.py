@@ -591,9 +591,15 @@ class Itemization(_MD_Object, Sequence[TItem_co]):  # pyright: ignore
             yield self.text
             if not heading:
                 yield '**'
-            for fn in self.metadata.get('footnotes', ()):
-                yield f' [^{len(footnotes) + offset + 1}]'
-                footnotes.append(fn)
+            if self.metadata:
+                for fn in self.metadata.get('footnotes', ()):
+                    yield f' [^{len(footnotes) + offset + 1}]'
+                    footnotes.append(fn)
+                mt = {k: v for k, v in self.metadata.items()
+                      if k != 'footnotes'}
+                if mt:
+                    yield f' [^{len(footnotes) + offset + 1}]'
+                    footnotes.append(json.dumps(mt, ensure_ascii=False))
             for item in self.children:
                 yield '\n'
                 if quoted:
