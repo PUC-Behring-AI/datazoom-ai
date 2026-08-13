@@ -576,9 +576,9 @@ def answer_match(               # noqa: D103
         **kwargs: Any
 ) -> None:
     from ._task import AnswerMatch
-    input = Collection.combined_answer_product(
-        map(functools.partial(
-            _do_parse, type_=type_, limit=limit), ((f,) for f in file)),
+    input = Collection.combined_answer_product(map(
+        list, map(functools.partial(
+            _do_parse, type_=type_, limit=limit), ((f,) for f in file))),
         include_swap=True)
     _do_run(
         task=_make_bulk_classification_task(
@@ -675,8 +675,10 @@ def question_match(        # noqa: D103
         **kwargs: Any
 ) -> None:
     from ._task import QuestionMatch
-    input = map(frozenset, Collection.combined_product(map(functools.partial(
-        _do_parse, type_=type_, limit=limit), ((f,) for f in file))))
+    input = map(frozenset, Collection.combined_product(map(
+        list, map(functools.partial(
+            _do_parse, type_=type_, limit=limit),
+                  ((f,) for f in file)))))
     _do_run(
         task=_make_bulk_classification_task(
             constr=QuestionMatch,
