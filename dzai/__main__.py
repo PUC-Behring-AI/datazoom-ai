@@ -945,6 +945,7 @@ def _do_run(
             if graph_type == 'simple' and hasattr(gt, 'to_graph'):
                 gt.to_graph().to_pydot().write_svg(ground_truth_graph)  # pyright: ignore
             elif hasattr(gt, 'to_pydot'):
+                # gt.to_pydot().write(ground_truth_graph.with_suffix('.dot'))
                 gt.to_pydot().write_svg(ground_truth_graph)  # pyright: ignore
             else:
                 click.echo(

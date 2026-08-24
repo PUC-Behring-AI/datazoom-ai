@@ -1,0 +1,12 @@
+left,right,label,comment
+1976.V2,1977.V1,yes,dom. região geográfica
+1976.V3,1978.V6,yes,dom. unidade da federação
+1976.V2103,1977.V16,yes,pes. sexo
+1976.V2222,1977.V33,yes,pes. sabe ler e escrever
+1976.V2304,1977.V67,yes,pes. ocupação principal
+1978.V151,1976.V2,yes,dom. região geográfica
+1978.V151,1977.V1,yes,dom. região geográfica
+1978.V3303,1977.V16,yes,pes. sexo
+1978.V3303,1976.V2103,yes,pes. sexo
+1978.V2211,1976.V2222,yes,pes. sabe ler e escrever
+1978.V2211,1977.V33,yes,pes. sabe ler e escrever

@@ -239,7 +239,8 @@ class AnswerMatch1(
         def _to_pydot_mk_label_wrap(cls, text: str) -> str:
             import textwrap
             br = r'<BR align="left"/>'
-            return (textwrap.fill(text, width=30).replace('\n', br) + br)
+            return (textwrap.fill(Graph._mk_pydot_label_escape(
+                text.strip()), width=30).replace('\n', br) + br)
 
     @dataclasses.dataclass(kw_only=True)
     class Results(BooleanClassification.Results):

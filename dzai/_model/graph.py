@@ -205,6 +205,15 @@ class Graph(Object, Mapping[TObject, Set[TObject]]):
     @classmethod
     def _mk_pydot_label_fmt(
             cls,
+            text: str
+    ) -> str:
+        import textwrap
+        return textwrap.fill(cls._mk_pydot_label_escape(
+            text.strip()), width=35) + r'\l'
+
+    @classmethod
+    def _mk_pydot_label_escape(
+            cls,
             text: str,
             tr: dict[int, str] = str.maketrans({  # noqa: B008
                 '<': '&lt;',
@@ -212,8 +221,7 @@ class Graph(Object, Mapping[TObject, Set[TObject]]):
                 '\n': r'\l',
             })
     ) -> str:
-        import textwrap
-        return textwrap.fill(text.strip(), width=35).translate(tr) + r'\l'
+        return text.translate(tr)
 
     def write_svg(
             self,
