@@ -145,14 +145,16 @@ class QuestionMatch1(
                 yield f'<B>{w(q.to_text(label=False, children=False))}</B>'
                 yield '</TD></TR>'
                 # children
-                yield '<TR align="left"><TD align="left">'
-                yield '<TABLE border="0" cellborder="0" cellspacing="0">'
-                for a in q:
-                    yield '<TR align="left">'
-                    yield f'<TD valign="top" align="right">({a.label})</TD>'
-                    yield f'<TD valign="top" align="left">{w(a.text)}</TD>'
-                    yield '</TR>'
-                yield '</TABLE></TD></TR>'
+                children = list(q)
+                if children:
+                    yield '<TR align="left"><TD align="left">'
+                    yield '<TABLE border="0" cellborder="0" cellspacing="0">'
+                    for a in children:
+                        yield '<TR align="left">'
+                        yield f'<TD valign="top" align="right">({a.label})</TD>'
+                        yield f'<TD valign="top" align="left">{w(a.text)}</TD>'
+                        yield '</TR>'
+                    yield '</TABLE></TD></TR>'
                 yield '</TABLE>'
                 yield '>'
             return ''.join(it())
@@ -160,8 +162,11 @@ class QuestionMatch1(
         @classmethod
         def _to_pydot_mk_label_wrap(cls, text: str) -> str:
             import textwrap
+            import html
             br = r'<BR align="left"/>'
-            return (textwrap.fill(text, width=30).replace('\n', br) + br)
+            lines = textwrap.wrap(text, width=30)
+            escaped_lines = [html.escape(line) for line in lines]
+            return br.join(escaped_lines) + br
 
     @dataclasses.dataclass(kw_only=True)
     class Results(BooleanClassification.Results):

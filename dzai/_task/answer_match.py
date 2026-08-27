@@ -210,7 +210,7 @@ class AnswerMatch1(
                     ###
                     # TODO: Add href!
                     ###
-                    tooltip = a.parent.to_text(sep=' ')
+                    tooltip = html.escape(a.parent.to_text(sep=' '))
                     path = a.parent.metadata.get('path')
                     href = f' href="{path}"' if path else ''
                     yield f'<TD align="left" tooltip="{tooltip}"{href}>'
@@ -238,8 +238,11 @@ class AnswerMatch1(
         @classmethod
         def _to_pydot_mk_label_wrap(cls, text: str) -> str:
             import textwrap
+            import html
             br = r'<BR align="left"/>'
-            return (textwrap.fill(text, width=30).replace('\n', br) + br)
+            lines = textwrap.wrap(text, width=30)
+            escaped_lines = [html.escape(line) for line in lines]
+            return br.join(escaped_lines) + br
 
     @dataclasses.dataclass(kw_only=True)
     class Results(BooleanClassification.Results):
