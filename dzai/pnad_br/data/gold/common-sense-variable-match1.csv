@@ -1,15 +1,4 @@
 left,right,label,comment
-1976.V2,1977.V1,yes,dom. região geográfica
-1976.V3,1978.V6,yes,dom. unidade da federação
-1976.V2103,1977.V16,yes,pes. sexo
-1976.V2222,1977.V33,yes,pes. sabe ler e escrever
-1976.V2304,1977.V67,yes,pes. ocupação principal
-1978.V151,1976.V2,yes,dom. região geográfica
-1978.V151,1977.V1,yes,dom. região geográfica
-1978.V3303,1977.V16,yes,pes. sexo
-1978.V3303,1976.V2103,yes,pes. sexo
-1978.V2211,1976.V2222,yes,pes. sabe ler e escrever
-1978.V2211,1977.V33,yes,pes. sabe ler e escrever
 1993.V0104,2009.V0104,yes,dom. Tipo de entrevista
 1993.V0201,2009.V0201,yes,dom. Espécie do domicílio
 1993.V0202,2009.V0202,yes,dom. Tipo do domicílio
@@ -77,7 +66,7 @@ left,right,label,comment
 1993.V1110,2009.V1110,yes,pes. Teve algum filho, com 7 meses ou mais de gestação, que nasceu morto até a data de referência
 1993.V1113,2009.V1113,yes,pes. Código 5 - Não sabe o número de filhos tidos nascidos mortos, do sexo masculino, até a data de referência
 1993.V1114,2009.V1114,yes,pes. Código 7 - Não sabe o número de filhos tidos nascidos mortos, do sexo feminino, até a data de referência
-1993.V1141,2009.V1141,yes,pes. Número de filhos tidos, do sexo masculino, que moravam no domicílio
+#1993.V1141,2009.V1141,yes,pes. Número de filhos tidos, do sexo masculino, que moravam no domicílio
 1993.V1153,2009.V1153,yes,pes. Código 5 - Não sabe o número de filhos tidos, do sexo masculino, que moravam em outro local qualquer
 1993.V1154,2009.V1154,yes,pes. Código 7 - Não sabe o número de filhos tidos, do sexo feminino, que moravam em outro local qualquer
 1993.V1163,2009.V1163,yes,pes. Código 6 - Não sabe o número de filhos tidos, do sexo masculino, que já morreram
@@ -146,8 +135,8 @@ left,right,label,comment
 1993.V9035,2009.V9035,yes,pes. Era funcionário público estatutário no trabalho principal da semana de referência
 1993.V9036,2009.V9036,yes,pes. Prestava serviço doméstico remunerado em mais de um domicílio, no mês de referência
 1993.V9037,2009.V9037,yes,pes. Exercia habitualmente esse trabalho pelo menos uma vez por semana
-1993.V9038,2009.V9038,yes,pes. Número de dias por semana que, habitualmente, prestava serviço doméstico remunerado
-1993.V9039,2009.V9039,yes,pes. Número de dias por mês que, habitualmente, prestava serviço doméstico remunerado
+#1993.V9038,2009.V9038,yes,pes. Número de dias por semana que, habitualmente, prestava serviço doméstico remunerado
+#1993.V9039,2009.V9039,yes,pes. Número de dias por mês que, habitualmente, prestava serviço doméstico remunerado
 1993.V9040,2009.V9040,yes,pes. Número de pessoas ocupadas, no mês de referência, no empreendimento do trabalho principal da semana de referência
 1993.V9041,2009.V9041,yes,pes. Forma contratada, verbalmente ou por escrito, para o cálculo da remuneração no trabalho principal da semana de referência
 1993.V9042,2009.V9042,yes,pes. Tinha carteira de trabalho assinada no trabalho principal da semana de referência
