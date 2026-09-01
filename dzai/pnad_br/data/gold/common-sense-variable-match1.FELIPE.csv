@@ -1,0 +1,277 @@
+left,right,label,comment
+#1985.V10
+#1985.V100
+#1985.V107
+#1985.V108
+1985.V201,1993.V0201,yes,dom. espécie do domicílio
+1985.V202,1993.V0202,yes,dom. tipo do domicílio
+1985.V203,1993.V0203,yes,dom. parede
+#1985.V204
+1985.V205,1993.V0204,yes,dom. telhado
+1985.V206,1993.V0212,yes,dom. abastecimento
+1985.V206,1993.V0213,yes,dom. abastecimento
+1985.V206,1993.V0214,yes,dom. abastecimento
+1985.V207,1993.V0217,yes,dom. esgoto sanitário
+1985.V208,1993.V0215,yes,dom. uso sanitário
+1985.V208,1993.V0216,yes,dom. uso sanitário
+1985.V209,1993.V0218,yes,dom. destino do lixo
+1985.V210,1993.V0219,yes,dom. iluminação elétrica
+#1985.V211
+1985.V212,1993.V0207,yes,dom. condição de ocupação
+1985.V214,1993.V0224,yes,dom. filtro
+1985.V215,1993.V0221,yes,dom. fogão
+1985.V215,1993.V0222,yes,dom. fogão
+1985.V216,1993.V0228,yes,dom. geladeira
+1985.V2301,1993.V0404,yes,pes. cor da pele
+#1985.V231
+#1985.V2401
+#1985.V2402
+1985.V2403,1993.V1101,yes,pes. teve filho nascido vivo
+#1985.V2404
+#1985.V2406
+#1985.V2407
+#1985.V2408
+#1985.V2412
+#1985.V2501
+#1985.V2502
+#1985.V2503
+#1985.V2504
+#1985.V2505
+#1985.V2506
+#1985.V2511
+#1985.V2512
+#1985.V2513
+#1985.V2514
+#1985.V2515
+#1985.V2516
+#1985.V2521
+#1985.V2522
+#1985.V2523
+#1985.V2524
+#1985.V2525
+#1985.V2526
+#1985.V2531
+#1985.V2532
+#1985.V2533
+#1985.V2534
+#1985.V2535
+#1985.V2536
+#1985.V2541
+#1985.V2542
+#1985.V2543
+#1985.V2544
+#1985.V2545
+#1985.V2546
+#1985.V2551
+#1985.V2552
+#1985.V2553
+#1985.V2554
+#1985.V2555
+#1985.V2556
+#1985.V2561
+#1985.V2562
+#1985.V2563
+#1985.V2564
+#1985.V2565
+#1985.V2566
+#1985.V2571
+#1985.V2572
+#1985.V2573
+#1985.V2574
+#1985.V2575
+#1985.V2576
+#1985.V2581
+#1985.V2582
+#1985.V2583
+#1985.V2584
+#1985.V2585
+#1985.V2586
+#1985.V2591
+#1985.V2592
+#1985.V2593
+#1985.V2594
+#1985.V2595
+#1985.V2596
+#1985.V2601
+#1985.V2602
+#1985.V2603
+#1985.V2604
+#1985.V2605
+#1985.V2606
+#1985.V2611
+#1985.V2612
+#1985.V2613
+#1985.V2614
+#1985.V2615
+#1985.V2616
+#1985.V2621
+#1985.V2622
+#1985.V2623
+#1985.V2624
+#1985.V2625
+#1985.V2626
+#1985.V2631
+#1985.V2632
+#1985.V2633
+#1985.V2634
+#1985.V2635
+#1985.V2636
+#1985.V2641
+#1985.V2642
+#1985.V2643
+#1985.V2644
+#1985.V2645
+#1985.V2646
+#1985.V2651
+#1985.V2652
+#1985.V2653
+#1985.V2654
+#1985.V2655
+#1985.V2656
+#1985.V2661
+#1985.V2662
+#1985.V2663
+#1985.V2664
+#1985.V2665
+#1985.V2666
+#1985.V2671
+#1985.V2672
+#1985.V2673
+#1985.V2674
+#1985.V2675
+#1985.V2676
+#1985.V2681
+#1985.V2682
+#1985.V2683
+#1985.V2684
+#1985.V2685
+#1985.V2686
+#1985.V2691
+#1985.V2692
+#1985.V2693
+#1985.V2694
+#1985.V2695
+#1985.V2696
+#1985.V2701
+#1985.V2702
+#1985.V2703
+#1985.V2704
+#1985.V2705
+#1985.V2706
+#1985.V2707
+#1985.V2708
+#1985.V2709
+#1985.V2710
+#1985.V2801
+#1985.V2802
+#1985.V2803
+#1985.V2804
+#1985.V2805
+#1985.V2806
+#1985.V2901
+#1985.V2902
+#1985.V2903
+#1985.V2904
+#1985.V2905
+#1985.V2906
+#1985.V2907
+#1985.V2908
+#1985.V2909
+#1985.V2910
+#1985.V2911
+#1985.V2912
+#1985.V2913
+#1985.V2915
+#1985.V2917
+#1985.V2919
+#1985.V2921
+#1985.V2923
+#1985.V2930
+1985.V3,1993.V4728,yes,dom. situação
+1985.V3,1993.V4105,yes,dom. situação
+1985.V303,1993.V0302,yes,pes. sexo
+#1985.V304
+1985.V305,1993.V0401,yes,pes. condição no domicílio
+1985.V306,1993.V0402,yes,pes. condição na família
+#1985.V307
+#1985.V308
+#1985.V309
+1985.V3101,1993.V0602,yes,pes. frequenta creche
+#1985.V3102
+#1985.V3103
+#1985.V3104
+#1985.V3105
+#1985.V3106
+#1985.V3107
+#1985.V3108
+1985.V311,1993.V0601,yes,pes. sabe ler e escrever
+1985.V312,1993.V0605,yes,pes. série frequenta escola
+1985.V314,1993.V0603,yes,pes. grau frequenta escola
+1985.V315,1993.V0610,yes,pes. última serie (não frequenta)
+1985.V317,1993.V0607,yes,pes. último grau (não frequenta)
+1985.V318,1993.V4703,yes,pes. anos de estudo
+1985.V319,1993.V0605,yes,pes. série e grau frequenta escola
+1985.V319,1993.V0603,yes,pes. série e grau frequenta escola
+#1985.V409
+#1985.V411
+#1985.V413
+#1985.V415
+1985.V5,1993.V4107,yes,dom. tipo de área censitária
+1985.V5,1993.V4727,yes,dom. tipo de área censitária
+#1985.V501 investigar daqui ate o final
+1985.V502,1993.V9005,yes,pes. temsr outro trabalho
+1985.V503,1993.V9906,yes,pes. ocupação na semana (código)
+1985.V5030,1993.V4710,yes,pes. grupos de ocupação na semana
+1985.V504,1993.V9907,yes,pes. atividade do negócio (código)
+1985.V5040,1993.V4709,yes,pes. ramos de atividade na semana
+1985.V505,1993.V4706,yes,pes. posição na ocupação
+1985.V505,1993.V4715,yes,pes. posição na ocupação
+1985.V506,1993.V4706,yes,pes. tem carteira assinada
+1985.V5070,1993.V9531,yes,pes. tem rend mensal em dinheiro (tem 10 anos ou mais)
+1985.V5071,1993.V9534,yes,pes. tem rend mensal em produtos ou mercadorias (tem 10 anos ou mais)
+1985.V5072,1993.V9537,yes,pes. tem rend mensal em benefícios(tem 10 anos ou mais)
+#1985.V5080
+1985.V5090,1993.V9981,yes,pes. tem rend mensal em dinheiro de trabalho secundário (tem 10 anos ou mais)
+1985.V5091,1993.V9984,yes,pes. tem rend mensal em produtos ou mercadorias de trabalho secundário (tem 10 anos ou mais)
+1985.V5092,1993.V9987,yes,pes. tem rend mensal em benefícios de trabalho secundário (tem 10 anos ou mais)
+#1985.V5093
+#1985.V5101
+1985.V511,1993.V9059,yes,pes. contribuinte inst previdência
+1985.V512,1993.V9060,yes,pes. tipo inst previdência que contribui
+1985.V513,1993.V9118,yes,pes. tomou providência para conseguir trabalho último ano
+1985.V514,1993.V9115,yes,pes. tomou providência para conseguir trabalho recentemente (últimos 2 meses x última semana)
+1985.V514,1993.V9116,yes,pes. tomou providência para conseguir trabalho recentemente (últimos 2 meses x mês retrasado)
+1985.V514,1993.V9117,yes,pes. tomou providência para conseguir trabalho recentemente (últimos 2 meses x mês passado)
+1985.V515,1993.V9119,yes,pes. última providência para conseguir trabalho
+1985.V517,1993.V9077,yes,pes. trabalho anterior remunerado
+1985.V518,1993.V9077,yes,pes. trabalho anterior não remunerado
+1985.V520,1993.V9971,yes,pes. ocupação anterior (código)
+1985.V521,1993.V9972,yes,pes. atividade anterior (código)
+1985.V522,1993.V9077,yes,pes. posição anterior
+#1985.V524
+1985.V525,1993.V9083,yes,pes. carteira assinada trabalho anterior
+#1985.V526
+1985.V527,1993.V9124,yes,pes. recebe outros rendimentos
+#1985.V5280
+#1985.V5281
+#1985.V5282
+#1985.V5283
+#1985.V5284
+#1985.V547
+#1985.V548
+#1985.V559
+#1985.V560
+#1985.V588
+#1985.V589
+#1985.V590
+#1985.V591
+#1985.V592
+#1985.V603
+#1985.V604
+#1985.V605
+#1985.V606
+#1985.V607
+#1985.V8
+#1985.V806
+#1985.V807
+#1985.V808
