@@ -99,6 +99,26 @@ class VariableMatch1GroundTruth(
     ) -> Iterator[frozenset[Variable]]:
         yield frozenset(_PNAD_BR.instance().Vs(*t))
 
+    @override
+    def _patch(self, **kwargs: Any) -> Self:
+        ###
+        # IMPORTANT: We must compute the transitive closure over the
+        # undirected graph.
+        ###
+        import networkx
+        g = networkx.transitive_closure(self.to_graph().to_nx_graph())
+        self.extend(
+            (frozenset((u, v)), QuestionMatch1.YES)
+            for u, v in g.edges)
+
+        def it() -> Iterator[tuple[Variable, Variable]]:
+            gt = QuestionTheme1.load_ground_truth('pnad-br:common-sense-vars')
+            for left, right in itertools.product(gt.keys(), gt.keys()):
+                if left.metadata['year'] != right.metadata['year']:
+                    yield left, right
+        return self.extend(
+            (frozenset((a, b)), QuestionMatch1.NO) for a, b in it())
+
 
 class VariableTheme1GroundTruth(
         QuestionTheme1.GroundTruth,

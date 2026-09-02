@@ -358,8 +358,7 @@ class QuestionMatch1GroundTruth(
             for u, v in g.edges)
 
         def it() -> Iterator[tuple[Question, Question]]:
-            gt = QuestionTheme1.load_ground_truth(
-                'census-br:common-sense')
+            gt = QuestionTheme1.load_ground_truth('census-br:common-sense')
             for left, right in Collection.combined_product(
                     x.questions
                     for x in _CensusBR.instance().by_year.values()):
