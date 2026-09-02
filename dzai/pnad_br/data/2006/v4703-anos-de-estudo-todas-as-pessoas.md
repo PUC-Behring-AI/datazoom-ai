@@ -1,5 +1,4 @@
-# Variable 2006.V4703. Anos de estudo 
-(todas as pessoas)
+# Variable 2006.V4703. Anos de estudo (todas as pessoas)
 * (1) Sem instrução e menos de 1 ano
 * (2) 1 ano
 * (3) 2 anos

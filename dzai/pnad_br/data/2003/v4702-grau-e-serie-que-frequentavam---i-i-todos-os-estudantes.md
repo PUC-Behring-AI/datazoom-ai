@@ -1,5 +1,4 @@
-# Variable 2003.V4702. Grau e Série que freqüentavam - I I 
-(todos os estudantes)
+# Variable 2003.V4702. Grau e Série que freqüentavam - I I (todos os estudantes)
 * (1) Pré-escolar
 * (2) Alfabetização de adultos
 * (3) 1ª a 4ª série do ensino fundamental ou 1º grau (regular e supletivo)

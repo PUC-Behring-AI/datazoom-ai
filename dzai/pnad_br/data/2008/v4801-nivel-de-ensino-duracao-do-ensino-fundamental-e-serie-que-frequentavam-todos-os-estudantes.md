@@ -1,5 +1,4 @@
-# Variable 2008.V4801. Nível de ensino, duração do ensino fundamental e série que frequentavam 
-(todos os estudantes)
+# Variable 2008.V4801. Nível de ensino, duração do ensino fundamental e série que frequentavam (todos os estudantes)
 * (1) Maternal, jardim de infância etc.
 * (2) Classe de alfabetização
 * (3) Alfabetização de adultos

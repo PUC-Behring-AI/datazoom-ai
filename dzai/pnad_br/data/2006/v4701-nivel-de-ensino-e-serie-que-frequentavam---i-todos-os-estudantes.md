@@ -1,5 +1,4 @@
-# Variable 2006.V4701. Nível de ensino e série que freqüentavam - I 
-(todos os estudantes)
+# Variable 2006.V4701. Nível de ensino e série que freqüentavam - I (todos os estudantes)
 * (1) Pré-escolar
 * (2) Alfabetização de adultos
 * (3) 1ª série do ensino fundamental ou 1º grau regular

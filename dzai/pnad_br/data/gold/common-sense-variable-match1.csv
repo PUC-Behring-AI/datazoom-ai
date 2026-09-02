@@ -1,9 +1,82 @@
 left,right,label,comment
+
+############################################################################
+#                                1985-1993                                 #
+############################################################################
+
+1985.V201,1993.V0201,yes,dom. espécie do domicílio
+1985.V202,1993.V0202,yes,dom. tipo do domicílio
+1985.V203,1993.V0203,yes,dom. parede
+1985.V205,1993.V0204,yes,dom. telhado
+1985.V206,1993.V0212,yes,dom. abastecimento
+1985.V206,1993.V0213,yes,dom. abastecimento
+1985.V206,1993.V0214,yes,dom. abastecimento
+1985.V207,1993.V0217,yes,dom. esgoto sanitário
+1985.V208,1993.V0215,yes,dom. uso sanitário
+1985.V208,1993.V0216,yes,dom. uso sanitário
+1985.V209,1993.V0218,yes,dom. destino do lixo
+1985.V210,1993.V0219,yes,dom. iluminação elétrica
+1985.V212,1993.V0207,yes,dom. condição de ocupação
+1985.V214,1993.V0224,yes,dom. filtro
+1985.V215,1993.V0221,yes,dom. fogão
+1985.V215,1993.V0222,yes,dom. fogão
+1985.V216,1993.V0228,yes,dom. geladeira
+1985.V2301,1993.V0404,yes,pes. cor da pele
+1985.V2403,1993.V1101,yes,pes. teve filho nascido vivo
+1985.V3,1993.V4728,yes,dom. situação
+1985.V3,1993.V4105,yes,dom. situação
+1985.V303,1993.V0302,yes,pes. sexo
+1985.V305,1993.V0401,yes,pes. condição no domicílio
+1985.V306,1993.V0402,yes,pes. condição na família
+1985.V3101,1993.V0602,yes,pes. frequenta creche
+1985.V311,1993.V0601,yes,pes. sabe ler e escrever
+1985.V312,1993.V0605,yes,pes. série frequenta escola
+1985.V314,1993.V0603,yes,pes. grau frequenta escola
+1985.V315,1993.V0610,yes,pes. última serie (não frequenta)
+1985.V317,1993.V0607,yes,pes. último grau (não frequenta)
+1985.V318,1993.V4703,yes,pes. anos de estudo
+1985.V319,1993.V0605,yes,pes. série e grau frequenta escola
+1985.V319,1993.V0603,yes,pes. série e grau frequenta escola
+1985.V5,1993.V4107,yes,dom. tipo de área censitária
+1985.V5,1993.V4727,yes,dom. tipo de área censitária
+1985.V502,1993.V9005,yes,pes. temsr outro trabalho
+#1985.V503,1993.V9906,yes,pes. ocupação na semana (código)
+1985.V5030,1993.V4710,yes,pes. grupos de ocupação na semana
+#1985.V504,1993.V9907,yes,pes. atividade do negócio (código)
+1985.V5040,1993.V4709,yes,pes. ramos de atividade na semana
+1985.V505,1993.V4706,yes,pes. posição na ocupação
+1985.V505,1993.V4715,yes,pes. posição na ocupação
+1985.V506,1993.V4706,yes,pes. tem carteira assinada
+1985.V5070,1993.V9531,yes,pes. tem rend mensal em dinheiro (tem 10 anos ou mais)
+1985.V5071,1993.V9534,yes,pes. tem rend mensal em produtos ou mercadorias (tem 10 anos ou mais)
+1985.V5072,1993.V9537,yes,pes. tem rend mensal em benefícios(tem 10 anos ou mais)
+1985.V5090,1993.V9981,yes,pes. tem rend mensal em dinheiro de trabalho secundário (tem 10 anos ou mais)
+1985.V5091,1993.V9984,yes,pes. tem rend mensal em produtos ou mercadorias de trabalho secundário (tem 10 anos ou mais)
+1985.V5092,1993.V9987,yes,pes. tem rend mensal em benefícios de trabalho secundário (tem 10 anos ou mais)
+1985.V511,1993.V9059,yes,pes. contribuinte inst previdência
+1985.V512,1993.V9060,yes,pes. tipo inst previdência que contribui
+1985.V513,1993.V9118,yes,pes. tomou providência para conseguir trabalho último ano
+1985.V514,1993.V9115,yes,pes. tomou providência para conseguir trabalho recentemente (últimos 2 meses x última semana)
+1985.V514,1993.V9116,yes,pes. tomou providência para conseguir trabalho recentemente (últimos 2 meses x mês retrasado)
+1985.V514,1993.V9117,yes,pes. tomou providência para conseguir trabalho recentemente (últimos 2 meses x mês passado)
+1985.V515,1993.V9119,yes,pes. última providência para conseguir trabalho
+1985.V517,1993.V9077,yes,pes. trabalho anterior remunerado
+1985.V518,1993.V9077,yes,pes. trabalho anterior não remunerado
+#1985.V520,1993.V9971,yes,pes. ocupação anterior (código)
+#1985.V521,1993.V9972,yes,pes. atividade anterior (código)
+1985.V522,1993.V9077,yes,pes. posição anterior
+1985.V525,1993.V9083,yes,pes. carteira assinada trabalho anterior
+1985.V527,1993.V9124,yes,pes. recebe outros rendimentos
+
+############################################################################
+#                                1985-2009                                 #
+############################################################################
+
 1985.V10,2009.UF,yes,dom. UNIDADE DA FEDERAÇÃO
 1985.V3,2009.V4105,yes,dom. SITUAÇÃO CENSITÁRIA
-1985.V108,2009.V0106,yes,dom. TOTAL DE 10 ANOS E MAIS
-1985.V107,2009.V0105,yes,dom. TOTAL DE PESSOAS
-1985.V8,2009.V0106,yes,dom. TOTAL DE MORADORES
+#1985.V108,2009.V0106,yes,dom. TOTAL DE 10 ANOS E MAIS
+#1985.V107,2009.V0105,yes,dom. TOTAL DE PESSOAS
+#1985.V8,2009.V0106,yes,dom. TOTAL DE MORADORES
 1985.V201,2009.V0201,yes,dom. ESPECIE DO DOMICILIO
 1985.V202,2009.V0202,yes,dom. TIPO DE DOMICILIO
 1985.V203,2009.V0203,yes,dom. PAREDE
@@ -19,7 +92,7 @@ left,right,label,comment
 1985.V215,2009.V0222,yes,dom. FOGÃO DE UMA BOCA
 1985.V216,2009.V0228,yes,dom. GELADEIRA
 #1985.V230,2009.V0205,yes,dom. TOTAL DE COMODOS DO DOMICILIO
-1985.V231,2009.V0206,yes,dom. SERVINDO DE DORMITORIO
+#1985.V231,2009.V0206,yes,dom. SERVINDO DE DORMITORIO
 1985.V411,2009.V4743,yes,dom. CLASSES RENDA DOMICILIAR
 1985.V303,2009.V0302,yes,pes. SEXO
 1985.V2301,2009.V0404,yes,pes. COR DA PELE
@@ -43,12 +116,12 @@ left,right,label,comment
 1985.V5070,2009.V9531,yes,pes. RENDIMENTO EM DINHEIRO TRABALHO PRINCIPAL
 1985.V5071,2009.V9534,yes,pes. RENDIMENTO EM PRODUTOS TRABALHO PRINCIPAL
 1985.V5072,2009.V9537,yes,pes. RENDIMENTO EM BENEFICIOS TRABALHO PRINCIPAL
-1985.V5080,2009.V0713,yes,pes. HORAS TRABALHADAS NA SEMANA
+#1985.V5080,2009.V0713,yes,pes. HORAS TRABALHADAS NA SEMANA
 1985.V5090,2009.V1021,yes,pes. RENDIMENTO EM DINHEIRO OUTROS TRABALHOS
 1985.V5091,2009.V1024,yes,pes. RENDIMENTO EM PRODUTOS OUTROS TRABALHOS
 1985.V5092,2009.V1027,yes,pes. RENDIMENTO EM BENEFICIOS OUTROS TRABALHOS
 1985.V5093,2009.V7128,yes,pes. TRABALHADOR NAO REMUNERADO
-1985.V5101,2009.V0713,yes,pes. GRUPO DE HORAS TODOS OS TRABALHOS
+#1985.V5101,2009.V0713,yes,pes. GRUPO DE HORAS TODOS OS TRABALHOS
 1985.V511,2009.V9059,yes,pes. CONTRIBUIU PARA INSTITUTO DE PREVIDENCIA
 1985.V512,2009.V9060,yes,pes. INSTITUTO DE PREVIDENCIA QUE CONTRIBUIU
 1985.V513,2009.V9115,yes,pes. TOMOU PROVIDENCIA PARA CONSEGUIR TRABALHO
@@ -65,3 +138,237 @@ left,right,label,comment
 1985.V5282,2009.V1263,yes,pes. RECEBE ABONO PERMANENCIA
 1985.V5283,2009.V1266,yes,pes. RECEBE ALUGUEL
 1985.V5284,2009.V1272,yes,pes. RECEBE OUTROS RENDIMENTOS
+
+############################################################################
+#                                1993-2009                                 #
+############################################################################
+
+1993.V0104,2009.V0104,yes,dom. Tipo de entrevista
+1993.V0201,2009.V0201,yes,dom. Espécie do domicílio
+1993.V0202,2009.V0202,yes,dom. Tipo do domicílio
+1993.V0203,2009.V0203,yes,dom. Material predominante na construção das paredes externas do prédio
+1993.V0204,2009.V0204,yes,dom. Material predominante na cobertura (telhado) do domicílio
+1993.V0207,2009.V0207,yes,dom. Condição de ocupação do domicílio
+1993.V0210,2009.V0210,yes,dom. Terreno onde está localizado o domicílio é próprio
+1993.V0211,2009.V0211,yes,dom. Tem água canalizada em pelo menos um cômodo do domicílio
+1993.V0212,2009.V0212,yes,dom. Proveniência da água canalizada utilizada no domicílio
+1993.V0213,2009.V0213,yes,dom. Água utilizada no domicílio é canalizada de rede geral de distribuição para a propriedade
+1993.V0214,2009.V0214,yes,dom. Água utilizada no domicílio é de poço ou nascente localizado na propriedade
+1993.V0215,2009.V0215,yes,dom. Tem banheiro ou sanitário no domicílio ou na propriedade
+1993.V0216,2009.V0216,yes,dom. Uso do banheiro ou sanitário
+1993.V0217,2009.V0217,yes,dom. Forma de escoadouro do banheiro ou sanitário
+1993.V0218,2009.V0218,yes,dom. Destino do lixo domiciliar
+1993.V0219,2009.V0219,yes,dom. Forma de iluminação do domicílio
+1993.V0220,2009.V0220,yes,dom. Tem telefone móvel celular
+1993.V0220,2009.V2020,yes,dom. Tem telefone fixo convencional
+1993.V0221,2009.V0221,yes,dom. Tem fogão de duas ou mais bocas
+1993.V0222,2009.V0222,yes,dom. Tem fogão de uma boca
+1993.V0223,2009.V0223,yes,dom. Tipo de combustível utilizado no fogão
+1993.V0224,2009.V0224,yes,dom. Tem filtro d’água
+1993.V0225,2009.V0225,yes,dom. Tem rádio
+1993.V0226,2009.V0226,yes,dom. Tem televisão em cores
+1993.V0227,2009.V0227,yes,dom. Tem televisão em preto e branco
+1993.V0228,2009.V0228,yes,dom. Tem geladeira
+1993.V0229,2009.V0229,yes,dom. Tem freezer
+1993.V0230,2009.V0230,yes,dom. Tem máquina de lavar roupa
+1993.V0302,2009.V0302,yes,pes. Sexo
+1993.V0401,2009.V0401,yes,pes. Condição na unidade domiciliar
+1993.V0402,2009.V0402,yes,pes. Condição na família
+1993.V0404,2009.V0404,yes,pes. Cor ou raça
+1993.V0405,2009.V0405,yes,pes. Tem mãe viva
+1993.V0406,2009.V0406,yes,pes. Mãe mora no domicílio
+1993.V0501,2009.V0501,yes,pes. Nasceu no município de residência
+1993.V0502,2009.V0502,yes,pes. Nasceu na Unidade da Federação de residência
+1993.V0504,2009.V0504,yes,pes. Morou em outra Unidade da Federação ou país estrangeiro
+1993.V0505,2009.V0505,yes,pes. Morava na Unidade da Federação na data de referência
+1993.V0507,2009.V0507,yes,pes. Morava na Unidade da Federação há 5 anos da data de referência
+1993.V0510,2009.V0510,yes,pes. Morava no município na data de referência
+1993.V0511,2009.V0511,yes,pes. Morou em outro município na Unidade da Federação
+1993.V0601,2009.V0601,yes,pes. Sabe ler e escrever
+1993.V0602,2009.V0602,yes,pes. Frequenta escola ou creche
+1993.V0604,2009.V0604,yes,pes. O curso que frequenta é seriado
+1993.V0605,2009.V0605,yes,pes. Série que frequenta
+1993.V0606,2009.V0606,yes,pes. Anteriormente frequentou escola ou creche
+1993.V0608,2009.V0608,yes,pes. Este curso que frequentou anteriormente era seriado
+1993.V0609,2009.V0609,yes,pes. Concluiu, com aprovação, pelo menos a 1ª série deste curso que frequentou anteriormente
+1993.V0610,2009.V0610,yes,pes. Última série concluída com aprovação, neste curso que frequentou anteriormente
+1993.V0611,2009.V0611,yes,pes. Concluiu este curso que frequentou anteriormente
+1993.V0701,2009.V0701,yes,pes. Teve algum trabalho no período de referência de 365 dias
+1993.V0702,2009.V0702,yes,pes. Exerceu tarefas em cultivo, pesca ou criação de animais, destinados à própria alimentação das pessoas moradoras no domicílio, no período de referência de 365 dias
+1993.V0703,2009.V0703,yes,pes. Exerceu tarefas em construção de prédio, cômodo, poço ou outras obras de construção, destinadas ao próprio uso das pessoas moradoras no domicílio, no período de referência de 365 dias
+1993.V0704,2009.V0704,yes,pes. Trabalhou na semana de referência
+1993.V0705,2009.V0705,yes,pes. Esteve afastado temporariamente do trabalho remunerado que tinha na semana de referência
+1993.V0708,2009.V0708,yes,pes. Posição na ocupação no trabalho do período de captação de 358 dias
+1993.V0711,2009.V0711,yes,pes. Posição na ocupação no trabalho da semana de referência
+1993.V1021,2009.V1021,yes,pes. Código 2 - recebia normalmente rendimento mensal em dinheiro, no mês de referência, no(s) outro(s) trabalho(s) da semana de referência
+1993.V1024,2009.V1024,yes,pes. Código 4 - recebia normalmente rendimento mensal em produtos ou mercadorias, no mês de referência, no(s) outro(s) trabalho(s) da semana de referência
+1993.V1027,2009.V1027,yes,pes. Código 6 - recebia normalmente rendimento mensal somente em benefícios no mês de referência, no(s) outro(s) trabalho(s) da semana de referência
+1993.V1028,2009.V1028,yes,pes. Código 8 - era trabalhador não remunerado, no mês de referência, no(s) outro(s) trabalho(s) da semana de referência
+1993.V1101,2009.V1101,yes,pes. Teve algum filho nascido vivo até a data de referência
+1993.V1107,2009.V1107,yes,pes. Sexo do último filho tido nascido vivo até a data de referência
+1993.V1109,2009.V1109,yes,pes. O último filho tido nascido vivo ainda estava vivo na data de referência
+1993.V1110,2009.V1110,yes,pes. Teve algum filho, com 7 meses ou mais de gestação, que nasceu morto até a data de referência
+1993.V1113,2009.V1113,yes,pes. Código 5 - Não sabe o número de filhos tidos nascidos mortos, do sexo masculino, até a data de referência
+1993.V1114,2009.V1114,yes,pes. Código 7 - Não sabe o número de filhos tidos nascidos mortos, do sexo feminino, até a data de referência
+#1993.V1141,2009.V1141,yes,pes. Número de filhos tidos, do sexo masculino, que moravam no domicílio
+1993.V1153,2009.V1153,yes,pes. Código 5 - Não sabe o número de filhos tidos, do sexo masculino, que moravam em outro local qualquer
+1993.V1154,2009.V1154,yes,pes. Código 7 - Não sabe o número de filhos tidos, do sexo feminino, que moravam em outro local qualquer
+1993.V1163,2009.V1163,yes,pes. Código 6 - Não sabe o número de filhos tidos, do sexo masculino, que já morreram
+1993.V1164,2009.V1164,yes,pes. Código 8 - Não sabe o número de filhos tidos, do sexo feminino, que já morreram
+1993.V1251,2009.V1251,yes,pes. Código 01 - recebia normalmente rendimento de aposentadoria de instituto de previdência ou do governo federal, no mês de referência
+1993.V1257,2009.V1257,yes,pes. Código 03 - recebia normalmente rendimento de outro tipo de aposentadoria, no mês de referência
+1993.V1266,2009.V1266,yes,pes. Código 06 - recebia normalmente rendimento de aluguel, no mês de referência
+1993.V1269,2009.V1269,yes,pes. Código 07 - recebia normalmente rendimento de doação de não morador, no mês de referência
+1993.V1272,2009.V1272,yes,pes. Código 08 - recebia normalmente juros de caderneta de poupança ou de outras aplicações financeiras, dividendos, programas sociais ou outros rendimentos, no mês de referência
+1993.V4105,2009.V4105,yes,pes. Código de situação censitária
+1993.V4106,2009.V4106,yes,pes. Tipo de setor
+1993.V4107,2009.V4107,yes,pes. Código de área censitária
+1993.V4704,2009.V4704,yes,pes. Condição de atividade na semana de referência para pessoas de 10 anos ou mais de idade
+1993.V4706,2009.V4706,yes,pes. Posição na ocupação no trabalho principal da semana de referência para pessoas de 10 anos ou mais de idade
+1993.V4707,2009.V4707,yes,pes. Horas habitualmente trabalhadas por semana em todos os trabalhos da semana de referência para pessoas de 10 anos ou mais de idade
+1993.V4711,2009.V4711,yes,pes. Contribuição para instituto de previdência em qualquer trabalho da semana de referência para pessoas de 10 anos ou mais de idade
+1993.V4713,2009.V4713,yes,pes. Condição de atividade no trabalho principal do período de referência de 365 dias para pessoas de 10 anos ou mais de idade
+1993.V4715,2009.V4715,yes,pes. Posição na ocupação no trabalho principal do período de referência de 365 dias para pessoas de 10 anos ou mais de idade
+1993.V4723,2009.V4723,yes,pes. Tipo de família para todas as unidades domiciliares (em todos os tipos de família podem existir pessoas cuja condição na família era outro parente, agregado, pensionista, empregado doméstico ou parente do empregado doméstico)
+1993.V4727,2009.V4727,yes,pes. Código de área censitária
+1993.V4728,2009.V4728,yes,pes. Código de situação censitária
+1993.V5030,2009.V5030,yes,pes. Lugar de nascimento
+1993.V5061,2009.V5061,yes,pes. Código 2 - na data de referência, tinha até 4 anos ininterruptos de residência na Unidade da Federação
+1993.V5062,2009.V5062,yes,pes. Tempo de residência na Unidade da Federação
+1993.V5063,2009.V5063,yes,pes. Código 4 - na data de referência, tinha de 5 a 9 anos ininterruptos de residência na Unidade da Federação
+1993.V5064,2009.V5064,yes,pes. Tempo de residência na Unidade da Federação (de 5 a 9 anos)
+1993.V5065,2009.V5065,yes,pes. Código 6 - na data de referência, tinha 10 anos ou mais de residência na Unidade da Federação
+1993.V5121,2009.V5121,yes,pes. Código 2 - na data de referência, tinha até 4 anos ininterruptos de residência no município
+1993.V5122,2009.V5122,yes,pes. Tempo de residência no município (até 4 anos)
+1993.V5124,2009.V5124,yes,pes. Tempo de residência no município (de 5 a 9 anos)
+1993.V5125,2009.V5125,yes,pes. Código 6 - na data de referência, tinha 10 anos ou mais de residência no município
+1993.V7121,2009.V7121,yes,pes. Código 2 - recebia normalmente rendimento mensal em dinheiro no mês de referência no(s) trabalho(s) da semana de referência
+1993.V7124,2009.V7124,yes,pes. Código 4 - recebia normalmente rendimento mensal em produtos ou mercadorias no mês de referência no(s) trabalho(s) da semana de referência
+1993.V7127,2009.V7127,yes,pes. Código 6 - recebia normalmente rendimento mensal somente em benefícios no mês de referência no(s) trabalho(s) da semana de referência
+1993.V7128,2009.V7128,yes,pes. Código 8 - era trabalhador não remunerado no(s) trabalho(s) da semana de referência
+1993.V9001,2009.V9001,yes,pes. Trabalhou na semana de referência
+1993.V9002,2009.V9003,yes,pes. Exerceu tarefas em cultivo, pesca ou criação de animais, destinados à própria alimentação das pessoas moradoras no domicílio, na semana de referência
+1993.V9003,2009.V9004,yes,pes. Exerceu tarefas em construção de prédio, cômodo, poço ou outras obras de construção, destinadas ao próprio uso das pessoas moradoras no domicílio, na semana de referência
+1993.V9004,2009.V9002,yes,pes. Esteve afastado temporariamente do trabalho remunerado que tinha na semana de referência
+1993.V9005,2009.V9005,yes,pes. Número de trabalhos que tinha na semana de referência
+1993.V9008,2009.V9008,yes,pes. Posição na ocupação no trabalho principal da semana de referência
+1993.V9009,2009.V9009,yes,pes. Recebia do empregador alguma área para produção particular
+1993.V9010,2009.V9010,yes,pes. Tinha parceria com o empregador
+1993.V9011,2009.V9011,yes,pes. Foi contratado somente por pessoa(s) responsável(véis) pelo(s) estabelecimento(s) em que trabalhou como empregado temporário no mês de referência
+1993.V9012,2009.V9012,yes,pes. Foi contratado como empregado temporário, somente por intermediário (empresa empreiteira, empreiteiro, “gato”, etc.) no mês de referência
+1993.V9013,2009.V9013,yes,pes. Teve ajuda de trabalhador não remunerado membro da unidade domiciliar no mês de referência
+1993.V9014,2009.V9014,yes,pes. Número de trabalhadores não remunerados membros da unidade domiciliar, independentemente da idade, que ajudaram à pessoa que era empregado no mês de referência
+1993.V9016,2009.V9016,yes,pes. Tinha pelo menos um empregado temporário, no mês de referência, no trabalho principal da semana de referência
+1993.V9017,2009.V9017,yes,pes. Número de empregados temporários, no mês de referência, no trabalho principal da semana de referência
+1993.V9018,2009.V9018,yes,pes. Tinha pelo menos um empregado permanente, no mês de referência, no trabalho principal da semana de referência
+1993.V9019,2009.V9019,yes,pes. Número de empregados permanentes, no mês de referência, no trabalho principal da semana de referência
+1993.V9021,2009.V9021,yes,pes. Condição em relação ao empreendimento do grupamento agrícola
+1993.V9022,2009.V9022,yes,pes. Parceria contratada neste trabalho
+1993.V9023,2009.V9023,yes,pes. Forma contratada de pagamento pelo uso do bem, móvel ou imóvel, arrendado para o empreendimento
+1993.V9024,2009.V9024,yes,pes. Assumiu, previamente, o compromisso de vender uma parte da produção principal do empreendimento no período de referência de 365 dias
+1993.V9025,2009.V9025,yes,pes. Vendeu alguma parte da produção principal do empreendimento no período de referência de 365 dias
+1993.V9026,2009.V9026,yes,pes. Comprador que adquiriu a totalidade, ou a maior parte, da produção principal do empreendimento que foi vendida no período de referência de 365 dias.
+1993.V9027,2009.V9027,yes,pes. Algum tipo de produção desenvolvida no empreendimento foi consumida como alimentação pelos membros da unidade domiciliar no mês de referência
+1993.V9028,2009.V9028,yes,pes. Parcela da alimentação consumida pelos membros da unidade domiciliar, no mês de referência, que foi retirada de produção desenvolvida no empreendimento
+1993.V9029,2009.V9029,yes,pes. Posição na ocupação no trabalho principal da semana de referência
+1993.V9030,2009.V9030,yes,pes. A jornada normal desse trabalho estava totalmente compreendida no período de 5 horas da manhã às 10 horas da noite
+1993.V9031,2009.V9031,yes,pes. A jornada normal desse trabalho estava totalmente compreendida no período noturno de 10 horas da noite às 5 horas da manhã seguinte
+1993.V9032,2009.V9032,yes,pes. Setor do emprego no trabalho principal da semana de referência
+1993.V9033,2009.V9033,yes,pes. Área do emprego no trabalho principal da semana de referência
+1993.V9034,2009.V9034,yes,pes. Era militar do Exército, Marinha de Guerra ou Aeronáutica no trabalho principal da semana de referência
+1993.V9035,2009.V9035,yes,pes. Era funcionário público estatutário no trabalho principal da semana de referência
+1993.V9036,2009.V9036,yes,pes. Prestava serviço doméstico remunerado em mais de um domicílio, no mês de referência
+1993.V9037,2009.V9037,yes,pes. Exercia habitualmente esse trabalho pelo menos uma vez por semana
+#1993.V9038,2009.V9038,yes,pes. Número de dias por semana que, habitualmente, prestava serviço doméstico remunerado
+#1993.V9039,2009.V9039,yes,pes. Número de dias por mês que, habitualmente, prestava serviço doméstico remunerado
+1993.V9040,2009.V9040,yes,pes. Número de pessoas ocupadas, no mês de referência, no empreendimento do trabalho principal da semana de referência
+1993.V9041,2009.V9041,yes,pes. Forma contratada, verbalmente ou por escrito, para o cálculo da remuneração no trabalho principal da semana de referência
+1993.V9042,2009.V9042,yes,pes. Tinha carteira de trabalho assinada no trabalho principal da semana de referência
+1993.V9043,2009.V9043,yes,pes. Recebeu auxílio para moradia no mês de referência
+1993.V9044,2009.V9044,yes,pes. Recebeu auxílio para alimentação no mês de referência
+1993.V9045,2009.V9045,yes,pes. Recebeu auxílio para transporte no mês de referência
+1993.V9046,2009.V9046,yes,pes. Recebeu auxílio para educação ou creche no mês de referência
+1993.V9047,2009.V9047,yes,pes. Recebeu auxílio para saúde ou reabilitação no mês de referência
+1993.V9048,2009.V9048,yes,pes. Número de empregados, no mês de referência, no empreendimento do trabalho principal da semana de referência
+1993.V9049,2009.V9049,yes,pes. Tinha pelo menos um sócio ocupado, no mês de referência, no empreendimento do trabalho principal da semana de referência
+1993.V9051,2009.V9051,yes,pes. Tinha pelo menos um trabalhador não remunerado, no mês de referência, no trabalho principal da semana de referência
+1993.V9052,2009.V9052,yes,pes. Número de trabalhadores não remunerados ocupados, no mês de referência, no trabalho principal da semana de referência
+1993.V9054,2009.V9054,yes,pes. Tipo de estabelecimento ou onde era exercido o trabalho principal da semana de referência
+1993.V9055,2009.V9055,yes,pes. Morava em domicílio que estava no mesmo terreno ou área do estabelecimento em que tinha trabalho
+1993.V9056,2009.V9056,yes,pes. Ia direto do domicílio em que morava para o trabalho
+1993.V9057,2009.V9057,yes,pes. Tempo de percurso diário de ida da residência para o local de trabalho
+1993.V9059,2009.V9059,yes,pes. Era contribuinte para instituto de previdência no trabalho principal da semana de referência
+1993.V9060,2009.V9060,yes,pes. Instituto de previdência para o qual contribuía no trabalho principal da semana de referência
+1993.V9062,2009.V9062,yes,pes. Saiu de algum trabalho no período de captação de 358 dias
+1993.V9063,2009.V9063,yes,pes. De quantos trabalhos saiu no período de captação de 358 dias
+1993.V9065,2009.V9065,yes,pes. Era empregado com carteira de trabalho assinada nesse trabalho anterior
+1993.V9066,2009.V9066,yes,pes. Recebeu seguro-desemprego depois que saiu desse emprego anterior
+1993.V9067,2009.V9067,yes,pes. Teve algum trabalho no período de captação de 358 dias
+1993.V9068,2009.V9068,yes,pes. Exerceu tarefas em cultivo, pesca ou criação de animais, destinados à própria alimentação das pessoas moradoras no domicílio, no período de captação de 358 dias
+1993.V9069,2009.V9069,yes,pes. Exerceu tarefas em construção de prédio, cômodo, poço ou outras obras de construção, destinadas ao próprio uso das pessoas moradoras no domicílio, no período de captação de 358 dias
+1993.V9070,2009.V9070,yes,pes. De quantos trabalhos saiu no período de captação de 358 dias
+1993.V9073,2009.V9073,yes,pes. Posição na ocupação no trabalho anterior do período de captação de 358 dias
+1993.V9074,2009.V9074,yes,pes. Nesse emprego anterior recebia do empregador alguma área para produção particular
+1993.V9076,2009.V9076,yes,pes. Condição em relação ao empreendimento agrícola nesse trabalho anterior
+1993.V9077,2009.V9077,yes,pes. Posição na ocupação nesse trabalho anterior
+1993.V9078,2009.V9078,yes,pes. Setor do emprego nesse trabalho anterior
+1993.V9079,2009.V9079,yes,pes. Área do emprego nesse trabalho anterior
+1993.V9080,2009.V9080,yes,pes. Era militar do Exército, Marinha de Guerra ou Aeronáutica nesse trabalho anterior
+1993.V9081,2009.V9081,yes,pes. Era funcionário público estatutário nesse trabalho anterior
+1993.V9082,2009.V9082,yes,pes. Prestava serviço doméstico remunerado em mais de um domicílio nos últimos 30 dias em que esteve nesse trabalho anterior
+1993.V9083,2009.V9083,yes,pes. Tinha carteira de trabalho assinada nesse trabalho anterior
+1993.V9084,2009.V9084,yes,pes. Após sair desse emprego anterior, recebeu seguro-desemprego
+1993.V9085,2009.V9085,yes,pes. Era contribuinte de instituto de previdência por esse trabalho anterior
+1993.V9087,2009.V9087,yes,pes. Era associado a algum sindicato no mês de referência
+1993.V9088,2009.V9088,yes,pes. Tipo de sindicato
+1993.V9092,2009.V9092,yes,pes. Posição na ocupação no trabalho secundário da semana de referência
+1993.V9093,2009.V9093,yes,pes. Setor do emprego nesse trabalho secundário
+1993.V9094,2009.V9094,yes,pes. Área do emprego nesse trabalho secundário
+1993.V9095,2009.V9095,yes,pes. Era militar do Exército, Marinha de Guerra ou Aeronáutica nesse trabalho secundário
+1993.V9096,2009.V9096,yes,pes. Era funcionário público estatutário nesse trabalho secundário
+1993.V9097,2009.V9097,yes,pes. Tinha carteira de trabalho assinada nesse trabalho secundário
+1993.V9099,2009.V9099,yes,pes. Era contribuinte de instituto de previdência nesse trabalho secundário
+1993.V9100,2009.V9100,yes,pes. Instituto de previdência para o qual contribuía nesse emprego secundário
+1993.V9103,2009.V9103,yes,pes. Era contribuinte de instituto de previdência, por esse(s) outro(s) trabalho(s) da semana de referência
+1993.V9104,2009.V9104,yes,pes. Instituto de previdência para o qual contribuía nesse(s) outro(s) trabalho(s) da semana de referência
+1993.V9106,2009.V9106,yes,pes. Teve algum trabalho antes do período de referência de 365 dias
+1993.V9107,2009.V9107,yes,pes. Exerceu tarefas em cultivo, pesca ou criação de animais, destinados à própria alimentação das pessoas moradoras no domicílio, antes do período de referência de 365 dias
+1993.V9108,2009.V9108,yes,pes. Exerceu tarefas em construção de prédio, cômodo, poço ou outras obras de construção, destinadas ao próprio uso das pessoas moradoras no domicílio,  antes do período de referência de 365 dias
+1993.V9112,2009.V9112,yes,pes. Posição na ocupação no último trabalho no período de referência de menos de 4 anos
+1993.V9113,2009.V9113,yes,pes. Era militar ou funcionário público estatutário nesse último trabalho
+1993.V9114,2009.V9114,yes,pes. Tinha carteira de trabalho assinada nesse último trabalho
+1993.V9115,2009.V9115,yes,pes. Tomou alguma providência para conseguir trabalho na semana de referência
+1993.V9116,2009.V9116,yes,pes. Tomou alguma providência para conseguir trabalho no período de captação de 23 dias
+1993.V9117,2009.V9117,yes,pes. Tomou alguma providência para conseguir trabalho no período de captação de 30 dias
+1993.V9118,2009.V9118,yes,pes. Tomou alguma providência para conseguir trabalho no período de captação de 305 dias
+1993.V9119,2009.V9119,yes,pes. Última providência que tomou para conseguir trabalho no período de referência de 365 dias
+1993.V9120,2009.V9120,yes,pes. Era contribuinte de alguma entidade de previdência privada, no mês de referência
+1993.V9121,2009.V9121,yes,pes. Cuidava dos afazeres domésticos na semana de referência
+1993.V9122,2009.V9122,yes,pes. Era aposentado de instituto de previdência federal (INSS), estadual ou municipal ou do governo federal na semana de referência
+1993.V9123,2009.V9123,yes,pes. Era pensionista de instituto de previdência federal (INSS), estadual ou municipal ou do governo federal na semana de referência
+1993.V9124,2009.V9124,yes,pes. Recebia normalmente rendimento que não era proveniente de trabalho (pensão alimentícia ou de fundo de pensão, abono de permanência, aluguel, doação, juros de caderneta de poupança, dividendos ou outro qualquer) no mês de referência
+1993.V9151,2009.V9151,yes,pes. Código 1 - referente à 1ª parcela ou parcela única do empreendimento
+1993.V9156,2009.V9156,yes,pes. Código 3 - referente à 2ª parcela do empreendimento
+1993.V9161,2009.V9161,yes,pes. Código 5 - referente à 3ª parcela do empreendimento
+1993.V9201,2009.V9201,yes,pes. Código 2 - referente à 1ª parcela ou parcela única do empreendimento
+1993.V9206,2009.V9206,yes,pes. Código 4 - referente à 2ª parcela do empreendimento
+1993.V9211,2009.V9211,yes,pes. Código 6 - referente à 3ª parcela do empreendimento
+1993.V9531,2009.V9531,yes,pes. Código 1 - recebia normalmente rendimento mensal em dinheiro, no mês de referência, no trabalho principal da semana de referência
+1993.V9534,2009.V9534,yes,pes. Código 3 - recebia normalmente rendimento mensal em produtos ou mercadorias, no mês de referência, no trabalho principal da semana de referência
+1993.V9537,2009.V9537,yes,pes. Código 5 - recebia normalmente rendimento mensal somente em benefícios, no mês de referência, no trabalho principal da semana de referência
+1993.V9891,2009.V9891,yes,pes. Faixa de idade em que começou a trabalhar
+1993.V9981,2009.V9981,yes,pes. Código 2 - recebia normalmente rendimento mensal em dinheiro, no mês de referência, nesse trabalho secundário
+1993.V9984,2009.V9984,yes,pes. Código 4 - recebia normalmente rendimento mensal em produtos ou mercadorias, no mês de referência, nesse trabalho secundário
+1993.V9987,2009.V9987,yes,pes. Código 6 - recebia normalmente rendimento mensal somente em benefícios, no mês de referência, nesse trabalho secundário
+1993.V4703,2009.V4803,yes,pes. Anos de estudo
+1993.V4710,2009.V4810,yes,pes. Grupamentos ocupacionais do trabalho principal da semana de referência para pessoas de 10 anos ou mais de idade
+1993.V0603,2009.V6003,yes,pes. Curso que frequenta
+1993.V0607,2009.V6007,yes,pes. Curso mais elevado que frequentou anteriormente
+1993.V4709,2009.V4809,yes,pes. Grupamentos de atividade principal do empreendimento do trabalho principal da semana de referência para pessoas de 10 anos ou mais de idade
+1993.V4708,2009.V4747,yes,pes. Atividade principal do empreendimento do trabalho principal da semana de referência para pessoas de 10 anos ou mais de idade
+1993.V4714,2009.V4814,yes,pes. Condição de ocupação no período de referência de 365 dias das pessoas de 10 anos ou mais de idade
+1993.V4716,2009.V4816,yes,pes. Grupamentos de atividade no trabalho principal do período de referência de 365 dias para pessoas de 10 anos ou mais de idade
+1993.V4717,2009.V4817,yes,pes. Grupamentos ocupacionais do trabalho principal do período de referência de 365 dias para pessoas de 10 anos ou mais de idade
+1993.V4712,2009.V4812,yes,pes. Atividade principal do empreendimento no trabalho principal do período de referência de 365 dias para pessoas de 10 anos ou mais de idade
+1993.V4701,2009.V4801,yes,pes. Nível de ensino, duração do ensino fundamental e série que frequentavam (todos os estudantes)
+1993.V4702,2009.V4802,yes,pes. Nível de ensino e grupos de séries do ensino fundamental que frequentavam (todos os estudantes)

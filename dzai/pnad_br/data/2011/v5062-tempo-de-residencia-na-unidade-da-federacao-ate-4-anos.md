@@ -1,5 +1,4 @@
-# Variable 2011.V5062. Tempo de residência na Unidade da Federação 
-(até 4 anos)
+# Variable 2011.V5062. Tempo de residência na Unidade da Federação (até 4 anos)
 * (0) Menos de 1 ano
 * (1) 1 ano
 * (2) 2 anos
