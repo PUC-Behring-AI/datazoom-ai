@@ -45,7 +45,7 @@ norm= $(strip $(subst :,-,$1))
 define _run_tpl=
 RUNS+= ${RUNS_DIR}/$(call norm,$1)-$(call norm,$2)-$3-$4-$5.json
 ${RUNS_DIR}/$(call norm,$1)-$(call norm,$2)-$3-$4-$5.json:
-	${DZAI} $(if ${DEBUG},-d) -l ${LOG} -m dzai.census_br\
+	${DZAI} $(if ${DEBUG},-d) -l ${LOG} -m dzai.census_br -m dzai.pnad_br\
 	task $(strip $1)\
 	$(if $(filter $1,question-theme),--themes='$${THEMES}')\
 	$(if $3,--llm='$(strip $3)')\
