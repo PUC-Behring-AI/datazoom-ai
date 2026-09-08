@@ -65,7 +65,7 @@ class ValueMatch1GroundTruth(
              'path': _GOLD_DIR / 'common-sense-value-match1.1993-2009.csv'},
             {'task': AnswerMatch1,
              'name': 'pnad-br:common-sense-vars',
-             'path': _GOLD_DIR / 'common-sense-value-match1.csv'}]):
+             'path': _GOLD_DIR / 'common-sense-value-match1.yes.csv'}]):
 
     @classmethod
     @override

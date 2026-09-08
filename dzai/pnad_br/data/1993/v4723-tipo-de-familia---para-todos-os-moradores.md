@@ -5,9 +5,7 @@
 * (4) Casal com filhos menores de 14 anos e de 14 anos ou mais
 * (5) Casal com filhos sem declaração de idade dos filhos
 * (6) Mãe com todos os filhos menores de 14 anos
-* (7) Mãe com todos os filhos de
-* (8) 14 anos ou mais
-* (9) Mãe com filhos menores de
-* (10) 14 anos e de 14 anos ou mais
-* () Mãe com filhos sem declaração de idade dos filhos
-* () Outros tipos de família
+* (7) Mãe com todos os filhos de 14 anos ou mais
+* (8) Mãe com filhos menores de 14 anos e de 14 anos ou mais
+* (9) Mãe com filhos sem declaração de idade dos filhos
+* (10) Outros tipos de família

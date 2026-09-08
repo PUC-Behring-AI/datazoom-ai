@@ -4,7 +4,6 @@
 * (3) Queimado ou enterrado
 * (4) Jogado em terreno baldio
 * (5) Jogado em rio lago ou mar
-* (6) Outro destina
-* (9) (especifique0
-* () Ignorado
+* (6) Outro destino (especifique)
+* (9) Ignorado
 * () Não informado
