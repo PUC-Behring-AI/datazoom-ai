@@ -80,6 +80,13 @@ class ValueMatch1GroundTruth(
 
     @override
     def _patch(self, **kwargs: Any) -> Self:
+        gt = QuestionMatch1.load_ground_truth('pnad-br:common-sense-vars')
+        for left, right in map(tuple, gt):
+            for u, v in itertools.product(left, right):
+                if (u, v) not in self:
+                    self._map[(u, v)] = AnswerMatch1.NO
+                if (v, u) not in self:
+                    self._map[(v, u)] = AnswerMatch1.NO
         return self
 
 
