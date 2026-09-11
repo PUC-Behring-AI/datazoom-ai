@@ -1,3 +1,33 @@
 # Variable 2009.V3031. Dia de nascimento
 * (00) Em caso de idade presumida ou estimada
-* (01 a 31) Dia
+* (01) Dia 1
+* (02) Dia 2
+* (03) Dia 3
+* (04) Dia 4
+* (05) Dia 5
+* (06) Dia 6
+* (07) Dia 7
+* (08) Dia 8
+* (09) Dia 9
+* (10) Dia 10
+* (11) Dia 11
+* (12) Dia 12
+* (13) Dia 13
+* (14) Dia 14
+* (15) Dia 15
+* (16) Dia 16
+* (17) Dia 17
+* (18) Dia 18
+* (19) Dia 19
+* (20) Dia 20
+* (21) Dia 21
+* (22) Dia 22
+* (23) Dia 23
+* (24) Dia 24
+* (25) Dia 25
+* (26) Dia 26
+* (27) Dia 27
+* (28) Dia 28
+* (29) Dia 29
+* (30) Dia 30
+* (31) Dia 31

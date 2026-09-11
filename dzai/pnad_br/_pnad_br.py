@@ -55,17 +55,8 @@ class ValueMatch1GroundTruth(
         AnswerMatch1GroundTruth,
         register=[
             {'task': AnswerMatch1,
-             'name': 'pnad-br:common-sense-vars-1985-1993',
-             'path': _GOLD_DIR / 'common-sense-value-match1.1985-1993.csv'},
-            {'task': AnswerMatch1,
-             'name': 'pnad-br:common-sense-vars-1985-2009',
-             'path': _GOLD_DIR / 'common-sense-value-match1.1985-2009.csv'},
-            {'task': AnswerMatch1,
-             'name': 'pnad-br:common-sense-vars-1993-2009',
-             'path': _GOLD_DIR / 'common-sense-value-match1.1993-2009.csv'},
-            {'task': AnswerMatch1,
              'name': 'pnad-br:common-sense-vars',
-             'path': _GOLD_DIR / 'common-sense-value-match1.yes.csv'}]):
+             'path': _GOLD_DIR / 'common-sense-value-match1.csv'}]):
 
     @classmethod
     @override
