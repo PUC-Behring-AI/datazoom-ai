@@ -80,8 +80,49 @@ class ValueMatch1GroundTruth(
 
     @override
     def _patch(self, **kwargs: Any) -> Self:
-        gt = QuestionMatch1.load_ground_truth('pnad-br:common-sense-vars')
-        for left, right in map(tuple, gt):
+        g = self.to_graph().transitive_closure()
+        self.extend(((u, v), AnswerMatch1.YES) for u, v in g.edges)
+
+        def it() -> Iterator[tuple[Variable.Value, Variable.Value]]:
+            gt = QuestionMatch1.load_ground_truth(
+                'pnad-br:common-sense-vars')
+            for pair, label in sorted(gt.items()):
+                left, right = sorted(pair)
+                assert left != right, pair
+                assert label == QuestionMatch1.YES
+                yield from itertools.product(left, right)
+                yield from itertools.product(right, left)
+        self.extend((t, AnswerMatch1.NO) for t in it())
+        ###
+        # IMPORTANT: Do not match questions of a same year.
+        ###
+        pairs = list(self)
+        for (l, r) in pairs:
+            if l.parent == r.parent:
+                del self._map[(l, r)]
+        return self
+
+
+class ValueMatch1FullGroundTruth(
+        ValueMatch1GroundTruth,
+        register=[
+            {'task': AnswerMatch1,
+             'name': 'pnad-br:common-sense-vars-full',
+             'path': _GOLD_DIR / 'common-sense-value-match1.csv'}]):
+
+    @override
+    def _patch(self, **kwargs: Any) -> Self:
+        import random
+
+        super()._patch(**kwargs)
+        ###
+        # FIXME: We're limit the product to 10000 pairs.
+        ###
+        for left, right in random.sample(list(Collection.combined_product(
+                x.variables
+                for x in [_PNAD_BR.instance().by_year[1985],
+                          _PNAD_BR.instance().by_year[1993],
+                          _PNAD_BR.instance().by_year[2009]])), 10000):
             for u, v in itertools.product(left, right):
                 if (u, v) not in self:
                     self._map[(u, v)] = AnswerMatch1.NO
