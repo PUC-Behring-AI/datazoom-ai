@@ -163,7 +163,7 @@ class VariableMatch1GroundTruth(
             gt = QuestionTheme1.load_ground_truth('pnad-br:common-sense-vars')
             for left, right in itertools.product(gt.keys(), gt.keys()):
                 if left.metadata['year'] != right.metadata['year']:
-                    yield left, right
+                    yield left, right  # type: ignore
         return self.extend(
             (frozenset((a, b)), QuestionMatch1.NO) for a, b in it())
 
