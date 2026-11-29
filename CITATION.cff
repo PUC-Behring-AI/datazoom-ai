@@ -5,7 +5,8 @@ version: 0.1
 date-released: 2026-11-29
 url: "https://github.com/PUC-Behring-AI/datazoom-ai"
 preferred-citation:
-  type: inproceedings
+  type: conference-paper
+  title: "An Approach for the Harmonization of Survey Questionnaire Data at Scale using LLMs"
   authors:
   - family-names: "Lima"
     given-names: "Guilherme"
@@ -26,7 +27,8 @@ preferred-citation:
     given-names: "Gustavo"
   - family-names: "Cerqueira"
     given-names: "Renato"
-  doi: "10.0000/00000"
-  booktitle: "Proceedings of the IEEE/ACM 13th International Conference on Big Data Computing, Applications and Technologies"
-  title: "An Approach for the Harmonization of Survey Questionnaire Data at Scale using LLMs"
+  collection-title: "Proceedings of the IEEE/ACM 13th International Conference on Big Data Computing, Applications and Technologies"
+  collection-type: proceedings
   year: 2026
+  publisher:
+    name: "ACM"
