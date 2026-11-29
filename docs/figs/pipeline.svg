@@ -4,15 +4,41 @@
 <svg
    version="1.1"
    id="svg1"
-   width="357.97601"
-   height="58.099998"
-   viewBox="0 0 357.97601 58.099998"
+   width="706.76538"
+   height="113.39061"
+   viewBox="0 0 706.76538 113.39061"
+   sodipodi:docname="pipeline.svg"
+   inkscape:export-filename="pipeline.png"
+   inkscape:export-xdpi="300"
+   inkscape:export-ydpi="300"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="1.8320776"
+     inkscape:cx="379.62365"
+     inkscape:cy="102.06991"
+     inkscape:window-width="1536"
+     inkscape:window-height="891"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg1" />
   <defs
      id="defs1" />
   <g
-     id="g1">
+     id="g1"
+     transform="matrix(2,0,0,2,-9.1953139,-1.7265627)">
     <g
        id="g2"
        aria-label="C&#10;1"
