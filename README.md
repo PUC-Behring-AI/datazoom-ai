@@ -1,6 +1,6 @@
 # DataZoom AI
 
-An AI assistant for the harmonization of questionnaire data at scale using LLMs.  DataZoom AI is part of [DataZoom](https://github.com/datazoompuc), a joint project of the Deparment of Economics of PUC-Rio and PUC-Behring AI.
+An AI assistant for the harmonization of questionnaire data at scale using LLMs.  DataZoom AI is a joint project of [PUC-Behring AI](https://www.puc-rio.br/ai) and the [DataZoom](https://github.com/datazoompuc) group of the Department of Economics of PUC-Rio.
 
 ## Installation
 
