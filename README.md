@@ -1,31 +1,23 @@
-# Datazoom AI
+# DataZoom AI
 
-The [Datazoom](https://github.com/datazoompuc) AI toolkit.
+An AI assistant for the harmonization of questionnaire data at scale using LLMs.  DataZoom AI is part of [DataZoom](https://github.com/datazoompuc), a joint project of the Deparment of Economics of PUC-Rio and PUC-Behring AI.
 
 ## Installation
 
-The Datazoom AI Python package can be installed directly from [GitHub](https://github.com/PUC-Behring-Institute-for-AI/datazoom-ai/) using:
+The DataZoom AI Python package can be installed directly from [GitHub](https://github.com/PUC-Behring-AI/datazoom-ai/) using:
 
 ```shell
-$ pip install https://github.com/PUC-Behring-Institute-for-AI/datazoom-ai.git
+$ pip install https://github.com/PUC-Behring-AI/datazoom-ai.git
 ```
 
 ## Development
-
-Clone the Datazoom AI repository from [GitHub](https://github.com/PUC-Behring-Institute-for-AI/datazoom-ai/) using SSH:
-
-```shell
-$ git clone git@github.com:PUC-Behring-Institute-for-AI/datazoom-ai.git
-```
 
 Install the development dependencies:
 ```shell
 $ make install-dev
 ```
 
-### Test suite
-
-To run the test suite, use:
+Run the test suite, use:
 
 ```shell
 $ make check

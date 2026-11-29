@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "DataZoom AI"
+version: 0.1
+date-released: 2026-11-29
+url: "https://github.com/PUC-Behring-AI/datazoom-ai"
+preferred-citation:
+  type: inproceedings
+  authors:
+  - family-names: "Lima"
+    given-names: "Guilherme"
+    orcid: "https://orcid.org/0000-0002-7660-9256"
+  - family-names: "Porto Campos"
+    given-names: "João Pedro"
+  - family-names: "Gonzaga"
+    given-names: "Laura"
+  - family-names: "de Moraes"
+    given-names: "Felipe"
+  - family-names: "Souza"
+    given-names: "Anaximandro"
+  - family-names: "Regadas"
+    given-names: "Laura"
+  - family-names: "Ribeiro"
+    given-names: "Giovanna"
+  - family-names: "Gonzaga"
+    given-names: "Gustavo"
+  - family-names: "Cerqueira"
+    given-names: "Renato"
+  doi: "10.0000/00000"
+  booktitle: "Proceedings of the IEEE/ACM 13th International Conference on Big Data Computing, Applications and Technologies"
+  title: "An Approach for the Harmonization of Survey Questionnaire Data at Scale using LLMs"
+  year: 2026
