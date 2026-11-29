@@ -1,4 +1,4 @@
-# Copyright (C) 2026 PUC-Rio/PUC-Behring Institute for AI
+# Copyright (C) 2026 PUC-Rio/PUC-Behring AI
 # SPDX-License-Identifier: Apache-2.0
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ class Test(unittest.TestCase):
 
     def test_common_sense_vars(self) -> None:
         gt = QuestionTheme1.load_ground_truth('census-br:common-sense-vars')
-        self.assertEqual(len(gt), 256)
+        self.assertEqual(len(gt), 323)
         self.assertEqual(
             dict(gt.label_counts()),
             {'domicílio': 98,

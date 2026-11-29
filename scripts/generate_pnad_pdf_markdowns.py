@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (C) 2026 PUC-Rio/PUC-Behring Institute for AI
+# Copyright (C) 2026 PUC-Rio/PUC-Behring AI
 # SPDX-License-Identifier: Apache-2.0
 
 

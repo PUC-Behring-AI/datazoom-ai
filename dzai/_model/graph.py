@@ -1,4 +1,4 @@
-# Copyright (C) 2026 PUC-Rio/PUC-Behring Institute for AI
+# Copyright (C) 2026 PUC-Rio/PUC-Behring AI
 # SPDX-License-Identifier: Apache-2.0
 
 from __future__ import annotations
@@ -91,10 +91,10 @@ class Graph(Object, Mapping[TObject, Set[TObject]]):
         self.adj[u].add(v)      # type: ignore
 
     def _refresh(self) -> None:
-        object.__setattr__(
+        object.__setattr__(     # noqa: PLC2801
             self, 'nodes', frozenset(itertools.chain(
                 self.adj, *self.adj.values())))
-        object.__setattr__(
+        object.__setattr__(     # noqa: PLC2801
             self, 'edges', frozenset(itertools.chain(
                 *([(k, v) for v in vs]
                   for k, vs in self.adj.items()))))

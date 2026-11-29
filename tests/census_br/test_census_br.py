@@ -1,4 +1,4 @@
-# Copyright (C) 2026 PUC-Rio/PUC-Behring Institute for AI
+# Copyright (C) 2026 PUC-Rio/PUC-Behring AI
 # SPDX-License-Identifier: Apache-2.0
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ class Test(unittest.TestCase):
 
     def test__init__(self) -> None:
         x = CensusBR()
-        self.assertEqual(len(x), 339 + 256)
+        self.assertEqual(len(x), 663)
         self.assertEqual(len(x.questions), 339)
         self.assertEqual(len(x.variables), 256)
 

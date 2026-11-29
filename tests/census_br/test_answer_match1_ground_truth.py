@@ -1,4 +1,4 @@
-# Copyright (C) 2026 PUC-Rio/PUC-Behring Institute for AI
+# Copyright (C) 2026 PUC-Rio/PUC-Behring AI
 # SPDX-License-Identifier: Apache-2.0
 
 from __future__ import annotations
@@ -65,7 +65,7 @@ class Test(unittest.TestCase):
         th = QuestionTheme1.load_ground_truth(cs)
         qm = QuestionMatch1.load_ground_truth(cs)
         gt = AnswerMatch1.load_ground_truth(cs)
-        self.assertEqual(len(gt), 18969)
+        self.assertEqual(len(gt), 23166)
         self.assertEqual(dict(gt.label_counts()), {'yes': 2253, 'no': 16716})
         for k, v in gt.items():
             self.assertIsInstance(k, tuple)

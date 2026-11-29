@@ -15,7 +15,7 @@ license = {file = 'LICENSE'}
 authors = [
     {name = 'Guilherme Lima', email = 'glima@puc-rio.br'}
 ]
-urls = { Homepage = 'https://github.com/PUC-Behring-Institute-for-AI/' }
+urls = { Homepage = 'https://github.com/PUC-Behring-AI/' }
 dependencies = [
     'click',
     'langchain',
@@ -107,13 +107,12 @@ typing-modules = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-'evals.old/**' = ['D']
 'evals/**' = ['D']
 'setup.py' = ['D']
 'tests/**' = ['D']
 
 [tool.ruff.lint.flake8-copyright]
-author = 'PUC-Rio/PUC-Behring Institute for AI'
+author = 'PUC-Rio/PUC-Behring AI'
 
 [tool.ruff.lint.isort]
 section-order = [

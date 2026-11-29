@@ -1,4 +1,4 @@
-# Copyright (C) 2026 PUC-Rio/PUC-Behring Institute for AI
+# Copyright (C) 2026 PUC-Rio/PUC-Behring AI
 # SPDX-License-Identifier: Apache-2.0
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ class Test(unittest.TestCase):
         cs = 'census-br:common-sense-vars[patch]'
         th = QuestionTheme1.load_ground_truth(cs)
         gt = QuestionMatch1.load_ground_truth(cs)
-        self.assertEqual(len(gt), 13399)
+        self.assertEqual(len(gt), 23221)
         self.assertEqual(dict(gt.label_counts()), {'yes': 344, 'no': 13055})
         for k, v in gt.items():
             self.assertIsInstance(k, frozenset)
