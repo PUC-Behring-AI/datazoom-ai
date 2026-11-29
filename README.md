@@ -12,7 +12,7 @@ DataZoom AI is an AI assistant that automates the most labor-intensive parts of 
 
 DataZoom AI's data harmonization pipeline consists of two stages:
 
-![pipeline](docs/figs/pipeline.svg#gh-jlight-mode-only)
+![pipeline](docs/figs/pipeline.png)
 
 ## Installation
 
