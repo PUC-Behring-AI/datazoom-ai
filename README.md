@@ -14,7 +14,7 @@ DataZoom AI's data harmonization pipeline consists of two stages:
 
 <p align="center">
   <img src="docs/figs/pipeline.svg" alt="Data harmonization pipeline" width="600" />
-</p
+</p>
 
 The first stage, *question match*, uses an LLM to select harmonization candidates, i.e., pairs of questions which are deemed “harmonizable”.  The second stage, *answer match*, harmonizes the possible answers of the selected candidate pairs.
 
