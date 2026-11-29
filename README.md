@@ -18,7 +18,7 @@ DataZoom AI's data harmonization pipeline consists of two stages:
 
 The first stage, *question match*, uses an LLM to select harmonization candidates, i.e., pairs of questions which are deemed “harmonizable”.  The second stage, *answer match*, harmonizes the possible answers of the selected candidate pairs.
 
-Answer match takes a pair of answers `(A,B)` from different questions `Qi` and `Qj` and uses an LLM to decide the entailment `(Qi,A)⊨(Qj,B)`, i.e., whether the assumption that `A` is the answer of `Qi` most likely implies that `B` is the answer of `Qj`.  The result is a set of entailment decisions which are used to construct a *match graph*.
+Answer match takes a pair of answers `(A,B)` from different questions `Qi` and `Qj` and uses an LLM to decide the entailment `(Qi,A) ⊨ (Qj,B)`, i.e., whether the assumption that `A` is the answer of `Qi` most likely implies that `B` is the answer of `Qj`.  The result is a set of entailment decisions which are used to construct a *match graph*.
 
 ## Installation
 
